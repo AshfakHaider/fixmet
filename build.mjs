@@ -604,6 +604,18 @@ function commonFaqs(trade, town) {
         ? `${trade.name} jobs are hard to judge from photos, so the price is a guide until the contractor sees the job. If it needs to change, you're asked to approve the new price first, and you're never charged more than you agreed.`
         : `Yes. The price you book is the price you pay. If the job turns out to be different on the day, the contractor has to send you a new price to approve. If you decline, the agreed price stays.`,
     ],
+    ...(town && !soon
+      ? [
+          [
+            `How do I find a good ${who(trade)} near me in ${town.name}?`,
+            `Add a few photos and your postcode in the Fixmet app and we match you with a vetted local ${who(trade)} who covers your part of ${town.name}${town.areas?.length ? `, including ${town.areas.slice(0, 4).join(', ')}` : ''}. Before they arrive you can see their ID checks, insurance, rating and reviews.`,
+          ],
+          [
+            `Can I get ${an(who(trade))} today in ${town.name}?`,
+            `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}; instant jobs cost ${instantExtra}% more. Or book a time from 2 hours ahead.`,
+          ],
+        ]
+      : []),
     ['When do I pay?', `Your card is held when you book and only charged when the work is finished. Instant jobs cost ${instantExtra}% more than booking a time.`],
     [
       `Are your ${trade.plural} checked?`,
@@ -643,6 +655,17 @@ function soonCta(trade, town) {
         </div>`;
 }
 
+// Live city titles use the plural, as people search ("plumbers in London"),
+// and fall back to shorter forms to stay within about 60 characters.
+function liveTownTitle(trade, town, from) {
+  const name = trade.slug === 'removals' ? trade.name : cap(trade.plural);
+  return [
+    `${name} in ${town.name} | Fixed prices from ${gbp(from)} | Fixmet`,
+    `${name} in ${town.name} from ${gbp(from)} | Fixmet`,
+    `${trade.name} in ${town.name} from ${gbp(from)} | Fixmet`,
+  ].find((t) => t.length <= 60) ?? `${trade.name} in ${town.name} | Fixmet`;
+}
+
 function tradeTownPage(trade, town) {
   const path = `/${trade.slug}/${town.slug}/`;
   const from = fromPrice(trade, town);
@@ -655,10 +678,10 @@ function tradeTownPage(trade, town) {
   const soon = isSoon(town);
   const title = soon
     ? `${trade.name} in ${town.name}: prices from ${gbp(from)} (coming soon) | Fixmet`
-    : `${trade.name} in ${town.name} from ${gbp(from)} | Fixmet`;
+    : liveTownTitle(trade, town, from);
   const description = soon
     ? `Fixmet is coming to ${town.name}. See what ${an(who(trade))} is expected to cost, from ${gbp(from)}, with fixed prices from your photos and payment only when the job is done.`
-    : `Book ${an(who(trade))} in ${town.name} at a fixed price from ${gbp(from)}. Send photos, get a price in about a minute and pay only when the job is done.`;
+    : `Need ${an(who(trade))} near you in ${town.name}? Book vetted local ${trade.plural} at a fixed price from ${gbp(from)}. Get a price from photos in a minute; pay when it's done.`;
   const otherTrades = trades.filter((t) => t.slug !== trade.slug);
   const nearby = (town.near ?? []).map((s) => townBySlug[s]).filter(Boolean);
 
