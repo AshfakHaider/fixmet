@@ -588,3 +588,8 @@ body.menu-open { overflow: hidden; }
 .consent a { color: var(--brand-strong); font-weight: 600; }
 .consent-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .consent .btn { min-height: 44px; padding: 0 16px; }
+
+/* Emergency pages: what to do right now, as a numbered list. */
+.emergency-steps { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 760px; }
+.emergency-steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 56px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink-2); }
+.emergency-steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: var(--white); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }

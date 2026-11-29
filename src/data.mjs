@@ -347,3 +347,116 @@ export const towns = [
     near: ['london', 'bristol'],
   },
 ];
+
+/**
+ * London boroughs with their own pages for the most-booked trades
+ * (/plumber/camden/, /areas/camden/). Each needs real local detail (its
+ * postcodes, neighbourhoods and homes), never just a swapped place name:
+ * Google treats copy-and-paste place pages as spam. Prices are London prices.
+ * trades: the trade pages built for the borough. near: neighbouring boroughs.
+ */
+export const boroughs = [
+  {
+    slug: 'camden',
+    name: 'Camden',
+    districts: ['NW1', 'NW3', 'NW5', 'NW6', 'WC1'],
+    areas: ['Camden Town', 'Kentish Town', 'Hampstead', 'Belsize Park', 'Kilburn', 'Bloomsbury'],
+    near: ['islington', 'westminster'],
+    note: 'Camden is mostly Victorian and Georgian terraces, mansion blocks and houses split into flats, from Kentish Town to Hampstead. Older pipework, shared drains and original sash windows mean leaks, blockages and small repairs come up often, and many streets are conservation areas, so changes to the outside of a home can need council permission.',
+  },
+  {
+    slug: 'islington',
+    name: 'Islington',
+    districts: ['N1', 'N4', 'N5', 'N7', 'N19', 'EC1'],
+    areas: ['Angel', 'Highbury', 'Holloway', 'Archway', 'Canonbury', 'Clerkenwell'],
+    near: ['camden', 'hackney'],
+    note: 'Islington packs Georgian squares in Canonbury and Barnsbury, Victorian terraces in Highbury and Holloway, and a lot of converted flats. In converted houses one leak can reach the flat below, so a fast fix matters, and older wiring in period homes is a common reason to call an electrician.',
+  },
+  {
+    slug: 'hackney',
+    name: 'Hackney',
+    districts: ['E2', 'E5', 'E8', 'E9', 'N16'],
+    areas: ['Dalston', 'Hackney Central', 'Stoke Newington', 'Homerton', 'Clapton', 'Hoxton'],
+    near: ['islington', 'tower-hamlets'],
+    note: 'Hackney mixes Victorian terraces in Stoke Newington and Clapton with new-build flats around Dalston and Hoxton. Many homes are rented or shared, so quick fixes to taps, toilets, sockets and lights, and end-of-tenancy cleans, are among the jobs people need most.',
+  },
+  {
+    slug: 'tower-hamlets',
+    name: 'Tower Hamlets',
+    districts: ['E1', 'E2', 'E3', 'E14'],
+    areas: ['Whitechapel', 'Bethnal Green', 'Bow', 'Canary Wharf', 'Limehouse', 'Wapping'],
+    near: ['hackney', 'southwark'],
+    note: 'Tower Hamlets has many modern blocks and towers around Canary Wharf and the river, warehouse conversions in Wapping and Limehouse, and older terraces in Bow and Bethnal Green. In a block, add the entry code, concierge and parking details in the app\'s access notes so the pro gets in first time.',
+  },
+  {
+    slug: 'southwark',
+    name: 'Southwark',
+    districts: ['SE1', 'SE5', 'SE15', 'SE16', 'SE22'],
+    areas: ['Bermondsey', 'Peckham', 'Camberwell', 'East Dulwich', 'Rotherhithe', 'Borough'],
+    near: ['lambeth', 'tower-hamlets'],
+    note: 'Southwark runs from riverside flats and warehouse conversions in Bermondsey and Rotherhithe to Victorian family houses in Peckham, Camberwell and East Dulwich. Older houses often need drain, gutter and leak work, while flats call for quick plumbing and electrical fixes.',
+  },
+  {
+    slug: 'lambeth',
+    name: 'Lambeth',
+    districts: ['SE11', 'SW2', 'SW4', 'SW8', 'SW9', 'SW16'],
+    areas: ['Brixton', 'Clapham', 'Stockwell', 'Vauxhall', 'Kennington', 'Streatham'],
+    near: ['southwark', 'wandsworth'],
+    note: 'Lambeth is mostly Victorian and Edwardian houses, many split into flats, in Brixton, Clapham, Stockwell and Streatham, with newer flats by the river in Vauxhall. Shared plumbing in converted houses and older electrics are behind many of the call-outs here.',
+  },
+  {
+    slug: 'wandsworth',
+    name: 'Wandsworth',
+    districts: ['SW11', 'SW12', 'SW15', 'SW17', 'SW18'],
+    areas: ['Battersea', 'Balham', 'Clapham Junction', 'Putney', 'Tooting', 'Earlsfield'],
+    near: ['lambeth', 'westminster'],
+    note: 'Wandsworth has rows of Victorian and Edwardian family houses in Battersea, Balham, Tooting and Earlsfield, many with loft conversions and kitchen extensions, plus flats along the river at Putney. Jobs here range from leaking taps and tripping fuses to decorating and odd jobs after building work.',
+  },
+  {
+    slug: 'westminster',
+    name: 'Westminster',
+    districts: ['W1', 'W2', 'W9', 'NW8', 'SW1'],
+    areas: ['Marylebone', 'Paddington', 'Maida Vale', 'St John\'s Wood', 'Pimlico', 'Soho'],
+    near: ['camden', 'wandsworth'],
+    note: 'Westminster is largely mansion blocks, period houses and listed buildings in Marylebone, Maida Vale, Pimlico and St John\'s Wood. Parking is tight and blocks often have porters or set working hours, so put parking and access details in the app\'s access notes when you book.',
+  },
+];
+/** Trades with a page in every borough above. */
+export const boroughTrades = ['plumber', 'electrician', 'handyman', 'cleaner'];
+
+/**
+ * Emergency pages (/emergency-plumber/london/): Instant jobs for urgent
+ * problems. Only for trades Fixmet can send straight away, in live cities.
+ * jobKeys: price-guide jobs shown as typical emergencies. steps: what to do
+ * while waiting. notCovered: who to call instead, for what Fixmet can't do.
+ */
+export const emergencies = [
+  {
+    slug: 'emergency-plumber',
+    trade: 'plumber',
+    towns: ['london', 'cardiff'],
+    problems: 'a burst pipe, a leak through the ceiling, a blocked or overflowing toilet, or no water to a tap',
+    jobKeys: ['burst-pipe', 'fix-leak', 'unblock-drain', 'toilet-repair', 'leak-detection', 'stopcock'],
+    steps: [
+      'Turn off the water at the stopcock. It is usually under the kitchen sink, or where the water pipe comes into your home.',
+      'If water is near sockets, lights or the fuse box, switch the electricity off at the fuse box, but only if you can reach it without standing in water.',
+      'Open the cold taps to drain the pipes, and catch drips with towels and buckets.',
+      'Take photos of the leak or blockage. Send them in the app for your price, and keep them for your insurer.',
+    ],
+    notCovered: 'Smell gas? Leave the house, don\'t use light switches, and call the National Gas Emergency Service on 0800 111 999. Fixmet doesn\'t do gas or boiler work. No water in the whole street? Call your water company.',
+  },
+  {
+    slug: 'emergency-electrician',
+    trade: 'electrician',
+    towns: ['london', 'cardiff'],
+    problems: 'a fuse or trip switch that keeps tripping, no power to part of your home, or a sparking, scorched or buzzing socket',
+    jobKeys: ['tripping-fuse', 'socket-switch', 'light-fitting', 'fuse-box', 'new-socket'],
+    steps: [
+      'If you smell burning or see sparks or scorch marks, switch off the main switch at the fuse box (consumer unit), if it is safe and dry to reach.',
+      'If a trip switch keeps going off, unplug everything on that circuit and reset it. If it trips again with nothing plugged in, leave it off.',
+      'Check whether your neighbours have power. If the whole street is dark, it\'s a power cut: call 105, free, for your network operator.',
+      'Don\'t touch damaged cables or a wet socket, and keep children and pets away.',
+    ],
+    notCovered: 'Someone has had an electric shock, or there is a fire: call 999. A power cut in your street: call 105.',
+  },
+];
