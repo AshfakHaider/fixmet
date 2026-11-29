@@ -1843,5 +1843,7 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\
 copyFileSync(join(root, 'assets/favicon.ico'), join(out, 'favicon.ico'));
 // Google Search Console ownership check (Ovalo Official account). Keep it: removing it unverifies the site.
 write('google1bf61f721282718c.html', 'google-site-verification: google1bf61f721282718c.html');
+// IndexNow key (Bing and others): scripts/indexnow.mjs tells them about new pages. Keep it.
+write('0bbef4b82ca55d45060b2eaba735d3ae.txt', '0bbef4b82ca55d45060b2eaba735d3ae');
 
 console.log(`Built ${paths.length} pages into dist/`);
