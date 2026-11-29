@@ -300,7 +300,7 @@ function footer() {
     </div>
     <div class="footer-base">
       <span>© ${new Date().getFullYear()} ${site.company.legalName}, trading as Fixmet. Registered in England &amp; Wales No. ${site.company.number}. ${esc(site.company.address)}.</span>
-      <nav aria-label="Legal"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/delete-account/">Delete your account</a><a href="/sitemap.xml">Sitemap</a></nav>
+      <nav aria-label="Legal"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/cookies/" data-cookie-settings>Cookie settings</a><a href="/delete-account/">Delete your account</a><a href="/sitemap.xml">Sitemap</a></nav>
     </div>
   </div>
 </footer>`;
@@ -1463,7 +1463,7 @@ const paths = [
   homePage(), howItWorksPage(), pricingPage(), contractorsPage(), aboutPage(), helpPage(), contactPage(),
   legalPage({ slug: 'privacy', name: 'Privacy policy', h1: 'Privacy <span class="accent">policy</span>', lead: 'What personal data Fixmet collects, why, who we share it with and your rights.', description: 'How Fixmet Solutions Ltd collects, uses and protects personal data in the Fixmet apps and website, and your rights under UK data protection law.', sections: privacy(site) }),
   legalPage({ slug: 'terms', name: 'Terms of service', h1: 'Terms of <span class="accent">service</span>', lead: 'The rules for using Fixmet, including prices, payment, cancellations and the Fixmet guarantee.', description: 'Terms of service for the Fixmet apps and website: bookings, prices, payment, cancellations, the Fixmet guarantee and your rights.', sections: terms(site) }),
-  legalPage({ slug: 'cookies', name: 'Cookie policy', h1: 'Cookie <span class="accent">policy</span>', lead: 'Short version: this website doesn\'t use advertising or analytics cookies.', description: 'Fixmet\'s cookie policy: this website does not use advertising or analytics cookies. How our apps store data on your phone.', sections: cookies(site) }),
+  legalPage({ slug: 'cookies', name: 'Cookie policy', h1: 'Cookie <span class="accent">policy</span>', lead: 'Short version: we use Google Analytics cookies only if you accept them, and never advertising cookies.', description: 'Fixmet\'s cookie policy: Google Analytics cookies only with your consent, no advertising cookies. How our apps store data on your phone.', sections: cookies(site) }),
   deleteAccountPage(),
   servicesPage(), areasPage(),
 ];

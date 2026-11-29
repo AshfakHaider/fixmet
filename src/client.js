@@ -267,4 +267,76 @@
     }, { rootMargin: '-35% 0px -60% 0px' });
     map.forEach((_, section) => section && spy.observe(section));
   }
+
+  /* ---------- Cookie choice and Google Analytics ----------
+     Google Analytics loads only after the visitor taps "Accept". The choice is
+     kept in localStorage (strictly necessary, so it needs no consent itself). */
+  const GA_ID = 'G-79DK650P7G';
+  const CONSENT_KEY = 'fixmet.analyticsConsent';
+  const readChoice = () => { try { return localStorage.getItem(CONSENT_KEY); } catch { return null; } };
+  const saveChoice = (v) => { try { localStorage.setItem(CONSENT_KEY, v); } catch { /* private mode */ } };
+  let gaLoaded = false;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const loadGa = () => {
+    if (gaLoaded) return;
+    gaLoaded = true;
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(sc);
+  };
+  const clearGaCookies = () => {
+    const base = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+      document.cookie = n + '=; Max-Age=0; path=/';
+      document.cookie = n + '=; Max-Age=0; path=/; domain=.' + base;
+    });
+  };
+  const showBanner = () => {
+    if ($('.consent')) return;
+    const box = document.createElement('div');
+    box.className = 'consent';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>Can we use Google Analytics cookies to see how people use this site? They help us improve it. <a href="/cookies/">Cookie policy</a></p>'
+      + '<div class="consent-btns"><button type="button" class="btn btn--dark" data-consent="denied">Reject</button>'
+      + '<button type="button" class="btn btn--dark" data-consent="granted">Accept</button></div>';
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-consent]');
+      if (!b) return;
+      const v = b.dataset.consent;
+      saveChoice(v);
+      box.hidden = true;
+      box.parentNode.removeChild(box);
+      if (v === 'granted') loadGa();
+      else {
+        if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+        clearGaCookies();
+      }
+    });
+    document.body.appendChild(box);
+  };
+  const choice = readChoice();
+  if (choice === 'granted') loadGa();
+  else if (choice !== 'denied') showBanner();
+  $$('[data-cookie-settings]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); showBanner(); }));
+
+  /* Key clicks, sent only when Analytics is on. */
+  document.addEventListener('click', (e) => {
+    if (!gaLoaded) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.href;
+    const contractor = /fixmet-contractors|fixmet_contractors/.test(href);
+    if (/apps\.apple\.com|play\.google\.com/.test(href)) {
+      gtag('event', 'app_store_click', { store: /apple/.test(href) ? 'app_store' : 'google_play', app: contractor ? 'contractor' : 'customer', link_text: a.textContent.trim().slice(0, 60) });
+    } else if (/^mailto:|^tel:/.test(href)) {
+      gtag('event', 'contact_click', { method: href.startsWith('tel:') ? 'phone' : 'email' });
+    }
+  });
+
 })();

@@ -78,7 +78,7 @@ export const privacy = (site) => {
       'Fixmet is for adults. You must be 18 or over to book a job or work as a contractor, and we do not knowingly collect data from children.',
     ]],
     ['This website', [
-      'This website does not use advertising or analytics cookies. We count page visits with Vercel Web Analytics, which sets no cookies and does not identify you. See our Cookie policy for details.',
+      'This website does not use advertising cookies. We count page visits with Vercel Web Analytics, which sets no cookies and does not identify you. If you accept, we also use Google Analytics, which sets cookies to measure how the site is used; Google processes that data for us. See our Cookie policy for details and to change your choice.',
     ]],
     ['Changes to this policy', [
       'We will update this policy when the way we use data changes. If a change is significant, we will tell you in the app or by email.',
@@ -164,15 +164,17 @@ export const terms = (site) => {
 
 export const cookies = (site) => [
   ['Our website', [
-    'This website does not set advertising or analytics cookies, and it does not track you across other websites.',
+    'This website does not set advertising cookies, and it does not track you across other websites.',
     'We count page visits with Vercel Web Analytics, which sets no cookies and does not identify you: it records the page, where you came from, and your country and device type, so we can see which pages are useful.',
+    'Google Analytics cookies are set only if you tap "Accept" in the cookie banner. They are _ga and _ga_<id>, last up to 2 years, and let us see how visitors use the site, for example which pages lead people to download the app. Google provides this service for us, with advertising features turned off. If you tap "Reject", no Google Analytics code runs.',
+    'To change your choice at any time, use "Cookie settings" at the bottom of any page.',
     'Pages load fonts from Google Fonts, which means Google receives your IP address to send the font files. Our hosting provider, Vercel, keeps short-term technical logs to run the site securely.',
   ]],
   ['Our apps', [
     'The Fixmet apps store a sign-in token securely on your phone so you stay logged in, and a few settings such as your chosen address. They do not use advertising trackers.',
   ]],
   ['Managing cookies', [
-    'You can block or delete cookies in your browser settings. This website works without them.',
+    'You can also block or delete cookies in your browser settings. This website works without them.',
   ]],
   ['Contact', [
     `Questions? Email ${site.supportEmail}.`,
