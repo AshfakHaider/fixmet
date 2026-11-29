@@ -339,4 +339,8 @@
     }
   });
 
+
+  /* ---------- Printable checklists on blog posts ---------- */
+  $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+
 })();

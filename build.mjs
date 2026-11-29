@@ -7,7 +7,7 @@
 //   sitemap-services.xml       for Google Search Console
 // No dependencies: `node build.mjs`.
 
-import { mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, trades, towns, boroughs, boroughTrades, cardiffDistricts, emergencies, jobPages } from './src/data.mjs';
@@ -346,7 +346,9 @@ function palette() {
 </dialog>`;
 }
 
-function layout({ title, description, path, body, graph = [], mobileCta, cta, noindex = false }) {
+function layout({ title, description, path, body, graph = [], mobileCta, cta, noindex = false, image }) {
+  const ogImage = image ? url(image.path) : url('/assets/fixmet-og.png');
+  const ogAlt = image ? image.alt : 'Fixmet: fixed prices for home jobs';
   const ld = { '@context': 'https://schema.org', '@graph': [organization, website, ...graph] };
   return `<!doctype html>
 <html lang="en-GB">
@@ -366,14 +368,14 @@ function layout({ title, description, path, body, graph = [], mobileCta, cta, no
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url(path)}">
-<meta property="og:image" content="${url('/assets/fixmet-og.png')}">
+<meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fixmet: fixed prices for home jobs">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${url('/assets/fixmet-og.png')}">
+<meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/fixmet-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1689,10 +1691,143 @@ ${faqSection(generalFaqs.slice(0, 4), 'Before you get in touch')}`;
   return path;
 }
 
+
+// ---------- blog visuals (HTML/SVG from live data; never prices in images) ----------
+
+const pctBar = (label, value, max, note = '', strong = false) =>
+  `<div class="vbar${strong ? ' vbar--strong' : ''}"><span class="vbar-label">${esc(label)}</span><span class="vbar-track"><span class="vbar-fill" style="width:${Math.round((value / max) * 100)}%"></span></span><span class="vbar-val">${esc(note)}</span></div>`;
+
+function cityCompareVisual(tradeSlug) {
+  const trade = trades.find((t) => t.slug === tradeSlug);
+  const c = trade.guideData.cityPercent;
+  const rows = [
+    ['Cardiff', c.cardiff],
+    ['UK average', 100],
+    ['London', c.london],
+  ];
+  const max = Math.max(...rows.map(([, v]) => v)) * 1.05;
+  const vs = (v) => (v === 100 ? 'baseline' : `${v > 100 ? '+' : '−'}${Math.abs(v - 100)}%`);
+  return `<figure class="visual" aria-label="${esc(trade.name)} prices: Cardiff, UK average and London">
+  <figcaption>${esc(cap(trade.service))} prices compared with the UK average</figcaption>
+  ${rows.map(([l, v]) => pctBar(l, v, max, vs(v), l === 'Cardiff' || l === 'London')).join('')}
+  <p class="visual-note">Cardiff is about ${Math.round((1 - c.cardiff / c.london) * 100)}% cheaper than London for ${esc(/work$/.test(trade.service) ? trade.service : `${trade.service} work`)}.</p>
+</figure>`;
+}
+
+function upliftsVisual() {
+  const t = priceGuides.timePricing;
+  const rows = [
+    ['Booked, weekday daytime', 100],
+    ['Instant (sent now)', site.instantPercent],
+    ['Sunday', t.sunday],
+    ['Evening, 18:00–22:00', t.evening],
+    ['Night or bank holiday', t.night],
+  ];
+  const max = Math.max(...rows.map(([, v]) => v)) * 1.05;
+  return `<figure class="visual" aria-label="How much more urgent and out-of-hours plumbing and electrical jobs cost">
+  <figcaption>Price compared with booking a weekday time</figcaption>
+  ${rows.map(([l, v]) => pctBar(l, v, max, v === 100 ? 'normal price' : `+${v - 100}%`, v === Math.max(...rows.map(([, x]) => x)))).join('')}
+  <p class="visual-note">${icon('check', 16)} The extras don't stack: an instant job out of hours pays whichever is higher, not both.</p>
+</figure>`;
+}
+
+function emergencyTableVisual(tradeSlug, keys, townSlugs) {
+  const trade = trades.find((t) => t.slug === tradeSlug);
+  const t = priceGuides.timePricing;
+  const pct = (n, p) => round((n * p) / 100);
+  const rows = [];
+  for (const k of keys) {
+    const job = trade.guideData.jobs.find((j) => j.key === k);
+    if (!job) throw new Error(`Blog: unknown job ${k}`);
+    for (const s of townSlugs) {
+      const town = townBySlug[s];
+      const typ = Math.max(jobRange(trade, job, town).typical, Math.min(fromPrice(trade, town), jobRange(trade, job, town).high));
+      rows.push(`<tr><td>${esc(job.name)}</td><td>${esc(town.name)}</td><td>${gbp(typ)}</td><td>${gbp(pct(typ, site.instantPercent))}</td><td>${gbp(pct(typ, Math.max(t.night, site.instantPercent)))}</td></tr>`);
+    }
+  }
+  return `<div class="panel"><table class="prices"><caption class="sr-only">Booked, instant and night prices</caption><thead><tr><th scope="col">Job</th><th scope="col">City</th><th scope="col">Booked, weekday</th><th scope="col">Instant, daytime</th><th scope="col">Instant, at night</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><p class="note">Typical prices checked against local firms and Fixmet's live price data. Labour only; parts are added at trade prices. Your exact fixed price is shown in the app before you book.</p>`;
+}
+
+function stopStepsVisual() {
+  const steps = [
+    ['stopcock', 'Turn off the stopcock', 'Usually under the kitchen sink. Turn it clockwise until it stops.'],
+    ['electrician', 'Make the electrics safe', 'If water is near sockets or lights, switch off at the fuse box, only if it is dry to reach.'],
+    ['plumber', 'Drain the pipes', 'Open the cold taps and flush the toilets to take the pressure off.'],
+    ['camera', 'Take photos', 'For your fixed price in the app, and for your insurer.'],
+  ];
+  const valve = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h6M16 14h6"/><rect x="8" y="11" width="8" height="6" rx="1.5"/><path d="M12 11V6M8.5 6h7"/><path d="M17.5 4.5a3 3 0 0 1 0 4" /><path d="m18.6 8.6-1.1-.1.3-1"/></svg>';
+  return `<ol class="vsteps" aria-label="What to do when water is leaking">${steps
+    .map(([ic, h, p], i) => `<li><span class="vsteps-ico">${ic === 'stopcock' ? valve : icon(ic, 26)}</span><b>${i + 1}. ${esc(h)}</b><span>${esc(p)}</span></li>`)
+    .join('')}</ol>`;
+}
+
+function rulesSplitVisual() {
+  const col = (title, items) => `<div class="card"><h3>${esc(title)}</h3><ul class="ticks">${items.map((x) => `<li>${icon('check', 18)}${esc(x)}</li>`).join('')}</ul></div>`;
+  return `<figure class="visual visual--plain" aria-label="Smoke and carbon monoxide alarm rules in England and Wales">
+  <figcaption>Smoke and carbon monoxide alarms</figcaption>
+  <div class="guide-grid guide-grid--two">
+    ${col('England', ['A smoke alarm on every storey used as living space (battery alarms allowed)', 'A CO alarm in any room with a fixed combustion appliance, except gas cookers', 'Test them on the first day of each new tenancy'])}
+    ${col('Wales', ['Mains-powered, interlinked smoke alarms on every storey', 'A CO alarm in any room with a gas, oil or solid-fuel appliance', 'Test them on the first day of each new occupation contract'])}
+  </div>
+</figure>`;
+}
+
+function checklistVisual(title, items) {
+  return `<figure class="visual checklist" aria-label="${esc(title)}">
+  <figcaption>${esc(title)} <button type="button" class="btn btn--outline btn--sm" data-print>Print checklist</button></figcaption>
+  <ul class="checklist-items">${items.map((x) => `<li><span class="box" aria-hidden="true"></span>${esc(x)}</li>`).join('')}</ul>
+</figure>`;
+}
+
+function compareVisual(pairs) {
+  const london = townBySlug.london;
+  const cardiff = townBySlug.cardiff;
+  const row = ([ts, key]) => {
+    const trade = trades.find((t) => t.slug === ts);
+    const job = trade.guideData.jobs.find((j) => j.key === key);
+    if (!job) throw new Error(`Blog: unknown job ${ts}/${key}`);
+    // What Fixmet would charge: the typical price, never below the rate-card
+    // minimum held inside the job's range (as the app prices).
+    const fix = (town) => { const r = jobRange(trade, job, town); return Math.max(r.typical, Math.min(fromPrice(trade, town), r.high)); };
+    return `<tr><td>${esc(job.name)}</td><td>${gbp(fix(london))}</td><td>${gbp(fix(cardiff))}</td></tr>`;
+  };
+  return `<div class="panel"><table class="prices"><caption class="sr-only">Typical prices in London and Cardiff</caption><thead><tr><th scope="col">Job</th><th scope="col">London, typical</th><th scope="col">Cardiff, typical</th></tr></thead><tbody>${pairs.map(row).join('')}</tbody></table></div><p class="note">Typical prices checked against local firms and Fixmet's live price data. Labour only; parts are added at trade prices. Your exact fixed price is shown in the app before you book.</p>`;
+}
+
+function appCardVisual(tradeSlug, townSlug) {
+  const trade = trades.find((t) => t.slug === tradeSlug);
+  return `<figure class="visual visual--app" aria-label="What you see in the Fixmet app before you book">
+  ${mockCard(trade, townBySlug[townSlug]).replace('aria-hidden="true"', 'aria-hidden="true" data-static')}
+  <figcaption>In the app: a fixed price first, the pro's checks and reviews, and payment only when the job is done.</figcaption>
+</figure>`;
+}
+
+function eicrCodesVisual() {
+  const codes = [
+    ['C1', 'Danger present', 'Make safe straight away', 'c1'],
+    ['C2', 'Potentially dangerous', 'Fix it (England: within 28 days)', 'c2'],
+    ['C3', 'Improvement recommended', 'Optional; not a fail', 'c3'],
+    ['FI', 'Further investigation', 'Check before the report is complete', 'fi'],
+  ];
+  return `<figure class="visual visual--plain" aria-label="What EICR codes mean">
+  <figcaption>EICR codes at a glance</figcaption>
+  <div class="codes">${codes.map(([c, h, p, k]) => `<div class="code code--${k}"><b>${c}</b><span>${esc(h)}</span><small>${esc(p)}</small></div>`).join('')}</div>
+</figure>`;
+}
+
 // ---------- blog ----------
 
 const postDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const blogHelpers = {
+  cityCompare: cityCompareVisual,
+  uplifts: upliftsVisual,
+  emergencyTable: emergencyTableVisual,
+  stopSteps: stopStepsVisual,
+  rulesSplit: rulesSplitVisual,
+  checklist: checklistVisual,
+  compare: compareVisual,
+  appCard: appCardVisual,
+  eicrCodes: eicrCodesVisual,
   from: (tradeSlug, townSlug) => gbp(fromPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
   instant: site.instantPercent,
   t: priceGuides.timePricing,
@@ -1718,6 +1853,7 @@ function blogPostPage(post) {
 ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.title), lead: esc(post.description) })}
 <section class="section section--legal">
   <div class="wrap prose-wrap">
+    ${post.image ? `<picture class="blog-hero"><source srcset="/assets/blog/${post.slug}.webp" type="image/webp"><img src="/assets/blog/${post.slug}.jpg" width="1200" height="630" alt="${esc(post.image.alt)}" fetchpriority="high"></picture>` : ''}
     <article class="prose blog">${post.body(blogHelpers)}${post.faqs?.length ? `<h2>Questions</h2>${post.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : ''}</article>
     ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a fixed price from your photos in about a minute: <a href="/${trade.slug}/london/">${esc(trade.name)} in London</a> · <a href="/${trade.slug}/cardiff/">${esc(trade.name)} in Cardiff</a>.</span></p>` : ''}
     <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
@@ -1734,9 +1870,9 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.tit
     mainEntityOfPage: url(path),
     author: { '@id': organization['@id'] },
     publisher: { '@id': organization['@id'] },
-    image: url('/assets/fixmet-og.png'),
+    image: url(post.image ? `/assets/blog/${post.slug}.jpg` : '/assets/fixmet-og.png'),
   };
-  write(`blog/${post.slug}/index.html`, layout({ title, description: post.description, path, body, graph: [webPageLd({ path, title, description: post.description, breadcrumb: crumbs.ld }), crumbs.ld, article, ...(post.faqs?.length ? [faqLd(post.faqs)] : [])] }));
+  write(`blog/${post.slug}/index.html`, layout({ title, description: post.description, path, body, image: post.image ? { path: `/assets/blog/${post.slug}.jpg`, alt: post.image.alt } : undefined, graph: [webPageLd({ path, title, description: post.description, breadcrumb: crumbs.ld }), crumbs.ld, article, ...(post.faqs?.length ? [faqLd(post.faqs)] : [])] }));
   return path;
 }
 
@@ -1750,7 +1886,7 @@ function blogIndexPage() {
 ${pageHero({ crumbs, eyebrow: 'Guides', h1: 'The Fixmet <span class="accent">blog</span>', lead: esc(description) })}
 <section class="section">
   <div class="wrap">
-    <div class="blog-list">${sorted.map((p) => `<a class="card blog-card" href="/blog/${p.slug}/"><small>${postDate(p.date)}</small><h2 class="h3">${esc(p.title)}</h2><p>${esc(p.description)}</p></a>`).join('')}</div>
+    <div class="blog-list">${sorted.map((p) => `<a class="card blog-card" href="/blog/${p.slug}/">${p.image ? `<img src="/assets/blog/${p.slug}.webp" width="1200" height="630" alt="" loading="lazy">` : ''}<small>${postDate(p.date)}</small><h2 class="h3">${esc(p.title)}</h2><p>${esc(p.description)}</p></a>`).join('')}</div>
   </div>
 </section>`;
   write('blog/index.html', layout({ title, description, path, body, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, itemListLd('Blog posts', sorted.map((p) => ({ name: p.title, path: `/blog/${p.slug}/` })))] }));
@@ -1831,6 +1967,9 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 copyFileSync(join(root, 'src/styles.css'), join(out, 'assets/fixmet-pages.css'));
 copyFileSync(join(root, 'assets/fixmet-og.png'), join(out, 'assets/fixmet-og.png'));
 copyFileSync(join(root, 'assets/fixmet-logo.png'), join(out, 'assets/fixmet-logo.png'));
+// Blog featured images (scripts/blog-images.mjs renders them into assets/blog).
+mkdirSync(join(out, 'assets/blog'), { recursive: true });
+for (const f of readdirSync(join(root, 'assets/blog'))) copyFileSync(join(root, 'assets/blog', f), join(out, 'assets/blog', f));
 for (const [file, svg] of Object.entries(logoFiles())) write(file, svg);
 
 const index = {

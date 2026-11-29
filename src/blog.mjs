@@ -6,11 +6,16 @@
  *
  * body(h) returns HTML. h.prices(trade, town, keys?) is a price table;
  * h.from(trade, town) is the "from" price; h.instant is the instant uplift
- * in percent; h.t is the out-of-hours pricing.
+ * in percent; h.t is the out-of-hours pricing. Visuals: h.cityCompare,
+ * h.uplifts, h.emergencyTable, h.stopSteps, h.rulesSplit, h.checklist,
+ * h.compare, h.appCard (all read live data; never put prices in images).
+ * image: the post's featured image (scripts/blog-images.mjs renders it).
+ * faqs: optional [question, answer] pairs, shown with FAQPage schema.
  */
 export const posts = [
   {
     slug: 'plumber-cost-london',
+    image: { eyebrow: 'Prices · London', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in London' },
     title: 'How much does a plumber cost in London? ({YEAR} prices)',
     description: 'Real {YEAR} plumber prices in London and Cardiff, job by job: leaks, blocked drains, toilets, taps and radiators, plus what makes a price go up.',
     date: '2026-11-30',
@@ -21,6 +26,7 @@ export const posts = [
 ${h.prices('plumber', 'london')}
 <p>Prices are for weekdays and Saturdays, 08:00 to 18:00, before parts. Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. If you need someone straight away, an instant job costs ${h.instant - 100}% more than booking a time.</p>
 <h2>How do London prices compare with Cardiff?</h2>
+${h.cityCompare('plumber')}
 <p>London plumbing costs about 10% more than the UK average, mostly because of travel, parking and congestion charges. In Cardiff the same jobs are about 5% below the UK average:</p>
 ${h.prices('plumber', 'cardiff', ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'fit-radiator'])}
 <h2>What makes a plumbing job cost more?</h2>
@@ -43,12 +49,14 @@ ${h.prices('plumber', 'cardiff', ['fix-leak', 'unblock-drain', 'toilet-repair', 
   },
   {
     slug: 'burst-pipe-what-to-do',
+    image: { eyebrow: 'Guide · Emergency', icons: ['plumber', 'bolt', 'shield'], alt: 'Fixmet guide: what to do when a pipe bursts' },
     title: 'Burst pipe? What to do in the first 10 minutes',
     description: 'A step-by-step guide to a burst or leaking pipe: find the stopcock, protect your electrics, limit the damage, and what a repair costs in London and Cardiff.',
     date: '2026-11-30',
     trade: 'plumber',
     body: (h) => `
 <p>If a pipe bursts, <strong>turn off the water at the stopcock first</strong>, then deal with electrics and damage. Acting in the first few minutes can save thousands of pounds in repairs. Here is what to do, in order.</p>
+${h.stopSteps()}
 <h2>1. Turn off the water at the stopcock</h2>
 <p>The stopcock (or stop tap) is usually under the kitchen sink. If it isn't there, look where the water pipe comes into the home: in a downstairs toilet, under the stairs, or in a cupboard by the front door. In a flat, it may be in a cupboard near the front door or in the bathroom. Turn it clockwise until it stops.</p>
 <p>Can't find it or can't turn it? Many homes also have an outside stop tap under a small cover near the boundary. A plumber can fit a new stopcock if yours is seized.</p>
@@ -73,6 +81,7 @@ ${h.prices('plumber', 'london', ['burst-pipe', 'fix-leak', 'leak-detection', 'st
   },
   {
     slug: 'end-of-tenancy-cleaning-checklist',
+    image: { eyebrow: 'Checklist · Cleaning', icons: ['cleaner', 'check', 'tag'], alt: 'Fixmet guide: end of tenancy cleaning checklist' },
     title: 'End of tenancy cleaning checklist: get your deposit back',
     description: 'A room-by-room end of tenancy cleaning checklist used by professional cleaners, plus {YEAR} prices in London and Cardiff and how deposit disputes work.',
     date: '2026-11-30',
@@ -123,6 +132,7 @@ ${h.prices('cleaner', 'cardiff', ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed'
   },
   {
     slug: 'eicr-landlords-guide',
+    image: { eyebrow: 'Landlords · Electrics', icons: ['electrician', 'shield', 'check'], alt: 'Fixmet guide: EICR for landlords' },
     title: 'EICR for landlords in England and Wales: a plain guide',
     description: 'What an EICR is, how often landlords in England and Wales need one, what C1, C2 and C3 codes mean, and what an EICR costs in London and Cardiff in {YEAR}.',
     date: '2026-11-30',
@@ -136,12 +146,7 @@ ${h.prices('cleaner', 'cardiff', ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed'
 </ul>
 <p>Rules change, so check GOV.UK or GOV.WALES for the current position before you rely on this.</p>
 <h2>What the codes mean</h2>
-<ul>
-<li><strong>C1, danger present:</strong> must be made safe straight away.</li>
-<li><strong>C2, potentially dangerous:</strong> needs fixing. In England, landlords must do this within 28 days, or sooner if the report says so.</li>
-<li><strong>C3, improvement recommended:</strong> not a fail; fixing it is optional.</li>
-<li><strong>FI, further investigation:</strong> something needs checking before the report can be completed.</li>
-</ul>
+${h.eicrCodes()}
 <p>A report with any C1, C2 or FI is "unsatisfactory". Once the work is done, the landlord gets written confirmation from the electrician and passes it to the tenant.</p>
 <h2>How much does an EICR cost?</h2>
 <p>In London:</p>
@@ -157,5 +162,166 @@ ${h.prices('electrician', 'cardiff', ['eicr-flat', 'eicr', 'fuse-box'])}
 </ol>
 <h2>Do owner-occupiers need an EICR?</h2>
 <p>It isn't a legal requirement for your own home, but electricians recommend one about every 10 years, and before buying an older property.</p>`,
+  },
+  {
+    slug: 'electrician-cost-cardiff',
+    title: 'How much does an electrician cost in Cardiff? ({YEAR} prices)',
+    description: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus how Cardiff compares with London and what makes a job cost more.',
+    date: '2026-12-01',
+    trade: 'electrician',
+    image: { eyebrow: 'Prices · Cardiff', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in Cardiff' },
+    body: (h) => `
+<p>Most small electrical jobs in Cardiff cost about <strong>£70 to £130</strong> at local firms. With Fixmet, the minimum price for a booked electrical job in Cardiff is ${h.from('electrician', 'cardiff')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price always sits inside the range for the job in the table below.</p>
+${h.cityCompare('electrician')}
+<h2>Electrician prices in Cardiff, job by job</h2>
+${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, with the nearest available electrician sent straight away, costs ${h.instant - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
+<h2>What makes an electrical job cost more?</h2>
+<ul>
+<li><strong>Finding the fault.</strong> A tripping circuit can take minutes or hours to trace, depending on how many appliances and cables are on it.</li>
+<li><strong>Chasing cables into walls.</strong> A new socket with cable hidden in the plaster takes longer than surface trunking.</li>
+<li><strong>Certificates.</strong> Work like a new circuit or fuse box must be certified under Building Regulations (Part P), which is part of the price.</li>
+<li><strong>Age of the wiring.</strong> Older homes in Roath, Cathays and Canton often need small fixes found along the way. With Fixmet, anything extra needs your approval first.</li>
+</ul>
+<h2>Do I need a qualified electrician?</h2>
+<p>For anything beyond swapping a like-for-like fitting, yes. Ask whether they are registered with a scheme such as NICEIC or NAPIT, which lets them self-certify notifiable work. Fixmet checks every contractor's photo ID, DBS check, insurance and trade certificates before they can take jobs, and you can see their checks and reviews before they arrive.</p>
+<p>Book an <a href="/electrician/cardiff/">electrician in Cardiff</a>, an <a href="/electrician/cardiff/eicr/">EICR in Cardiff</a>, or for something urgent, an <a href="/emergency-electrician/cardiff/">emergency electrician in Cardiff</a>.</p>`,
+    faqs: [
+      ['What is the minimum charge for an electrician in Cardiff?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
+      ['How much is an EICR in Cardiff?', 'Typically about £120 for a studio or 1-bed flat and £175 for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['Is an emergency electrician more expensive?', 'An instant job costs 25% more than booking a time. At night the night rate applies instead; the two do not add together.'],
+      ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
+    ],
+  },
+  {
+    slug: 'emergency-plumber-vs-booking-ahead',
+    title: 'Emergency plumber or book ahead? What the price difference really is',
+    description: 'How much more an emergency plumber costs in London and Cardiff, day and night, why the extras don\'t stack with Fixmet, and when a leak can safely wait.',
+    date: '2026-12-01',
+    trade: 'plumber',
+    image: { eyebrow: 'Prices · Emergency', icons: ['plumber', 'bolt', 'clock'], alt: 'Fixmet guide: emergency plumber or book ahead' },
+    body: (h) => `
+<p>An emergency plumber usually costs more because of two things: <strong>getting someone now</strong> and <strong>the time of day</strong>. With Fixmet, an instant job adds ${h.instant - 100}%, while evenings, Sundays and nights carry their own higher rate. If the problem can safely wait a few hours, booking ahead saves money.</p>
+${h.uplifts()}
+<h2>The same job, three ways</h2>
+${h.emergencyTable('plumber', ['fix-leak', 'unblock-drain', 'burst-pipe'], ['london', 'cardiff'])}
+<p>Out of hours, the extras don't stack: you pay whichever is higher, the instant charge or the time-of-day rate, so an instant job at night costs the same as booking a night slot. You see the exact price in the app before anyone is sent. Plumbing in Cardiff is typically about 14% cheaper than in London, though a few jobs, like unblocking a toilet, cost a little more there.</p>
+<h2>When is it a real emergency?</h2>
+<p>Call someone now if:</p>
+<ul>
+<li>water is coming through a ceiling or near electrics</li>
+<li>a pipe has burst and you can't stop it at the stopcock</li>
+<li>your only toilet is blocked and overflowing</li>
+<li>you have no water at all and your neighbours do</li>
+</ul>
+<p>It can usually wait for a booked slot if:</p>
+<ul>
+<li>a tap drips, or a toilet keeps running (turn off its isolating valve)</li>
+<li>a sink drains slowly</li>
+<li>you have a small, steady drip you can catch in a bowl</li>
+</ul>
+<h2>How to stop a leak getting worse while you wait</h2>
+${h.stopSteps()}
+<p>More detail in our <a href="/blog/burst-pipe-what-to-do/">burst pipe guide</a>.</p>
+<h2>Avoiding emergency price shocks</h2>
+<p>Some firms quote a low "from" price and add call-out, parking and per-hour charges later. Ask for a fixed price before anyone comes, and only pay when the job is done.</p>
+<p>Book an <a href="/emergency-plumber/london/">emergency plumber in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>, or <a href="/plumber/london/">book a plumber for a time</a>.</p>`,
+    faqs: [
+      ['How much does an emergency plumber cost in London?', 'With Fixmet, an instant daytime job like a blocked toilet or a burst pipe typically costs about £120 to £206, plus parts. At night the night rate applies instead, about 75% more than the daytime booked price.'],
+      ['Is there a call-out fee on top?', 'No. With Fixmet the call-out is already inside the fixed price you see.'],
+      ['Can I book a plumber for later today instead?', 'Yes. Booking a time from 2 hours ahead avoids the 25% instant charge.'],
+      ['Do you fix boilers?', 'No. Gas and boiler work needs a Gas Safe registered engineer.'],
+    ],
+  },
+  {
+    slug: 'landlord-checklist-between-tenants',
+    title: 'Landlord\'s checklist between tenants (England and Wales)',
+    description: 'What landlords in England and Wales need to fix, clean and certify between tenants: gas, EICR, alarms, EPC, Rent Smart Wales, paperwork, and typical costs in London and Cardiff.',
+    date: '2026-12-01',
+    trade: 'cleaner',
+    image: { eyebrow: 'Landlords · Checklist', icons: ['check', 'electrician', 'cleaner'], alt: 'Fixmet guide: landlord checklist between tenants' },
+    body: (h) => `
+<p>The weeks between tenants are the best time to fix, clean and certify a rental, while the home is empty. Use this checklist to stay legal, re-let faster and avoid call-outs once the new tenant moves in. Rules differ between England and Wales; check GOV.UK or GOV.WALES for the current position.</p>
+<h2>Safety certificates (legal)</h2>
+<ul>
+<li><strong>Gas safety (England and Wales):</strong> a Gas Safe registered engineer must check gas appliances and flues every 12 months, and tenants get a copy. Fixmet doesn't do gas work; use a Gas Safe engineer.</li>
+<li><strong>Electrics (EICR):</strong> at least every 5 years in England and Wales, with a copy to tenants. See our <a href="/blog/eicr-landlords-guide/">EICR guide</a>.</li>
+<li><strong>Energy Performance Certificate:</strong> must be valid, and the home must be rated E or better to be let, unless it is registered as exempt.</li>
+</ul>
+${h.rulesSplit()}
+<h2>Repairs and maintenance</h2>
+<ul>
+<li>Fix dripping taps, running toilets and slow drains</li>
+<li>Reseal baths and showers; treat mould</li>
+<li>Test every socket and light; replace dead bulbs</li>
+<li>Ease sticking doors and windows; check locks work</li>
+<li>Clear gutters before winter</li>
+<li>Touch up paint on scuffed walls and woodwork</li>
+</ul>
+<h2>Cleaning</h2>
+<p>A professional end of tenancy clean gives the next tenant a good start and a clear standard for the check-in inventory. See our <a href="/blog/end-of-tenancy-cleaning-checklist/">cleaning checklist</a>.</p>
+<h2>Paperwork</h2>
+<ul>
+<li>Update the inventory with dated photos of every room</li>
+<li>Change or re-key locks if keys weren't all returned</li>
+<li>Protect the new tenant's deposit in a government-backed scheme and give them the prescribed information</li>
+<li><strong>England:</strong> give the new tenant the gas certificate, EICR, EPC and the How to Rent guide, with an assured shorthold tenancy agreement</li>
+<li><strong>Wales:</strong> make sure you are registered with Rent Smart Wales (and licensed, or using a licensed agent, if you let and manage the home yourself), and give the contract-holder a written occupation contract along with the gas certificate, EICR and EPC</li>
+</ul>
+${h.checklist('Between-tenants checklist', ['Gas safety check booked (Gas Safe engineer)', 'EICR in date (under 5 years)', 'Smoke and CO alarms fitted and tested', 'EPC valid and rated E or better', 'Leaks, drains and toilets fixed', 'Sockets, lights and locks checked', 'End of tenancy clean done', 'Inventory updated with dated photos', 'Deposit protected; prescribed information sent', 'England: How to Rent guide given', 'Wales: Rent Smart Wales registration in date; occupation contract given'])}
+<h2>Typical costs between tenants</h2>
+${h.compare([['cleaner', 'eot-2bed'], ['electrician', 'eicr'], ['plumber', 'toilet-repair'], ['handyman', 'reseal'], ['handyman', 'lock-change'], ['handyman', 'half-day']])}
+<h2>Using Fixmet between tenants</h2>
+<p>Landlords and agents book the cleaner, electrician, plumber and handyman in one app, each at a fixed price agreed before the work, so the void doesn't run over budget. You can download or email a receipt for every job, useful for your accounts and as evidence if a deposit is disputed.</p>
+<p>Book <a href="/cleaner/london/end-of-tenancy-cleaning/">end of tenancy cleaning</a>, an <a href="/electrician/london/eicr/">EICR</a>, a <a href="/handyman/london/">handyman</a> or a <a href="/plumber/london/">plumber</a>.</p>`,
+    faqs: [
+      ['How often does a landlord need an EICR?', 'At least every 5 years in England and Wales, and a copy goes to the tenant.'],
+      ['Do smoke alarms have to be mains-wired?', 'In Wales, yes: mains-powered and interlinked on every storey. In England, battery alarms are allowed as long as there is one on every storey used as living space.'],
+      ['What EPC rating does a rental need?', 'E or better, unless the property is registered as exempt.'],
+      ['Do I need to register as a landlord?', 'In Wales, yes, with Rent Smart Wales. England has no national register, but some councils run selective licensing schemes; check with your council.'],
+    ],
+  },
+  {
+    slug: 'how-to-choose-a-tradesperson',
+    title: 'How to choose a trustworthy tradesperson',
+    description: 'How to find a good plumber, electrician or cleaner: what to check before you book, the warning signs of a rogue trader, and how to pay safely.',
+    date: '2026-12-01',
+    trade: 'plumber',
+    image: { eyebrow: 'Guide · Hiring', icons: ['shield', 'id', 'star'], alt: 'Fixmet guide: how to choose a trustworthy tradesperson' },
+    body: (h) => `
+<p>Whether you need a good plumber for a leak, an electrician for a new socket or a cleaner at the end of a tenancy, a trustworthy tradesperson is easy to check before they arrive: they can show who they are, that they are insured, what past customers say, and a clear price. Here is what to check, and the warning signs of a rogue trader.</p>
+<h2>Before you book</h2>
+<ol>
+<li><strong>ID and a real business.</strong> A name, a working phone number and, for a company, a registered company number you can look up on Companies House.</li>
+<li><strong>Insurance.</strong> Public liability insurance covers damage to your home. Ask to see it.</li>
+<li><strong>Reviews.</strong> Recent reviews from real customers, ideally for the same kind of job.</li>
+<li><strong>The right registration for the job.</strong> Gas or boiler work: the engineer must be on the <a href="https://www.gassaferegister.co.uk/" rel="noopener">Gas Safe Register</a>; it's the law. Electrical work that needs certifying (new circuits, fuse boxes, bathrooms): an electrician registered with a scheme such as NICEIC or NAPIT can self-certify it.</li>
+<li><strong>A clear price in writing.</strong> A fixed price, or a quote that says what's included and what could change it.</li>
+</ol>
+<h2>Warning signs</h2>
+<ul>
+<li>They knock on your door saying they've "noticed a problem" with your roof or drains</li>
+<li>They want cash, or full payment before they start</li>
+<li>The price is only a vague "from", or changes once they're inside</li>
+<li>They pressure you to decide today</li>
+<li>No address, no company details, no paperwork at the end</li>
+</ul>
+<p>If you think you've been targeted by a rogue trader, contact the Citizens Advice consumer helpline, which passes reports to Trading Standards.</p>
+<h2>Paying safely</h2>
+<ul>
+<li>Don't pay for the whole job upfront. For small jobs, pay when they're done; for bigger ones, agree stage payments tied to finished work.</li>
+<li>Pay by card where you can. Paying by credit card for a job costing over £100 (up to £30,000) gives you extra protection under Section 75 of the Consumer Credit Act: the card company can be jointly liable if the work isn't done properly. Debit cards may be covered by chargeback instead.</li>
+<li>Get a receipt, and any certificate (gas, electrical) the work needs.</li>
+</ul>
+<h2>How Fixmet does these checks for you</h2>
+${h.appCard('plumber', 'london')}
+<p>Every Fixmet contractor's photo ID, DBS check, insurance and trade certificates are checked before they can take jobs, and you see their checks, rating and reviews in the app before they arrive. You get a fixed price from a few photos or a short description first, any change on the day needs your approval, your card is only held when you book, and it's charged when the work is finished. If the work isn't right, tell us within 7 days and we'll send someone back to fix it or refund you (see the Fixmet guarantee in our <a href="/terms/">terms</a>).</p>
+<p>Find <a href="/plumber/">plumbers</a>, <a href="/electrician/">electricians</a>, <a href="/handyman/">handymen</a> or <a href="/services/">all services</a>.</p>`,
+    faqs: [
+      ['How do I find a good plumber near me?', 'Check ID, insurance and recent reviews, and get a fixed price in writing before they start. For boilers or gas, they must be on the Gas Safe Register.'],
+      ['Should I pay a tradesperson upfront?', 'Not for the whole job. Pay small jobs when they are done, and big ones in stages as work is finished.'],
+      ['How can I check an electrician is qualified?', 'Ask whether they are registered with a scheme such as NICEIC or NAPIT, which lets them certify notifiable work, and ask for the certificate when they finish.'],
+      ['What should I do if a trader pressures me?', 'Do not agree on the doorstep. Contact the Citizens Advice consumer helpline, which passes reports to Trading Standards.'],
+    ],
   },
 ];
