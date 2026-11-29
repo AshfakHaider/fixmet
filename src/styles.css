@@ -595,3 +595,11 @@ body.menu-open { overflow: hidden; }
 .emergency-steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: var(--white); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
 /* Job pages: ticked lists inside cards read one item per line. */
 .guide-grid .ticks { display: grid; gap: 8px; margin: 0; }
+
+/* Blog */
+.blog-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.blog-card { display: grid; gap: 8px; text-decoration: none; color: inherit; }
+.blog-card small { color: var(--ink-3); }
+.blog-card p { margin: 0; }
+.prose.blog .panel { margin: 8px 0 20px; overflow-x: auto; }
+.prose.blog table { font-size: .95rem; }

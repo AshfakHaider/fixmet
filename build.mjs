@@ -14,6 +14,7 @@ import { site, trades, towns, boroughs, boroughTrades, cardiffDistricts, emergen
 import { lockup, logoFiles, markSvg } from './src/logo.mjs';
 import { icon, storeGlyph } from './src/icons.mjs';
 import { LEGAL_UPDATED, privacy, terms, cookies } from './src/legal.mjs';
+import { posts } from './src/blog.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
@@ -288,7 +289,7 @@ function header() {
   <h2>Areas</h2>
   <div class="drawer-grid">${towns.map((t) => `<a href="/areas/${t.slug}/"><span class="ico">${icon('pin', 18)}</span><span>${esc(t.name)}${soonTag(t)}</span></a>`).join('')}</div>
   <h2>Fixmet</h2>
-  <div class="drawer-grid"><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/contractors/">For contractors</a><a href="/help/">Help &amp; FAQs</a><a href="/about/">About us</a><a href="/contact/">Contact us</a></div>
+  <div class="drawer-grid"><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/contractors/">For contractors</a><a href="/help/">Help &amp; FAQs</a><a href="/blog/">Blog</a><a href="/about/">About us</a><a href="/contact/">Contact us</a></div>
 </div>`;
 }
 
@@ -317,6 +318,7 @@ function footer() {
           <li><a href="/contractors/">Join as a contractor</a></li>
           <li><a href="/about/">About us</a></li>
           <li><a href="/help/">Help &amp; FAQs</a></li>
+          <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact/">Contact us</a></li>
         </ul>
       </div>
@@ -1650,6 +1652,73 @@ ${faqSection(generalFaqs.slice(0, 4), 'Before you get in touch')}`;
   return path;
 }
 
+// ---------- blog ----------
+
+const postDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const blogHelpers = {
+  from: (tradeSlug, townSlug) => gbp(fromPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
+  instant: site.instantPercent,
+  t: priceGuides.timePricing,
+  prices: (tradeSlug, townSlug, keys) => {
+    const trade = trades.find((t) => t.slug === tradeSlug);
+    const town = townBySlug[townSlug];
+    const jobs = keys ? keys.map((k) => trade.guideData.jobs.find((j) => j.key === k)).filter(Boolean) : trade.jobs;
+    if (keys && jobs.length !== keys.length) throw new Error(`Blog: unknown job key for ${tradeSlug}`);
+    return `<div class="panel"><table class="prices"><caption class="sr-only">${esc(trade.name)} prices in ${esc(town.name)}</caption><thead><tr><th scope="col">Job (${esc(town.name)})</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead><tbody>${jobs
+      .map((j) => { const r = jobRange(trade, j, town); return `<tr><td>${esc(j.name)}</td><td>${gbp(r.low)}–${gbp(r.high)}</td><td>${gbp(r.typical)}</td></tr>`; })
+      .join('')}</tbody></table></div>`;
+  },
+};
+
+function blogPostPage(post) {
+  const path = `/blog/${post.slug}/`;
+  const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: post.title, path }]);
+  const title = post.title.length <= 52 ? `${post.title} | Fixmet` : post.title;
+  const trade = trades.find((t) => t.slug === post.trade);
+  const others = posts.filter((x) => x.slug !== post.slug);
+  const body = `
+${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.title), lead: esc(post.description) })}
+<section class="section section--legal">
+  <div class="wrap prose-wrap">
+    <article class="prose blog">${post.body(blogHelpers)}</article>
+    ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a fixed price from your photos in about a minute: <a href="/${trade.slug}/london/">${esc(trade.name)} in London</a> · <a href="/${trade.slug}/cardiff/">${esc(trade.name)} in Cardiff</a>.</span></p>` : ''}
+    <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
+    <ul class="chips">${others.map((x) => `<li><a href="/blog/${x.slug}/">${esc(x.title)}</a></li>`).join('')}</ul>
+  </div>
+</section>`;
+  const article = {
+    '@type': 'BlogPosting',
+    '@id': `${url(path)}#article`,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: url(path),
+    author: { '@id': organization['@id'] },
+    publisher: { '@id': organization['@id'] },
+    image: url('/assets/fixmet-og.png'),
+  };
+  write(`blog/${post.slug}/index.html`, layout({ title, description: post.description, path, body, graph: [webPageLd({ path, title, description: post.description, breadcrumb: crumbs.ld }), crumbs.ld, article] }));
+  return path;
+}
+
+function blogIndexPage() {
+  const path = '/blog/';
+  const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path }]);
+  const title = 'Home repair guides and prices | Fixmet blog';
+  const description = 'Plain guides to home repairs in London and Cardiff: what jobs cost, what to do in an emergency, and what landlords and tenants need to know.';
+  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  const body = `
+${pageHero({ crumbs, eyebrow: 'Guides', h1: 'The Fixmet <span class="accent">blog</span>', lead: esc(description) })}
+<section class="section">
+  <div class="wrap">
+    <div class="blog-list">${sorted.map((p) => `<a class="card blog-card" href="/blog/${p.slug}/"><small>${postDate(p.date)}</small><h2 class="h3">${esc(p.title)}</h2><p>${esc(p.description)}</p></a>`).join('')}</div>
+  </div>
+</section>`;
+  write('blog/index.html', layout({ title, description, path, body, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, itemListLd('Blog posts', sorted.map((p) => ({ name: p.title, path: `/blog/${p.slug}/` })))] }));
+  return path;
+}
+
 function legalPage({ slug, name, h1, lead, sections, description }) {
   const path = `/${slug}/`;
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name, path }]);
@@ -1741,6 +1810,7 @@ const paths = [
   legalPage({ slug: 'cookies', name: 'Cookie policy', h1: 'Cookie <span class="accent">policy</span>', lead: 'Short version: we use Google Analytics cookies only if you accept them, and never advertising cookies.', description: 'Fixmet\'s cookie policy: Google Analytics cookies only with your consent, no advertising cookies. How our apps store data on your phone.', sections: cookies(site) }),
   deleteAccountPage(),
   servicesPage(), areasPage(),
+  blogIndexPage(), ...posts.map(blogPostPage),
 ];
 for (const trade of trades) {
   paths.push(tradeHubPage(trade));
