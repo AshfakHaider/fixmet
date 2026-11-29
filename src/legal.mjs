@@ -1,7 +1,7 @@
 // Legal text for the website. Plain data so it is easy to review and edit.
 // Each section: [heading, paragraphs[]]; a paragraph that is an array is a list.
 
-export const LEGAL_UPDATED = '15 November 2026';
+export const LEGAL_UPDATED = '29 November 2026';
 
 export const privacy = (site) => {
   const c = site.company;
@@ -20,6 +20,7 @@ export const privacy = (site) => {
         'Location: the customer app uses your location only when you choose to use it to find your address. The contractor app shares the contractor\'s location while they are online and during a job, including in the background while a job is active, so we can offer nearby jobs and the customer can see them arrive.',
         'Reviews and ratings that customers and contractors give each other.',
         'Device and technical data: push notification tokens, device type, app version, IP address, crash and error reports, and server logs.',
+        'App usage: which screens and steps you use in our apps (for example signing up, seeing a price, booking, going online or finishing a job), with the trade and price of a job, linked to a random app ID rather than your name. We do not collect advertising IDs.',
       ],
       'If you are a contractor, we also collect your trade and experience, the areas and hours you work, identity documents, DBS (criminal record) check, insurance, trade certificates and company details, your reliability record (for example cancellations), and your bank details for payouts. Bank details are collected and held by Stripe Connect.',
     ]],
@@ -29,7 +30,7 @@ export const privacy = (site) => {
         'To price your job (performance of contract): your description, photos and voice note are analysed by OpenAI so we can estimate the work involved. Voice notes are turned into text first. The price itself is worked out by our own rate card. Under OpenAI\'s API terms, this data is not used to train their models.',
         'To keep people safe (legitimate interests and legal obligations): to check contractors\' identity, DBS checks and insurance before they can take jobs, to prevent fraud and misuse, and to investigate problems and complaints. We only use DBS information to decide whether someone is suitable to work in people\'s homes, with strict access controls.',
         'To meet legal duties (legal obligation): for example keeping accounting and tax records and answering lawful requests.',
-        'To improve Fixmet (legitimate interests): using combined figures such as how many quotes are booked, how often prices change and how long it takes to find a contractor.',
+        'To improve Fixmet (legitimate interests): using combined figures such as how many quotes are booked, how often prices change and how long it takes to find a contractor. We use Google Analytics for Firebase to count how the apps are used; we do not use it for advertising or to track you across other companies\' apps or websites.',
         'Marketing: we only send marketing messages if you have agreed to receive them, and you can stop them at any time. Service messages about your jobs are not marketing.',
       ],
     ]],
@@ -39,7 +40,7 @@ export const privacy = (site) => {
         'Between customer and contractor on a job: the customer sees the contractor\'s name, photo, rating, checks and live location while they are on the way; the contractor sees the job details, photos and voice note, and the address once they accept the job, and can message or call the customer.',
         'Stripe, for card payments and contractor payouts.',
         'OpenAI, to analyse job requests and transcribe voice notes.',
-        'Google, for maps, address search and road routes, and Firebase Cloud Messaging for Android notifications; Apple, for iPhone notifications.',
+        'Google, for maps, address search and road routes, Firebase Cloud Messaging for Android notifications, and Google Analytics for Firebase to measure how the apps are used; Apple, for iPhone notifications.',
         'Our hosting providers for the apps, database and file storage, and Vercel, which hosts this website.',
         'Our email delivery provider, for account and receipt emails.',
         'Professional advisers, insurers, the police or other authorities where the law requires it or to protect people from harm, and a buyer if our business is ever sold.',
@@ -171,7 +172,7 @@ export const cookies = (site) => [
     'Pages load fonts from Google Fonts, which means Google receives your IP address to send the font files. Our hosting provider, Vercel, keeps short-term technical logs to run the site securely.',
   ]],
   ['Our apps', [
-    'The Fixmet apps store a sign-in token securely on your phone so you stay logged in, and a few settings such as your chosen address. They do not use advertising trackers.',
+    'The Fixmet apps store a sign-in token securely on your phone so you stay logged in, and a few settings such as your chosen address. They use Google Analytics for Firebase, which keeps a random app ID on your phone to count how the apps are used. They do not use advertising IDs or advertising trackers.',
   ]],
   ['Managing cookies', [
     'You can also block or delete cookies in your browser settings. This website works without them.',
