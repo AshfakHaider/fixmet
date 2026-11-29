@@ -415,8 +415,10 @@ function finder({ trade, town, heading = 'Find a tradesperson' } = {}) {
           .join('')}</p>`;
 }
 
-function mockCard(trade, town) {
-  const job = trade.jobs[0];
+// shown: the price-guide job the card shows (job and emergency pages pass
+// theirs; other pages show the trade's first job).
+function mockCard(trade, town, shown) {
+  const job = shown ?? trade.jobs[0];
   return `<div class="mock" aria-hidden="true">
         <div class="mock-card">
           <div class="mock-head">${markSvg({ size: 36, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}<span><b>Your Fixmet price</b><small>From 3 photos</small></span><span class="badge">${trade.guidePrice ? 'Guide price' : 'Fixed price'}</span></div>
@@ -872,6 +874,16 @@ ${trustBar()}
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">Areas</span><h2 id="towns-h">${esc(cap(trade.plural))} by town</h2><p class="lead">Choose your town to see local prices and the areas covered.</p></div>
     <div class="tiles">${towns.map((t) => townTile(t, trade)).join('')}</div>
+    ${(() => {
+      const jobs = jobPages.filter((j) => j.trade === trade.slug);
+      const em = emergencies.find((e) => e.trade === trade.slug);
+      const guides = posts.filter((p) => p.trade === trade.slug);
+      if (!jobs.length && !em && !guides.length) return '';
+      return `<div class="links-grid" style="margin-top:40px">
+      ${jobs.length || em ? `<div class="card"${reveal()}><h3>Popular jobs</h3><ul class="chips">${JOB_TOWNS.flatMap((c) => jobs.map((j) => `<li><a href="/${trade.slug}/${c}/${j.slug}/">${esc(j.name)} in ${esc(townBySlug[c].name)}</a></li>`)).join('')}${em ? em.towns.map((c) => `<li><a href="/${em.slug}/${c}/">${icon('bolt', 15)}Emergency ${esc(who(trade))} in ${esc(townBySlug[c].name)}</a></li>`).join('') : ''}</ul></div>` : ''}
+      ${guides.length ? `<div class="card"${reveal(1)}><h3>Guides</h3><ul class="chips">${guides.map((g) => `<li><a href="/blog/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul></div>` : ''}
+    </div>`;
+    })()}
   </div>
 </section>
 <section class="section section--tint" id="prices" aria-labelledby="prices-h">
@@ -1030,7 +1042,7 @@ function emergencyPage(e, town) {
         <div class="cta-row" data-hero-cta>${storeButtons()}</div>
         <ul class="ticks"><li>${icon('check', 18)}ID-checked, reviews shown</li><li>${icon('check', 18)}Follow them on the map</li><li>${icon('check', 18)}Pay when it's fixed</li></ul>
       </div>
-      ${mockCard(trade, town)}
+      ${mockCard(trade, town, jobs[0])}
     </div>
   </div>
 </section>
@@ -1145,7 +1157,7 @@ function jobPage(job, trade, town) {
         <p class="from">From <strong>${gbp(from)}</strong><small>typically ${gbp(typical)}, plus parts</small></p>
         <div class="cta-row" data-hero-cta>${storeButtons()}</div>
       </div>
-      ${mockCard(trade, town)}
+      ${mockCard(trade, town, jobs[0])}
     </div>
   </div>
 </section>
@@ -1354,6 +1366,19 @@ ${whySection(null)}
       <a class="btn btn--outline btn--sm" href="/areas/">All areas ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
     </div>
     <div class="tiles">${towns.map((t) => townTile(t)).join('')}</div>
+    <div class="links-grid" style="margin-top:40px">
+      <div class="card"${reveal()}><h3>Popular jobs in London</h3><ul class="chips">${jobPages.map((j) => `<li><a href="/${j.trade}/london/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
+      <div class="card"${reveal(1)}><h3>Popular jobs in Cardiff</h3><ul class="chips">${jobPages.map((j) => `<li><a href="/${j.trade}/cardiff/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="guides" aria-labelledby="guides-h">
+  <div class="wrap">
+    <div class="section-head section-head--row"${reveal()}>
+      <div style="display:grid;gap:14px"><span class="eyebrow">Guides</span><h2 id="guides-h">Before you book</h2></div>
+      <a class="btn btn--outline btn--sm" href="/blog/">All guides ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
+    </div>
+    <div class="blog-list">${[...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map((p) => `<a class="card blog-card" href="/blog/${p.slug}/"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`).join('')}</div>
   </div>
 </section>
 <section class="section" id="contractors" aria-labelledby="pro-h">
