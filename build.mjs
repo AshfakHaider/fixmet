@@ -19,6 +19,9 @@ import { posts } from './src/blog.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// Blog titles use {YEAR} so "(2026 prices)" stays current.
+const YEAR = String(new Date().getFullYear());
+const withYear = (s) => s.replaceAll('{YEAR}', YEAR);
 const MONTH = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 // Bump when the CSS or JS changes so browsers fetch the new files.
 const V = Date.now().toString(36);
@@ -785,7 +788,7 @@ ${trustBar()}
       <div style="display:grid;gap:14px">
         <span class="eyebrow">${soon ? `Expected prices · ${MONTH}` : `Prices · checked ${MONTH}`}</span>
         <h2 id="prices-h">${esc(trade.name)} prices in ${esc(town.name)}</h2>
-        <p class="lead">${soon ? `What common jobs are expected to cost in ${esc(town.name)}, estimated from UK trade rates. When we open here, your exact price depends on the photos you send and is fixed before you book.` : `What most people pay for common jobs${town.london ? ', at London rates' : ''}. Your exact price depends on the photos you send, sits inside these ranges and is fixed before you book.`}</p>
+        <p class="lead">${soon ? `What common jobs are expected to cost in ${esc(town.name)}, estimated from UK trade rates. When we open here, your exact price depends on the photos you send and is fixed before you book.` : `What most people pay for common jobs${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked job is ${gbp(from)} (the visit and first hour). Your exact price depends on the photos you send, sits inside these ranges and is fixed before you book.`}</p>
       </div>
     </div>
     <div class="price-layout">
@@ -886,7 +889,7 @@ ${trustBar()}
       if (!jobs.length && !em && !guides.length) return '';
       return `<div class="links-grid" style="margin-top:40px">
       ${jobs.length || em ? `<div class="card"${reveal()}><h3>Popular jobs</h3><ul class="chips">${JOB_TOWNS.flatMap((c) => jobs.map((j) => `<li><a href="/${trade.slug}/${c}/${j.slug}/">${esc(j.name)} in ${esc(townBySlug[c].name)}</a></li>`)).join('')}${em ? em.towns.map((c) => `<li><a href="/${em.slug}/${c}/">${icon('bolt', 15)}Emergency ${esc(who(trade))} in ${esc(townBySlug[c].name)}</a></li>`).join('') : ''}</ul></div>` : ''}
-      ${guides.length ? `<div class="card"${reveal(1)}><h3>Guides</h3><ul class="chips">${guides.map((g) => `<li><a href="/blog/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul></div>` : ''}
+      ${guides.length ? `<div class="card"${reveal(1)}><h3>Guides</h3><ul class="chips">${guides.map((g) => `<li><a href="/blog/${g.slug}/">${esc(withYear(g.title))}</a></li>`).join('')}</ul></div>` : ''}
     </div>`;
     })()}
   </div>
@@ -1107,8 +1110,12 @@ function jobPage(job, trade, town) {
   const jobs = job.jobKeys.map((k) => trade.guideData.jobs.find((j) => j.key === k)).filter(Boolean);
   if (!jobs.length) throw new Error(`No price-guide jobs for ${job.slug}`);
   const ranges = jobs.map((j) => ({ job: j, r: jobRange(trade, j, town) }));
-  const from = ranges[0].r.low;
-  const typical = ranges[0].r.typical;
+  // The app prices from the rate card (minimum: call-out + first hour) and
+  // keeps the price inside the job's range, so the lowest real price is the
+  // minimum held inside the range.
+  const minFor = (r) => Math.min(Math.max(r.low, fromPrice(trade, town)), r.high);
+  const from = minFor(ranges[0].r);
+  const typical = Math.max(ranges[0].r.typical, from);
   const instant = (n) => round((n * site.instantPercent) / 100);
   const t = priceGuides.timePricing;
   const emergency = emergencyFor(trade, town);
@@ -1129,7 +1136,7 @@ function jobPage(job, trade, town) {
   const faqs = [
     [
       `How much does ${job.name.toLowerCase()} cost in ${town.name}?`,
-      `Most ${job.name.toLowerCase()} jobs in ${town.name} cost ${gbp(ranges[0].r.low)}–${gbp(ranges[0].r.high)}, typically ${gbp(typical)}, plus parts. Your exact price is fixed from your photos before you book.`,
+      `With Fixmet, ${job.name.toLowerCase()} in ${town.name} costs from ${gbp(from)}, typically ${gbp(typical)}, plus parts. Local firms charge ${gbp(ranges[0].r.low)}–${gbp(ranges[0].r.high)}. Your exact price is fixed from your photos before you book.`,
     ],
     [
       'Can someone come today?',
@@ -1146,7 +1153,7 @@ function jobPage(job, trade, town) {
     url: url(path),
     provider: { '@id': organization['@id'] },
     areaServed: { '@type': 'City', name: town.name, containedInPlace: { '@type': 'AdministrativeArea', name: town.region } },
-    offers: { '@type': 'AggregateOffer', priceCurrency: 'GBP', lowPrice: Math.min(...ranges.map((x) => x.r.low)), highPrice: Math.max(...ranges.map((x) => x.r.high)), offerCount: ranges.length },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'GBP', lowPrice: Math.min(...ranges.map((x) => minFor(x.r))), highPrice: Math.max(...ranges.map((x) => x.r.high)), offerCount: ranges.length },
   };
   const list = (items) => `<ul class="ticks">${items.map((x) => `<li>${icon('check', 18)}${esc(x)}</li>`).join('')}</ul>`;
   const areaChips = boroughsOf(town, trade);
@@ -1171,7 +1178,7 @@ ${trustBar()}
 
 <section class="section" id="prices" aria-labelledby="prices-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${MONTH}</span><h2 id="prices-h">${esc(job.name)} prices in ${esc(town.name)}</h2><p class="lead">What most people pay${town.london ? ', at London rates' : ''}. Your price sits inside these ranges and is fixed before you book.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${MONTH}</span><h2 id="prices-h">${esc(job.name)} prices in ${esc(town.name)}</h2><p class="lead">What local firms charge${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked ${esc(who(trade))} is ${gbp(fromPrice(trade, town))} (the visit and first hour); your price sits inside these ranges and is fixed before you book.</p></div>
     <div class="panel"${reveal()}>
       <table class="prices">
         <caption class="sr-only">${esc(job.name)} prices in ${esc(town.name)}</caption>
@@ -1383,7 +1390,7 @@ ${whySection(null)}
       <div style="display:grid;gap:14px"><span class="eyebrow">Guides</span><h2 id="guides-h">Before you book</h2></div>
       <a class="btn btn--outline btn--sm" href="/blog/">All guides ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
     </div>
-    <div class="blog-list">${[...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map((p) => `<a class="card blog-card" href="/blog/${p.slug}/"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a>`).join('')}</div>
+    <div class="blog-list">${[...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map((p) => `<a class="card blog-card" href="/blog/${p.slug}/"><h3>${esc(withYear(p.title))}</h3><p>${esc(withYear(p.description))}</p></a>`).join('')}</div>
   </div>
 </section>
 <section class="section" id="contractors" aria-labelledby="pro-h">
@@ -1696,11 +1703,12 @@ const blogHelpers = {
     if (keys && jobs.length !== keys.length) throw new Error(`Blog: unknown job key for ${tradeSlug}`);
     return `<div class="panel"><table class="prices"><caption class="sr-only">${esc(trade.name)} prices in ${esc(town.name)}</caption><thead><tr><th scope="col">Job (${esc(town.name)})</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead><tbody>${jobs
       .map((j) => { const r = jobRange(trade, j, town); return `<tr><td>${esc(j.name)}</td><td>${gbp(r.low)}–${gbp(r.high)}</td><td>${gbp(r.typical)}</td></tr>`; })
-      .join('')}</tbody></table></div>`;
+      .join('')}</tbody></table></div><p class="note">Typical prices for weekdays and Saturdays, 08:00 to 18:00, checked against local firms and Fixmet's live price data. Labour only; parts are added at trade prices. Your exact fixed price is shown in the app before you book.</p>`;
   },
 };
 
 function blogPostPage(post) {
+  post = { ...post, title: withYear(post.title), description: withYear(post.description) };
   const path = `/blog/${post.slug}/`;
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: post.title, path }]);
   const title = post.title.length <= 52 ? `${post.title} | Fixmet` : post.title;
@@ -1710,10 +1718,10 @@ function blogPostPage(post) {
 ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.title), lead: esc(post.description) })}
 <section class="section section--legal">
   <div class="wrap prose-wrap">
-    <article class="prose blog">${post.body(blogHelpers)}</article>
+    <article class="prose blog">${post.body(blogHelpers)}${post.faqs?.length ? `<h2>Questions</h2>${post.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : ''}</article>
     ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a fixed price from your photos in about a minute: <a href="/${trade.slug}/london/">${esc(trade.name)} in London</a> · <a href="/${trade.slug}/cardiff/">${esc(trade.name)} in Cardiff</a>.</span></p>` : ''}
     <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
-    <ul class="chips">${others.map((x) => `<li><a href="/blog/${x.slug}/">${esc(x.title)}</a></li>`).join('')}</ul>
+    <ul class="chips">${others.map((x) => `<li><a href="/blog/${x.slug}/">${esc(withYear(x.title))}</a></li>`).join('')}</ul>
   </div>
 </section>`;
   const article = {
@@ -1728,7 +1736,7 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.tit
     publisher: { '@id': organization['@id'] },
     image: url('/assets/fixmet-og.png'),
   };
-  write(`blog/${post.slug}/index.html`, layout({ title, description: post.description, path, body, graph: [webPageLd({ path, title, description: post.description, breadcrumb: crumbs.ld }), crumbs.ld, article] }));
+  write(`blog/${post.slug}/index.html`, layout({ title, description: post.description, path, body, graph: [webPageLd({ path, title, description: post.description, breadcrumb: crumbs.ld }), crumbs.ld, article, ...(post.faqs?.length ? [faqLd(post.faqs)] : [])] }));
   return path;
 }
 
@@ -1737,7 +1745,7 @@ function blogIndexPage() {
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path }]);
   const title = 'Home repair guides and prices | Fixmet blog';
   const description = 'Plain guides to home repairs in London and Cardiff: what jobs cost, what to do in an emergency, and what landlords and tenants need to know.';
-  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = [...posts].map((p) => ({ ...p, title: withYear(p.title), description: withYear(p.description) })).sort((a, b) => b.date.localeCompare(a.date));
   const body = `
 ${pageHero({ crumbs, eyebrow: 'Guides', h1: 'The Fixmet <span class="accent">blog</span>', lead: esc(description) })}
 <section class="section">

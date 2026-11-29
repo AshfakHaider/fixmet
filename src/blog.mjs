@@ -11,12 +11,12 @@
 export const posts = [
   {
     slug: 'plumber-cost-london',
-    title: 'How much does a plumber cost in London? (2026 prices)',
-    description: 'Real 2026 plumber prices in London and Cardiff, job by job: leaks, blocked drains, toilets, taps and radiators, plus what makes a price go up.',
+    title: 'How much does a plumber cost in London? ({YEAR} prices)',
+    description: 'Real {YEAR} plumber prices in London and Cardiff, job by job: leaks, blocked drains, toilets, taps and radiators, plus what makes a price go up.',
     date: '2026-11-30',
     trade: 'plumber',
     body: (h) => `
-<p>Most small plumbing jobs in London cost about <strong>£95 to £140</strong>, done in one visit. Fixmet's London prices start from ${h.from('plumber', 'london')}, which covers the call-out and the first hour. Below are typical prices for common jobs, checked against what London firms charge.</p>
+<p>Most small plumbing jobs in London cost about <strong>£95 to £140</strong>, done in one visit. Fixmet's minimum price for a booked job in London is ${h.from('plumber', 'london')} (the visit and first hour), and every Fixmet price sits inside the ranges below, which show what London firms charge.</p>
 <h2>Plumber prices in London, job by job</h2>
 ${h.prices('plumber', 'london')}
 <p>Prices are for weekdays and Saturdays, 08:00 to 18:00, before parts. Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. If you need someone straight away, an instant job costs ${h.instant - 100}% more than booking a time.</p>
@@ -74,7 +74,7 @@ ${h.prices('plumber', 'london', ['burst-pipe', 'fix-leak', 'leak-detection', 'st
   {
     slug: 'end-of-tenancy-cleaning-checklist',
     title: 'End of tenancy cleaning checklist: get your deposit back',
-    description: 'A room-by-room end of tenancy cleaning checklist used by professional cleaners, plus 2026 prices in London and Cardiff and how deposit disputes work.',
+    description: 'A room-by-room end of tenancy cleaning checklist used by professional cleaners, plus {YEAR} prices in London and Cardiff and how deposit disputes work.',
     date: '2026-11-30',
     trade: 'cleaner',
     body: (h) => `
@@ -124,7 +124,7 @@ ${h.prices('cleaner', 'cardiff', ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed'
   {
     slug: 'eicr-landlords-guide',
     title: 'EICR for landlords in England and Wales: a plain guide',
-    description: 'What an EICR is, how often landlords in England and Wales need one, what C1, C2 and C3 codes mean, and what an EICR costs in London and Cardiff in 2026.',
+    description: 'What an EICR is, how often landlords in England and Wales need one, what C1, C2 and C3 codes mean, and what an EICR costs in London and Cardiff in {YEAR}.',
     date: '2026-11-30',
     trade: 'electrician',
     body: (h) => `
