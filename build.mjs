@@ -175,7 +175,12 @@ const organization = {
   url: site.baseUrl,
   logo: { '@type': 'ImageObject', url: url('/assets/fixmet-logo.png'), width: 512, height: 512 },
   legalName: site.company.legalName,
+  // The whole UK: Fixmet is growing beyond its live cities.
   areaServed: { '@type': 'Country', name: 'United Kingdom' },
+  // The contact page, not the email: the build hides the address from bots,
+  // which would leave an invalid email here.
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: url('/contact/'), areaServed: 'GB', availableLanguage: 'en-GB' },
+  identifier: { '@type': 'PropertyValue', propertyID: 'Companies House number', value: site.company.number },
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.company.street,
