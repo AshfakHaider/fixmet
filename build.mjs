@@ -10,7 +10,7 @@
 import { mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, trades, towns, boroughs, boroughTrades, emergencies } from './src/data.mjs';
+import { site, trades, towns, boroughs, boroughTrades, cardiffDistricts, emergencies } from './src/data.mjs';
 import { lockup, logoFiles, markSvg } from './src/logo.mjs';
 import { icon, storeGlyph } from './src/icons.mjs';
 import { LEGAL_UPDATED, privacy, terms, cookies } from './src/legal.mjs';
@@ -28,7 +28,7 @@ const round = (n) => Math.round(n);
 // London and Cardiff have their own prices for each trade (from the price
 // guides). Other towns use the national figures times their estimated
 // price level (see towns in data.mjs) until we check them.
-const cityOf = (town) => (town?.london ? 'london' : town?.slug === 'cardiff' ? 'cardiff' : null);
+const cityOf = (town) => (town?.london ? 'london' : town?.slug === 'cardiff' || town?.parent === 'cardiff' ? 'cardiff' : null);
 const area = (town, trade) => {
   const city = cityOf(town);
   if (city) return trade.guideData.cityPercent[city] / 100;
@@ -96,18 +96,15 @@ const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const who = (trade) => trade.person ?? lower(trade.name);
 const an = (word) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
-// London boroughs as towns: London prices, live, part of the London service,
-// with pages only for boroughTrades and no place in the site menus.
-const boroughTowns = boroughs.map((b) => ({
-  ...b,
-  near: [...b.near, 'london'],
-  region: 'Greater London',
-  london: true,
-  live: true,
-  partOf: 'London',
-  parent: 'london',
-  trades: boroughTrades,
-}));
+// London boroughs and Cardiff districts as towns: their city's prices, live,
+// part of that city's service, with pages only for boroughTrades and no place
+// in the site menus. Called "boroughs" in London and "areas" in Cardiff.
+const boroughTowns = [
+  ...boroughs.map((b) => ({ ...b, near: [...b.near, 'london'], region: 'Greater London', london: true, partOf: 'London', parent: 'london' })),
+  ...cardiffDistricts.map((b) => ({ ...b, near: [...b.near, 'cardiff'], region: 'Wales', partOf: 'Cardiff', parent: 'cardiff' })),
+].map((b) => ({ ...b, live: true, trades: boroughTrades }));
+// What a city's parts are called in headings.
+const partsWord = (town) => (town?.slug === 'london' ? 'borough' : 'area');
 const townBySlug = Object.fromEntries([...towns, ...boroughTowns].map((t) => [t.slug, t]));
 // Trades with a page in this town (boroughs have a few; cities have all).
 const tradesIn = (town) => (town?.trades ? trades.filter((t) => town.trades.includes(t.slug)) : trades);
@@ -808,7 +805,7 @@ ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`)}
         <ul class="chips">${nearby.map((t) => `<li><a href="/${trade.slug}/${t.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(t.name)}${isSoon(t) ? ' (soon)' : ''}</a></li>`).join('')}<li><a href="/${trade.slug}/">${esc(trade.name)}: all areas</a></li></ul>
       </div>
     </div>
-    ${subAreas.length ? `<h3 style="margin:40px 0 16px"${reveal()}>${esc(cap(trade.plural))} by ${esc(town.name)} borough</h3>
+    ${subAreas.length ? `<h3 style="margin:40px 0 16px"${reveal()}>${esc(cap(trade.plural))} by ${esc(town.name)} ${partsWord(town)}</h3>
     <ul class="chips">${subAreas.map((b) => `<li><a href="/${trade.slug}/${b.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
     <h3 style="margin:40px 0 16px"${reveal()}>Other services in ${esc(town.name)}</h3>
     <div class="tiles">${otherTrades.map((t) => tradeTile(t, town)).join('')}</div>
@@ -931,8 +928,8 @@ ${trustBar()}
     <div class="section-head"${reveal()}><span class="eyebrow">Services in ${esc(town.name)}</span><h2 id="svc-h">What do you need done?</h2></div>
     ${town.note ? `<p class="lead" style="margin-bottom:24px">${esc(town.note)}</p>` : ''}
     <div class="tiles">${tradesIn(town).map((t) => tradeTile(t, town)).join('')}</div>
-    ${town.trades ? `<p class="note">Need another trade? See <a href="/areas/${esc(town.parent)}/">all services in ${esc(townBySlug[town.parent].name)}</a>, at the same London prices.</p>` : ''}
-    ${boroughsOf(town).length ? `<h3 style="margin:40px 0 16px">${esc(town.name)} boroughs</h3><ul class="chips">${boroughsOf(town).map((b) => `<li><a href="/areas/${b.slug}/">${icon('pin', 15)}${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
+    ${town.trades ? `<p class="note">Need another trade? See <a href="/areas/${esc(town.parent)}/">all services in ${esc(townBySlug[town.parent].name)}</a>, at the same ${esc(townBySlug[town.parent].name)} prices.</p>` : ''}
+    ${boroughsOf(town).length ? `<h3 style="margin:40px 0 16px">${esc(town.name)} ${partsWord(town)}s</h3><ul class="chips">${boroughsOf(town).map((b) => `<li><a href="/areas/${b.slug}/">${icon('pin', 15)}${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
     <div class="links-grid" style="margin-top:40px">
       <div class="card"${reveal()}><h3>Neighbourhoods and postcodes</h3><ul class="chips">${town.areas.map((a) => `<li><span>${esc(a)}</span></li>`).join('')}${town.districts.map((d) => `<li><span>${esc(d)}</span></li>`).join('')}</ul></div>
       <div class="card"${reveal(1)}><h3>Nearby areas</h3><ul class="chips">${nearby.map((t) => `<li><a href="/areas/${t.slug}/">${icon('pin', 15)}${esc(t.name)}${isSoon(t) ? ' (soon)' : ''}</a></li>`).join('')}<li><a href="/areas/">All areas</a></li></ul></div>
@@ -1060,7 +1057,7 @@ ${faqSection(faqs, `Emergency ${person} in ${town.name}: your questions`)}
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">Areas covered</span><h2 id="areas-h">Emergency ${esc(trade.plural)} across ${esc(town.name)}</h2></div>
     <ul class="chips">${town.areas.map((a) => `<li><span>${esc(a)}</span></li>`).join('')}${town.districts.map((d) => `<li><span>${esc(d)}</span></li>`).join('')}</ul>
-    ${subAreas.length ? `<h3 style="margin:32px 0 16px">${esc(cap(trade.plural))} by borough</h3><ul class="chips">${subAreas.map((b) => `<li><a href="/${trade.slug}/${b.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
+    ${subAreas.length ? `<h3 style="margin:32px 0 16px">${esc(cap(trade.plural))} by ${partsWord(town)}</h3><ul class="chips">${subAreas.map((b) => `<li><a href="/${trade.slug}/${b.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
     <h3 style="margin:32px 0 16px">Not an emergency?</h3>
     <ul class="chips"><li><a href="/${trade.slug}/${town.slug}/">${esc(trade.name)} in ${esc(town.name)}: book a time</a></li>${other.map((o) => `<li><a href="/${e.slug}/${o.slug}/">${icon('pin', 15)}Emergency ${esc(person)} in ${esc(o.name)}</a></li>`).join('')}</ul>
   </div>

@@ -460,3 +460,59 @@ export const emergencies = [
     notCovered: 'Someone has had an electric shock, or there is a fire: call 999. A power cut in your street: call 105.',
   },
 ];
+
+/**
+ * Cardiff districts, built like the London boroughs (/plumber/roath/,
+ * /areas/roath/) at Cardiff prices, for the same trades (boroughTrades).
+ * Each needs its own postcodes, neighbourhoods and a note on local homes.
+ */
+export const cardiffDistricts = [
+  {
+    slug: 'roath',
+    name: 'Roath',
+    districts: ['CF24', 'CF23'],
+    areas: ['Roath Park', 'Penylan', 'Albany Road', 'Plasnewydd', 'Adamsdown'],
+    near: ['cathays', 'cardiff-bay'],
+    note: 'Roath is mostly Victorian and Edwardian terraces around Albany Road and City Road, with bigger family houses near Roath Park and Penylan. Many are shared or rented, so dripping taps, blocked sinks, faulty sockets and lights, and cleans between tenants are everyday jobs here.',
+  },
+  {
+    slug: 'cathays',
+    name: 'Cathays',
+    districts: ['CF24', 'CF10', 'CF14'],
+    areas: ['Cathays Park', 'Maindy', 'Gabalfa', 'Crwys Road', 'Woodville Road'],
+    near: ['roath', 'whitchurch'],
+    note: 'Cathays is packed with Victorian terraces near Cardiff University, and many are student houses. Landlords and tenants need quick repairs during the year and end-of-tenancy cleans and fixes over the summer, when most tenancies change.',
+  },
+  {
+    slug: 'canton',
+    name: 'Canton and Pontcanna',
+    districts: ['CF5', 'CF11'],
+    areas: ['Canton', 'Pontcanna', 'Victoria Park', 'Cowbridge Road East', 'Leckwith'],
+    near: ['llandaff', 'cardiff-bay'],
+    note: 'Canton has rows of Victorian terraces off Cowbridge Road East, and Pontcanna has larger townhouses near Llandaff Fields, many split into flats. Older plumbing, original fireplaces and high ceilings mean leaks, electrics and decorating jobs come up often.',
+  },
+  {
+    slug: 'llandaff',
+    name: 'Llandaff',
+    districts: ['CF5'],
+    areas: ['Llandaff Village', 'Llandaff North', 'Danescourt', 'Fairwater'],
+    near: ['canton', 'whitchurch'],
+    note: 'Llandaff mixes old stone cottages and Victorian villas around the cathedral, which is a conservation area, with post-war and newer family homes in Danescourt and Fairwater. Gardens, gutters and general repairs are common jobs alongside plumbing and electrics.',
+  },
+  {
+    slug: 'whitchurch',
+    name: 'Whitchurch and Rhiwbina',
+    districts: ['CF14'],
+    areas: ['Whitchurch', 'Rhiwbina', 'Heath', 'Birchgrove', 'Coryton'],
+    near: ['llandaff', 'cathays'],
+    note: 'Whitchurch, Rhiwbina and Heath are mostly 1920s to 1960s semi-detached family houses with gardens, including the Rhiwbina garden village. Typical jobs are bathroom and kitchen plumbing, extra sockets and lights, handyman fixes and regular cleaning.',
+  },
+  {
+    slug: 'cardiff-bay',
+    name: 'Cardiff Bay',
+    districts: ['CF10', 'CF11'],
+    areas: ['Butetown', 'Atlantic Wharf', 'Grangetown', 'Cardiff Bay waterfront', 'Ocean Park'],
+    near: ['roath', 'canton'],
+    note: 'Cardiff Bay is mostly modern apartment blocks along the waterfront, with older terraces in Grangetown and Butetown. In a block, add the entry code, concierge and parking details in the app\'s access notes so the pro can get in first time.',
+  },
+];
