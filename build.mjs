@@ -620,6 +620,11 @@ function priceTable(trade, town, id) {
 }
 
 function breakdown(trade, town) {
+  // dayRate is a national figure. When the guide's own text gives London and
+  // Cardiff day rates, city pages show only those: scaling dayRate by the
+  // city's overall price level gave a second, different range.
+  const { dayRate, rates } = trade.guideData;
+  const showDayRate = !(cityOf(town) && /\ba day\b/.test(rates));
   const rate = round(trade.rate * area(town, trade));
   const callout = round(trade.callout * area(town, trade));
   return `<div class="panel breakdown"${reveal(1)}>
@@ -629,7 +634,7 @@ function breakdown(trade, town) {
           <div><dt>Call-out fee</dt><dd>${trade.callout ? gbp(callout) : 'None'}</dd></div>
           <div><dt>Minimum time</dt><dd>${hours(trade.minHours)}</dd></div>
           <div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>
-          <div><dt>Typical day rate${cityOf(town) ? ` in ${town.name}` : ''}</dt><dd>${gbp(round(trade.guideData.dayRate.low * area(town, trade)))}–${gbp(round(trade.guideData.dayRate.high * area(town, trade)))}</dd></div>
+          ${showDayRate ? `<div><dt>Typical day rate${cityOf(town) ? ` in ${town.name}` : town ? '' : ' outside London'}</dt><dd>${gbp(round(dayRate.low * area(town, trade)))}–${gbp(round(dayRate.high * area(town, trade)))}</dd></div>` : ''}
           <div><dt>Instant jobs</dt><dd>+${instantExtra}%</dd></div>
         </dl>
         <p class="formula">${trade.callout ? `${gbp(callout)} call-out + ` : ''}${hours(trade.minHours)} × ${gbp(rate)} = <strong>${gbp(fromPrice(trade, town))}</strong> minimum, plus any parts.</p>
@@ -1362,8 +1367,8 @@ function servicesPage() {
 ${simpleHero({
   crumbs,
   eyebrow: `${trades.length} services, one app`,
-  h1: `Every home job, <span class="accent">one fixed price</span>`,
-  lead: 'Pick a service, send a few photos and get a fixed price in about a minute.',
+  h1: `Home services, <span class="accent">priced from your photos</span>`,
+  lead: 'Pick a service, send a few photos and get a price in about a minute. Most jobs have a fixed price. Roofing and building prices are guides, confirmed on site.',
   extra: `<div data-hero-cta>${finder({ heading: 'Find a service' })}</div>`,
 })}
 ${trustBar()}
@@ -1423,7 +1428,7 @@ function homePage() {
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="dot">${icon('check', 14)}</span>Local tradespeople across the UK</span>
+        <span class="pill"><span class="dot">${icon('check', 14)}</span>Local tradespeople in ${liveTowns().map((t) => esc(t.name)).join(', ').replace(/, ([^,]*)$/, ' and $1')}</span>
         <h1>Home jobs done, at a <span class="accent">fixed price</span></h1>
         <p class="lead">Snap a photo of the job and get a fixed price in about a minute. A local tradesperson comes today or when it suits you, and you only pay when it's done.</p>
         <div data-hero-cta>${finder({ heading: 'Find a tradesperson' })}</div>

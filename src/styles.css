@@ -318,7 +318,7 @@ body.menu-open { overflow: hidden; }
 .breakdown dl div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
 .breakdown dl div:last-child { border-bottom: 0; }
 .breakdown dt { color: var(--ink-2); }
-.breakdown dd { margin: 0; font: 700 1.05rem/1.2 var(--font-head); color: var(--ink); }
+.breakdown dd { margin: 0; font: 700 1.05rem/1.2 var(--font-head); color: var(--ink); white-space: nowrap; }
 .breakdown .formula { margin-top: 10px; padding: 14px; border-radius: 14px; background: var(--brand-tint); color: var(--brand-deep); font-size: .92rem; }
 .note { margin-top: 16px; color: var(--ink-3); font-size: .92rem; max-width: 80ch; }
 .callout { display: flex; gap: 12px; margin-top: 16px; background: var(--amber-bg); border: 1px solid var(--amber-line); color: var(--amber-ink); padding: 14px 16px; border-radius: 14px; font-size: .94rem; }
