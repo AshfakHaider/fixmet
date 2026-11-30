@@ -184,7 +184,7 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
 <li><strong>Age of the wiring.</strong> Older homes in Roath, Cathays and Canton often need small fixes found along the way. With Fixmet, anything extra needs your approval first.</li>
 </ul>
 <h2>Do I need a qualified electrician?</h2>
-<p>For anything beyond swapping a like-for-like fitting, yes. Ask whether they are registered with a scheme such as NICEIC or NAPIT, which lets them self-certify notifiable work. Fixmet checks every contractor's photo ID, DBS check, insurance and trade certificates before they can take jobs, and you can see their checks and reviews before they arrive.</p>
+<p>For anything beyond swapping a like-for-like fitting, yes. Ask whether they are registered with a scheme such as NICEIC or NAPIT, which lets them self-certify notifiable work. Check the registration on the scheme's website, and ask to see proof of insurance. If you book with Fixmet, you can see the contractor's rating and any reviews before they arrive, but still ask about registration and insurance for the work you need.</p>
 <p>Book an <a href="/electrician/cardiff/">electrician in Cardiff</a>, an <a href="/electrician/cardiff/eicr/">EICR in Cardiff</a>, or for something urgent, an <a href="/emergency-electrician/cardiff/">emergency electrician in Cardiff</a>.</p>`,
     faqs: [
       ['What is the minimum charge for an electrician in Cardiff?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
@@ -315,7 +315,7 @@ ${h.compare([['cleaner', 'eot-2bed'], ['electrician', 'eicr'], ['plumber', 'toil
 </ul>
 <h2>How Fixmet does these checks for you</h2>
 ${h.appCard('plumber', 'london')}
-<p>Every Fixmet contractor's photo ID, DBS check, insurance and trade certificates are checked before they can take jobs, and you see their checks, rating and reviews in the app before they arrive. You get a fixed price from a few photos or a short description first, any change on the day needs your approval, your card is only held when you book, and it's charged when the work is finished. If the work isn't right, tell us within 7 days and we'll send someone back to fix it or refund you (see the Fixmet guarantee in our <a href="/terms/">terms</a>).</p>
+<p>In the Fixmet app, you can see the contractor's rating and any reviews before they arrive. Still ask about insurance, and any registration or certificates the job needs. You get a fixed price from a few photos or a short description first, any change on the day needs your approval, your card is only held when you book, and it's charged when the work is finished. If the work isn't right, tell us within 7 days and we'll send someone back to fix it or refund you (see the Fixmet guarantee in our <a href="/terms/">terms</a>).</p>
 <p>Find <a href="/plumber/">plumbers</a>, <a href="/electrician/">electricians</a>, <a href="/handyman/">handymen</a> or <a href="/services/">all services</a>.</p>`,
     faqs: [
       ['How do I find a good plumber near me?', 'Check ID, insurance and recent reviews, and get a fixed price in writing before they start. For boilers or gas, they must be on the Gas Safe Register.'],
