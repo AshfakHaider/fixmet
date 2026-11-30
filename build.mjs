@@ -23,7 +23,6 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10);
 // Blog titles use {YEAR} so "(2026 prices)" stays current.
 const YEAR = String(new Date().getFullYear());
 const withYear = (s) => s.replaceAll('{YEAR}', YEAR);
-const MONTH = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 // Bump when the CSS or JS changes so browsers fetch the new files.
 const V = Date.now().toString(36);
 
@@ -88,6 +87,8 @@ const cityNote = (trade, town) => {
   return ` ${name} ${trade.service} prices are about ${Math.abs(pct)}% ${pct > 0 ? 'higher' : 'lower'} than elsewhere in the UK, in line with local firms.`;
 };
 const gbp = (n) => `£${n.toLocaleString('en-GB', { maximumFractionDigits: 2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}`;
+// When the price guides were last updated. Never use the build date here: a
+// rebuild doesn't mean the prices were checked again.
 const GUIDES_MONTH = new Date(`${priceGuides.updated}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const hours = (h) => (h === 1 ? '1 hour' : `${h} hours`);
 const instantExtra = site.instantPercent - 100;
@@ -836,7 +837,7 @@ ${trustBar(trade)}
   <div class="wrap">
     <div class="section-head section-head--row"${reveal()}>
       <div style="display:grid;gap:14px">
-        <span class="eyebrow">${soon ? `Expected prices · ${MONTH}` : `Prices · checked ${MONTH}`}</span>
+        <span class="eyebrow">${soon ? `Expected prices · ${GUIDES_MONTH}` : `Prices · checked ${GUIDES_MONTH}`}</span>
         <h2 id="prices-h">${esc(trade.name)} prices in ${esc(town.name)}</h2>
         <p class="lead">${soon ? `What common jobs are expected to cost in ${esc(town.name)}, estimated from UK trade rates. When we open here, your price depends on the photos you send${trade.guidePrice ? ' and is confirmed on site' : ' and is fixed before you book'}.` : `What most people pay for common jobs${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked job is ${gbp(from)} (${minimumCovers(trade)}). ${trade.guidePrice ? 'Your photos give a guide price, and the contractor confirms it when they see the job.' : 'Your exact price depends on the photos you send, sits inside these ranges and is fixed before you book.'}`}</p>
       </div>
@@ -958,7 +959,7 @@ ${trustBar(trade)}
 </section>
 <section class="section section--tint" id="prices" aria-labelledby="prices-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${MONTH}</span><h2 id="prices-h">${esc(trade.name)} prices</h2><p class="lead">What most people pay outside London and Cardiff.${cityNote(trade, towns.find((t) => t.slug === 'london'))} Choose your town for local prices.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">${esc(trade.name)} prices</h2><p class="lead">What most people pay outside London and Cardiff.${cityNote(trade, towns.find((t) => t.slug === 'london'))} Choose your town for local prices.</p></div>
     <div class="price-layout">${priceTable(trade, null, 'price-table')}${breakdown(trade, null)}</div>
     ${guideDetails(trade)}
   </div>
@@ -1150,7 +1151,7 @@ ${trustBar()}
 
 <section class="section section--tint" id="prices" aria-labelledby="prices-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${MONTH}</span><h2 id="prices-h">Emergency ${esc(person)} prices in ${esc(town.name)}</h2><p class="lead">Typical prices for urgent jobs${town.london ? ', at London rates' : ''}. Instant jobs cost ${instantExtra}% more than booking a time. Your exact price is fixed from your photos before anyone is sent.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">Emergency ${esc(person)} prices in ${esc(town.name)}</h2><p class="lead">Typical prices for urgent jobs${town.london ? ', at London rates' : ''}. Instant jobs cost ${instantExtra}% more than booking a time. Your exact price is fixed from your photos before anyone is sent.</p></div>
     <div class="panel"${reveal()}>
       <table class="prices">
         <caption class="sr-only">Emergency ${esc(person)} prices in ${esc(town.name)}</caption>
@@ -1263,7 +1264,7 @@ ${trustBar()}
 
 <section class="section" id="prices" aria-labelledby="prices-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${MONTH}</span><h2 id="prices-h">${esc(job.name)} prices in ${esc(town.name)}</h2><p class="lead">What local firms charge${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked ${esc(who(trade))} is ${gbp(fromPrice(trade, town))} (${minimumCovers(trade)}); your price sits inside these ranges and is fixed before you book.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">${esc(job.name)} prices in ${esc(town.name)}</h2><p class="lead">What local firms charge${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked ${esc(who(trade))} is ${gbp(fromPrice(trade, town))} (${minimumCovers(trade)}); your price sits inside these ranges and is fixed before you book.</p></div>
     <div class="panel"${reveal()}>
       <table class="prices prices--job">
         <caption class="sr-only">${esc(job.name)} prices in ${esc(town.name)}</caption>
@@ -1552,7 +1553,7 @@ function pricingPage() {
 ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent">worked out the same way</span> every time', lead: 'Our system estimates the work from your photos. A fixed rate card turns that into your price, so the same job always costs the same.' })}
 <section class="section" aria-labelledby="rates-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Rate card · checked ${MONTH}</span><h2 id="rates-h">Rates for every trade</h2><p class="lead">Outside London, booked for a time that suits you. Parts and materials are added at UK trade prices.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Rate card</span><h2 id="rates-h">Rates for every trade</h2><p class="lead">Outside London, booked for a time that suits you. Parts and materials are added at UK trade prices.</p></div>
     <div class="panel"${reveal()}>
       <table class="prices">
         <caption class="sr-only">Fixmet rate card</caption>
