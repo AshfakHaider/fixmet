@@ -15,7 +15,7 @@ import { lockup, logoFiles, markSvg } from './src/logo.mjs';
 import { icon, storeGlyph } from './src/icons.mjs';
 import { LEGAL_UPDATED, privacy, terms, cookies } from './src/legal.mjs';
 import { posts } from './src/blog.mjs';
-import { localGuides } from './src/local.mjs';
+import { areaGuides, localGuides } from './src/local.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
@@ -118,17 +118,38 @@ const jobPagesFor = (trade, town) => {
 };
 // Local advice for a trade in a live city, with {range:key} filled from the
 // price guide. A wrong key stops the build, so no token reaches the page.
+const rangeText = (trade, key, town) => {
+  const job = trade.guideData.jobs.find((j) => j.key === key);
+  if (!job) throw new Error(`No price-guide job ${key} (${trade.slug}, ${town.slug})`);
+  const { low, high } = jobRange(trade, job, town);
+  return low === high ? gbp(low) : `${gbp(low)}–${gbp(high)}`;
+};
 const localGuide = (trade, town) => {
   const guide = localGuides[trade.slug]?.[town.slug];
   if (!guide) return null;
-  const fill = (text) =>
-    text.replace(/\{range:([a-z0-9-]+)\}/g, (_, key) => {
-      const job = trade.guideData.jobs.find((j) => j.key === key);
-      if (!job) throw new Error(`No price-guide job ${key} (${trade.slug}, ${town.slug})`);
-      const { low, high } = jobRange(trade, job, town);
-      return low === high ? gbp(low) : `${gbp(low)}–${gbp(high)}`;
-    });
+  const fill = (text) => text.replace(/\{range:([a-z0-9-]+)\}/g, (_, key) => rangeText(trade, key, town));
   return { heading: guide.heading, text: guide.text.map(fill), tips: guide.tips.map(fill), faqs: guide.faqs.map((qa) => qa.map(fill)) };
+};
+// The same for a live area's main page (/areas/croydon/), with example jobs.
+// Each job links to its own page, or to the trade page if it has none.
+const areaGuide = (town) => {
+  const guide = areaGuides[town.slug];
+  if (!guide) return null;
+  const jobs = guide.jobs.map(([tradeSlug, key, page, label]) => {
+    const trade = trades.find((t) => t.slug === tradeSlug);
+    if (!trade) throw new Error(`No trade ${tradeSlug} (${town.slug} area guide)`);
+    const job = trade.guideData.jobs.find((j) => j.key === key);
+    if (!job || job.unit) throw new Error(`No whole-job price for ${key} (${town.slug} area guide)`);
+    // Never below the minimum charge, so the price matches the job page's "From".
+    const { low, high } = jobRange(trade, job, town);
+    const from = Math.min(Math.max(low, fromPrice(trade, town)), high);
+    const range = from === high ? gbp(from) : `${gbp(from)}–${gbp(high)}`;
+    if (page && !jobPages.some((j) => j.slug === page && j.trade === tradeSlug && jobTowns(j).includes(town.slug))) {
+      throw new Error(`No job page ${page} (${tradeSlug}, ${town.slug})`);
+    }
+    return { trade, name: label ?? job.name, range, path: `/${tradeSlug}/${town.slug}/${page ? `${page}/` : ''}` };
+  });
+  return { ...guide, jobs };
 };
 // What the minimum price pays for: "the visit and first hour", "the first 2 hours".
 const minimumCovers = (trade) =>
@@ -780,7 +801,7 @@ function tradeTownPage(trade, town) {
       <div class="hero-copy">
         ${soon ? `<span class="pill"><span class="dot">${icon('clock', 14)}</span>Coming soon to ${esc(town.name)}</span>` : town.partOf ? `<span class="pill"><span class="dot">${icon('check', 14)}</span>Live now · part of our ${esc(town.partOf)} service</span>` : `<span class="pill"><span class="dot">${icon('pin', 14)}</span>${esc(cap(trade.plural))} across ${esc(town.name)}</span>`}
         <h1>${esc(trade.name)} in <span class="accent">${esc(town.name)}</span>${trade.guidePrice ? ': guide prices' : ' at a fixed price'}</h1>
-        <p class="lead">${soon ? `${esc(trade.intro)} Fixmet isn't taking bookings in ${esc(town.name)} yet. Here's what jobs are expected to cost when we open, so you can compare.` : `${esc(trade.intro)} Send a few photos and get a ${priceWord(trade)} price in about a minute, then a local ${esc(who(trade))} can come today or when it suits you.`}</p>
+        <p class="lead">${soon ? `${esc(trade.intro)} Fixmet isn't taking bookings in ${esc(town.name)} yet. Here's what jobs are expected to cost when we open, so you can compare.` : `${esc(trade.intro)} Send a few photos and get a ${priceWord(trade)} price in about a minute, then book a local ${esc(who(trade))} for a time that suits you, or today if one is free nearby.`}</p>
         <p class="from">${soon ? 'Expected from' : 'From'} <strong>${gbp(from)}</strong>${trade.guidePrice ? '<small>guide price, confirmed on site</small>' : `<small>${town.london ? 'London price, ' : ''}plus parts</small>`}</p>
         <div class="cta-row" data-hero-cta>${soon ? soonCta(trade, town) : storeButtons()}</div>
         <ul class="ticks"><li>${icon('check', 18)}See ratings and any reviews</li><li>${icon('check', 18)}Pay when the job is done</li><li>${icon('check', 18)}${esc(town.districts.slice(0, 3).join(', '))} and more</li></ul>
@@ -976,6 +997,7 @@ function townHubPage(town) {
     ? `Fixmet is coming to ${town.name}. See expected prices for plumbers, electricians, cleaners, handymen and more, with fixed prices from your photos.`
     : `Plumbers, electricians, cleaners, handymen and more in ${town.name}. Get a fixed price from your photos in about a minute and pay when the job is done.`;
   const nearby = (town.near ?? []).map((s) => townBySlug[s]).filter((t) => t && (soon || t.live));
+  const guide = areaGuide(town);
   const body = `
 ${simpleHero({
   crumbs,
@@ -1002,8 +1024,26 @@ ${trustBar()}
     </div>
   </div>
 </section>
+${guide ? `<section class="section section--tint" id="local" aria-labelledby="local-h">
+  <div class="wrap">
+    <div class="section-head"${reveal()}><span class="eyebrow">Local advice</span><h2 id="local-h">${esc(guide.heading)}</h2></div>
+    <div class="links-grid">
+      <div class="card"${reveal()}>${guide.text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="panel"${reveal(1)}>
+        <div class="panel-head"><h3>Example prices in ${esc(town.name)}</h3></div>
+        <table class="prices">
+          <caption class="sr-only">Example job prices in ${esc(town.name)}</caption>
+          <thead><tr><th scope="col">Job</th><th scope="col">Usual price</th></tr></thead>
+          <tbody>${guide.jobs.map((j) => `<tr><td><a href="${j.path}">${esc(j.name)}</a>${j.trade.guidePrice ? ' <small class="unit">guide price</small>' : ''}</td><td>${j.range}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">Booking a time, including our minimum charge but not parts. Instant jobs cost ${instantExtra}% more. Roofing and building prices are guides until the contractor sees the job.</p>
+  </div>
+</section>` : ''}
 ${howItWorks(null)}
-${whySection(null)}`;
+${whySection(null)}
+${guide ? faqSection(guide.faqs, `Home services in ${town.name}: your questions`) : ''}`;
   write(
     `areas/${town.slug}/index.html`,
     layout({
@@ -1014,6 +1054,7 @@ ${whySection(null)}`;
       graph: [
         webPageLd({ path, title, description, breadcrumb: crumbs.ld }),
         itemListLd(`Services in ${town.name}`, tradesIn(town).map((t) => ({ name: `${t.name} in ${town.name}`, path: `/${t.slug}/${town.slug}/` }))),
+        ...(guide ? [faqLd(guide.faqs)] : []),
       ],
     }),
   );

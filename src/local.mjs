@@ -242,4 +242,280 @@ export const localGuides = {
       ],
     },
   },
+
+  cleaner: {
+    london: {
+      heading: 'Booking a cleaner for a London flat or house',
+      text: [
+        'A small London flat can take as long to clean as a bigger one if the shower has heavy limescale or the oven hasn\'t been cleaned for months. London\'s water is hard, so show the shower screen, taps and tiles in your photos, not just the size of each room.',
+        'A regular three-hour clean is usually {range:regular-clean}, and a deep clean of a two-bed flat {range:deep-clean-2bed}. If you\'re moving out, an end of tenancy clean is usually {range:eot-1bed} for a studio or one-bed, and {range:eot-2bed} for a two-bed.',
+      ],
+      tips: ['Send close photos of the oven, shower screen and any mould', 'Say how the cleaner gets in: concierge, key safe or someone at home', 'Say if you need inside the fridge, cupboards or balcony cleaned, because extras can raise the price'],
+      faqs: [
+        ['Can my London landlord make me pay for a professional clean?', 'No. In England, a landlord or agent can\'t make you pay for a professional clean. You can still lose some of your deposit if you leave the home less clean than when you moved in. Check it against your inventory, and clean it yourself or book a cleaner.'],
+        ['Can a cleaner remove limescale from a London shower?', 'Often, yes, but heavy limescale takes longer and some marks on glass are permanent. Send a close photo, and say if there is natural stone, because some limescale removers damage it.'],
+      ],
+    },
+    croydon: {
+      heading: 'House and flat cleaning in Croydon',
+      text: [
+        'Choose the clean by what the home needs. A regular clean keeps on top of a family house in Purley or Selsdon. After decorating or building work, fine dust settles on every surface, so a normal clean isn\'t enough. Moving out of a flat in central Croydon calls for an end of tenancy clean.',
+        'A clean after building work is usually {range:after-builders} per hour. An end of tenancy clean is usually {range:eot-3bed} for a three-bed home, or {range:eot-4bed} for a four or five-bed house. A single oven on its own is usually {range:oven-clean}.',
+      ],
+      tips: ['Wait until all the building work is finished and the rubbish has gone', 'Count the bathrooms as well as the bedrooms', 'Mention pets, so the cleaner can allow for hair on floors and sofas'],
+      faqs: [
+        ['Which clean do I need after building work in Croydon?', 'Choose a clean after building work, not a regular clean. It\'s priced by the hour, because the time depends on how far the dust has spread. Cleaners don\'t take away rubble or rubbish, so ask your builder to remove it first.'],
+        ['Can I book just an oven clean in Croydon?', 'Yes. A single oven is usually {range:oven-clean} and a double {range:oven-double}. Let it cool completely before the cleaner arrives.'],
+      ],
+    },
+    cardiff: {
+      heading: 'Cleaning for Cardiff homes and student lets',
+      text: [
+        'In Cathays and Roath, many student houses change tenants in the summer. Shared kitchens usually need the most work, so agree who is cleaning what before anyone moves out. If each person has their own contract, check which rooms each of you must clean.',
+        'A regular three-hour clean in Cardiff is usually {range:regular-clean}. An end of tenancy clean is usually {range:eot-2bed} for a two-bed home and {range:eot-3bed} for a three-bed. For a larger shared house, give the number of bedrooms, bathrooms and fridges.',
+      ],
+      tips: ['Agree one move-out date, so the clean happens once the house is empty', 'Finish repairs and painting before the clean', 'Photograph every shared room, and the oven and fridges with their doors open'],
+      faqs: [
+        ['Who cleans a shared student house in Cardiff at the end of the year?', 'Check your contract and inventory. Housemates on one contract are often responsible together. With separate contracts, you may only be responsible for your room and a share of the kitchen and bathrooms. Ask your landlord or agent if it isn\'t clear.'],
+        ['Is an oven clean separate from a regular clean in Cardiff?', 'Yes. A regular clean covers the outside of kitchen appliances. Cleaning inside a single oven is usually {range:oven-clean}, so add it to your request if you need it.'],
+      ],
+    },
+  },
+
+  'painter-decorator': {
+    london: {
+      heading: 'Painting and decorating London period homes',
+      text: [
+        'High ceilings, cornices and sash windows make a London period room slower to paint than its floor size suggests. Getting the walls ready often takes longest, especially when there are old cracks, flaking paint or several layers of wallpaper. Show the ceiling edges and woodwork in your photos, as well as the walls.',
+        'Painting the walls and ceiling of one room is usually {range:paint-room}. The skirting and door in a room are usually {range:paint-woodwork-room}, and a whole two-bed flat {range:flat-2bed}. Stripping wallpaper and repairing more than small cracks cost extra. Paint isn\'t included unless you agree it.',
+      ],
+      tips: ['Measure the ceiling height as well as the length and width of the room', 'Photograph cracks, flaking paint and the cornice close up', 'Ask your building manager about working hours and lift bookings'],
+      faqs: [
+        ['Could old paint in my London home contain lead?', 'Yes, especially in older layers. Don\'t sand or scrape it, because the dust is harmful. Say how old the home is when you book, and ask how the paint will be tested and made safe before work starts.'],
+        ['Can I paint the outside of my London flat?', 'Check your lease first. The freeholder often looks after the outside, including windows. Listed buildings and some conservation areas also limit changes, so ask your borough council before choosing a new colour.'],
+      ],
+    },
+    croydon: {
+      heading: 'Decorating rooms, hallways and house fronts in Croydon',
+      text: [
+        'In a Croydon family home, the hall, stairs and landing are often the hardest part to decorate. The wall above the stairs is high and awkward to reach, and people still need to get past. Decide whether the bedrooms come first, so wet paint doesn\'t block the only way through.',
+        'A hall, stairs and landing is usually {range:hall-stairs}. Painting the outside of a three-bed semi is usually {range:exterior-semi}, and the inside of a whole three-bed house {range:house-3bed}. Bare wood, loose render or a high gable can add preparation and access costs.',
+      ],
+      tips: ['Photograph the stairwell from both the bottom and the top', 'For outside work, show all the walls that need painting and any loose render', 'Move small furniture and pictures out before the decorator arrives'],
+      faqs: [
+        ['How much does it cost to paint a hallway in Croydon?', 'A hall, stairs and landing is usually {range:hall-stairs}, not including paint. High walls, lots of spindles and old wallpaper can raise the price.'],
+        ['Should I repair damp before decorating in Croydon?', 'Yes. Find and fix the cause, then let the wall dry. Paint over a damp wall can bubble and peel, and stain-blocking paint doesn\'t stop a leak.'],
+      ],
+    },
+    cardiff: {
+      heading: 'Decorating Cardiff terraces and rentals',
+      text: [
+        'Plaster in older Cardiff terraces can be uneven or loose behind wallpaper. You may not see it until the paper comes off, so decide what finish you want before you choose a colour. Smooth paint in a bright room shows more bumps than lining paper or a matt finish.',
+        'Painting the walls and ceiling of one room in Cardiff is usually {range:paint-room}, and wallpapering a room {range:wallpaper-room}, not including the paper. Painting only a ceiling is usually {range:ceiling-only}. Removing old wallpaper is extra.',
+      ],
+      tips: ['Tap the plaster gently: a hollow sound can mean it\'s loose', 'For a rental, keep the paint name and colour code for touch-ups', 'Book outside painting for a dry spell, and allow for rain delays'],
+      faqs: [
+        ['When is the best time to paint the outside of a Cardiff house?', 'Late spring and summer usually give you the best chance of dry, mild weather. Walls need to be dry before painting starts, so the date may need to move if it rains.'],
+        ['Can a Cardiff rental be painted between tenants?', 'Yes. Do repairs first, then painting, then cleaning. Leave time for the paint to dry, and say whether you need touch-ups or whole walls, because new paint may not match the old colour.'],
+      ],
+    },
+  },
+
+  carpenter: {
+    london: {
+      heading: 'Carpentry and doors in London homes',
+      text: [
+        'A door in an older London house may have been trimmed many times to fit a frame that isn\'t square. A new door may need more than new hinges. In a flat, check whether your front door is a fire door before anyone cuts it, adds a lock or changes the closer, because this can stop it working safely.',
+        'Easing a sticking door is usually {range:ease-door}. Hanging an internal door is usually {range:hang-door-softwood} with a softwood door included, or {range:hang-door-hardwood} with hardwood. Fire doors need certified fitting, which can raise the price.',
+      ],
+      tips: ['Measure the opening at the top, middle and bottom', 'Photograph the gap around the closed door and all the hinges', 'For a flat\'s front door, get written permission from your building manager'],
+      faqs: [
+        ['Can I change the front door of my London flat?', 'Ask the freeholder or managing agent first. The door may belong to them, and it may need to be a fire door with matching parts. Get their rules in writing before you order one.'],
+        ['Why has my door started sticking?', 'Loose hinges, damp, layers of paint or a frame that has moved can all make a door stick. If cracks are growing near it too, ask for the building to be checked, because trimming the door won\'t fix movement.'],
+      ],
+    },
+    croydon: {
+      heading: 'Doors, decking and skirting in Croydon',
+      text: [
+        'On garden decking, a soft board may be the only problem, or a sign that the timber frame below is rotting. Check any posts and joints you can see without lifting the boards. Indoors, if you\'re replacing floors, agree how the floor and skirting will meet before either is fitted.',
+        'Repairing a section of decking is usually {range:decking-repair}. Fitting new skirting in one room is usually {range:skirting-room}, and an external door {range:external-door}. A rotten frame or an unusual size can raise the price.',
+      ],
+      tips: ['Keep people off soft or springy decking until it has been checked', 'Photograph the top of the decking and any gaps that show the frame', 'For skirting, measure each wall and show the shape you want to match'],
+      faqs: [
+        ['Can one part of my Croydon decking be repaired?', 'Often, if the frame underneath is sound. If rot has spread into the frame or supports, replacing one board won\'t make the decking safe. The carpenter checks this before work starts.'],
+        ['Should new skirting go on before or after flooring?', 'It depends on the floor. Skirting often goes on after hard flooring, so it covers the gap left around the edge, but carpet can be different. Check with both fitters before you book.'],
+      ],
+    },
+    cardiff: {
+      heading: 'Carpentry for older and newer Cardiff homes',
+      text: [
+        'Original wooden doors in Roath, Canton and Pontcanna can often be repaired and kept. First check whether it\'s the door, hinge or frame that has moved. In newer homes, doors may be lighter or hollow inside, so a heavy handle, hook or closer needs suitable fixings.',
+        'Easing a sticking or dropped door in Cardiff is usually {range:ease-door}. Hanging an internal door is usually {range:hang-door-softwood}, including a softwood door. Fitting new skirting in one room is usually {range:skirting-room}. Matching old mouldings can take longer and cost more.',
+      ],
+      tips: ['Say if you want to keep the original door, hinges and handle', 'Photograph the edge of the door to show its thickness and hinges', 'For old skirting, send a photo of its shape with a ruler beside it'],
+      faqs: [
+        ['Can you repair an original wooden door in Cardiff?', 'Often, yes. Loose hinges and small damaged areas can usually be repaired. If there is widespread rot or the frame has moved, it may be a bigger job.'],
+        ['Can old skirting be matched in a Cardiff terrace?', 'Sometimes a standard shape is close enough. Others need to be made to match, which costs more and takes longer. Keep a piece of the old skirting as a guide.'],
+      ],
+    },
+  },
+
+  gardener: {
+    london: {
+      heading: 'Gardening in small London gardens',
+      text: [
+        'In many London terraces, the only way to the garden is through the house. Every tool and bag of cuttings goes the same way, so a small garden with no side gate can take longer than a bigger one that\'s easy to reach. Floor covers and a clear path help.',
+        'Mowing and edging a small lawn is usually {range:mow-lawn}, and a four-hour tidy {range:garden-tidy}. A hedge-trimming team is usually {range:hedge-trim-hour} per hour. The price covers bagging the cuttings, but taking them away is extra.',
+      ],
+      tips: ['Show the whole route from the street to the garden', 'Say who will take the cuttings away, and where bags can be left', 'For a shared garden, check who looks after it before you book'],
+      faqs: [
+        ['Can a gardener work if my London garden has no side access?', 'Often, yes, if tools and bags can safely go through the house. This takes longer and can raise the price, so show the hall, any steps and the back door in your photos.'],
+        ['Do I need permission to cut a tree in London?', 'You might. Trees with a preservation order need council consent, and many trees in conservation areas need six weeks\' notice first. Check with your borough council before booking. Large trees also need a specialist.'],
+      ],
+    },
+    croydon: {
+      heading: 'Garden clearance, lawns and hedges in Croydon',
+      text: [
+        'If a Croydon garden has been left for a season, start by clearing it. Long grass can hide stones, wire, uneven ground and animals, so it shouldn\'t be mown straight away. Once it\'s clear, you can see which hedges, beds and parts of the lawn need regular care.',
+        'Clearing an overgrown garden is usually {range:overgrown}, while removing a small hedge (2–4 m) is usually {range:hedge-remove-small}. Grinding out a tree stump is usually {range:stump-grind}. Waste removal is extra and can change the total a lot, so show how much there is.',
+      ],
+      tips: ['Photograph the garden from each corner, not just from the back door', 'Measure hedges, including their height, and show what\'s on both sides', 'Say where pipes or cables run if a stump is being removed'],
+      faqs: [
+        ['Does Croydon Council collect garden waste?', 'Yes, through a paid yearly subscription, with collections every two weeks. It\'s for homes with their own bins. Check the council\'s website for the current price. A large clearance may need separate waste removal.'],
+        ['Can you clear an overgrown Croydon garden in one visit?', 'Sometimes. It depends on its size, the access and how much waste there is. Thick brambles, stumps or lots of rubbish can need more time, so send photos from several angles.'],
+      ],
+    },
+    cardiff: {
+      heading: 'Lawn, hedge and garden care in Cardiff',
+      text: [
+        'A front hedge in Whitchurch, Rhiwbina or Heath needs a different plan from a small yard behind a terrace in Cathays or Splott. For a hedge, height and where the gardener can stand matter most. For a yard, show the rear lane or the route through the house, so there\'s a plan for the cuttings.',
+        'Mowing and edging a small lawn in Cardiff is usually {range:mow-lawn}. Hedge trimming with a team is usually {range:hedge-trim-hour} per hour, or {range:hedge-height-hour} per hour for work at height. A four-hour garden tidy is usually {range:garden-tidy}.',
+      ],
+      tips: ['If a hedge is on the boundary, speak to your neighbour about access', 'Check for nesting birds before any hedge is cut', 'If the lawn is very wet, wait until it drains before mowing'],
+      faqs: [
+        ['Can garden cuttings go in my Cardiff green bin?', 'Yes, if they fit. Cardiff Council collects garden waste every two weeks, but you may need to register first. Check your collection days and what it accepts. Larger amounts may need to be taken away separately.'],
+        ['Can I cut a hedge if birds are nesting in it?', 'No. It\'s against the law to intentionally damage or destroy a wild bird\'s nest while it\'s being built or used. Check the hedge carefully. If there is an active nest, wait until the birds have left.'],
+      ],
+    },
+  },
+
+  removals: {
+    london: {
+      heading: 'Moving home in London: parking, stairs and lifts',
+      text: [
+        'On a London move, the distance from the door to the van can matter more than the distance between homes. A long walk, a small lift or several flights of stairs slows down every load. Check parking and lift times at both addresses before you choose a time.',
+        'A two-hour man and van booking for a few items is usually {range:few-items}. A one-bed move is usually {range:move-1bed}, and a two-bed move {range:move-2bed}. Congestion Charge and ULEZ costs can be added, depending on the van and the route. Parking permits aren\'t included.',
+      ],
+      tips: ['Give the floor and lift details for both addresses', 'Book the lift or loading bay at both buildings', 'Measure your largest item and the narrowest doorway or turn on the stairs'],
+      faqs: [
+        ['Do I need to book parking for a London move?', 'You might. Each borough has its own rules, and some need several days\' notice. Check with the council at both addresses. If you live in a block, ask the building manager about its loading area too.'],
+        ['Can a sofa be moved from a London flat with narrow stairs?', 'It depends on its size, the turns in the stairs and whether it comes apart. Measure both and send photos of every turn. Taking furniture apart isn\'t included unless you ask for it.'],
+      ],
+    },
+    croydon: {
+      heading: 'House moves and furniture delivery in Croydon',
+      text: [
+        'A move from a Croydon family home is easy to underestimate if you only count bedrooms. The loft, garage and shed can fill a lot of the van, and heavy garden items may need two people. List them separately, even if you\'ve already sorted the house.',
+        'A three-bed move is usually {range:move-3bed}, and a four-bed move {range:move-4bed}. Packing is separate, usually {range:packing} for a one to four-bed home. If you only need one or two pieces moved, a two-hour man and van booking is usually {range:few-items}.',
+      ],
+      tips: ['Photograph what\'s going from the loft, garage and shed', 'Say which large items need taking apart', 'If the van needs a parking bay or yellow line, check with the council as soon as you know your moving date'],
+      faqs: [
+        ['How do I reserve parking for a removal van in Croydon?', 'Croydon Council has two options: a suspension for a parking bay, and a dispensation for parking on yellow lines. Apply well before you move, because both need notice. Check the council\'s website for the current times and charges.'],
+        ['Is packing included in a Croydon house move?', 'No. Loading, transport and unloading are included, but packing and boxes aren\'t. Packing for a one to four-bed home is usually {range:packing}. If you\'re packing yourself, finish before the team arrives.'],
+      ],
+    },
+    cardiff: {
+      heading: 'Student, flat and family moves in Cardiff',
+      text: [
+        'For a student move in Cathays or Roath, moving a few boxes and one desk is very different from emptying a shared house. Make a separate list for each person, and agree one pick-up time. In Cardiff Bay, ask both buildings about lifts, loading areas and moving hours before you book.',
+        'A two-hour man and van booking for a few items in Cardiff is usually {range:few-items}. A one-bed move is usually {range:move-1bed}, and a three-bed move {range:move-3bed}. Packing, storage and parking permits aren\'t included.',
+      ],
+      tips: ['Label boxes by person and room in a shared house', 'Check when you can collect the new keys before you choose a time', 'Photograph rear lanes, steps and any tight access'],
+      faqs: [
+        ['Can I book a small student move in Cardiff?', 'Yes. A two-hour man and van booking for a few items is usually {range:few-items}. List the boxes and furniture, and say how many stops you need. Extra people, stops or stairs can change the price.'],
+        ['Where can a removal van park in Cardiff?', 'Check the signs at both addresses, and ask Cardiff Council if the street has permit bays or restrictions. Don\'t assume the van can use your resident permit. For an apartment, ask the managing agent about loading too.'],
+      ],
+    },
+  },
+
+  builder: {
+    london: {
+      heading: 'Brickwork and plaster repairs in London homes',
+      text: [
+        'Many older London homes have soft bricks and lime mortar. Repairing the joints with hard cement can trap water and damage the bricks, so ask which mortar the builder will use. Matching the colour and shape of the old joints can take more time than replacing plain mortar.',
+        'Patching a small area of plaster is usually {range:patch-plaster}, and skimming a room {range:skim-room}. Repointing brickwork is usually {range:repoint-brick-m2} per m². Scaffolding isn\'t included. All building prices are guide prices until the builder sees the job.',
+      ],
+      tips: ['Photograph the whole wall, then a close-up of the bricks and joints', 'Show cracks with a ruler beside them, and say if they are growing', 'Check your lease before changing outside walls or a wall inside a flat'],
+      faqs: [
+        ['Should an old London brick wall be repointed with cement?', 'Often not. Older bricks usually need a softer lime mortar that lets moisture out. Ask the builder to check the bricks and existing mortar first. Listed buildings may also need consent.'],
+        ['Do I need to tell my London neighbour about building work?', 'Some work on a shared wall or boundary, and some digging near a neighbour\'s building, needs formal notice under the Party Wall Act. Check before work starts. This is separate from planning permission and building control.'],
+      ],
+    },
+    croydon: {
+      heading: 'Garden walls, plaster and chimney repairs in Croydon',
+      text: [
+        'If a Croydon garden wall is leaning, replacing a few loose bricks may not be enough. The cause could be below ground, such as tree roots or failed foundations. Keep people away from it. If it could fall on the pavement, contact the council straight away.',
+        'Repairing a section of garden wall is usually {range:garden-wall}, and repointing a chimney {range:repoint-chimney}. Repointing the whole front of a house is usually {range:repoint-front}. Scaffolding, a skip and matching bricks cost extra, and the builder confirms the guide price on site.',
+      ],
+      tips: ['Photograph the wall from both ends to show any lean, but keep clear of it', 'Show nearby trees, raised soil and cracks in the ground', 'For a chimney, take photos from the street and don\'t go onto the roof'],
+      faqs: [
+        ['Can part of a leaning garden wall be repaired?', 'Sometimes, but only if the rest of the wall and its foundations are sound. A wall that is moving may need to be rebuilt, which can cost more than a small repair. Keep people away until it has been checked.'],
+        ['Who owns the garden wall between two Croydon homes?', 'It isn\'t always clear. Check both homes\' deeds and speak to your neighbour. There\'s no general rule that you own the wall on the left or right. If it\'s shared, some work needs formal notice.'],
+      ],
+    },
+    cardiff: {
+      heading: 'Stone, brick and plaster repairs in Cardiff',
+      text: [
+        'Many older Cardiff terraces have stone at the front and brick around the doors, windows or back of the house. They may need different mortar, so photograph each part. Before replacing damp plaster, find out where the water is coming from. A leaking gutter, failed joints or a leak indoors can all leave similar marks.',
+        'Repointing stonework in Cardiff is usually {range:repoint-stone-m2} per m², compared with {range:repoint-brick-m2} per m² for brick. Patching a small area of plaster is usually {range:patch-plaster}, and skimming a room {range:skim-room}. These are guide prices, and scaffolding and matching stone are extra.',
+      ],
+      tips: ['Photograph damp on the inside and the same part of the wall outside', 'Show the gutters and downpipes near the damp patch', 'Ask which mortar the builder will use before any joints are removed'],
+      faqs: [
+        ['Can a stone-fronted Cardiff house be repointed with cement?', 'Hard cement can damage older stone, and lime mortar is often a better match. Ask the builder to check the stone and the mortar already there before work starts.'],
+        ['Do I need permission to change the front of a Cardiff house?', 'You might, especially if the home is listed or in a conservation area. Some Cardiff conservation areas have extra rules about covering brick or stone. Check with Cardiff Council before changing how it looks.'],
+      ],
+    },
+  },
+};
+
+// The main page for each live area (/areas/croydon/): what's different about
+// booking there, example prices and local questions. Same rules as above.
+// jobs: [trade, price-guide job, job page slug or null, clearer name if needed].
+export const areaGuides = {
+  london: {
+    heading: 'Home repairs across London',
+    text: [
+      'London homes range from terraced houses to flats in large blocks, so start by checking who looks after the problem. If you own or rent a flat, the freeholder, landlord or managing agent may be responsible for the roof, shared pipes, outside walls and hallway lights. If it\'s yours to fix, check your building\'s rules before you book.',
+      'Parking and access also affect the job. Say if there\'s a concierge, lift booking or code, and where a van can stop. Fixmet uses London prices in every borough it covers. Parking and congestion charges can raise the price.',
+    ],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['plumber', 'unblock-drain', 'blocked-drain'], ['electrician', 'eicr-flat', 'eicr', 'Electrical safety report (EICR), studio or 1-bed flat'], ['cleaner', 'eot-2bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 2-bed'], ['handyman', 'tv-mount', 'tv-mounting'], ['painter-decorator', 'paint-room']],
+    faqs: [
+      ['Should I book a repair myself in a London flat?', 'Check who is responsible first. If you rent, report it to your landlord or agent. If you own the flat, check your lease. Shared pipes, roofs and outside walls are often the freeholder\'s job.'],
+      ['Are Fixmet prices the same in every London borough?', 'Each trade uses the same London prices in every borough Fixmet covers. Your own price still depends on the job, access, parking and parts.'],
+    ],
+  },
+  croydon: {
+    heading: 'Home repairs across Croydon',
+    text: [
+      'Croydon has flats around the town centre and houses with gardens, garages and extensions further out, in places like Purley and Selsdon. Those extra spaces are easy to miss. If the problem is in a garage, an extension or the garden, say so and show how to reach it.',
+      'For water or drain problems, ask a neighbour whether they have the same problem. Thames Water supplies most of the borough and SES Water supplies the south, but Thames Water deals with shared sewers. Croydon is part of Fixmet\'s London service, so London prices apply.',
+    ],
+    jobs: [['gutter-cleaning', 'gutter-joint', 'gutter-repair'], ['gutter-cleaning', 'clean-semi'], ['roofer', 'roof-leak'], ['gardener', 'overgrown'], ['handyman', 'half-day'], ['removals', 'move-3bed']],
+    faqs: [
+      ['Which parts of Croydon does Fixmet cover?', 'Fixmet covers Croydon as part of its London service, including South Croydon, Thornton Heath, Purley, Addiscombe, Selhurst and Selsdon. Enter your postcode in the app to check your address.'],
+      ['Does Fixmet charge London prices in Croydon?', 'Yes. Croydon uses the same prices as the rest of our London service. Your own price still depends on the job, access and parts.'],
+    ],
+  },
+  cardiff: {
+    heading: 'Home repairs across Cardiff',
+    text: [
+      'What you need to show depends on your part of Cardiff. For terraces in Cathays, Roath, Canton and Splott, include any rear lane or shared gutter. For family homes around Whitchurch, show the side access, garden and height of the house. For Cardiff Bay apartments, add the parking, entry and lift details.',
+      'If you rent, report repairs to your landlord or agent before booking. If you\'re a landlord, plan the order of work between tenants: repairs first, then painting, then cleaning. Cardiff has its own prices, so they aren\'t based on London rates.',
+    ],
+    jobs: [['plumber', 'toilet-repair', 'toilet-repair'], ['electrician', 'tripping-fuse'], ['gutter-cleaning', 'clean-terrace'], ['window-cleaner', 'outside-terrace', null, 'Clean the outside windows of a terraced house or bungalow'], ['cleaner', 'eot-3bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 3-bed'], ['carpenter', 'ease-door', 'door-repair']],
+    faqs: [
+      ['Which parts of Cardiff does Fixmet cover?', 'Areas include the city centre, Cathays, Roath, Canton, Pontcanna, Llandaff, Whitchurch, Splott and Cardiff Bay. Enter your postcode in the app to check your address.'],
+      ['Are Cardiff prices different from London prices?', 'Yes. Fixmet sets prices for Cardiff separately. Many jobs cost less than in London, but not all of them. This page and each trade page show Cardiff prices.'],
+    ],
+  },
 };
