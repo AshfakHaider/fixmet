@@ -75,7 +75,7 @@ export const trades = [
     faqs: [
       [
         'What about bigger electrical work?',
-        'New circuits, consumer units (fuse boxes) and work in bathrooms are notifiable under Part P of the Building Regulations and must be certified. Say so in your request so the job goes to an electrician who can certify it.',
+        'New circuits, consumer units (fuse boxes) and work in bathrooms are notifiable under Part P of the Building Regulations and must be certified. Describe this in your request, and before work starts ask the electrician to confirm how it will be certified.',
       ],
     ],
   },
