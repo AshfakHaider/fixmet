@@ -595,6 +595,16 @@ body.menu-open { overflow: hidden; }
 .emergency-steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: var(--white); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
 /* Job pages: ticked lists inside cards read one item per line. */
 .guide-grid .ticks { display: grid; gap: 8px; margin: 0; }
+/* Job pages have four price columns: tighter on phones so all of them fit. */
+@media (max-width: 480px) {
+  .prices--job th, .prices--job td { padding-left: 8px; padding-right: 8px; font-size: .85rem; white-space: normal; }
+  .prices--job th { font-size: .62rem; letter-spacing: 0; }
+}
+/* Local advice cards on live city pages. */
+.ticks--list { display: grid; gap: 12px; margin: 12px 0 0; }
+.ticks--list li { align-items: flex-start; }
+.ticks--list svg { margin-top: 2px; }
+#local .card p + p { margin-top: 12px; }
 
 /* Blog */
 .blog-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }

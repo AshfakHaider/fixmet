@@ -253,7 +253,7 @@ export const towns = [
     live: true,
     partOf: 'London',
     districts: ['CR0', 'CR2', 'CR7', 'CR8', 'SE25'],
-    areas: ['South Croydon', 'Thornton Heath', 'Purley', 'Addiscombe', 'Selhurst'],
+    areas: ['South Croydon', 'Thornton Heath', 'Purley', 'Addiscombe', 'Selhurst', 'Selsdon'],
     near: ['london'],
   },
   {
@@ -523,6 +523,7 @@ export const cardiffDistricts = [
  * guide (jobKeys); everything else is written per job so no two pages read
  * alike. Only jobs people search for by name; add more when Search Console
  * shows demand.
+ * towns: cities with this page, when not just London and Cardiff.
  * name: as people search it. what: what the job is. included: what the
  * price covers. time: usual time on site. factors: what moves the price.
  * tryFirst: safe checks before booking. faqs: questions for this job only.
@@ -668,5 +669,18 @@ export const jobPages = [
     factors: ['Easing an old door or hanging a new one', 'Fire doors and hardwood doors', 'Frames that are out of square'],
     tryFirst: ['Tighten the hinge screws; a dropped door is often just loose hinges'],
     faqs: [['Do you supply the door?', 'For a new softwood door the price includes it; for other doors you supply it and the carpenter fits it.']],
+  },
+  {
+    slug: 'gutter-repair', trade: 'gutter-cleaning', towns: ['london', 'croydon', 'cardiff'], jobKeys: ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'],
+    name: 'Gutter repair',
+    what: 'A gutter that drips at a join, sags or has come loose, or a cracked downpipe.',
+    included: ['Labour for the repair in your booking', 'Work on the joint, gutter or downpipe you describe', 'Advice if more of the gutter needs replacing'],
+    time: 'A single joint usually takes 1 to 2 hours. Longer lengths and cast iron take more time.',
+    factors: ['How many joints or metres need repair', 'Plastic or cast-iron gutters', 'Height, and anything below such as a conservatory', 'Rotten fascia boards behind the gutter'],
+    tryFirst: ['Check from the ground whether the gutter is blocked: a clean may be all it needs', 'Photograph the leak while it rains, if you can', 'Measure the damaged length from the ground, and don\'t climb up to it'],
+    faqs: [
+      ['Do I need a gutter repair or a clean?', 'Water pouring over the edge usually means a blockage. Drips from a join, a sagging length or a crack usually need a repair. If you\'re not sure, send photos of both.'],
+      ['Can one joint be replaced without a new gutter?', 'Often, yes, if the gutter on each side is sound and a matching part is available. Old or unusual shapes can be harder to match.'],
+    ],
   },
 ];
