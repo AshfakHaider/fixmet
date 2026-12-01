@@ -42,11 +42,16 @@ const area = (town, trade) => {
   }
   return (town?.priceLevel ?? 100) / 100;
 };
-// Towns where Fixmet doesn't take bookings yet: their pages stay up for
-// search, with a "Coming soon" badge and expected prices.
+// Towns where Fixmet doesn't take bookings yet. Their pages stay up with a
+// "Coming soon" badge and expected prices, but are noindex and left out of the
+// sitemap until the town has `live: true` (set it only when contractors there
+// are ready, and check the town's prices first).
 const isSoon = (town) => Boolean(town) && !town.live;
 const soonBadge = '<span class="badge badge--amber">Coming soon</span>';
 const liveTowns = () => towns.filter((t) => t.live);
+const liveNames = () => liveTowns().map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+// Paths of pages written with noindex, so the sitemap can leave them out.
+const noindexPaths = new Set();
 const fromPrice = (trade, town) => round((trade.callout + trade.minHours * trade.rate) * area(town, trade));
 // A full working day (8 hours on site) at Fixmet's rate card, plus the call-out.
 const DAY_HOURS = 8;
@@ -79,7 +84,7 @@ const cityNote = (trade, town) => {
     if (!isSoon(town)) return '';
     const level = Math.round(area(town, trade) * 100) - 100;
     const vs = Math.abs(level) < 3 ? 'about the same as the UK average' : `about ${Math.abs(level)}% ${level > 0 ? 'above' : 'below'} the UK average`;
-    return ` These are expected ${town.name} prices, ${vs}. We check them against local firms before we open in ${town.name}.`;
+    return ` These are expected ${town.name} prices, ${vs}. We'll check them against local firms before we open in ${town.name}.`;
   }
   const pct = trade.guideData.cityPercent[city] - 100;
   const name = city === 'london' ? 'London' : 'Cardiff';
@@ -256,6 +261,10 @@ function storeButtons({ light = false } = {}) {
 const appButton = (label, cls = 'btn btn--primary') =>
   `<a class="${cls}" href="${site.appStoreUrl}" data-app-link rel="noopener">${esc(label)}${icon('arrow', 18).replace('<svg', '<svg class="i-arrow"')}</a>`;
 
+// The main button. Coming-soon pages link to the live areas instead of the app.
+const mainButton = (label, cls, town) =>
+  isSoon(town) ? `<a class="${cls ?? 'btn btn--primary'}" href="/areas/">See live areas</a>` : appButton(label, cls);
+
 function breadcrumbs(items) {
   const html = `<nav aria-label="Breadcrumb"><ol class="crumbs">${items
     .map((c, i) => (i === items.length - 1 ? `<li><span aria-current="page">${esc(c.name)}</span></li>` : `<li><a href="${c.path}">${esc(c.name)}</a></li>`))
@@ -302,7 +311,7 @@ function webPageLd({ path, title, description, breadcrumb }) {
 
 // A small "Coming soon" tag for town links in the menu, drawer and footer.
 // (A function, not a const: towns' live flags are read at call time.)
-function header() {
+function header(town) {
   const tradeLinks = trades
     .map((t) => `<a href="/${t.slug}/"><span class="ico">${icon(t.slug, 20)}</span><span>${esc(t.name)}<small>From ${gbp(fromPrice(t, null))}</small></span></a>`)
     .join('');
@@ -327,13 +336,13 @@ function header() {
     </nav>
     <div class="header-actions">
       <button class="search-btn" type="button" data-search aria-label="Search services and areas">${icon('search', 18)}<span>Search services or towns</span><kbd>/</kbd></button>
-      ${appButton('Get a price', 'btn btn--primary btn--sm')}
+      ${mainButton('Get a price', 'btn btn--primary btn--sm', town)}
       <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menu">${icon('menu', 22)}</button>
     </div>
   </div>
 </header>
 <div class="drawer" id="menu">
-  ${appButton('Get a fixed price', 'btn btn--primary btn--block')}
+  ${mainButton('Get a fixed price', 'btn btn--primary btn--block', town)}
   <h2>Services</h2>
   <div class="drawer-grid">${trades.map((t) => `<a href="/${t.slug}/"><span class="ico">${icon(t.slug, 18)}</span>${esc(t.name)}</a>`).join('')}</div>
   <h2>Areas</h2>
@@ -343,14 +352,14 @@ function header() {
 </div>`;
 }
 
-function footer() {
+function footer(town) {
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-about">
         ${lockup({ size: 32, variant: 'white' })}
-        <p>Fixed prices for home jobs in about a minute. Local tradespeople, and you're only charged when the job is done.</p>
-        <div class="cta-row">${storeButtons({ light: true })}</div>
+        <p>${isSoon(town) ? `Book home repairs in ${liveNames()}. More UK cities are coming soon.` : "Fixed prices for home jobs in about a minute. Local tradespeople, and you're only charged when the job is done."}</p>
+        ${isSoon(town) ? '' : `<div class="cta-row">${storeButtons({ light: true })}</div>`}
       </div>
       <div>
         <h2>Services</h2>
@@ -388,7 +397,8 @@ function palette() {
 </dialog>`;
 }
 
-function layout({ title, description, path, body, graph = [], mobileCta, cta, noindex = false, image, trade }) {
+function layout({ title, description, path, body, graph = [], mobileCta, cta, town, noindex = isSoon(town), image, trade }) {
+  if (noindex) noindexPaths.add(path);
   const ogImage = image ? url(image.path) : url('/assets/fixmet-og.png');
   const ogAlt = image ? image.alt : 'Fixmet: fixed prices for home jobs';
   const ld = { '@context': 'https://schema.org', '@graph': [organization, website, ...graph] };
@@ -432,13 +442,13 @@ function layout({ title, description, path, body, graph = [], mobileCta, cta, no
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-${header()}
+${header(town)}
 <main id="main">
 ${body}
-${cta ?? finalCta(trade)}
+${cta ?? finalCta(trade, town)}
 </main>
-${footer()}
-<div class="mobile-cta">${mobileCta ?? ''}${appButton(`Get a ${priceWord(trade)} price`)}</div>
+${footer(town)}
+<div class="mobile-cta">${mobileCta ?? ''}${mainButton(`Get a ${priceWord(trade)} price`, undefined, town)}</div>
 ${palette()}
 </body>
 </html>
@@ -473,7 +483,7 @@ function mockCard(trade, town, shown) {
   const job = shown ?? trade.jobs[0];
   return `<div class="mock" aria-hidden="true">
         <div class="mock-card">
-          <div class="mock-head">${markSvg({ size: 36, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}<span><b>Your Fixmet price</b><small>From 3 photos</small></span><span class="badge">${trade.guidePrice ? 'Guide price' : 'Fixed price'}</span></div>
+          <div class="mock-head">${markSvg({ size: 36, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}<span><b>${isSoon(town) ? 'Example job' : 'Your Fixmet price'}</b><small>${isSoon(town) ? 'Not open here yet' : 'From 3 photos'}</small></span><span class="badge">${isSoon(town) ? 'Expected price' : trade.guidePrice ? 'Guide price' : 'Fixed price'}</span></div>
           <div class="mock-photos"><span>${icon('camera', 22)}</span><span>${icon(trade.slug, 22)}</span><span>${icon('chat', 22)}</span></div>
           <div class="mock-progress"><i></i></div>
           <div class="mock-price"><div><span>${esc(job.name)}</span><strong>${gbp(jobPrice(trade, job, town))}</strong></div></div>
@@ -483,7 +493,7 @@ function mockCard(trade, town, shown) {
             <div><span>Charged</span><b>When the job is done</b></div>
           </div>
         </div>
-        <div class="mock-toast"><span class="ico">${icon('star', 18)}</span><span><b>See who's coming</b><small>Rating and any reviews</small></span></div>
+        ${isSoon(town) ? '' : `<div class="mock-toast"><span class="ico">${icon('star', 18)}</span><span><b>See who's coming</b><small>Rating and any reviews</small></span></div>`}
       </div>`;
 }
 
@@ -501,18 +511,19 @@ function trustBar(trade) {
 </section>`;
 }
 
-function howItWorks(trade) {
+function howItWorks(trade, town) {
+  const soon = isSoon(town);
   const steps = [
     ['camera', 'Show us the job', 'Take a few photos and add a voice note or a line of text. No forms, and no waiting for call-backs.'],
-    ['tag', `Get a ${priceWord(trade)} price`, `In about a minute you see a price based on typical UK ${trade ? trade.service : 'trade'} rates. Book for today or pick a time.`],
+    ['tag', `Get a ${priceWord(trade)} price`, `In about a minute you see a price based on typical UK ${trade ? trade.service : 'trade'} rates. ${soon ? 'Then pick a time.' : 'Book for today or pick a time.'}`],
     ['route', 'Track and pay after', `Follow the ${trade ? who(trade) : 'contractor'} on the way. Your card is only held, and it's charged when the work is finished.`],
   ];
   return `<section class="section section--tint" id="how-it-works" aria-labelledby="how-h">
   <div class="wrap">
     <div class="section-head section-head--center"${reveal()}>
       <span class="eyebrow">How it works</span>
-      <h2 id="how-h">A ${priceWord(trade)} price before anyone comes round</h2>
-      <p class="lead">Three steps, all in the app. Most people have a price in about a minute.</p>
+      <h2 id="how-h">${soon ? "How Fixmet works where we're live" : `A ${priceWord(trade)} price before anyone comes round`}</h2>
+      <p class="lead">${soon ? `You can book in ${liveNames()}. Fixmet isn't open in ${esc(town.name)} yet.` : 'Three steps, all in the app. Most people have a price in about a minute.'}</p>
     </div>
     <ol class="grid-3 steps" style="list-style:none;padding:0">${steps
       .map(([i, h, p], n) => `<li class="card step"${reveal(n)}><div class="step-n">${n + 1}</div><h3>${h}</h3><p>${esc(p)}</p></li>`)
@@ -521,7 +532,8 @@ function howItWorks(trade) {
 </section>`;
 }
 
-function whySection(trade) {
+function whySection(trade, town) {
+  const soon = isSoon(town);
   const person = trade ? who(trade) : 'tradesperson';
   return `<section class="section" id="why" aria-labelledby="why-h">
   <div class="wrap">
@@ -540,10 +552,10 @@ function whySection(trade) {
         </ul>
       </div>
       <div class="card card--us"${reveal(1)}>
-        <h3>With Fixmet</h3>
+        <h3>With Fixmet${soon ? ", where we're live" : ''}</h3>
         <ul>
           <li>${icon('check', 20)}A ${priceWord(trade)} price from your photos in about a minute</li>
-          <li>${icon('check', 20)}A local ${esc(person)} today or at a time you pick</li>
+          <li>${icon('check', 20)}A local ${esc(person)} ${soon ? '' : 'today or '}at a time you pick</li>
           <li>${icon('check', 20)}Any change on the day needs your approval</li>
           <li>${icon('check', 20)}Charged only when the job is done</li>
         </ul>
@@ -557,7 +569,7 @@ function whySection(trade) {
     <div class="band" style="margin-top:20px"${reveal()}>
       <span class="ico ico--lg">${icon('shield', 26)}</span>
       <div><h3 style="font-size:1.4rem;margin-bottom:8px">The Fixmet guarantee</h3><p>${esc(site.guarantee)}</p></div>
-      ${appButton('Get a price', 'btn btn--light')}
+      ${mainButton('Get a price', 'btn btn--light', town)}
       <div class="band-mark">${markSvg({ size: 260, variant: 'white', title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</div>
     </div>
   </div>
@@ -579,14 +591,15 @@ function faqSection(faqs, heading) {
 </section>`;
 }
 
-function finalCta(trade) {
+function finalCta(trade, town) {
+  const soon = isSoon(town);
   return `<section class="section section--tight" id="get-app" aria-labelledby="cta-h">
   <div class="wrap">
     <div class="band cta-final"${reveal()}>
       <span class="mark-badge">${markSvg({ size: 44, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</span>
-      <h2 id="cta-h">Get a ${priceWord(trade)} price in about a minute</h2>
-      <p>Download Fixmet, take a few photos of the job and see your price straight away. No call-backs and no obligation.</p>
-      <div class="cta-row" style="justify-content:center">${storeButtons({ light: true })}</div>
+      <h2 id="cta-h">${soon ? `Fixmet isn't in ${esc(town.name)} yet` : `Get a ${priceWord(trade)} price in about a minute`}</h2>
+      <p>${soon ? `We're not taking bookings here yet. You can book in ${liveNames()}, or ask us to open in ${esc(town.name)}.` : 'Download Fixmet, take a few photos of the job and see your price straight away. No call-backs and no obligation.'}</p>
+      <div class="cta-row" style="justify-content:center">${soon ? '<a class="btn btn--light" href="/contact/">Ask us to open here</a>' : storeButtons({ light: true })}</div>
       <div class="band-mark">${markSvg({ size: 320, variant: 'white', title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</div>
     </div>
   </div>
@@ -597,14 +610,14 @@ function priceTable(trade, town, id) {
   return `<div class="panel"${reveal()}>
         <div class="panel-head">
           <h3>Common ${esc(trade.service)} jobs</h3>
-          <div class="toggle" data-price-toggle data-instant="${site.instantPercent}" data-target="${id}" role="group" aria-label="Booking type" hidden>
+          ${isSoon(town) ? '' : `<div class="toggle" data-price-toggle data-instant="${site.instantPercent}" data-target="${id}" role="group" aria-label="Booking type" hidden>
             <span class="thumb"></span>
             <button type="button" data-mode="scheduled" aria-pressed="true">Book a time</button>
             <button type="button" data-mode="instant" aria-pressed="false">${icon('bolt', 14)}Instant +${instantExtra}%</button>
-          </div>
+          </div>`}
         </div>
         <table class="prices" id="${id}">
-          <caption class="sr-only">${esc(trade.name)} prices${town ? ` in ${esc(town.name)}` : ''}</caption>
+          <caption class="sr-only">${isSoon(town) ? 'Expected ' : ''}${esc(isSoon(town) ? trade.name.toLowerCase() : trade.name)} prices${town ? ` in ${esc(town.name)}` : ''}</caption>
           <thead><tr><th scope="col">Job</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead>
           <tbody aria-live="polite">${trade.guideData.jobs
             .map((job) => {
@@ -629,16 +642,16 @@ function breakdown(trade, town) {
   const rate = round(trade.rate * area(town, trade));
   const callout = round(trade.callout * area(town, trade));
   return `<div class="panel breakdown"${reveal(1)}>
-        <h3>How the price is worked out</h3>
+        <h3>${isSoon(town) ? 'How we estimate the minimum' : 'How the price is worked out'}</h3>
         <dl>
           <div><dt>Hourly rate</dt><dd>${gbp(rate)}</dd></div>
           <div><dt>Call-out fee</dt><dd>${trade.callout ? gbp(callout) : 'None'}</dd></div>
           <div><dt>Minimum time</dt><dd>${hours(trade.minHours)}</dd></div>
           <div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>
-          ${showDayRate ? `<div><dt>Typical day rate${cityOf(town) ? ` in ${town.name}` : town ? '' : ' outside London'}</dt><dd>${gbp(round(dayRate.low * area(town, trade)))}–${gbp(round(dayRate.high * area(town, trade)))}</dd></div>` : ''}
-          <div><dt>Instant jobs</dt><dd>+${instantExtra}%</dd></div>
+          ${showDayRate ? `<div><dt>${isSoon(town) ? 'Estimated' : 'Typical'} day rate${cityOf(town) ? ` in ${town.name}` : town ? '' : ' outside London'}</dt><dd>${gbp(round(dayRate.low * area(town, trade)))}–${gbp(round(dayRate.high * area(town, trade)))}</dd></div>` : ''}
+          ${isSoon(town) ? '' : `<div><dt>Instant jobs</dt><dd>+${instantExtra}%</dd></div>`}
         </dl>
-        <p class="formula">${trade.callout ? `${gbp(callout)} call-out + ` : ''}${hours(trade.minHours)} × ${gbp(rate)} = <strong>${gbp(fromPrice(trade, town))}</strong> minimum, plus any parts.</p>
+        <p class="formula">${trade.callout ? `${gbp(callout)} call-out + ` : ''}${hours(trade.minHours)} × ${gbp(rate)} = <strong>${gbp(fromPrice(trade, town))}</strong> ${isSoon(town) ? 'expected ' : ''}minimum, plus any parts.</p>
       </div>`;
 }
 
@@ -656,31 +669,48 @@ function outOfHoursNote(g) {
   return `Evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${more(t.plannedNight)}. The app shows the price for the time you pick before you book.`;
 }
 
-function guideDetails(trade) {
+function guideDetails(trade, town) {
   const g = trade.guideData;
+  const soon = isSoon(town);
   return `<div class="guide-grid">
       <div class="card"${reveal()}><h3>${icon('check', 20)} What's included</h3><p>${esc(g.included)}</p></div>
       <div class="card"${reveal(1)}><h3>Not included</h3><p>${esc(g.notIncluded)}</p></div>
-      <div class="card"${reveal(2)}><h3>What can raise the price</h3><ul class="raisers">${[{ label: priceGuides.urgentRaiser.label }, ...g.raisers].map((r) => `<li>${esc(r.label)}</li>`).join('')}</ul></div>
+      <div class="card"${reveal(2)}><h3>What can raise the price</h3><ul class="raisers">${[...(soon ? [] : [{ label: priceGuides.urgentRaiser.label }]), ...g.raisers].map((r) => `<li>${esc(r.label)}</li>`).join('')}</ul></div>
     </div>
-    <p class="note">${esc(outOfHoursNote(g))}</p>
-    <p class="note">${esc(g.rates)} Ranges are checked against what local firms charge, and there's no VAT on top (checked ${GUIDES_MONTH}). Your price in the app always sits inside the range for your area, unless your photos show one of the reasons above; then you're told why. If the contractor finds more work on the day, they can suggest a new price, and you only pay it if you approve it in the app.</p>`;
+    ${soon ? `<p class="note">These are estimates from our UK price guides. We haven't checked them against what firms in ${esc(town.name)} charge. Prices may also depend on the day and time.</p>` : `<p class="note">${esc(outOfHoursNote(g))}</p>
+    <p class="note">${esc(g.rates)} Ranges are checked against what local firms charge, and there's no VAT on top (checked ${GUIDES_MONTH}). Your price in the app always sits inside the range for your area, unless your photos show one of the reasons above; then you're told why. If the contractor finds more work on the day, they can suggest a new price, and you only pay it if you approve it in the app.</p>`}`;
+}
+
+// Questions for a coming-soon town: nothing here can be booked yet, so there
+// are no booking, Instant or "today" answers.
+function soonFaqs(trade, town) {
+  return [
+    [
+      `Can I book ${an(who(trade))} in ${town.name} with Fixmet?`,
+      `Not yet. We aren't taking bookings in ${town.name}. Fixmet is live in ${liveNames()} and is coming to ${town.name} soon. The prices on this page are what we expect jobs to cost here.`,
+    ],
+    [
+      `How much is ${an(who(trade))} expected to cost in ${town.name}?`,
+      `We expect jobs to start from ${gbp(fromPrice(trade, town))}, plus parts. This is an estimate, and we'll check prices against local firms before we open.`,
+    ],
+    [
+      `Will prices be fixed when Fixmet opens in ${town.name}?`,
+      trade.guidePrice
+        ? `${trade.name} jobs are hard to judge from photos, so we expect to show a guide price that the contractor confirms on site. Where we're live now, you must approve any change first.`
+        : "We plan to work the same way as in our live areas. There, you see a fixed price before you book, and you must approve any change first.",
+    ],
+    ...trade.faqs.filter(([q]) => !/\btoday\b/i.test(q)),
+  ];
 }
 
 function commonFaqs(trade, town) {
   const where = town ? ` in ${town.name}` : '';
   const from = fromPrice(trade, town);
-  const soon = isSoon(town);
+  if (isSoon(town)) return soonFaqs(trade, town);
   return [
-    ...(soon
-      ? [[
-          `Can I book ${an(who(trade))} in ${town.name} with Fixmet?`,
-          `Not yet. Fixmet is live in ${liveTowns().map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1')} and is coming to ${town.name} soon. The prices on this page are what we expect jobs to cost here.`,
-        ]]
-      : []),
     [
       `How much does ${an(who(trade))} cost${where}?`,
-      `${soon ? 'Jobs are expected to start' : 'Jobs start'} from ${gbp(from)}${town?.london ? ' at London prices' : ''}. The price is worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${trade.callout ? `, a ${gbp(round(trade.callout * area(town, trade)))} call-out fee` : ''} and a minimum of ${hours(trade.minHours)}, plus parts. ${trade.guidePrice ? 'You see a guide price in the app before you book, and the contractor confirms it on site.' : 'You see the exact fixed price in the app before you book.'}`,
+      `Jobs start from ${gbp(from)}${town?.london ? ' at London prices' : ''}. The price is worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${trade.callout ? `, a ${gbp(round(trade.callout * area(town, trade)))} call-out fee` : ''} and a minimum of ${hours(trade.minHours)}, plus parts. ${trade.guidePrice ? 'You see a guide price in the app before you book, and the contractor confirms it on site.' : 'You see the exact fixed price in the app before you book.'}`,
     ],
     [
       'Is the price really fixed?',
@@ -688,7 +718,7 @@ function commonFaqs(trade, town) {
         ? `${trade.name} jobs are hard to judge from photos, so the price is a guide until the contractor sees the job. If it needs to change, you're asked to approve the new price first, and you're never charged more than you agreed.`
         : `Yes. The price you book is the price you pay. If the job turns out to be different on the day, the contractor has to send you a new price to approve. If you decline, the agreed price stays.`,
     ],
-    ...(town && !soon
+    ...(town
       ? [
           [
             `How do I find a good ${who(trade)} near me in ${town.name}?`,
@@ -710,7 +740,7 @@ function commonFaqs(trade, town) {
 }
 
 const tradeTile = (t, town) =>
-  `<a class="tile" href="/${t.slug}/${town ? `${town.slug}/` : ''}"><span class="ico">${icon(t.slug, 22)}</span><span><b>${esc(t.name)}</b><small>From <strong>${gbp(fromPrice(t, town))}</strong></small></span><span class="tile-go">${icon('chevron', 20)}</span></a>`;
+  `<a class="tile" href="/${t.slug}/${town ? `${town.slug}/` : ''}"><span class="ico">${icon(t.slug, 22)}</span><span><b>${esc(t.name)}</b><small>${isSoon(town) ? 'Expected from' : 'From'} <strong>${gbp(fromPrice(t, town))}</strong></small></span><span class="tile-go">${icon('chevron', 20)}</span></a>`;
 const townTile = (t, trade) =>
   `<a class="tile" href="${trade ? `/${trade.slug}/${t.slug}/` : `/areas/${t.slug}/`}"><span class="ico">${icon('pin', 22)}</span><span><b>${esc(trade ? `${trade.name} in ${t.name}` : t.name)}${isSoon(t) ? ` ${soonBadge}` : ''}</b><small>${trade ? `${isSoon(t) ? 'Expected from' : 'From'} <strong>${gbp(fromPrice(trade, t))}</strong>` : esc(t.partOf ? `Part of ${t.partOf}` : t.region)}</small></span><span class="tile-go">${icon('chevron', 20)}</span></a>`;
 
@@ -765,7 +795,7 @@ function tradeTownPage(trade, town) {
     ? `${trade.name} in ${town.name}: prices from ${gbp(from)} (coming soon) | Fixmet`
     : liveTownTitle(trade, town, from);
   const description = soon
-    ? `Fixmet is coming to ${town.name}. See what ${an(who(trade))} is expected to cost, from ${gbp(from)}, with ${priceWord(trade)} prices from your photos and payment only when the job is done.`
+    ? `Fixmet is coming to ${town.name} but isn't taking bookings there yet. See what ${an(who(trade))} is expected to cost, from ${gbp(from)}.`
     : `Need ${an(who(trade))} near you in ${town.name}? Book local ${trade.plural} at a ${priceWord(trade)} price from ${gbp(from)}. Get a price from photos in a minute; pay when it's done.`;
   const otherTrades = tradesIn(town).filter((t) => t.slug !== trade.slug);
   const subAreas = boroughsOf(town, trade);
@@ -806,18 +836,18 @@ function tradeTownPage(trade, town) {
     <div class="hero-grid">
       <div class="hero-copy">
         ${soon ? `<span class="pill"><span class="dot">${icon('clock', 14)}</span>Coming soon to ${esc(town.name)}</span>` : town.partOf ? `<span class="pill"><span class="dot">${icon('check', 14)}</span>Live now · part of our ${esc(town.partOf)} service</span>` : `<span class="pill"><span class="dot">${icon('pin', 14)}</span>${esc(cap(trade.plural))} across ${esc(town.name)}</span>`}
-        <h1>${esc(trade.name)} in <span class="accent">${esc(town.name)}</span>${trade.guidePrice ? ': guide prices' : ' at a fixed price'}</h1>
+        <h1>${esc(trade.name)} in <span class="accent">${esc(town.name)}</span>${soon ? ': expected prices' : trade.guidePrice ? ': guide prices' : ' at a fixed price'}</h1>
         <p class="lead">${soon ? `${esc(trade.intro)} Fixmet isn't taking bookings in ${esc(town.name)} yet. Here's what jobs are expected to cost when we open, so you can compare.` : `${esc(trade.intro)} Send a few photos and get a ${priceWord(trade)} price in about a minute, then book a local ${esc(who(trade))} for a time that suits you, or today if one is free nearby.`}</p>
         <p class="from">${soon ? 'Expected from' : 'From'} <strong>${gbp(from)}</strong>${trade.guidePrice ? '<small>guide price, confirmed on site</small>' : `<small>${town.london ? 'London price, ' : ''}plus parts</small>`}</p>
         <div class="cta-row" data-hero-cta>${soon ? soonCta(trade, town) : storeButtons()}</div>
-        <ul class="ticks"><li>${icon('check', 18)}See ratings and any reviews</li><li>${icon('check', 18)}Pay when the job is done</li><li>${icon('check', 18)}${esc(town.districts.slice(0, 3).join(', '))} and more</li></ul>
+        ${soon ? '' : `<ul class="ticks"><li>${icon('check', 18)}See ratings and any reviews</li><li>${icon('check', 18)}Pay when the job is done</li><li>${icon('check', 18)}${esc(town.districts.slice(0, 3).join(', '))} and more</li></ul>`}
       </div>
       ${mockCard(trade, town)}
     </div>
   </div>
 </section>
 
-${trustBar(trade)}
+${soon ? '' : trustBar(trade)}
 
 <nav class="subnav" aria-label="On this page">
   <div class="wrap">
@@ -827,9 +857,9 @@ ${trustBar(trade)}
       <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#why">Why Fixmet</a></li>
       <li><a href="#faqs">Questions</a></li>
-      <li><a href="#areas">Areas covered</a></li>
+      <li><a href="#areas">${soon ? 'Planned areas' : 'Areas covered'}</a></li>
     </ul>
-    ${appButton(`From ${gbp(from)} · Get a price`, 'btn btn--primary btn--sm')}
+    ${mainButton(`From ${gbp(from)} · Get a price`, 'btn btn--primary btn--sm', town)}
   </div>
 </nav>
 
@@ -838,17 +868,17 @@ ${trustBar(trade)}
     <div class="section-head section-head--row"${reveal()}>
       <div style="display:grid;gap:14px">
         <span class="eyebrow">${soon ? `Expected prices · ${GUIDES_MONTH}` : `Prices · checked ${GUIDES_MONTH}`}</span>
-        <h2 id="prices-h">${esc(trade.name)} prices in ${esc(town.name)}</h2>
-        <p class="lead">${soon ? `What common jobs are expected to cost in ${esc(town.name)}, estimated from UK trade rates. When we open here, your price depends on the photos you send${trade.guidePrice ? ' and is confirmed on site' : ' and is fixed before you book'}.` : `What most people pay for common jobs${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked job is ${gbp(from)} (${minimumCovers(trade)}). ${trade.guidePrice ? 'Your photos give a guide price, and the contractor confirms it when they see the job.' : 'Your exact price depends on the photos you send, sits inside these ranges and is fixed before you book.'}`}</p>
+        <h2 id="prices-h">${soon ? `Expected ${esc(trade.name.toLowerCase())}` : esc(trade.name)} prices in ${esc(town.name)}</h2>
+        <p class="lead">${soon ? `What common jobs are expected to cost in ${esc(town.name)}, estimated from UK trade rates. When we open here, we plan to price jobs from photos${trade.guidePrice ? ' and confirm the price on site' : ', with a fixed price before you book'}.` : `What most people pay for common jobs${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked job is ${gbp(from)} (${minimumCovers(trade)}). ${trade.guidePrice ? 'Your photos give a guide price, and the contractor confirms it when they see the job.' : 'Your exact price depends on the photos you send, sits inside these ranges and is fixed before you book.'}`}</p>
       </div>
     </div>
     <div class="price-layout">
       ${priceTable(trade, town, 'price-table')}
       ${breakdown(trade, town)}
     </div>
-    ${guideDetails(trade)}
-    <p class="note">Parts and materials are added at UK trade prices.${cityNote(trade, town)} There's no booking fee.</p>
-    ${trade.guidePrice ? `<p class="callout">${icon('clock', 20)}<span>${esc(trade.name)} jobs are hard to price from photos, so these are guide prices. The contractor confirms the price when they see the job, and any change needs your approval.</span></p>` : ''}
+    ${guideDetails(trade, town)}
+    <p class="note">${soon ? 'Parts and materials are extra.' : 'Parts and materials are added at UK trade prices.'}${cityNote(trade, town)}${soon ? '' : " There's no booking fee."}</p>
+    ${trade.guidePrice && !soon ? `<p class="callout">${icon('clock', 20)}<span>${esc(trade.name)} jobs are hard to price from photos, so these are guide prices. The contractor confirms the price when they see the job, and any change needs your approval.</span></p>` : ''}
     ${!soon && jobPagesFor(trade, town).length ? `<h3 style="margin:32px 0 16px">Popular ${esc(trade.service)} jobs in ${esc(emergencyTown.name)}</h3><ul class="chips">${jobPagesFor(trade, town).map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>` : ''}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Emergency? See <a href="/${emergency.slug}/${emergencyTown.slug}/">emergency ${esc(who(trade))}s in ${esc(emergencyTown.name)}</a>: what to do right now, and how to get a ${esc(who(trade))} sent straight away.</span></p>` : ''}
   </div>
@@ -863,15 +893,15 @@ ${local ? `<section class="section" id="local" aria-labelledby="local-h">
     </div>
   </div>
 </section>` : ''}
-${howItWorks(trade)}
-${whySection(trade)}
+${howItWorks(trade, town)}
+${whySection(trade, town)}
 ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`)}
 
 <section class="section" id="areas" aria-labelledby="areas-h">
   <div class="wrap">
     <div class="section-head"${reveal()}>
-      <span class="eyebrow">Areas covered</span>
-      <h2 id="areas-h">${esc(cap(trade.plural))} across ${esc(town.name)}</h2>
+      <span class="eyebrow">${soon ? 'Coming soon' : 'Areas covered'}</span>
+      <h2 id="areas-h">${soon ? `Where we plan to open in ${esc(town.name)}` : `${esc(cap(trade.plural))} across ${esc(town.name)}`}</h2>
       ${town.note ? `<p class="lead">${esc(town.note)}</p>` : ''}
     </div>
     <div class="links-grid">
@@ -880,13 +910,13 @@ ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`)}
         <ul class="chips">${town.areas.map((a) => `<li><span>${esc(a)}</span></li>`).join('')}${town.districts.map((d) => `<li><span>${esc(d)}</span></li>`).join('')}</ul>
       </div>
       <div class="card"${reveal(1)}>
-        <h3>${esc(cap(trade.plural))} nearby</h3>
+        <h3>${soon ? 'Other areas' : `${esc(cap(trade.plural))} nearby`}</h3>
         <ul class="chips">${nearby.map((t) => `<li><a href="/${trade.slug}/${t.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(t.name)}${isSoon(t) ? ' (soon)' : ''}</a></li>`).join('')}<li><a href="/${trade.slug}/">${esc(trade.name)}: all areas</a></li></ul>
       </div>
     </div>
     ${subAreas.length ? `<h3 style="margin:40px 0 16px"${reveal()}>${esc(cap(trade.plural))} by ${esc(town.name)} ${partsWord(town)}</h3>
     <ul class="chips">${subAreas.map((b) => `<li><a href="/${trade.slug}/${b.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
-    <h3 style="margin:40px 0 16px"${reveal()}>Other services in ${esc(town.name)}</h3>
+    <h3 style="margin:40px 0 16px"${reveal()}>${soon ? 'Other services coming to' : 'Other services in'} ${esc(town.name)}</h3>
     <div class="tiles">${otherTrades.map((t) => tradeTile(t, town)).join('')}</div>
   </div>
 </section>`;
@@ -895,6 +925,7 @@ ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`)}
     `${trade.slug}/${town.slug}/index.html`,
     layout({
       trade,
+      town,
       title,
       description,
       path,
@@ -1000,7 +1031,7 @@ function townHubPage(town) {
     ? `Tradespeople in ${town.name}: expected prices (coming soon) | Fixmet`
     : `Tradespeople in ${town.name} at fixed prices | Fixmet`;
   const description = soon
-    ? `Fixmet is coming to ${town.name}. See expected prices for plumbers, electricians, cleaners, handymen and more, with fixed prices from your photos.`
+    ? `Fixmet is coming to ${town.name} but isn't taking bookings there yet. See expected prices for plumbers, electricians, cleaners, handymen and more.`
     : `Plumbers, electricians, cleaners, handymen and more in ${town.name}. Get a fixed price from your photos in about a minute and pay when the job is done.`;
   const nearby = (town.near ?? []).map((s) => townBySlug[s]).filter((t) => t && (soon || t.live));
   const guide = areaGuide(town);
@@ -1010,16 +1041,16 @@ ${simpleHero({
   eyebrow: soon ? `${esc(town.region)} · coming soon` : town.partOf ? `Live now · part of our ${esc(town.partOf)} service` : esc(town.region),
   h1: `Home services in <span class="accent">${esc(town.name)}</span>`,
   lead: soon
-    ? `Fixmet is coming to ${esc(town.areas.slice(0, 4).join(', '))} and the rest of ${esc(town.name)}. Until then, see what each service is expected to cost.`
+    ? `Fixmet is coming to ${esc(town.areas.slice(0, 4).join(', '))} and the rest of ${esc(town.name)}, but isn't taking bookings here yet. Until we open, see what each service is expected to cost.`
     : `Local tradespeople across ${esc(town.areas.slice(0, 4).join(', '))} and the rest of ${esc(town.name)}. A fixed price from your photos in about a minute.`,
   extra: soon
     ? soonCta(null, town)
     : `<div data-hero-cta>${finder({ town, heading: `Find a tradesperson in ${town.name}` })}</div>`,
 })}
-${trustBar()}
+${soon ? '' : trustBar()}
 <section class="section" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Services in ${esc(town.name)}</span><h2 id="svc-h">What do you need done?</h2></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">${soon ? 'Coming soon' : `Services in ${esc(town.name)}`}</span><h2 id="svc-h">${soon ? `Expected prices in ${esc(town.name)}` : 'What do you need done?'}</h2></div>
     ${town.note ? `<p class="lead" style="margin-bottom:24px">${esc(town.note)}</p>` : ''}
     <div class="tiles">${tradesIn(town).map((t) => tradeTile(t, town)).join('')}</div>
     ${town.trades ? `<p class="note">Need another trade? See <a href="/areas/${esc(town.parent)}/">all services in ${esc(townBySlug[town.parent].name)}</a>, at the same ${esc(townBySlug[town.parent].name)} prices.</p>` : ''}
@@ -1047,19 +1078,20 @@ ${guide ? `<section class="section section--tint" id="local" aria-labelledby="lo
     <p class="note">Booking a time, including our minimum charge but not parts. Instant jobs cost ${instantExtra}% more. Roofing and building prices are guides until the contractor sees the job.</p>
   </div>
 </section>` : ''}
-${howItWorks(null)}
-${whySection(null)}
+${howItWorks(null, town)}
+${whySection(null, town)}
 ${guide ? faqSection(guide.faqs, `Home services in ${town.name}: your questions`) : ''}`;
   write(
     `areas/${town.slug}/index.html`,
     layout({
+      town,
       title,
       description,
       path,
       body,
       graph: [
         webPageLd({ path, title, description, breadcrumb: crumbs.ld }),
-        itemListLd(`Services in ${town.name}`, tradesIn(town).map((t) => ({ name: `${t.name} in ${town.name}`, path: `/${t.slug}/${town.slug}/` }))),
+        itemListLd(`${soon ? 'Services coming to' : 'Services in'} ${town.name}`, tradesIn(town).map((t) => ({ name: `${t.name} in ${town.name}`, path: `/${t.slug}/${town.slug}/` }))),
         ...(guide ? [faqLd(guide.faqs)] : []),
       ],
     }),
@@ -2095,11 +2127,12 @@ for (const job of jobPages) {
 notFoundPage();
 
 const priority = (p) => (p === '/' ? '1.0' : p.split('/').filter(Boolean).length === 1 ? '0.8' : '0.6');
+// Every page except the noindex ones (coming-soon towns).
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${url(p)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
+${paths.filter((p) => !noindexPaths.has(p)).map((p) => `  <url><loc>${url(p)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
 </urlset>
 `,
 );
@@ -2112,4 +2145,5 @@ write('google1bf61f721282718c.html', 'google-site-verification: google1bf61f7212
 // IndexNow key (Bing and others): scripts/indexnow.mjs tells them about new pages. Keep it.
 write('0bbef4b82ca55d45060b2eaba735d3ae.txt', '0bbef4b82ca55d45060b2eaba735d3ae');
 
-console.log(`Built ${paths.length} pages into dist/`);
+const hidden = paths.filter((p) => noindexPaths.has(p)).length;
+console.log(`Built ${paths.length} pages into dist/ (${paths.length - hidden} in the sitemap, ${hidden} noindex)`);
