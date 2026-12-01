@@ -73,7 +73,7 @@ ${h.stopSteps()}
 <h2>5. Get it repaired</h2>
 <p>A burst pipe usually needs a plumber the same day. In London, repairing a burst pipe typically costs:</p>
 ${h.prices('plumber', 'london', ['burst-pipe', 'fix-leak', 'leak-detection', 'stopcock'])}
-<p>An instant job, with the nearest available plumber sent straight away, costs ${h.instant - 100}% more. See <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>
+<p>An instant job, offered to available plumbers nearby straight away, costs ${h.instant - 100}% more. See <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>
 <h2>Frozen pipes</h2>
 <p>In a cold snap, a pipe can freeze and split. If a tap gives no water and the pipe feels icy, turn off the stopcock and thaw it slowly with a hairdryer or hot-water bottle, working from the tap end. Never use a flame. Lagging pipes in lofts and garages helps prevent it.</p>
 <h2>Who pays?</h2>
@@ -175,7 +175,7 @@ ${h.prices('electrician', 'cardiff', ['eicr-flat', 'eicr', 'fuse-box'])}
 ${h.cityCompare('electrician')}
 <h2>Electrician prices in Cardiff, job by job</h2>
 ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
-<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, with the nearest available electrician sent straight away, costs ${h.instant - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instant - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
 <h2>What makes an electrical job cost more?</h2>
 <ul>
 <li><strong>Finding the fault.</strong> A tripping circuit can take minutes or hours to trace, depending on how many appliances and cables are on it.</li>
@@ -229,7 +229,7 @@ ${h.stopSteps()}
     faqs: [
       ['How much does an emergency plumber cost in London?', 'With Fixmet, an instant daytime job like a blocked toilet or a burst pipe typically costs about £120 to £206, plus parts. At night the night rate applies instead, about 75% more than the daytime booked price.'],
       ['Is there a call-out fee on top?', 'No. With Fixmet the call-out is already inside the fixed price you see.'],
-      ['Can I book a plumber for later today instead?', 'Yes. Booking a time from 2 hours ahead avoids the 25% instant charge.'],
+      ['Can I book a plumber for later today instead?', 'Yes, if one is free. Booking a time from 2 hours ahead avoids the 25% instant charge.'],
       ['Do you fix boilers?', 'No. Gas and boiler work needs a Gas Safe registered engineer.'],
     ],
   },
@@ -272,7 +272,7 @@ ${h.checklist('Between-tenants checklist', ['Gas safety check booked (Gas Safe e
 <h2>Typical costs between tenants</h2>
 ${h.compare([['cleaner', 'eot-2bed'], ['electrician', 'eicr'], ['plumber', 'toilet-repair'], ['handyman', 'reseal'], ['handyman', 'lock-change'], ['handyman', 'half-day']])}
 <h2>Using Fixmet between tenants</h2>
-<p>Landlords and agents book the cleaner, electrician, plumber and handyman in one app, each at a fixed price agreed before the work, so the void doesn't run over budget. You can download or email a receipt for every job, useful for your accounts and as evidence if a deposit is disputed.</p>
+<p>Landlords and agents book the cleaner, electrician, plumber and handyman in one app, each at a fixed price agreed before the work. Any change needs your approval. You can download or email a receipt for every job, useful for your accounts and as evidence if a deposit is disputed.</p>
 <p>Book <a href="/cleaner/london/end-of-tenancy-cleaning/">end of tenancy cleaning</a>, an <a href="/electrician/london/eicr/">EICR</a>, a <a href="/handyman/london/">handyman</a> or a <a href="/plumber/london/">plumber</a>.</p>`,
     faqs: [
       ['How often does a landlord need an EICR?', 'At least every 5 years in England and Wales, and a copy goes to the tenant.'],
@@ -313,9 +313,9 @@ ${h.compare([['cleaner', 'eot-2bed'], ['electrician', 'eicr'], ['plumber', 'toil
 <li>Pay by card where you can. Paying by credit card for a job costing over £100 (up to £30,000) gives you extra protection under Section 75 of the Consumer Credit Act: the card company can be jointly liable if the work isn't done properly. Debit cards may be covered by chargeback instead.</li>
 <li>Get a receipt, and any certificate (gas, electrical) the work needs.</li>
 </ul>
-<h2>How Fixmet does these checks for you</h2>
+<h2>What you can see in the Fixmet app</h2>
 ${h.appCard('plumber', 'london')}
-<p>In the Fixmet app, you can see the contractor's rating and any reviews before they arrive. Still ask about insurance, and any registration or certificates the job needs. You get a fixed price from a few photos or a short description first, any change on the day needs your approval, your card is only held when you book, and it's charged when the work is finished. If the work isn't right, tell us within 7 days and we'll send someone back to fix it or refund you (see the Fixmet guarantee in our <a href="/terms/">terms</a>).</p>
+<p>In the Fixmet app, you can see the contractor's rating and any reviews before they arrive. Still ask about insurance, and any registration or certificates the job needs. You get a price from a few photos or a short description first. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Any change on the day needs your approval, your card is only held when you book, and it's charged when the work is finished. If the work isn't right, tell us within 7 days and we'll send someone back to fix it or refund you (see the Fixmet guarantee in our <a href="/terms/">terms</a>).</p>
 <p>Find <a href="/plumber/">plumbers</a>, <a href="/electrician/">electricians</a>, <a href="/handyman/">handymen</a> or <a href="/services/">all services</a>.</p>`,
     faqs: [
       ['How do I find a good plumber near me?', 'Check ID, insurance and recent reviews, and get a fixed price in writing before they start. For boilers or gas, they must be on the Gas Safe Register.'],
