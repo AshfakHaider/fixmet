@@ -54,7 +54,7 @@ const page = (post) => `<!doctype html><html><head><meta charset="utf-8">
     <div class="brand">${markSvg({ size: 46, variant: 'white', title: '' })}Fixmet</div>
     <span class="pill">${esc(post.image.eyebrow)}</span>
     <h1>${esc(imageTitle(post.title))}</h1>
-    <div class="url">fixmet.co.uk · Fixed-price home repairs</div>
+    <div class="url">fixmet.co.uk · Home repairs, priced from your photos</div>
   </div>
   <div class="tiles">${post.image.icons.slice(0, 3).map((n) => `<div class="tile">${icon(n, 64)}</div>`).join('')}</div>
 </div></body></html>`;

@@ -399,7 +399,7 @@ function palette() {
 function layout({ title, description, path, body, graph = [], mobileCta, cta, town, noindex = isSoon(town), image, trade }) {
   if (noindex) noindexPaths.add(path);
   const ogImage = image ? url(image.path) : url('/assets/fixmet-og.png');
-  const ogAlt = image ? image.alt : 'Fixmet: fixed prices for home jobs';
+  const ogAlt = image ? image.alt : 'Fixmet: home repairs, priced from your photos';
   const ld = { '@context': 'https://schema.org', '@graph': [organization, website, ...graph] };
   return `<!doctype html>
 <html lang="en-GB">
