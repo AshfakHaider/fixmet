@@ -324,4 +324,74 @@ ${h.appCard('plumber', 'london')}
       ['What should I do if a trader pressures me?', 'Do not agree on the doorstep. Contact the Citizens Advice consumer helpline, which passes reports to Trading Standards.'],
     ],
   },
+  {
+    slug: 'blocked-gutters-signs-and-risks',
+    title: 'Blocked gutters: the signs, the risks and how often to clean them',
+    description: 'How to tell your gutters are blocked, what happens if you leave them, how often to clean them, when a ladder job is safe to do yourself, and when it is really a repair.',
+    date: '2026-12-04',
+    trade: 'gutter-cleaning',
+    image: { eyebrow: 'Guide · Gutters', icons: ['gutter-cleaning', 'clock', 'shield'], alt: 'Fixmet guide: blocked gutters, the signs and the risks' },
+    body: (h) => `
+<p>If water spills over the edge of your gutter when it rains, or you see damp patches on an outside wall, <strong>your gutters are probably blocked</strong>. Most homes need them cleared once or twice a year, more often under trees. Left alone, a blocked gutter can cause damp inside, rot the woodwork behind it and pull the gutter loose. Here's how to spot it, what to do and when to call someone.</p>
+<h2>Signs your gutters are blocked</h2>
+<ul>
+<li><strong>Water pours over the edge</strong> in rain instead of running to the downpipe. Watch from inside during a heavy shower.</li>
+<li><strong>Damp patches or green streaks</strong> on the outside wall below the gutter, or damp on the inside of that wall.</li>
+<li><strong>Plants, moss or grass</strong> growing out of the gutter.</li>
+<li><strong>A sagging or dipping gutter</strong>, or brackets pulling away from the fascia board.</li>
+<li><strong>Dripping at the joints</strong>, even after the rain stops.</li>
+<li><strong>Nothing coming out of the downpipe</strong> in heavy rain, or water bubbling up from the drain at the bottom.</li>
+</ul>
+<h2>What happens if you leave it?</h2>
+<ul>
+<li><strong>Damp inside.</strong> Water running down the wall soaks into brick and mortar, and can show up as damp patches, peeling paint or mould on the inside.</li>
+<li><strong>Rotten fascias and soffits.</strong> Standing water rots the timber boards the gutter is fixed to. Once they go soft, the gutter has nothing firm to hold on to.</li>
+<li><strong>A heavier gutter.</strong> Wet leaves and silt are heavy. Over time they bend the gutter, open the joints and break brackets.</li>
+<li><strong>Ice in winter.</strong> Trapped water freezes and expands, which can split joints and cast-iron sections.</li>
+<li><strong>Problems at ground level.</strong> Water spilling over the same spot can wash out paths, soak the base of the wall and, in time, affect foundations.</li>
+</ul>
+<h2>How often should gutters be cleaned?</h2>
+<p>For most UK homes, <strong>once a year in late autumn</strong>, after the leaves have fallen, is enough. Clean them <strong>twice a year</strong> (late autumn and spring) if you have trees nearby, and more often if you are right under large trees or pines. Moss from the roof also washes into gutters, so homes with mossy tiles need more frequent clearing.</p>
+<p>Landlords: clearing gutters before winter is a good job to do between tenants. See our <a href="/blog/landlord-checklist-between-tenants/">landlord's checklist</a>.</p>
+<h2>Is it safe to clean gutters yourself?</h2>
+<p>Falls from ladders are one of the most common causes of serious injuries at home. The Health and Safety Executive's advice for ladder work comes down to a few simple rules, and they apply at home too:</p>
+<ul>
+<li><strong>Only do it from the ground or a ladder at single-storey height</strong>, such as a garage, porch or bungalow. For a two-storey house or higher, use a pro with the right access kit (a gutter vacuum with long poles, or a properly set-up tower or ladder).</li>
+<li><strong>Use the 1 in 4 rule</strong>: one unit out from the wall for every four units up, on firm, level ground. Get someone to foot the ladder.</li>
+<li><strong>Keep three points of contact</strong> and don't lean out. Move the ladder instead.</li>
+<li><strong>Never climb in wind, rain or frost</strong>, and never stand on a conservatory or flat roof that isn't built for it.</li>
+<li><strong>Wear gloves</strong>. Gutters hide sharp edges, broken glass and bird droppings.</li>
+</ul>
+<p>From the ground, you can still check a lot: watch the gutters in rain, look along them with binoculars, and check the bottom of each downpipe for leaves.</p>
+<h2>Cleaning or repair?</h2>
+<p>A gutter that overflows only in heavy rain and drips nowhere else usually just needs cleaning. It's more likely to be a repair if:</p>
+<ul>
+<li>a joint keeps dripping after the gutter has been cleared</li>
+<li>the gutter sags or sits away from the wall, or water collects in a dip</li>
+<li>a section is cracked or split (common on old cast iron)</li>
+<li>a downpipe is cracked, loose or blocked lower down</li>
+<li>the fascia board behind feels soft or looks rotten</li>
+</ul>
+<p>A gutter cleaner can usually spot these while they are up there. With Fixmet, any extra work needs your approval before it goes ahead. See <a href="/gutter-cleaning/london/gutter-repair/">gutter repair in London</a>, <a href="/gutter-cleaning/croydon/gutter-repair/">in Croydon</a> or <a href="/gutter-cleaning/cardiff/gutter-repair/">in Cardiff</a>.</p>
+<h2>What a gutter cleaner does</h2>
+<ol>
+<li>Clears leaves, moss and silt from every run of gutter, by hand or with a gutter vacuum.</li>
+<li>Flushes the gutter with water to check it runs to the downpipe.</li>
+<li>Checks the downpipes run freely, and clears blockages they can reach.</li>
+<li>Looks for leaking joints, sagging sections and damaged brackets, and tells you what they find.</li>
+<li>Takes the waste away or bags it for you.</li>
+</ol>
+<p>Ask for before and after photos. They show the job was done, and you can see the gutters without getting on a ladder.</p>
+<h2>Typical prices</h2>
+<p>In London and Croydon, gutter cleaning typically costs:</p>
+${h.prices('gutter-cleaning', 'london', ['clean-terrace', 'clean-semi', 'clean-detached', 'gutter-joint'])}
+<p>For Cardiff prices and to book, see <a href="/gutter-cleaning/london/">gutter cleaning in London</a>, <a href="/gutter-cleaning/croydon/">in Croydon</a> or <a href="/gutter-cleaning/cardiff/">in Cardiff</a>. Not sure who to use? Read <a href="/blog/how-to-choose-a-tradesperson/">how to choose a trustworthy tradesperson</a>.</p>`,
+    faqs: [
+      ['How do I know if my gutters are blocked?', 'Water spilling over the edge in rain, damp patches or green streaks on the wall below, plants growing out of the gutter, or a gutter that sags. Watching the gutters during a heavy shower is the easiest check.'],
+      ['How often should gutters be cleaned in the UK?', 'Once a year in late autumn for most homes, and twice a year (autumn and spring) if there are trees nearby.'],
+      ['Can blocked gutters cause damp inside?', 'Yes. Water spilling down an outside wall can soak through to the inside, showing as damp patches, peeling paint or mould.'],
+      ['Is it safe to clean my own gutters?', 'Only from the ground or a ladder at single-storey height, on firm ground, with someone footing the ladder. For a two-storey house or higher, use a professional with the right access equipment.'],
+      ['Who is responsible for gutters in a rented home?', 'Usually the landlord, as part of keeping the structure and exterior in repair. Tenants should report overflowing or leaking gutters as soon as they notice them.'],
+    ],
+  },
 ];
