@@ -324,4 +324,68 @@ ${h.appCard('plumber', 'london')}
       ['What should I do if a trader pressures me?', 'Do not agree on the doorstep. Contact the Citizens Advice consumer helpline, which passes reports to Trading Standards.'],
     ],
   },
+  {
+    slug: 'electricity-keeps-tripping',
+    title: 'Why does my electricity keep tripping? A safe guide to RCDs and fuses',
+    description: 'What it means when your power trips, how to tell an RCD from a circuit breaker, a safe step-by-step way to find the faulty appliance, and when to stop and call an electrician.',
+    date: '2026-12-04',
+    trade: 'electrician',
+    image: { eyebrow: 'Guide · Electrics', icons: ['electrician', 'shield', 'check'], alt: 'Fixmet guide: why your electricity keeps tripping' },
+    body: (h) => `
+<p>When your electricity trips, a safety switch in your fuse box (consumer unit) has cut the power because it detected a fault. That's it doing its job. <strong>Most of the time the cause is a faulty appliance</strong>, and you can find it safely by unplugging everything and switching things back on one at a time. If it won't reset, keeps tripping with nothing plugged in, or you smell burning, stop and call an electrician.</p>
+<h2>What tripping means</h2>
+<p>Your consumer unit has two main kinds of safety switch:</p>
+<ul>
+<li><strong>RCD (residual current device).</strong> A switch, usually marked RCD or with a "T" test button, that protects a group of circuits. It trips when electricity leaks somewhere it shouldn't, for example through water or a damaged cable, which could otherwise give someone a shock.</li>
+<li><strong>MCB (miniature circuit breaker).</strong> A smaller switch for one circuit, labelled with something like "Sockets downstairs" or "Lights" and a number such as 6, 16 or 32. It trips when that circuit draws too much current (overload) or there's a short circuit.</li>
+</ul>
+<p>Some homes have RCBOs, which do both jobs for one circuit. Older homes may still have rewirable fuses (pull-out holders with fuse wire), which melt instead of tripping. If you have those, don't rewire them yourself: ask an electrician, and ask about replacing the fuse box.</p>
+<h2>RCD or MCB: how to tell which one tripped</h2>
+<p>Open the fuse box cover and look for the switch that's down (or in the middle) while the rest are up.</p>
+<ul>
+<li><strong>The main RCD is down</strong>, and several circuits are off: something on one of those circuits is leaking current. Often an appliance, or water getting in.</li>
+<li><strong>One MCB is down</strong>: that circuit was overloaded or has a short. Its label tells you which part of the home to look at.</li>
+</ul>
+<h2>How to find the cause safely</h2>
+<p>These steps only use the switches and plugs. Don't open sockets, fittings or the fuse box itself.</p>
+<ol>
+<li><strong>Make sure your hands are dry</strong> and you're not standing on a wet floor.</li>
+<li><strong>Unplug everything</strong> on the circuit that tripped, or on every circuit if the main RCD went. Switch off appliances that are wired in, such as an oven or immersion heater, at their switch.</li>
+<li><strong>Reset the switch</strong> by pushing it firmly back up. If it won't stay up with everything unplugged, stop here and call an electrician.</li>
+<li><strong>Plug appliances back in one at a time</strong>, switching each on and waiting a minute. When it trips again, the last appliance you added is the likely cause.</li>
+<li><strong>Leave that appliance unplugged</strong> and get it checked or replaced. Kettles, washing machines, dishwashers, fridges, outdoor lights and old extension leads are common culprits.</li>
+</ol>
+<p>If it only trips at random, note when: at night, in heavy rain, or when one thing is running. That pattern helps an electrician find the fault faster.</p>
+<h2>Common causes</h2>
+<ul>
+<li><strong>A faulty appliance</strong>, often one with a heating element, motor or water inside.</li>
+<li><strong>Water getting in</strong>: an outside light or socket, a leak through a ceiling light, or damp in a back box. If water is near anything electrical, keep that circuit off.</li>
+<li><strong>An overloaded circuit</strong>: too many high-power things at once, such as a heater, kettle and tumble dryer, or extension leads plugged into each other.</li>
+<li><strong>Damaged or old wiring</strong>: a nail or screw through a cable, rodents, or wiring that has aged. This needs an electrician to trace.</li>
+<li><strong>A worn-out RCD.</strong> RCDs can become over-sensitive with age. Only an electrician can test and replace one.</li>
+</ul>
+<h2>Stop and call an electrician if</h2>
+<ul>
+<li>the switch won't reset, even with everything unplugged</li>
+<li>it keeps tripping and you can't link it to one appliance</li>
+<li>you smell burning, or see scorch marks on a socket, plug or switch</li>
+<li>you hear buzzing or crackling from a socket, switch or the fuse box</li>
+<li>a socket, plug or the fuse box feels warm</li>
+<li>water has got into a light, socket or the fuse box</li>
+</ul>
+<p>If you smell burning or see smoke, switch off at the main switch if you can do it safely, keep away, and call 999 if there's any sign of fire.</p>
+<h2>Landlords and tenants</h2>
+<p>If you rent, report repeated tripping to your landlord or agent straight away. Landlords in England and Wales must keep the electrics safe and have them tested at least every 5 years. See our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a>.</p>
+<h2>Typical prices</h2>
+<p>Finding a tripping fault depends on how many appliances and cables are involved. In London and Croydon, typical prices are:</p>
+${h.prices('electrician', 'london', ['tripping-fuse', 'socket-switch', 'fuse-box'])}
+<p>For Cardiff prices and to book, see <a href="/electrician/london/">electricians in London</a>, <a href="/electrician/croydon/">in Croydon</a> or <a href="/electrician/cardiff/">in Cardiff</a>. If your fuse box is old, see <a href="/electrician/london/fuse-box-replacement/">fuse box replacement in London</a> or <a href="/electrician/cardiff/fuse-box-replacement/">in Cardiff</a>. For no power at all, see <a href="/emergency-electrician/london/">emergency electricians in London</a> or <a href="/emergency-electrician/cardiff/">in Cardiff</a>.</p>`,
+    faqs: [
+      ['Why does my electricity keep tripping?', 'Most often a faulty appliance, followed by water getting into a fitting, an overloaded circuit or damaged wiring. Unplug everything, reset the switch, and add appliances back one at a time to find the cause.'],
+      ['What is the difference between an RCD and an MCB?', 'An RCD protects a group of circuits and trips when current leaks to earth, which could give someone a shock. An MCB protects one circuit and trips when it is overloaded or shorted.'],
+      ['What if my RCD will not reset?', 'If it trips again with everything unplugged and wired-in appliances switched off, there is likely a fault in the wiring. Leave it off and call an electrician.'],
+      ['Why does my electricity trip when it rains?', 'Usually water getting into an outside light, socket or cable, or through a roof into a ceiling light. Keep that circuit off and have an electrician find where the water gets in.'],
+      ['Is it safe to keep resetting a tripping switch?', 'No. Resetting it again and again without finding the cause can be dangerous. Find the faulty appliance or call an electrician.'],
+    ],
+  },
 ];
