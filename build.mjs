@@ -2004,9 +2004,9 @@ function gutterFlowVisual() {
     <text x="140" y="160" class="fb-label">2. The gutter carries it along</text>
     <text x="520" y="200" class="fb-label">3. Downpipe</text>
     <text x="536" y="276" class="fb-label">4. Drain</text>
-    <path d="M440 190 L470 134" class="fb-arrow"/>
-    <text x="250" y="198" class="fb-label fb-warn">Leaves and moss block the outlet</text>
-    <text x="250" y="244" class="fb-label fb-warn">Water spills down the wall</text>
+    <path d="M426 190 L466 138" class="fb-arrow"/>
+    <text x="176" y="198" class="fb-label fb-warn">Leaves and moss block the outlet</text>
+    <text x="176" y="244" class="fb-label fb-warn">Water spills down the wall</text>
   </svg></div>
 </figure>`;
 }
