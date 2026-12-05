@@ -328,7 +328,7 @@ ${h.appCard('plumber', 'london')}
     slug: 'blocked-gutters-signs-and-risks',
     title: 'Blocked gutters: the signs, the risks and how often to clean them',
     description: 'How to tell your gutters are blocked, what happens if you leave them, how often to clean them, when a ladder job is safe to do yourself, and when it is really a repair.',
-    date: '2026-12-04',
+    date: '2026-12-05',
     trade: 'gutter-cleaning',
     image: { eyebrow: 'Guide · Gutters', icons: ['gutter-cleaning', 'clock', 'shield'], alt: 'Fixmet guide: blocked gutters, the signs and the risks' },
     body: (h) => `
@@ -401,7 +401,7 @@ ${h.prices('gutter-cleaning', 'london', ['clean-terrace', 'clean-semi', 'clean-d
     slug: 'frozen-pipes-prevent-and-thaw',
     title: 'How to stop pipes freezing this winter, and what to do if one does',
     description: 'Which pipes freeze first, simple ways to stop it, how to thaw a frozen pipe safely, what to do if it bursts, and who is responsible if you rent.',
-    date: '2026-12-04',
+    date: '2026-12-05',
     trade: 'plumber',
     image: { eyebrow: 'Guide · Winter', icons: ['plumber', 'shield', 'clock'], alt: 'Fixmet guide: how to stop pipes freezing' },
     body: (h) => `
@@ -466,7 +466,7 @@ ${h.prices('plumber', 'london', ['fix-leak', 'burst-pipe', 'outside-tap', 'stopc
     slug: 'electricity-keeps-tripping',
     title: 'Why does my electricity keep tripping? A safe guide to RCDs and fuses',
     description: 'What it means when your power trips, how to tell an RCD from a circuit breaker, a safe step-by-step way to find the faulty appliance, and when to stop and call an electrician.',
-    date: '2026-12-04',
+    date: '2026-12-05',
     trade: 'electrician',
     image: { eyebrow: 'Guide · Electrics', icons: ['electrician', 'shield', 'check'], alt: 'Fixmet guide: why your electricity keeps tripping' },
     body: (h) => `
