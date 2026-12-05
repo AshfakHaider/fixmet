@@ -333,6 +333,7 @@ ${h.appCard('plumber', 'london')}
     image: { eyebrow: 'Guide · Gutters', icons: ['gutter-cleaning', 'clock', 'shield'], alt: 'Fixmet guide: blocked gutters, the signs and the risks' },
     body: (h) => `
 <p>If water spills over the edge of your gutter when it rains, or you see damp patches on an outside wall, <strong>your gutters are probably blocked</strong>. Most homes need them cleared once or twice a year, more often under trees. Left alone, a blocked gutter can cause damp inside, rot the woodwork behind it and pull the gutter loose. Here's how to spot it, what to do and when to call someone.</p>
+${h.gutterFlow()}
 <h2>Signs your gutters are blocked</h2>
 <ul>
 <li><strong>Water pours over the edge</strong> in rain instead of running to the downpipe. Watch from inside during a heavy shower.</li>
@@ -342,6 +343,7 @@ ${h.appCard('plumber', 'london')}
 <li><strong>Dripping at the joints</strong>, even after the rain stops.</li>
 <li><strong>Nothing coming out of the downpipe</strong> in heavy rain, or water bubbling up from the drain at the bottom.</li>
 </ul>
+${h.photo('gutter-overflowing', 'Rainwater pouring over the edge of a gutter instead of running to the downpipe', 'Water pouring over the edge in rain is the most common sign of a blocked gutter or outlet.')}
 <h2>What happens if you leave it?</h2>
 <ul>
 <li><strong>Damp inside.</strong> Water running down the wall soaks into brick and mortar, and can show up as damp patches, peeling paint or mould on the inside.</li>
@@ -350,6 +352,7 @@ ${h.appCard('plumber', 'london')}
 <li><strong>Ice in winter.</strong> Trapped water freezes and expands, which can split joints and cast-iron sections.</li>
 <li><strong>Problems at ground level.</strong> Water spilling over the same spot can wash out paths, soak the base of the wall and, in time, affect foundations.</li>
 </ul>
+${h.photo('gutter-icicle', 'An icicle hanging from the end of a downpipe in winter', 'In winter, water that can’t drain freezes. Ice in gutters and downpipes can split joints and crack cast iron.')}
 <h2>How often should gutters be cleaned?</h2>
 <p>For most UK homes, <strong>once a year in late autumn</strong>, after the leaves have fallen, is enough. Clean them <strong>twice a year</strong> (late autumn and spring) if you have trees nearby, and more often if you are right under large trees or pines. Moss from the roof also washes into gutters, so homes with mossy tiles need more frequent clearing.</p>
 <p>Landlords: clearing gutters before winter is a good job to do between tenants. See our <a href="/blog/landlord-checklist-between-tenants/">landlord's checklist</a>.</p>
