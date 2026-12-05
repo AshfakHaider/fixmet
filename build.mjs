@@ -1964,7 +1964,7 @@ function stepsVisual(label, steps) {
 function fuseBoxVisual() {
   const mcbs = ['Lights up', 'Lights down', 'Sockets up', 'Sockets down', 'Kitchen', 'Cooker', 'Shower'];
   const tripped = 3;
-  const x0 = 252, w = 46, gap = 8;
+  const x0 = 250, w = 44, gap = 7;
   const mcb = mcbs.map((name, i) => {
     const x = x0 + i * (w + gap);
     const off = i === tripped;
@@ -1999,14 +1999,14 @@ function gutterFlowVisual() {
     <rect x="490" y="134" width="16" height="132" class="gf-pipe"/>
     <rect x="470" y="266" width="56" height="14" rx="3" class="gf-drain"/>
     <circle cx="474" cy="126" r="6" class="gf-leaf"/><circle cx="462" cy="124" r="5" class="gf-leaf"/><circle cx="486" cy="125" r="5" class="gf-leaf"/>
-    <path d="M440 134 q-6 40 -4 80" class="gf-spill"/><path d="M452 134 q-4 30 -2 70" class="gf-spill"/>
+    <path d="M452 134 q-6 50 -4 110" class="gf-spill"/><path d="M462 134 q-4 40 -2 96" class="gf-spill"/>
     <text x="150" y="104" class="fb-label">1. Rain runs off the roof</text>
     <text x="140" y="160" class="fb-label">2. The gutter carries it along</text>
     <text x="520" y="200" class="fb-label">3. Downpipe</text>
     <text x="536" y="276" class="fb-label">4. Drain</text>
-    <text x="360" y="92" class="fb-label fb-warn">Leaves and moss block</text>
-    <text x="360" y="108" class="fb-label fb-warn">the outlet here</text>
-    <text x="300" y="240" class="fb-label fb-warn">Water spills down the wall</text>
+    <path d="M440 190 L470 134" class="fb-arrow"/>
+    <text x="250" y="198" class="fb-label fb-warn">Leaves and moss block the outlet</text>
+    <text x="250" y="244" class="fb-label fb-warn">Water spills down the wall</text>
   </svg></div>
 </figure>`;
 }
