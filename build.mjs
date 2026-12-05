@@ -15,6 +15,7 @@ import { lockup, logoFiles, markSvg } from './src/logo.mjs';
 import { icon, storeGlyph } from './src/icons.mjs';
 import { LEGAL_UPDATED, privacy, terms, cookies } from './src/legal.mjs';
 import { posts } from './src/blog.mjs';
+import { photos } from './src/photos.mjs';
 import { areaGuides, localGuides } from './src/local.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -1939,6 +1940,77 @@ function eicrCodesVisual() {
 </figure>`;
 }
 
+// A stock photo with its caption and credit (src/photos.mjs). Captions
+// describe the problem shown, never "our work".
+function photoVisual(key, alt, caption) {
+  const p = photos[key];
+  if (!p) throw new Error(`Blog: unknown photo ${key}`);
+  const portrait = p.h > p.w;
+  return `<figure class="visual visual--photo${portrait ? ' visual--portrait' : ''}">
+  <picture><source srcset="/assets/blog/photo-${key}.webp" type="image/webp"><img src="/assets/blog/photo-${key}.jpg" width="${p.w}" height="${p.h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>
+  <figcaption>${esc(caption)} <small>Photo: <a href="${p.url}" rel="noopener nofollow">${esc(p.author)} / ${esc(p.source)}</a></small></figcaption>
+</figure>`;
+}
+
+// Numbered steps with icons, like stopSteps, for any list.
+function stepsVisual(label, steps) {
+  return `<ol class="vsteps" aria-label="${esc(label)}">${steps
+    .map(([ic, h, p], i) => `<li><span class="vsteps-ico">${icon(ic, 26)}</span><b>${i + 1}. ${esc(h)}</b><span>${esc(p)}</span></li>`)
+    .join('')}</ol>`;
+}
+
+// A UK consumer unit (fuse box): main switch, RCD with its test button,
+// and one circuit breaker (MCB) per circuit, with one tripped.
+function fuseBoxVisual() {
+  const mcbs = ['Lights up', 'Lights down', 'Sockets up', 'Sockets down', 'Kitchen', 'Cooker', 'Shower'];
+  const tripped = 3;
+  const x0 = 252, w = 46, gap = 8;
+  const mcb = mcbs.map((name, i) => {
+    const x = x0 + i * (w + gap);
+    const off = i === tripped;
+    return `<g><rect x="${x}" y="70" width="${w}" height="96" rx="6" class="fb-unit${off ? ' fb-off' : ''}"/><rect x="${x + 13}" y="${off ? 124 : 88}" width="20" height="28" rx="4" class="fb-lever${off ? ' fb-lever-off' : ''}"/><text x="${x + w / 2}" y="186" class="fb-small" text-anchor="middle">${name.split(' ')[0]}</text><text x="${x + w / 2}" y="200" class="fb-small" text-anchor="middle">${name.split(' ')[1] ?? ''}</text></g>`;
+  }).join('');
+  return `<figure class="visual visual--plain"><figcaption>Inside a typical UK fuse box (consumer unit)</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 300" role="img" aria-label="A fuse box with a main switch, an RCD with a test button, and seven circuit breakers. The Sockets down breaker is switched down, which means it has tripped.">
+    <rect x="20" y="40" width="600" height="180" rx="14" class="fb-box"/>
+    <rect x="40" y="70" width="80" height="96" rx="6" class="fb-unit fb-main"/><rect x="66" y="88" width="28" height="28" rx="4" class="fb-lever"/>
+    <text x="80" y="186" class="fb-small" text-anchor="middle">Main</text><text x="80" y="200" class="fb-small" text-anchor="middle">switch</text>
+    <rect x="140" y="70" width="92" height="96" rx="6" class="fb-unit fb-rcd"/><rect x="172" y="88" width="28" height="28" rx="4" class="fb-lever"/>
+    <circle cx="186" cy="144" r="9" class="fb-test"/><text x="186" y="148" class="fb-tiny" text-anchor="middle">T</text>
+    <text x="186" y="186" class="fb-small" text-anchor="middle">RCD</text><text x="186" y="200" class="fb-small" text-anchor="middle">(T = test)</text>
+    ${mcb}
+    <path d="M${x0 + tripped * (w + gap) + w / 2} 222 v34" class="fb-arrow"/>
+    <text x="${x0 + tripped * (w + gap) + w / 2}" y="276" class="fb-label fb-warn" text-anchor="middle">Down = tripped</text>
+    <text x="186" y="248" class="fb-label" text-anchor="middle">Trips when current leaks to earth</text>
+    <text x="186" y="266" class="fb-label" text-anchor="middle">(often water or a faulty appliance)</text>
+    <text x="436" y="32" class="fb-label" text-anchor="middle">Circuit breakers (MCBs): one for each circuit</text>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}Only switch things off and on. Never take the cover off the fuse box.</p>
+</figure>`;
+}
+
+// How rain gets from the roof to the drain, and where a blockage stops it.
+function gutterFlowVisual() {
+  return `<figure class="visual visual--plain"><figcaption>Where gutters usually block</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 300" role="img" aria-label="Rain runs off the roof into the gutter, along to the downpipe and down to the drain. Leaves block the gutter at the outlet, so water spills over the edge and down the wall.">
+    <path d="M40 120 L300 40 L560 120" class="gf-roof"/>
+    <rect x="70" y="120" width="430" height="160" class="gf-wall"/>
+    <path d="M40 120 h470 v14 h-470 z" class="gf-gutter"/>
+    <rect x="490" y="134" width="16" height="132" class="gf-pipe"/>
+    <rect x="470" y="266" width="56" height="14" rx="3" class="gf-drain"/>
+    <circle cx="474" cy="126" r="6" class="gf-leaf"/><circle cx="462" cy="124" r="5" class="gf-leaf"/><circle cx="486" cy="125" r="5" class="gf-leaf"/>
+    <path d="M440 134 q-6 40 -4 80" class="gf-spill"/><path d="M452 134 q-4 30 -2 70" class="gf-spill"/>
+    <text x="150" y="104" class="fb-label">1. Rain runs off the roof</text>
+    <text x="140" y="160" class="fb-label">2. The gutter carries it along</text>
+    <text x="520" y="200" class="fb-label">3. Downpipe</text>
+    <text x="536" y="276" class="fb-label">4. Drain</text>
+    <text x="360" y="92" class="fb-label fb-warn">Leaves and moss block</text>
+    <text x="360" y="108" class="fb-label fb-warn">the outlet here</text>
+    <text x="300" y="240" class="fb-label fb-warn">Water spills down the wall</text>
+  </svg></div>
+</figure>`;
+}
+
 // ---------- blog ----------
 
 const postDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -1951,6 +2023,10 @@ const blogHelpers = {
   checklist: checklistVisual,
   compare: compareVisual,
   appCard: appCardVisual,
+  photo: photoVisual,
+  steps: stepsVisual,
+  fuseBox: fuseBoxVisual,
+  gutterFlow: gutterFlowVisual,
   eicrCodes: eicrCodesVisual,
   from: (tradeSlug, townSlug) => gbp(fromPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
   instant: site.instantPercent,
