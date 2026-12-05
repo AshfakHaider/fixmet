@@ -397,4 +397,69 @@ ${h.prices('gutter-cleaning', 'london', ['clean-terrace', 'clean-semi', 'clean-d
       ['Who is responsible for gutters in a rented home?', 'Usually the landlord, as part of keeping the structure and exterior in repair. Tenants should report overflowing or leaking gutters as soon as they notice them.'],
     ],
   },
+  {
+    slug: 'frozen-pipes-prevent-and-thaw',
+    title: 'How to stop pipes freezing this winter, and what to do if one does',
+    description: 'Which pipes freeze first, simple ways to stop it, how to thaw a frozen pipe safely, what to do if it bursts, and who is responsible if you rent.',
+    date: '2026-12-04',
+    trade: 'plumber',
+    image: { eyebrow: 'Guide · Winter', icons: ['plumber', 'shield', 'clock'], alt: 'Fixmet guide: how to stop pipes freezing' },
+    body: (h) => `
+<p>Pipes freeze when the water in them gets cold enough to turn to ice, usually in a loft, garage or outside wall during a cold snap. Ice expands, so a frozen pipe can split, and you often only find the leak when it thaws. <strong>Lagging exposed pipes, covering outside taps and keeping some heat on</strong> stops most freezes. If a pipe does freeze, thaw it slowly. If it bursts, turn off the water at the stopcock first.</p>
+<h2>Why pipes freeze</h2>
+<p>Water in a pipe freezes when the air around it stays below 0°C for long enough. Pipes in heated rooms rarely freeze. The risk is in cold spaces, in pipes that sit still (no water running through them), and in draughts, which cool a pipe much faster than still air.</p>
+<h2>Pipes most at risk</h2>
+<ul>
+<li><strong>Loft pipes and tanks</strong>, especially above insulation, where no heat reaches them.</li>
+<li><strong>Outside taps</strong> and the short pipe that feeds them through the wall.</li>
+<li><strong>Pipes in garages, sheds, utility rooms and outbuildings.</strong></li>
+<li><strong>Pipes on or in outside walls</strong>, and under floors with air bricks.</li>
+<li><strong>The condensate pipe</strong> from a condensing boiler, where it runs outside (see the note on boilers below).</li>
+</ul>
+${h.photo('frozen-outdoor-tap', 'An outside tap in the snow with water dripping from it', 'Outside taps freeze first. Turn them off from the isolating valve inside and drain them before a cold snap.')}
+<h2>How to stop pipes freezing</h2>
+<ol>
+<li><strong>Lag exposed pipes.</strong> Foam pipe lagging from any DIY shop is cheap and easy to fit. Cover loft, garage and under-floor pipes, and the cold-water tank in the loft (but not underneath it, where heat from the house keeps it warm).</li>
+<li><strong>Cover or turn off outside taps.</strong> Fit an insulated tap cover. If the tap has an isolating valve inside, turn it off and open the outside tap to drain it.</li>
+<li><strong>Keep some heat on.</strong> In a freeze, leave the heating on low rather than off, even when you're out. If you're away for a few days, set it to come on for a few hours a day, or use the frost setting.</li>
+<li><strong>Let warm air reach cold spots.</strong> Open the loft hatch and the doors of cupboards with pipes in them during a cold snap.</li>
+<li><strong>Fix drips.</strong> A dripping tap or a running overflow can freeze and block. See a plumber about it before winter.</li>
+<li><strong>Know where your stopcock is</strong> and check it turns. You'll need it fast if a pipe bursts.</li>
+</ol>
+<h2>How to thaw a frozen pipe safely</h2>
+<p>If you turn on a tap and get nothing or a trickle in freezing weather, a pipe has probably frozen. Look for the cold section, often in the loft, by an outside wall or near the outside tap. It may feel icy or have frost on it.</p>
+<ol>
+<li><strong>Turn off the water at the stopcock.</strong> If the pipe has already split, this stops a flood when it thaws.</li>
+<li><strong>Open the tap it feeds</strong>, so water can escape as the ice melts.</li>
+<li><strong>Warm the pipe slowly</strong>, starting at the tap end and working back. Use a hot-water bottle, towels soaked in hot water, or a hairdryer on a low setting, kept moving.</li>
+<li><strong>Check for leaks</strong> as it thaws, then turn the water back on slowly and look again.</li>
+</ol>
+<p><strong>Never use a blowtorch, heat gun or any open flame.</strong> It's a fire risk, and it can damage joints and plastic pipes. Never pour boiling water straight onto a pipe either. Keep electrical items away from any water, and don't use a hairdryer if you're standing on a wet floor.</p>
+<p>If you can't find the frozen section, can't reach it safely, or the pipe is split or bulging, call a plumber.</p>
+${h.photo('frozen-drain-outlet', 'A frozen pipe outlet at the bottom of a wall, surrounded by snow', 'Pipes on outside walls and in unheated spaces are most at risk when it stays below freezing.')}
+<h2>If a pipe bursts</h2>
+<p>Turn off the stopcock first, then make the electrics safe and limit the damage:</p>
+${h.stopSteps()}
+<p>Our <a href="/blog/burst-pipe-what-to-do/">burst pipe guide</a> goes through it step by step.</p>
+<h2>Boilers in a freeze</h2>
+<p>If your condensing boiler stops in freezing weather, its outside condensate pipe may be frozen. Fixmet doesn't do gas or boiler work: for any boiler fault, use a Gas Safe registered engineer, or check your boiler maker's advice.</p>
+<h2>Who is responsible if you rent?</h2>
+<ul>
+<li><strong>Landlords</strong> are usually responsible for repairing the pipes, water supply and heating, under the repairing duties in your tenancy (England) or occupation contract (Wales). They should also make sure tenants know where the stopcock is.</li>
+<li><strong>Tenants</strong> are expected to take reasonable care, such as keeping some heat on in a freeze and not leaving the home unheated for long periods in winter. Check your agreement.</li>
+<li><strong>If a pipe freezes or bursts</strong>, turn the water off and tell your landlord or agent straight away, with photos. Report it in writing too.</li>
+<li><strong>In a flat</strong>, a leak from above or from shared pipes may be the freeholder's or managing agent's responsibility. Tell them at once.</li>
+</ul>
+<h2>Typical repair prices</h2>
+<p>In London and Croydon, plumbing repairs after a freeze typically cost:</p>
+${h.prices('plumber', 'london', ['fix-leak', 'burst-pipe', 'outside-tap', 'stopcock'])}
+<p>For Cardiff prices and to book, see <a href="/plumber/london/leak-repair/">leak repair in London</a> or <a href="/plumber/cardiff/leak-repair/">in Cardiff</a>, <a href="/plumber/croydon/">plumbers in Croydon</a>, or for a leak right now, <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>`,
+    faqs: [
+      ['At what temperature do pipes freeze?', 'Water freezes at 0°C, but pipes usually only freeze after several hours below freezing, especially in cold, draughty spaces like lofts, garages and outside walls.'],
+      ['Should I leave the heating on to stop pipes freezing?', 'Yes, on low or on the frost setting during a cold snap, even when you are out or away. It costs far less than repairing a burst pipe.'],
+      ['How do I know if a pipe is frozen?', 'A tap gives no water or only a trickle in freezing weather, and a pipe feels icy or has frost on it. Turn off the stopcock before you thaw it.'],
+      ['Can I use a hairdryer to thaw a pipe?', 'Yes, on a low setting, kept moving, starting at the tap end. Never use a blowtorch or open flame, and keep electrics away from any water.'],
+      ['Who pays for a burst pipe in a rented home?', 'Repairing the pipe is usually the landlord\'s job. Report it straight away. If the burst was caused by the tenant not taking reasonable care, the landlord may look to recover the cost; check your agreement.'],
+    ],
+  },
 ];
