@@ -341,20 +341,21 @@ ${h.appCard('plumber', 'london')}
 </ul>
 <p>Some homes have RCBOs, which do both jobs for one circuit. Older homes may still have rewirable fuses (pull-out holders with fuse wire), which melt instead of tripping. If you have those, don't rewire them yourself: ask an electrician, and ask about replacing the fuse box.</p>
 <h2>RCD or MCB: how to tell which one tripped</h2>
-<p>Open the fuse box cover and look for the switch that's down (or in the middle) while the rest are up.</p>
+<p>Open the door on the front of the fuse box and look for the switch that's down (or in the middle) while the rest are up.</p>
+${h.fuseBox()}
 <ul>
 <li><strong>The main RCD is down</strong>, and several circuits are off: something on one of those circuits is leaking current. Often an appliance, or water getting in.</li>
 <li><strong>One MCB is down</strong>: that circuit was overloaded or has a short. Its label tells you which part of the home to look at.</li>
 </ul>
 <h2>How to find the cause safely</h2>
 <p>These steps only use the switches and plugs. Don't open sockets, fittings or the fuse box itself.</p>
-<ol>
-<li><strong>Make sure your hands are dry</strong> and you're not standing on a wet floor.</li>
-<li><strong>Unplug everything</strong> on the circuit that tripped, or on every circuit if the main RCD went. Switch off appliances that are wired in, such as an oven or immersion heater, at their switch.</li>
-<li><strong>Reset the switch</strong> by pushing it firmly back up. If it won't stay up with everything unplugged, stop here and call an electrician.</li>
-<li><strong>Plug appliances back in one at a time</strong>, switching each on and waiting a minute. When it trips again, the last appliance you added is the likely cause.</li>
-<li><strong>Leave that appliance unplugged</strong> and get it checked or replaced. Kettles, washing machines, dishwashers, fridges, outdoor lights and old extension leads are common culprits.</li>
-</ol>
+${h.steps('How to find what is tripping your electrics', [
+  ['shield', 'Dry hands, dry floor', 'Make sure your hands are dry and you are not standing on a wet floor.'],
+  ['close', 'Unplug everything', 'On the circuit that tripped, or on every circuit if the main RCD went. Switch off wired-in appliances, such as an oven or immersion heater, at their switch.'],
+  ['bolt', 'Reset the switch', 'Push it firmly back up. If it won’t stay up with everything unplugged, stop here and call an electrician.'],
+  ['clock', 'Add things back one by one', 'Plug each appliance back in and switch it on, waiting a minute each time. When it trips again, the last one you added is the likely cause.'],
+  ['check', 'Leave that one unplugged', 'Get it checked or replaced. Kettles, washing machines, dishwashers, fridges, outdoor lights and old extension leads are common culprits.'],
+])}
 <p>If it only trips at random, note when: at night, in heavy rain, or when one thing is running. That pattern helps an electrician find the fault faster.</p>
 <h2>Common causes</h2>
 <ul>
