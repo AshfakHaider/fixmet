@@ -1985,7 +1985,7 @@ function fuseBoxVisual() {
     <text x="186" y="266" class="fb-label" text-anchor="middle">(often water or a faulty appliance)</text>
     <text x="436" y="32" class="fb-label" text-anchor="middle">Circuit breakers (MCBs): one for each circuit</text>
   </svg></div>
-  <p class="visual-note">${icon('shield', 16)}Only switch things off and on. Never take the cover off the fuse box.</p>
+  <p class="visual-note">${icon('shield', 16)}Only flip the switches. Never unscrew the cover or touch anything behind it.</p>
 </figure>`;
 }
 
