@@ -343,6 +343,7 @@ ${h.appCard('plumber', 'london')}
 <li><strong>Pipes on or in outside walls</strong>, and under floors with air bricks.</li>
 <li><strong>The condensate pipe</strong> from a condensing boiler, where it runs outside (see the note on boilers below).</li>
 </ul>
+${h.photo('frozen-outdoor-tap', 'An outside tap in the snow with water dripping from it', 'Outside taps freeze first. Turn them off from the isolating valve inside and drain them before a cold snap.')}
 <h2>How to stop pipes freezing</h2>
 <ol>
 <li><strong>Lag exposed pipes.</strong> Foam pipe lagging from any DIY shop is cheap and easy to fit. Cover loft, garage and under-floor pipes, and the cold-water tank in the loft (but not underneath it, where heat from the house keeps it warm).</li>
@@ -362,6 +363,7 @@ ${h.appCard('plumber', 'london')}
 </ol>
 <p><strong>Never use a blowtorch, heat gun or any open flame.</strong> It's a fire risk, and it can damage joints and plastic pipes. Never pour boiling water straight onto a pipe either. Keep electrical items away from any water, and don't use a hairdryer if you're standing on a wet floor.</p>
 <p>If you can't find the frozen section, can't reach it safely, or the pipe is split or bulging, call a plumber.</p>
+${h.photo('frozen-drain-outlet', 'A frozen pipe outlet at the bottom of a wall, surrounded by snow', 'Pipes on outside walls and in unheated spaces are most at risk when it stays below freezing.')}
 <h2>If a pipe bursts</h2>
 <p>Turn off the stopcock first, then make the electrics safe and limit the damage:</p>
 ${h.stopSteps()}
