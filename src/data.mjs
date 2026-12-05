@@ -242,6 +242,8 @@ export const towns = [
     london: true,
     live: true,
     districts: ['E1', 'E8', 'N1', 'N7', 'NW1', 'NW6', 'SE1', 'SE15', 'SW2', 'SW11', 'W2', 'W12'],
+    // Site search: any postcode in these London postal areas matches London.
+    postcodeAreas: ['E', 'EC', 'N', 'NW', 'SE', 'SW', 'W', 'WC'],
     areas: ['Hackney', 'Islington', 'Camden', 'Southwark', 'Lambeth', 'Wandsworth', 'Westminster', 'Tower Hamlets'],
     near: ['croydon', 'reading'],
   },
@@ -253,6 +255,8 @@ export const towns = [
     live: true,
     partOf: 'London',
     districts: ['CR0', 'CR2', 'CR7', 'CR8', 'SE25'],
+    // Site search only matches these districts (CR3, CR4 and CR6 are outside Croydon).
+    searchPostcodes: ['CR0', 'CR2', 'CR5', 'CR7', 'CR8', 'SE25'],
     areas: ['South Croydon', 'Thornton Heath', 'Purley', 'Addiscombe', 'Selhurst', 'Selsdon'],
     near: ['london'],
   },
@@ -262,6 +266,8 @@ export const towns = [
     region: 'Wales',
     live: true,
     districts: ['CF3', 'CF5', 'CF10', 'CF11', 'CF14', 'CF23', 'CF24'],
+    // Site search only matches Cardiff's own districts (CF45, CF62 etc. are other towns).
+    searchPostcodes: ['CF3', 'CF5', 'CF10', 'CF11', 'CF14', 'CF15', 'CF23', 'CF24'],
     areas: ['City Centre', 'Cathays', 'Roath', 'Canton', 'Pontcanna', 'Llandaff', 'Whitchurch', 'Splott'],
     near: ['bristol'],
   },

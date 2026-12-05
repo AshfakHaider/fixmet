@@ -2174,7 +2174,7 @@ for (const [file, svg] of Object.entries(logoFiles())) write(file, svg);
 
 const index = {
   trades: trades.map((t) => [t.slug, t.name, t.plural, fromPrice(t, null), `${t.service} ${t.person ?? ''} ${t.jobs.map((j) => j.name).join(' ')}`]),
-  towns: towns.map((t) => [t.slug, t.name, t.region, t.districts, t.areas, Boolean(t.live)]),
+  towns: towns.map((t) => [t.slug, t.name, t.region, t.searchPostcodes ?? t.districts, t.areas, Boolean(t.live), t.postcodeAreas ?? null]),
   icons: Object.fromEntries([...trades.map((t) => [t.slug, icon(t.slug, 18)]), ['pin', icon('pin', 18)], ['arrow', icon('arrow', 16)], ['menu', icon('menu', 22)], ['close', icon('close', 22)]]),
   play: site.playStoreUrl,
 };

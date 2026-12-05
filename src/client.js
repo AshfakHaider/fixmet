@@ -80,7 +80,7 @@
 
   /* ---------- Matching ---------- */
   const trades = INDEX.trades.map(([slug, name, plural, from, words]) => ({ slug, name, plural, from, text: norm(`${name} ${plural} ${words}`), nameN: norm(name) }));
-  const towns = INDEX.towns.map(([slug, name, region, districts, areas, live]) => ({ slug, name, region, districts, areas, live, text: norm(`${name} ${region} ${areas.join(' ')}`), nameN: norm(name) }));
+  const towns = INDEX.towns.map(([slug, name, region, districts, areas, live, postcodeAreas]) => ({ slug, name, region, districts, areas, live, postcodeAreas, text: norm(`${name} ${region} ${areas.join(' ')}`), nameN: norm(name) }));
   const scoreText = (q, item) => {
     if (!q) return 1;
     if (item.nameN === q) return 100;
@@ -90,13 +90,17 @@
     const hits = parts.filter((p) => item.text.includes(p)).length;
     return hits ? (hits / parts.length) * 40 : 0;
   };
-  // Postcode: "M20 2AB" -> M20. Matches a listed district, else the same area letters.
+  // Postcode: "M20 2AB" -> M20. Matches a listed district first. Live areas
+  // only match their own districts, or (London) their whole postal areas, so
+  // CF45 or CR3 never show Cardiff or Croydon. Coming-soon towns still match
+  // by area letters, because their pages only show expected prices.
   const postcodeTown = (raw) => {
     const m = String(raw).toUpperCase().replace(/\s+/g, ' ').trim().match(/^([A-Z]{1,2})(\d[A-Z\d]?)?(?:\s*\d[A-Z]{0,2})?$/);
-    if (!m) return null;
-    const outward = m[1] + (m[2] ?? '');
+    if (!m || !m[2]) return null;
+    const outward = m[1] + m[2];
     return towns.find((t) => t.districts.includes(outward))
-      ?? (m[2] ? towns.find((t) => t.districts.some((d) => d.match(/^[A-Z]+/)[0] === m[1])) : null);
+      ?? towns.find((t) => t.postcodeAreas?.includes(m[1]))
+      ?? towns.find((t) => !t.live && t.districts.some((d) => d.match(/^[A-Z]+/)[0] === m[1]));
   };
   const findTrades = (q) => trades.map((t) => [scoreText(norm(q), t), t]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).map(([, t]) => t);
   const findTowns = (q) => {
