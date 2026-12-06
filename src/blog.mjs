@@ -402,6 +402,108 @@ ${h.prices('plumber', 'croydon', ['fix-leak', 'unblock-drain', 'toilet-repair', 
     ],
   },
   {
+    slug: 'handyman-cost-london',
+    seoTitle: 'Handyman cost in London ({YEAR} prices, job by job)',
+    seoDescription: 'Handyman prices in London job by job: TV mounting, shelves, flat-pack, curtain poles, locks and half a day of odd jobs, plus hourly and day rates.',
+    title: 'How much does a handyman cost in London? ({YEAR} prices)',
+    description: 'Handyman prices in London job by job: TV mounting, shelves, flat-pack, curtain poles, locks and half a day of odd jobs, plus hourly and day rates and how to get more done in one visit.',
+    date: '2026-12-06',
+    trade: 'handyman',
+    image: { eyebrow: 'Prices · London', icons: ['handyman', 'tag', 'pin'], alt: 'Fixmet guide: handyman prices in London' },
+    body: (h) => `
+<p>Most handyman jobs in London take one to four hours and cost about <strong>£80 to £170</strong>. With Fixmet, the minimum price for a booked handyman job in London is ${h.from('handyman', 'london')} (the first two hours), and you see one fixed price in the app before you book.</p>
+<h2>Handyman prices in London, job by job</h2>
+${h.prices('handyman', 'london', ['hang-pictures', 'curtain-pole', 'shelves-few', 'flat-pack', 'tv-mount', 'tv-mount-hidden', 'reseal', 'lock-change', 'minor-fix', 'half-day'])}
+<p>Handyman work is planned, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
+<h2>How much is a handyman per hour and per day in London?</h2>
+<p>London handymen typically charge about <strong>£38 to £84 an hour</strong> (around £51 is common) and <strong>£285 to £430 a day</strong>. Many have a one- or two-hour minimum. With Fixmet the London rate is ${h.rate('handyman', 'london')} an hour with a two-hour minimum, and the whole job is one fixed price.</p>
+<h2>How to get more done in one visit</h2>
+<p>In London, getting to the job can take as long as the job itself. Parking, a booked lift or a concierge all add time. So put your small jobs on one list:</p>
+<ul>
+<li>List every job, most important first, with a photo of each.</li>
+<li>Tap the wall and say if it sounds solid or hollow. Plasterboard needs different fixings from brick.</li>
+<li>Say what's supplied: the TV bracket, the shelves, the curtain pole.</li>
+<li>Add parking details. Parking or congestion charges can raise the price, and the app shows why before you book.</li>
+</ul>
+<p>Half a day of odd jobs usually costs less than booking each one separately.</p>
+<h2>What a handyman can't do</h2>
+<p>Small fixes like a dripping tap or a loose socket cover are fine. Anything that needs a certificate, like a new electrical circuit or gas work, needs a qualified <a href="/electrician/london/">electrician</a> or a Gas Safe engineer.</p>
+<p>Book a <a href="/handyman/london/">handyman in London</a> or a <a href="/handyman/croydon/">handyman in Croydon</a>.</p>`,
+    faqs: [
+      ['How much does a handyman charge per hour in London?', 'Usually about £38 to £84 an hour, often with a one- or two-hour minimum. With Fixmet you pay one fixed price for the job, shown in the app before you book.'],
+      ['How much does it cost to mount a TV in London?', 'About £105 with the bracket supplied, or about £170 with the cables hidden in the wall.'],
+      ['How much is half a day of handyman work in London?', 'About £190 to £240. It is usually cheaper than booking several small jobs one by one.'],
+      ['Can I drill into the walls of a rented London flat?', 'Check your tenancy agreement and get your landlord’s permission in writing first. You may have to fill the holes when you leave.'],
+    ],
+  },
+  {
+    slug: 'roofer-cost-london',
+    seoTitle: 'Roofer cost in London ({YEAR} prices, job by job)',
+    seoDescription: 'Roof repair prices in London: slipped tiles, leaks, flashing, ridge and emergency make-safe, plus per m² repair costs, day rates and scaffolding.',
+    title: 'How much does a roofer cost in London? ({YEAR} prices)',
+    description: 'Roof repair prices in London: slipped tiles and slates, finding a leak, lead flashing, dry ridge and emergency make-safe, plus per m² repair costs, day rates and when you need scaffolding.',
+    date: '2026-12-06',
+    trade: 'roofer',
+    image: { eyebrow: 'Prices · London', icons: ['roofer', 'tag', 'pin'], alt: 'Fixmet guide: roofer prices in London' },
+    body: (h) => `
+<p>Replacing a few slipped tiles from a ladder in London usually costs about <strong>£235</strong>, and finding and fixing a roof leak about <strong>£325</strong>, though a hard-to-find leak can cost much more. Roof jobs are hard to judge from photos, so Fixmet gives a guide price from ${h.from('roofer', 'london')} in London, and the roofer confirms it on site. Any change needs your approval first.</p>
+<h2>Roofer prices in London, job by job</h2>
+${h.prices('roofer', 'london', ['slipped-tiles', 'roof-leak', 'roof-inspection', 'make-safe'])}
+<p>Larger repairs are priced by area or length. In London, repairing natural slate usually costs about £180 to £265 per m², clay tiles about £130 to £190 per m², and a flat roof patch about £120 to £215 per m². Replacing stepped lead flashing is about £76 to £140 a metre, and a dry ridge system about £72 to £130 a metre. Scaffolding is extra.</p>
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job costs ${h.instant - 100}% more; out of hours you pay whichever is higher.</p>
+<h2>How much is a roofer per day in London?</h2>
+<p>London roofers typically charge about 20% more than in Cardiff: roughly <strong>£40 to £70 an hour</strong> and <strong>£170 to £335 a day</strong>, before materials and scaffolding.</p>
+<h2>What makes a roof repair cost more in London?</h2>
+<ul>
+<li><strong>Scaffolding.</strong> A three-storey house, or a roof you can't reach safely from a ladder, needs scaffolding or a tower. In London a scaffold on the pavement may also need a council licence.</li>
+<li><strong>Finding the leak.</strong> Many terraces have a pitched roof at the front and a flat roof over the back extension. A stain near the join could come from a slipped slate, the lead flashing or the flat roof, and water can run along the timbers before it shows.</li>
+<li><strong>Slate or tile.</strong> Natural slate costs more to repair than concrete or clay tiles, and old slates can be hard to match.</li>
+<li><strong>Conservation areas.</strong> Like-for-like repairs often don't need permission, but changing materials might. Check with your council first.</li>
+</ul>
+<h2>Who pays for a roof repair in a converted house?</h2>
+<p>If you own a flat, your lease decides. The freeholder often arranges roof repairs, with the cost shared between the flats, so tell them or the managing agent before you book.</p>
+<p>Book a <a href="/roofer/london/">roofer in London</a> or a <a href="/roofer/croydon/">roofer in Croydon</a>. In Cardiff? See <a href="/blog/roofer-cost-cardiff/">roofer prices in Cardiff</a>.</p>`,
+    faqs: [
+      ['How much does it cost to fix a roof leak in London?', 'Typically about £325 to find and repair a leak, but it can be £190 to over £1,000 depending on where it is and how hard it is to reach.'],
+      ['How much does it cost to replace slipped roof tiles in London?', 'About £235 for a few tiles reached from a ladder. Scaffolding is extra.'],
+      ['Is scaffolding included?', 'No. Guide prices assume ladder access. If scaffolding is needed, it is added to the price and you approve it first.'],
+      ['Why is a roofer price a guide price?', 'Roof jobs are hard to judge from photos. The roofer confirms the price on site, and if it needs to change you are asked to approve the new price first.'],
+    ],
+  },
+  {
+    slug: 'window-cleaner-cost-london',
+    seoTitle: 'Window cleaning cost in London ({YEAR} prices)',
+    seoDescription: 'Window cleaning prices in London by house type: terraced, semi and detached, inside and out, conservatories, and how regular rounds compare with one-off cleans.',
+    title: 'How much does window cleaning cost in London? ({YEAR} prices)',
+    description: 'Window cleaning prices in London by house type: terraced, semi-detached and detached houses, inside and out, and conservatories, plus how a regular round compares with a one-off clean.',
+    date: '2026-12-06',
+    trade: 'window-cleaner',
+    image: { eyebrow: 'Prices · London', icons: ['window-cleaner', 'tag', 'pin'], alt: 'Fixmet guide: window cleaning prices in London' },
+    body: (h) => `
+<p>Cleaning the outside windows of a London house usually costs about <strong>£30 to £50</strong> a visit. A first or one-off clean costs more than a regular round. With Fixmet, you add photos and see one fixed price in the app before you book.</p>
+<h2>Window cleaning prices in London, by house</h2>
+${h.prices('window-cleaner', 'london', ['outside-terrace', 'outside-semi', 'outside-detached', 'inside-outside-3bed', 'conservatory'])}
+<p>Window cleaning is planned work, so evenings and weekends are the normal price.</p>
+<h2>Regular round or one-off clean?</h2>
+<p>Window cleaners price per house, not per hour. Regular customers on a 4 to 8 week round pay less per visit. A one-off clean, or the first clean after a long gap, can cost up to twice as much, because dirt has built up and frames and sills need more work.</p>
+<h2>What makes window cleaning cost more?</h2>
+<ul>
+<li><strong>Height.</strong> Windows above the second floor take longer, and some can't be reached safely with a pole or ladder.</li>
+<li><strong>Sash windows.</strong> Lots of small panes take longer than one large pane.</li>
+<li><strong>Access.</strong> In a terrace with no side gate, the back windows may have to be reached through the house.</li>
+<li><strong>Inside and out.</strong> Cleaning inside too roughly doubles the time.</li>
+</ul>
+<h2>Window cleaning in a London flat</h2>
+<p>Many blocks arrange outside cleaning for the whole building through the service charge, so you may only need the inside done. Ask your building manager first, then add photos from outside if you need the outside cleaned too.</p>
+<p>Book a <a href="/window-cleaner/london/">window cleaner in London</a> or a <a href="/window-cleaner/croydon/">window cleaner in Croydon</a>. While someone's up there, check your gutters: see <a href="/blog/blocked-gutters-signs-and-risks/">the signs of blocked gutters</a>.</p>`,
+    faqs: [
+      ['How much does window cleaning cost in London?', 'About £30 to £50 a visit for the outside of a typical house. Inside and outside for a 3-bed house is about £70.'],
+      ['How often should windows be cleaned?', 'Most homes are on a 4 to 8 week round. Regular cleans cost less per visit than one-off cleans.'],
+      ['Do you clean sash windows?', 'Yes. Lots of small panes take longer, so send a close photo. Mention old paint or loose putty too.'],
+      ['Can you clean the outside windows of a London flat?', 'It depends on the floor, the access and your building’s rules. Windows above the second floor can cost more, and some can’t be reached safely.'],
+    ],
+  },
+  {
     slug: 'emergency-plumber-vs-booking-ahead',
     seoTitle: 'Emergency plumber or book ahead? The real price gap',
     title: 'Emergency plumber or book ahead? What the price difference really is',
