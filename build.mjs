@@ -2175,7 +2175,7 @@ const blogHelpers = {
     if (keys && jobs.length !== keys.length) throw new Error(`Blog: unknown job key for ${tradeSlug}`);
     return `<div class="panel"><table class="prices"><caption class="sr-only">${esc(trade.name)} prices in ${esc(town.name)}</caption><thead><tr><th scope="col">Job (${esc(town.name)})</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead><tbody>${jobs
       .map((j) => { const r = jobRange(trade, j, town); return `<tr><td>${esc(j.name)}</td><td>${gbp(r.low)}–${gbp(r.high)}</td><td>${gbp(r.typical)}</td></tr>`; })
-      .join('')}</tbody></table></div><p class="note">Typical prices for weekdays and Saturdays, 08:00 to 18:00, checked against local firms and Fixmet's live price data. Labour only; parts are added at trade prices. Your exact fixed price is shown in the app before you book.</p>`;
+      .join('')}</tbody></table></div><p class="note">Typical prices for weekdays and Saturdays, 08:00 to 18:00, checked against local firms and Fixmet's live price data. ${plusParts(trade) ? 'Labour only; parts are added at trade prices.' : 'Cleaners bring their own products.'} Your exact ${priceWord(trade)} price is shown in the app before you book.</p>`;
   },
 };
 
