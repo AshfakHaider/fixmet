@@ -851,15 +851,17 @@ function soonCta(trade, town) {
         </div>`;
 }
 
-// Live city titles use the plural, as people search ("plumbers in London"),
-// and fall back to shorter forms to stay within about 60 characters.
+// Live city titles lead with the search phrase people type ("plumber in
+// London", "gutter cleaning Croydon"), then the price and why to click, and
+// fall back to shorter forms to stay within about 60 characters.
 function liveTownTitle(trade, town, from) {
-  const name = trade.slug === 'removals' ? trade.name : cap(trade.plural);
+  const name = trade.slug === 'gutter-cleaning' ? 'Gutter cleaning' : trade.name;
+  const kind = trade.guidePrice ? 'Guide Price' : 'Fixed Price';
   return [
-    `${name} in ${town.name} | ${cap(priceWord(trade))} prices from ${gbp(from)} | Fixmet`,
+    `${name} in ${town.name} from ${gbp(from)} | ${kind}, Pay After | Fixmet`,
+    `${name} in ${town.name} from ${gbp(from)} | ${kind} | Fixmet`,
     `${name} in ${town.name} from ${gbp(from)} | Fixmet`,
-    `${trade.name} in ${town.name} from ${gbp(from)} | Fixmet`,
-  ].find((t) => t.length <= 60) ?? `${trade.name} in ${town.name} | Fixmet`;
+  ].find((t) => t.length <= 60) ?? `${name} in ${town.name} | Fixmet`;
 }
 
 function tradeTownPage(trade, town) {
@@ -1209,7 +1211,7 @@ function emergencyPage(e, town) {
     { name: 'Emergency', path },
   ]);
   const title = [
-    `Emergency ${person} in ${town.name} | Instant from ${gbp(instantFrom)} | Fixmet`,
+    `Emergency ${person} ${town.name} | Book a Pro from ${gbp(instantFrom)} | Fixmet`,
     `Emergency ${person} ${town.name} | From ${gbp(instantFrom)} | Fixmet`,
   ].find((x) => x.length <= 60) ?? `Emergency ${person} in ${town.name} | Fixmet`;
   const description = `Need an emergency ${person} in ${town.name}? Choose Instant and we offer your job to ${trade.plural} free nearby. Fixed price first, from ${gbp(instantFrom)}; pay when it's fixed.`;
@@ -1546,7 +1548,7 @@ const generalFaqs = [
 
 function homePage() {
   const path = '/';
-  const title = 'Fixmet | Plumbers, electricians and more, at clear prices';
+  const title = 'Plumber, Electrician & Handyman in London & Cardiff | Fixmet';
   const description = 'Send a photo, get a price in about a minute and book a local tradesperson: plumbers, electricians, cleaners and more. Pay when it\'s done.';
   const plumber = trades.find((t) => t.slug === 'plumber') ?? trades[0];
   const examples = [
