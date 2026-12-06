@@ -61,6 +61,8 @@ const liveNames = () => liveTowns().map((t) => t.name).join(', ').replace(/, ([^
 // Paths of pages written with noindex, so the sitemap can leave them out.
 const noindexPaths = new Set();
 const fromPrice = (trade, town) => round((trade.callout + trade.minHours * trade.rate) * area(town, trade));
+// Cleaners bring their own products, so their prices carry no "plus parts".
+const plusParts = (trade) => (trade.slug === 'cleaner' ? '' : 'plus parts');
 // A full working day (8 hours on site) at Fixmet's rate card, plus the call-out.
 const DAY_HOURS = 8;
 const dayPrice = (trade, town) => round((trade.callout + DAY_HOURS * trade.rate) * area(town, trade));
@@ -926,7 +928,7 @@ function tradeTownPage(trade, town) {
         ${soon ? `<span class="pill"><span class="dot">${icon('clock', 14)}</span>Coming soon to ${esc(town.name)}</span>` : town.partOf ? `<span class="pill"><span class="dot">${icon('check', 14)}</span>Live now · part of our ${esc(town.partOf)} service</span>` : `<span class="pill"><span class="dot">${icon('pin', 14)}</span>${esc(cap(trade.plural))} across ${esc(town.name)}</span>`}
         <h1>${esc(trade.name)} in <span class="accent">${esc(town.name)}</span>${soon ? ': expected prices' : trade.guidePrice ? ': guide prices' : ' at a fixed price'}</h1>
         <p class="lead">${soon ? `${esc(trade.intro)} Fixmet isn't taking bookings in ${esc(town.name)} yet. Here's what jobs are expected to cost when we open, so you can compare.` : `${esc(trade.intro)} Send a few photos and get a ${priceWord(trade)} price in about a minute, then book a local ${esc(who(trade))} for a time that suits you, or today if one is free nearby.`}</p>
-        <p class="from">${soon ? 'Expected from' : 'From'} <strong>${gbp(from)}</strong>${trade.guidePrice ? '<small>guide price, confirmed on site</small>' : `<small>${town.london ? 'London price, ' : ''}plus parts</small>`}</p>
+        <p class="from">${soon ? 'Expected from' : 'From'} <strong>${gbp(from)}</strong>${trade.guidePrice ? '<small>guide price, confirmed on site</small>' : `<small>${[town.london ? 'London price' : '', plusParts(trade)].filter(Boolean).join(', ')}</small>`}</p>
         <div class="cta-row" data-hero-cta>${soon ? soonCta(trade, town) : storeButtons()}</div>
         ${soon ? '' : `<ul class="ticks"><li>${icon('check', 18)}See ratings and any reviews</li><li>${icon('check', 18)}Pay when the job is done</li><li>${icon('check', 18)}${esc(town.districts.slice(0, 3).join(', '))} and more</li></ul>`}
       </div>
@@ -1284,7 +1286,7 @@ ${trustBar(trade)}
       <table class="prices">
         <caption class="sr-only">Emergency ${esc(person)} prices in ${esc(town.name)}</caption>
         <thead><tr><th scope="col">Job</th><th scope="col">Booked for a time</th><th scope="col">Instant</th></tr></thead>
-        <tbody>${jobs.map((job) => { const r = jobRange(trade, job, town); return `<tr><td>${esc(job.name)}</td><td>${gbp(r.typical)}</td><td>${gbp(round((r.typical * site.instantPercent) / 100))}</td></tr>`; }).join('')}</tbody>
+        <tbody>${jobs.map((job) => { const booked = Math.max(jobRange(trade, job, town).typical, from); return `<tr><td>${esc(job.name)}</td><td>${gbp(booked)}</td><td>${gbp(round((booked * site.instantPercent) / 100))}</td></tr>`; }).join('')}</tbody>
       </table>
     </div>
     <p class="note">Typical prices on weekdays and Saturdays, 08:00 to 18:00, plus parts. Evenings cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}% and nights and bank holidays ${t.night - 100}%. See every <a href="/${trade.slug}/${town.slug}/">${esc(trade.service)} price in ${esc(town.name)}</a>.</p>
@@ -1354,7 +1356,7 @@ function jobPage(job, trade, town) {
   const faqs = [
     [
       `How much does ${job.name.toLowerCase()} cost in ${town.name}?`,
-      `With Fixmet, ${job.name.toLowerCase()} in ${town.name} costs from ${gbp(from)}, typically ${gbp(typical)}, plus parts. Local firms charge ${gbp(ranges[0].r.low)}–${gbp(ranges[0].r.high)}. Your exact price is fixed from your photos before you book.`,
+      `With Fixmet, ${job.name.toLowerCase()} in ${town.name} costs from ${gbp(from)}, typically ${gbp(typical)}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}. Local firms charge ${gbp(ranges[0].r.low)}–${gbp(ranges[0].r.high)}. Your exact price is fixed from your photos before you book.`,
     ],
     [
       'Can someone come today?',
@@ -1384,7 +1386,7 @@ function jobPage(job, trade, town) {
         <span class="pill"><span class="dot">${icon(trade.slug, 14)}</span>${esc(cap(trade.plural))} in ${esc(town.name)}</span>
         <h1>${esc(job.name)} in <span class="accent">${esc(town.name)}</span></h1>
         <p class="lead">${esc(job.what)} Send a few photos, get a fixed price in about a minute, then book a local ${esc(who(trade))} for a time that suits you, or today if one is free nearby.</p>
-        <p class="from">From <strong>${gbp(from)}</strong><small>typically ${gbp(typical)}, plus parts</small></p>
+        <p class="from">From <strong>${gbp(from)}</strong><small>typically ${gbp(typical)}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}</small></p>
         <div class="cta-row" data-hero-cta>${storeButtons()}</div>
       </div>
       ${mockCard(trade, town, jobs[0])}
@@ -1407,7 +1409,7 @@ ${trustBar(trade)}
         }).join('')}</tbody>
       </table>
     </div>
-    <p class="note">${trade.guideData.timePricingGroup === 'emergency' ? `Prices for weekdays and Saturdays, 08:00 to 18:00. Evenings cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}%, and nights and bank holidays ${t.night - 100}%.` : `Evenings and weekends are the normal price; nights and bank holidays cost ${t.plannedNight - 100}% more.`} Parts and materials are added at trade prices. There's no booking fee.</p>
+    <p class="note">${trade.guideData.timePricingGroup === 'emergency' ? `Prices for weekdays and Saturdays, 08:00 to 18:00. Evenings cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}%, and nights and bank holidays ${t.night - 100}%.` : `Evenings and weekends are the normal price; nights and bank holidays cost ${t.plannedNight - 100}% more.`} ${plusParts(trade) ? 'Parts and materials are added at trade prices.' : 'Cleaners bring their own products; anything special is added to the price before you book.'} There's no booking fee.</p>
   </div>
 </section>
 
