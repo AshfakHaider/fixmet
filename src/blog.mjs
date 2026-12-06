@@ -283,6 +283,125 @@ ${h.cityCompare('carpenter')}
     ],
   },
   {
+    slug: 'plumber-cost-cardiff',
+    seoTitle: 'Plumber cost in Cardiff ({YEAR} prices, job by job)',
+    seoDescription: 'Plumber prices in Cardiff job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus first-hour and day rates.',
+    title: 'How much does a plumber cost in Cardiff? ({YEAR} prices)',
+    description: 'Plumber prices in Cardiff job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus first-hour and day rates, how Cardiff compares with London, and how to avoid surprise bills.',
+    date: '2026-12-06',
+    trade: 'plumber',
+    image: { eyebrow: 'Prices · Cardiff', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in Cardiff' },
+    body: (h) => `
+<p>Most small plumbing jobs in Cardiff cost about <strong>£85 to £130</strong>, done in one visit. With Fixmet, the minimum price for a booked plumbing job in Cardiff is ${h.from('plumber', 'cardiff')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price always sits inside the range for the job in the table below.</p>
+<h2>Plumber prices in Cardiff, job by job</h2>
+${h.prices('plumber', 'cardiff', ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'outside-tap', 'external-drain', 'fit-radiator', 'drain-cctv', 'power-flush'])}
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available plumbers nearby straight away, costs ${h.instant - 100}% more. These don't stack: out of hours you pay whichever is higher.</p>
+<h2>How much is a plumber per hour and per day in Cardiff?</h2>
+<p>Cardiff plumbers typically charge about <strong>£40 to £90 for the first hour</strong> (around £56 is common) and <strong>£200 to £250 a day</strong>. Most firms don't charge a separate call-out. With Fixmet you don't pay by the hour or the day: you pay one fixed price for the job, and most small repairs take an hour or two.</p>
+<h2>How do Cardiff prices compare with London?</h2>
+${h.cityCompare('plumber')}
+<h2>What makes a plumbing job cost more in Cardiff?</h2>
+<ul>
+<li><strong>Where the pipes run.</strong> In Cathays and Roath terraces the kitchen and bathroom are often in a back extension, away from where the water comes in, so tracing a leak can take longer.</li>
+<li><strong>Access.</strong> A leak behind tiles, under floorboards or in a ceiling takes longer to reach than one under the sink.</li>
+<li><strong>Apartment blocks.</strong> In Cardiff Bay flats the main valve can be in a locked service cupboard. Ask your managing agent for access before the plumber arrives.</li>
+<li><strong>Parts.</strong> Valves, fittings and pipe are extra, added at trade prices. With Fixmet, anything extra needs your approval first.</li>
+</ul>
+<h2>Before you book a plumber</h2>
+<ol>
+<li>If the whole street has no water, check with Dŵr Cymru Welsh Water first. It may not be your pipes.</li>
+<li>If you rent, tell your landlord or agent. They are usually responsible for the pipes.</li>
+<li>Find your stopcock, so you can turn the water off if a leak gets worse.</li>
+<li>Take photos of the problem, including under the sink or inside the cistern.</li>
+</ol>
+<p>Book a <a href="/plumber/cardiff/">plumber in Cardiff</a>, or for a leak right now, an <a href="/emergency-plumber/cardiff/">emergency plumber in Cardiff</a>. In London? See <a href="/blog/plumber-cost-london/">plumber prices in London</a>.</p>
+<p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
+    faqs: [
+      ['How much is a plumber per hour in Cardiff?', 'Usually about £40 to £90 for the first hour at Cardiff firms. With Fixmet you pay one fixed price for the job instead, shown in the app before you book.'],
+      ['How much does it cost to fix a leak in Cardiff?', 'Fixing a leak you can see, on a pipe, tap or under the sink, is typically about £130. A hidden leak behind a wall or floor costs more because it has to be found first.'],
+      ['How much does it cost to unblock a toilet or sink in Cardiff?', 'Typically about £110. An outside drain is usually about £135, and a CCTV drain survey about £360.'],
+      ['Do I pay for parts separately?', 'Yes. Valves, fittings and pipe are added at trade prices and shown before the work goes ahead.'],
+    ],
+  },
+  {
+    slug: 'roofer-cost-cardiff',
+    seoTitle: 'Roofer cost in Cardiff ({YEAR} prices, job by job)',
+    seoDescription: 'Roof repair prices in Cardiff: slipped slates and tiles, leaks, inspections and emergency make-safe, plus per m² repair costs and day rates.',
+    title: 'How much does a roofer cost in Cardiff? ({YEAR} prices)',
+    description: 'Roof repair prices in Cardiff: slipped slates and tiles, finding a leak, inspections and emergency make-safe, plus slate and tile repair costs per m², day rates and what makes a roof job cost more.',
+    date: '2026-12-06',
+    trade: 'roofer',
+    image: { eyebrow: 'Prices · Cardiff', icons: ['roofer', 'tag', 'pin'], alt: 'Fixmet guide: roofer prices in Cardiff' },
+    body: (h) => `
+<p>Replacing a few slipped tiles or slates from a ladder in Cardiff usually costs about <strong>£115 to £370</strong>, and finding and fixing a roof leak about <strong>£150 to £885</strong>, depending on where it is. Roof jobs are hard to judge from photos, so Fixmet gives a guide price from ${h.from('roofer', 'cardiff')} in Cardiff, and the roofer confirms it on site. Any change needs your approval first.</p>
+<h2>Roofer prices in Cardiff, job by job</h2>
+${h.prices('roofer', 'cardiff', ['slipped-tiles', 'roof-leak', 'roof-inspection', 'make-safe'])}
+<p>Larger repairs are priced by area. Repairing natural slate usually costs about £140 to £210 per m², clay tiles about £105 to £150 per m², and concrete tiles about £85 to £115 per m². Scaffolding is extra.</p>
+<h2>How much is a roofer per day in Cardiff?</h2>
+<p>Cardiff roofers typically charge about <strong>£33 to £60 an hour</strong> and <strong>£140 to £280 a day</strong>, before materials and scaffolding. London costs about 20% more.</p>
+<h2>What makes a roof repair cost more in Cardiff?</h2>
+<ul>
+<li><strong>Slate or tile.</strong> Many of Cardiff's older terraces have natural slate, which is thinner and costs more to repair than concrete or clay tiles.</li>
+<li><strong>Matching.</strong> Old slates can be hard to match. Keep any that fall, so the roofer can match size and colour.</li>
+<li><strong>Access.</strong> A ladder job on a two-storey terrace is cheaper than one needing scaffolding or a tower.</li>
+<li><strong>What's underneath.</strong> Rotten battens or timber found once the slates are off add to the job. With Fixmet, any extra needs your approval first.</li>
+<li><strong>Shared roofs.</strong> In a terrace, leaks often start where your roof meets next door's or around a shared chimney. Talk to your neighbour before work starts.</li>
+</ul>
+<h2>When should you call a roofer?</h2>
+<ul>
+<li>Slates or tiles have slipped, cracked or landed in the garden.</li>
+<li>There's a damp patch on a ceiling or upstairs wall after rain.</li>
+<li>Flashing around a chimney or where the roof meets a wall has lifted.</li>
+<li>After a storm. Stay away from the house until loose slates are safe, and ask for a make-safe if water is getting in.</li>
+</ul>
+<p>Book a <a href="/roofer/cardiff/">roofer in Cardiff</a>, or see <a href="/blog/blocked-gutters-signs-and-risks/">the signs of blocked gutters</a>, which are a common cause of damp that looks like a roof leak.</p>`,
+    faqs: [
+      ['How much does it cost to replace a slipped slate in Cardiff?', 'A few slipped tiles or slates from a ladder usually cost about £115 to £370. The roofer also checks the slates around them, because several slipping together can mean their fixings are failing.'],
+      ['How much is a roof inspection in Cardiff?', 'Typically about £140 for an inspection and report.'],
+      ['Is scaffolding included?', 'No. Guide prices assume ladder access. If scaffolding is needed, it is added to the price and you approve it first.'],
+      ['Why is a roofer price a guide price?', 'Roof jobs are hard to judge from photos. The roofer confirms the price on site, and if it needs to change you are asked to approve the new price first.'],
+    ],
+  },
+  {
+    slug: 'plumber-cost-croydon',
+    seoTitle: 'Plumber cost in Croydon ({YEAR} prices, job by job)',
+    seoDescription: 'Plumber prices in Croydon job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus who to call when the water is off.',
+    title: 'How much does a plumber cost in Croydon? ({YEAR} prices)',
+    description: 'Plumber prices in Croydon job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus first-hour and day rates, and when to call Thames Water or SES Water instead.',
+    date: '2026-12-06',
+    trade: 'plumber',
+    image: { eyebrow: 'Prices · Croydon', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in Croydon' },
+    body: (h) => `
+<p>Most small plumbing jobs in Croydon cost about <strong>£95 to £140</strong>, the same as the rest of London. With Fixmet, the minimum price for a booked plumbing job in Croydon is ${h.from('plumber', 'croydon')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price always sits inside the range for the job in the table below.</p>
+<h2>Plumber prices in Croydon, job by job</h2>
+${h.prices('plumber', 'croydon', ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'stopcock', 'outside-tap', 'external-drain', 'fit-radiator', 'leak-detection'])}
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available plumbers nearby straight away, costs ${h.instant - 100}% more. These don't stack: out of hours you pay whichever is higher.</p>
+<h2>How much is a plumber per hour and per day in Croydon?</h2>
+<p>Croydon is priced like the rest of London: plumbers typically charge about <strong>£65 to £145 for the first hour</strong> (around £98 is common) and <strong>£350 to £700 a day</strong>. With Fixmet you don't pay by the hour or the day: you pay one fixed price for the job.</p>
+<h2>Is it your plumbing or the water company?</h2>
+<p>Before you book, check whether the problem is yours to fix:</p>
+<ul>
+<li><strong>No water at all?</strong> Thames Water supplies most of Croydon and SES Water supplies the south of the borough. Your bill shows which one you have. If your neighbours have no water either, it's their problem, not a plumber's.</li>
+<li><strong>Several homes backing up?</strong> A shared sewer may be blocked. Thames Water usually deals with sewers shared with neighbours or outside your boundary.</li>
+<li><strong>Only your home, or one tap?</strong> The cause is likely a valve or pipe in your home, and a plumber can fix it.</li>
+</ul>
+<h2>What makes a plumbing job cost more?</h2>
+<ul>
+<li><strong>Access.</strong> A leak behind tiles, under floorboards or in a ceiling takes longer to reach than one under the sink.</li>
+<li><strong>Finding the problem.</strong> A hidden leak can need tracing equipment, which is why leak detection costs much more than fixing a visible drip.</li>
+<li><strong>Older homes.</strong> Victorian and Edwardian terraces in Thornton Heath, Selhurst and South Norwood often have old pipework and seized stopcocks.</li>
+<li><strong>Parts.</strong> Valves, fittings and pipe are extra, added at trade prices. With Fixmet, anything extra needs your approval first.</li>
+</ul>
+<p>Book a <a href="/plumber/croydon/">plumber in Croydon</a>, or for a leak right now, an <a href="/emergency-plumber/croydon/">emergency plumber in Croydon</a>. For a burst pipe, see <a href="/blog/burst-pipe-what-to-do/">what to do in the first 10 minutes</a>.</p>
+<p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
+    faqs: [
+      ['How much is a plumber per hour in Croydon?', 'Usually about £65 to £145 for the first hour, the same as the rest of London. With Fixmet you pay one fixed price for the job instead, shown in the app before you book.'],
+      ['How much does it cost to unblock a toilet in Croydon?', 'Typically about £95. An outside drain is usually about £185.'],
+      ['Who supplies water in Croydon?', 'Thames Water supplies most of the borough and SES Water supplies the south. Your bill shows which one you have.'],
+      ['Do I pay for parts separately?', 'Yes. Valves, fittings and pipe are added at trade prices and shown before the work goes ahead.'],
+    ],
+  },
+  {
     slug: 'emergency-plumber-vs-booking-ahead',
     seoTitle: 'Emergency plumber or book ahead? The real price gap',
     title: 'Emergency plumber or book ahead? What the price difference really is',
