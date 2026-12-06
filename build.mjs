@@ -965,7 +965,7 @@ function tradeHubPage(trade) {
         <div data-hero-cta>${finder({ trade, heading: `Find ${an(who(trade))}` })}</div>
         <p class="from">From <strong>${gbp(from)}</strong><small>${trade.guidePrice ? 'guide price' : 'outside London, plus parts'}</small></p>
       </div>
-      ${mockCard(trade, null)}
+      ${heroVisual(trade, null)}
     </div>
   </div>
 </section>
@@ -1471,7 +1471,7 @@ function homePage() {
         <div data-hero-cta>${finder({ heading: 'Find a tradesperson' })}</div>
         <div class="cta-row">${storeButtons()}</div>
       </div>
-      ${mockCard(plumber, null)}
+      ${heroVisual(plumber, null)}
     </div>
   </div>
 </section>
@@ -1948,8 +1948,27 @@ function photoVisual(key, alt, caption) {
   const portrait = p.h > p.w;
   return `<figure class="visual visual--photo${portrait ? ' visual--portrait' : ''}">
   <picture><source srcset="/assets/blog/photo-${key}.webp" type="image/webp"><img src="/assets/blog/photo-${key}.jpg" width="${p.w}" height="${p.h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>
-  <figcaption>${esc(caption)} <small>Photo: <a href="${p.url}" rel="noopener nofollow">${esc(p.author)} / ${esc(p.source)}</a></small></figcaption>
+  <figcaption>${esc(caption)} ${p.ai ? '' : `<small>Photo: <a href="${p.url}" rel="noopener nofollow">${esc(p.author)} / ${esc(p.source)}</a></small>`}</figcaption>
 </figure>`;
+}
+
+// Hero picture for trade hubs and the homepage: an AI image of the trade
+// with the app card overlapping one corner. Trades without one keep the card.
+const HERO_PHOTOS = {
+  plumber: ['ai-plumber-sink', 'A plumber’s gloved hands tightening the pipe under a kitchen sink', 'left'],
+  electrician: ['ai-fuse-box', 'A hand resetting a switch on a home fuse box', 'left'],
+  'gutter-cleaning': ['ai-gutter-terrace', 'Clearing leaves from the gutter of a brick terraced house', 'left'],
+  cleaner: ['ai-tenancy-clean', 'Gloved hands wiping a kitchen worktop during an end of tenancy clean', 'right'],
+};
+function heroVisual(trade, town) {
+  const h = HERO_PHOTOS[trade.slug];
+  if (!h) return mockCard(trade, town);
+  const [key, alt, side] = h;
+  const p = photos[key];
+  return `<div class="hero-media hero-media--${side}">
+        <picture class="hero-photo"><source srcset="/assets/blog/photo-${key}.webp" type="image/webp"><img src="/assets/blog/photo-${key}.jpg" width="${p.w}" height="${p.h}" alt="${esc(alt)}" fetchpriority="high"></picture>
+        ${mockCard(trade, town)}
+      </div>`;
 }
 
 // Numbered steps with icons, like stopSteps, for any list.

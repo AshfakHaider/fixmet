@@ -33,4 +33,35 @@ export const photos = {
     url: 'https://www.pexels.com/photo/frozen-pipe-in-snow-against-building-wall-35754115/',
     licence: 'Pexels License (free to use, no credit required)',
   },
+  // AI-generated images (owner approved 6 Dec 2026; shown without a credit
+  // line at the owner's request). Captions describe the job only and must
+  // never say or suggest they show a real Fixmet job, customer or contractor.
+  'ai-plumber-sink': {
+    w: 1200, h: 800,
+    author: 'AI-generated image',
+    ai: true,
+    source: 'Figma AI',
+    licence: 'Generated for Fixmet in Figma (6 Dec 2026). Illustrative: not a real Fixmet job or contractor.',
+  },
+  'ai-fuse-box': {
+    w: 1200, h: 800,
+    author: 'AI-generated image',
+    ai: true,
+    source: 'Figma AI',
+    licence: 'Generated for Fixmet in Figma (6 Dec 2026). Illustrative: not a real Fixmet job or contractor.',
+  },
+  'ai-gutter-terrace': {
+    w: 1200, h: 800,
+    author: 'AI-generated image',
+    ai: true,
+    source: 'Figma AI',
+    licence: 'Generated for Fixmet in Figma (6 Dec 2026). Illustrative: not a real Fixmet job or contractor.',
+  },
+  'ai-tenancy-clean': {
+    w: 1200, h: 800,
+    author: 'AI-generated image',
+    ai: true,
+    source: 'Figma AI',
+    licence: 'Generated for Fixmet in Figma (6 Dec 2026). Illustrative: not a real Fixmet job or contractor.',
+  },
 };

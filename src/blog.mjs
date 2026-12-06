@@ -376,6 +376,7 @@ ${h.photo('gutter-icicle', 'An icicle hanging from the end of a downpipe in wint
 <li>the fascia board behind feels soft or looks rotten</li>
 </ul>
 <p>A gutter cleaner can usually spot these while they are up there. With Fixmet, any extra work needs your approval before it goes ahead. See <a href="/gutter-cleaning/london/gutter-repair/">gutter repair in London</a>, <a href="/gutter-cleaning/croydon/gutter-repair/">in Croydon</a> or <a href="/gutter-cleaning/cardiff/gutter-repair/">in Cardiff</a>.</p>
+${h.photo('ai-gutter-terrace', 'Clearing wet leaves from the gutter of a brick terraced house', 'Wet leaves and moss sit at the outlets, where they stop water reaching the downpipe.')}
 <h2>What a gutter cleaner does</h2>
 <ol>
 <li>Clears leaves, moss and silt from every run of gutter, by hand or with a gutter vacuum.</li>
@@ -471,6 +472,7 @@ ${h.prices('plumber', 'london', ['fix-leak', 'burst-pipe', 'outside-tap', 'stopc
     image: { eyebrow: 'Guide · Electrics', icons: ['electrician', 'shield', 'check'], alt: 'Fixmet guide: why your electricity keeps tripping' },
     body: (h) => `
 <p>When your electricity trips, a safety switch in your fuse box (consumer unit) has cut the power because it detected a fault. That's it doing its job. <strong>Most of the time the cause is a faulty appliance</strong>, and you can find it safely by unplugging everything and switching things back on one at a time. If it won't reset, keeps tripping with nothing plugged in, or you smell burning, stop and call an electrician.</p>
+${h.photo('ai-fuse-box', 'A hand resetting a switch on a home fuse box', 'Resetting a tripped switch: push it firmly back up, with dry hands, and only after you’ve unplugged things on that circuit.')}
 <h2>What tripping means</h2>
 <p>Your consumer unit has two main kinds of safety switch:</p>
 <ul>
