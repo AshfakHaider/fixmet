@@ -547,6 +547,16 @@ export const jobPages = [
   },
   {
     slug: 'leak-repair', trade: 'plumber', jobKeys: ['fix-leak', 'burst-pipe', 'leak-detection'],
+    local: {
+      cardiff: {
+        heading: 'Leaks in Cardiff terraces and flats',
+        text: [
+          'In Cathays, Roath and Canton terraces the kitchen and bathroom are often in a back extension, so the pipes run a long way from where the water comes in, and the stopcock can be at the front of the house. In Cardiff Bay apartments, the main valve may be in a hall cupboard or a locked service area.',
+          'Fixing a leak you can see in Cardiff is usually {range:fix-leak}. If the whole street has no water or low pressure, check with Dŵr Cymru Welsh Water before you book, because the problem may not be in your home.',
+        ],
+        faqs: [['Who do I call if my Cardiff street has no water?', 'Check with Dŵr Cymru Welsh Water first. If your neighbours have water and you don\'t, check your stopcock, then book a plumber.']],
+      },
+    },
     name: 'Leak repair',
     what: 'A dripping pipe joint, a leak under the sink, a tap that won\'t stop, or water coming through a ceiling.',
     included: ['Finding where the water is coming from', 'Repairing or replacing the leaking joint, valve or short length of pipe', 'Testing the repair with the water back on'],
@@ -557,6 +567,16 @@ export const jobPages = [
   },
   {
     slug: 'toilet-repair', trade: 'plumber', jobKeys: ['toilet-repair', 'toilet-fit'],
+    local: {
+      cardiff: {
+        heading: 'Toilet repairs in Cardiff homes and student lets',
+        text: [
+          'Many Cardiff terraces have the toilet in a back extension or a downstairs bathroom, and shared student houses in Cathays and Roath often have two or three toilets in heavy use. A cistern that keeps running wastes water and can raise a metered bill.',
+          'Fixing a running or leaking toilet in Cardiff is usually {range:toilet-repair}. If you rent, tell your landlord or agent first: toilet repairs are usually theirs to arrange.',
+        ],
+        faqs: [['Should a student or the landlord book a toilet repair in Cardiff?', 'Usually the landlord or agent, as they are responsible for the plumbing. Tell them in writing, with photos. If it is leaking, turn off the isolating valve on the pipe to the cistern.']],
+      },
+    },
     name: 'Toilet repair',
     what: 'A toilet that keeps running, won\'t flush, leaks at the base or refills slowly.',
     included: ['Repairing or replacing the flush valve, fill valve or seals', 'Fixing leaks at the cistern or pan connector', 'Checking it flushes and refills properly'],
@@ -587,6 +607,16 @@ export const jobPages = [
   },
   {
     slug: 'eicr', trade: 'electrician', jobKeys: ['eicr-flat', 'eicr'],
+    local: {
+      cardiff: {
+        heading: 'EICRs for Cardiff landlords',
+        text: [
+          'In Wales, the Renting Homes (Wales) Act requires landlords to have the electrics tested at least every five years and to give the contract-holder a copy of the report. Landlords also need to be registered with Rent Smart Wales.',
+          'An EICR in Cardiff is usually {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Large shared student houses in Cathays and Roath have more circuits and take longer, so give the number of bedrooms and consumer units when you book.',
+        ],
+        faqs: [['How often does a Cardiff rental need an EICR?', 'At least every five years under the Renting Homes (Wales) Act, or sooner if the last report says so. Give the contract-holder a copy of the report.']],
+      },
+    },
     name: 'EICR electrical safety certificate',
     short: 'EICR certificate',
     what: 'An Electrical Installation Condition Report: a full test of a home\'s wiring. Landlords in England and Wales need one at least every 5 years.',
@@ -628,6 +658,16 @@ export const jobPages = [
   },
   {
     slug: 'oven-cleaning', trade: 'cleaner', jobKeys: ['oven-clean', 'oven-double', 'range-cooker'],
+    local: {
+      cardiff: {
+        heading: 'Oven cleaning in Cardiff homes and rentals',
+        text: [
+          'A dirty oven is one of the most common reasons for deductions at the end of a tenancy. In shared student houses in Cathays and Roath, the oven is often used by several people all year, so book the oven clean with the end of tenancy clean, after everyone has moved out.',
+          'Cleaning a single oven in Cardiff is usually {range:oven-clean}, and a range cooker {range:range-cooker}. Send a photo of the oven with the door open so the cleaner can judge how much build-up there is.',
+        ],
+        faqs: [['Is oven cleaning included in an end of tenancy clean in Cardiff?', 'Often, but check the quote. If it isn\'t, add it: a dirty oven is a common reason for deposit deductions.']],
+      },
+    },
     name: 'Oven cleaning',
     what: 'A deep clean of the oven inside and out, including racks, trays and the door glass.',
     included: ['Racks and trays soaked and cleaned', 'Inside, door glass and seals', 'Hob and extractor filters if asked'],

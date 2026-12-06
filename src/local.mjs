@@ -139,6 +139,66 @@ export const localGuides = {
         ['Do you cover central London?', 'Yes. Book with your postcode and add parking details. Parking or congestion zone charges can raise the price, and the app tells you why before you book.'],
       ],
     },
+    westminster: {
+      heading: 'Handyman jobs in Westminster flats and period homes',
+      text: [
+        'In Westminster mansion blocks and period conversions, building rules often set when drilling is allowed, and some blocks ask contractors to sign in with the porter. Walls vary: solid brick and lath-and-plaster in older buildings, plasterboard in refitted flats.',
+        'Half a day of odd jobs is usually {range:half-day}, and putting a TV on the wall {range:tv-mount}. Permit parking is tight across Marylebone, Pimlico and Maida Vale, so add parking details when you book.',
+      ],
+      tips: ['Check your block\'s working hours for drilling', 'Tap the wall: say if it sounds solid or hollow', 'Put every small job on one list to make the visit worth it'],
+      faqs: [
+        ['Can a handyman drill into walls in a listed Westminster building?', 'Small fixings inside usually aren\'t a problem, but anything that changes the building\'s character may need listed building consent. Check your lease and the building rules first.'],
+        ['When can a handyman work in my Westminster block?', 'It depends on the building. Many blocks only allow noisy work on weekdays during set hours. Ask your porter or managing agent and tell us when you book.'],
+      ],
+    },
+    camden: {
+      heading: 'Handyman jobs in Camden homes',
+      text: [
+        'Many Camden homes are Victorian and Georgian houses split into flats, from Kentish Town to Hampstead. Old lath-and-plaster walls can crumble when drilled, so heavy items like TVs and shelves often need longer fixings or a fixing into the studs.',
+        'Putting up a few shelves is usually {range:shelves-few}, and a curtain pole or blind {range:curtain-pole}. Half a day of odd jobs is usually {range:half-day}.',
+      ],
+      tips: ['Say what the item weighs, especially for TVs and mirrors', 'Photograph the wall and any cracks near where you want to fix', 'List all your small jobs together'],
+      faqs: [
+        ['Can a handyman put shelves on old plaster in Camden?', 'Usually, with the right fixings. Lath-and-plaster walls need fixing into the timber behind or special anchors. Say how heavy the load will be.'],
+        ['Can I book a handyman for a Camden rental between tenants?', 'Yes. Send one list with photos of each job and say when the flat will be empty. Book repairs before the end of tenancy clean.'],
+      ],
+    },
+    lambeth: {
+      heading: 'Handyman jobs in Lambeth homes',
+      text: [
+        'Lambeth ranges from Victorian conversions in Brixton, Clapham and Streatham to new-build flats in Vauxhall. In new builds, most internal walls are plasterboard, so TVs and shelves need cavity fixings or fixing into the metal or timber studs.',
+        'Putting a TV on the wall is usually {range:tv-mount}, or {range:tv-mount-hidden} with the cables hidden. Building flat-pack furniture is usually {range:flat-pack}.',
+      ],
+      tips: ['In a new-build, check the developer\'s rules before drilling', 'Say if the TV bracket is supplied and its weight rating', 'Add parking or concierge details'],
+      faqs: [
+        ['Can you mount a TV on a plasterboard wall in Lambeth?', 'Yes, with the right fixings or by fixing into the studs. For a large TV, send a photo of the wall and the bracket.'],
+        ['Can a handyman hide TV cables in a Lambeth flat?', 'Often, by running them in the wall or in a neat cover. It takes longer and is priced as a separate job.'],
+      ],
+    },
+    southwark: {
+      heading: 'Handyman jobs in Southwark homes',
+      text: [
+        'Southwark has warehouse conversions in Bermondsey and Rotherhithe, with brick and concrete walls, and Victorian houses in Peckham, Camberwell and East Dulwich. Brick and concrete need the right drill and fixings, so say what the wall is made of if you know.',
+        'Half a day of odd jobs is usually {range:half-day}, and resealing a bath or shower {range:reseal}. Putting up a few shelves is usually {range:shelves-few}.',
+      ],
+      tips: ['Say if your walls are exposed brick or concrete', 'List every small job, with the most important first', 'Add access details for converted blocks'],
+      faqs: [
+        ['Can a handyman drill into exposed brick in a Bermondsey flat?', 'Yes, with a masonry drill and fixings. Say where you want things fixed and send a photo, so the handyman can avoid pipes and cables.'],
+        ['How long does resealing a bath take?', 'Usually one to two hours, plus time for the sealant to cure before you use the bath or shower.'],
+      ],
+    },
+    wandsworth: {
+      heading: 'Handyman jobs in Wandsworth family homes',
+      text: [
+        'Wandsworth\'s Victorian and Edwardian houses in Battersea, Balham, Tooting and Earlsfield often have loft rooms and kitchen extensions, and family homes bring a steady list of small jobs: flat-pack furniture, curtain poles, shelves and child safety fittings.',
+        'Building flat-pack furniture is usually {range:flat-pack}, and putting up a curtain pole or blind {range:curtain-pole}. Half a day of odd jobs is usually {range:half-day}.',
+      ],
+      tips: ['Unbox flat-pack furniture and check all the parts are there', 'Say which room each job is in, including loft rooms', 'Put all your small jobs on one list'],
+      faqs: [
+        ['Can a handyman build a wardrobe in a Wandsworth loft room?', 'Yes. Say the size and check it fits up the stairs in pieces. Tall wardrobes should be fixed to the wall.'],
+        ['Can a handyman fit child safety gates and cupboard locks?', 'Yes. Send photos of where they go and say whether you have bought them already.'],
+      ],
+    },
     croydon: {
       heading: 'Handyman and home maintenance in Croydon',
       text: [
@@ -374,6 +434,66 @@ export const localGuides = {
       faqs: [
         ['Can my London landlord make me pay for a professional clean?', 'No. In England, a landlord or agent can\'t make you pay for a professional clean. You can still lose some of your deposit if you leave the home less clean than when you moved in. Check it against your inventory, and clean it yourself or book a cleaner.'],
         ['Can a cleaner remove limescale from a London shower?', 'Often, yes, but heavy limescale takes longer and some marks on glass are permanent. Send a close photo, and say if there is natural stone, because some limescale removers damage it.'],
+      ],
+    },
+    westminster: {
+      heading: 'Cleaning in Westminster flats',
+      text: [
+        'Many Westminster homes are mansion-block and period flats in Marylebone, Maida Vale, Pimlico and St John\'s Wood, with high ceilings, tall windows and original features. Blocks often have rules on when cleaners can come and where rubbish goes.',
+        'A regular three-hour clean is usually {range:regular-clean}. An end of tenancy clean is usually {range:eot-1bed} for a studio or 1-bed and {range:eot-2bed} for a 2-bed.',
+      ],
+      tips: ['Tell us the floor, and whether there\'s a lift', 'Check the block\'s rules on access times and rubbish', 'Say if anything needs special care, like marble or original wood floors'],
+      faqs: [
+        ['Can a cleaner get into my Westminster block when I\'m out?', 'Often, if the porter can let them in. Tell us how access works when you book, and leave instructions with the porter.'],
+        ['How much is an end of tenancy clean in Westminster?', 'It depends on size. Studio and 1-bed flats are the most common, and the app shows a fixed price for your home before you book.'],
+      ],
+    },
+    camden: {
+      heading: 'Cleaning in Camden homes and rentals',
+      text: [
+        'Camden has many rented flats in converted houses, from Kentish Town and Camden Town to Kilburn and Belsize Park. End of tenancy cleans are common, and shared stairs and halls are usually the freeholder\'s to clean, not yours.',
+        'An end of tenancy clean is usually {range:eot-1bed} for a studio or 1-bed and {range:eot-2bed} for a 2-bed. A single oven clean is usually {range:oven-clean}.',
+      ],
+      tips: ['Check your inventory for what must be cleaned', 'Book the clean after you have moved everything out', 'Add the oven clean if it isn\'t included'],
+      faqs: [
+        ['Do I need to clean the shared hallway when I leave a Camden flat?', 'Usually not. Shared parts are normally the freeholder\'s or managing agent\'s to clean. Check your tenancy agreement.'],
+        ['Is oven cleaning part of an end of tenancy clean?', 'Often, but check. A dirty oven is a common reason for deposit deductions.'],
+      ],
+    },
+    lambeth: {
+      heading: 'Cleaning in Lambeth homes',
+      text: [
+        'Lambeth has Victorian conversions in Brixton, Clapham and Stockwell, with many young renters and flat shares, plus new-build flats in Vauxhall. Flat shares often need a deep clean of the kitchen and bathroom when someone moves out.',
+        'A regular three-hour clean is usually {range:regular-clean}, and a deep clean of a 2-bed flat {range:deep-clean-2bed}. An end of tenancy clean for a 2-bed is usually {range:eot-2bed}.',
+      ],
+      tips: ['In a flat share, agree who is paying before you book', 'Say how many bathrooms and fridges there are', 'Add concierge or entry details for new-build blocks'],
+      faqs: [
+        ['How much is a deep clean of a Lambeth flat?', 'A deep clean of a 2-bed flat is a fixed price in the app, based on the number of rooms and how much build-up there is.'],
+        ['Can a cleaner come weekly to my Clapham flat?', 'Yes. Book a regular clean and choose a time that suits you.'],
+      ],
+    },
+    southwark: {
+      heading: 'Cleaning in Southwark homes',
+      text: [
+        'Southwark has warehouse conversions in Bermondsey and Rotherhithe with large open-plan rooms and big windows, and Victorian family houses in Peckham, Camberwell and East Dulwich. Open-plan living spaces and family kitchens usually take the most time.',
+        'A regular three-hour clean is usually {range:regular-clean}. An end of tenancy clean for a 3-bed is usually {range:eot-3bed}, and cleaning a 3-seater sofa {range:sofa-clean}.',
+      ],
+      tips: ['Say how big the open-plan room is', 'Photograph the kitchen, bathroom and oven', 'Say if you want the sofa or carpets done too'],
+      faqs: [
+        ['How long does a regular clean of a Southwark family home take?', 'Most are booked for three hours. Larger homes or deep cleans take longer.'],
+        ['Can a cleaner clean my sofa as well?', 'Yes. A sofa clean is priced as a separate job. Send a photo and say what it is made of.'],
+      ],
+    },
+    wandsworth: {
+      heading: 'Cleaning in Wandsworth family homes',
+      text: [
+        'Wandsworth\'s family houses in Battersea, Balham, Tooting and Earlsfield are often bigger than a typical London flat, with loft rooms and kitchen extensions. A regular clean usually focuses on the kitchen, bathrooms and living space.',
+        'A regular three-hour clean is usually {range:regular-clean}. An end of tenancy clean is usually {range:eot-3bed} for a 3-bed and {range:eot-4bed} for a 4–5 bed house.',
+      ],
+      tips: ['Count the bathrooms, including loft and downstairs toilets', 'Say which rooms matter most for a regular clean', 'For a move-out clean, book it after the removals'],
+      faqs: [
+        ['How much is an end of tenancy clean for a Wandsworth house?', 'It depends on the number of bedrooms and bathrooms. Larger houses cost more, and the app shows a fixed price before you book.'],
+        ['Do cleaners bring their own products?', 'Yes. Anything special is added to the price before you book.'],
       ],
     },
     croydon: {
