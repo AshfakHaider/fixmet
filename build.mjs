@@ -434,9 +434,8 @@ function layout({ title, description, path, body, graph = [], mobileCta, cta, to
 <meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/fixmet-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fixmet-pages.css?v=${V}">
 <!-- Changing this script? Update its sha256 in vercel.json's Content-Security-Policy. -->
 <script>document.documentElement.classList.add('js')</script>
@@ -2264,6 +2263,10 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 copyFileSync(join(root, 'src/styles.css'), join(out, 'assets/fixmet-pages.css'));
 copyFileSync(join(root, 'assets/fixmet-og.png'), join(out, 'assets/fixmet-og.png'));
 copyFileSync(join(root, 'assets/fixmet-logo.png'), join(out, 'assets/fixmet-logo.png'));
+// Fonts are served from our own domain (faster first paint, and no visitor
+// IP addresses sent to Google). Inter and Sora: SIL Open Font License 1.1.
+mkdirSync(join(out, 'assets/fonts'), { recursive: true });
+for (const f of readdirSync(join(root, 'assets/fonts'))) copyFileSync(join(root, 'assets/fonts', f), join(out, 'assets/fonts', f));
 // Blog featured images (scripts/blog-images.mjs renders them into assets/blog).
 mkdirSync(join(out, 'assets/blog'), { recursive: true });
 for (const f of readdirSync(join(root, 'assets/blog'))) copyFileSync(join(root, 'assets/blog', f), join(out, 'assets/blog', f));
