@@ -2349,6 +2349,8 @@ copyFileSync(join(root, 'assets/favicon.ico'), join(out, 'favicon.ico'));
 write('google1bf61f721282718c.html', 'google-site-verification: google1bf61f721282718c.html');
 // IndexNow key (Bing and others): scripts/indexnow.mjs tells them about new pages. Keep it.
 write('0bbef4b82ca55d45060b2eaba735d3ae.txt', '0bbef4b82ca55d45060b2eaba735d3ae');
+// OpenSEO's IndexNow key, so changed pages can be submitted from OpenSEO too.
+write('393bcf5b489c42ccab0ceec656177df8.txt', '393bcf5b489c42ccab0ceec656177df8');
 
 const hidden = paths.filter((p) => noindexPaths.has(p)).length;
 // Save page dates (local builds only), dropping pages that no longer exist.
