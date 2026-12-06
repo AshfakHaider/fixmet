@@ -1948,7 +1948,7 @@ function photoVisual(key, alt, caption) {
   const portrait = p.h > p.w;
   return `<figure class="visual visual--photo${portrait ? ' visual--portrait' : ''}">
   <picture><source srcset="/assets/blog/photo-${key}.webp" type="image/webp"><img src="/assets/blog/photo-${key}.jpg" width="${p.w}" height="${p.h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>
-  <figcaption>${esc(caption)} <small>${p.ai ? 'AI-generated image' : `Photo: <a href="${p.url}" rel="noopener nofollow">${esc(p.author)} / ${esc(p.source)}</a>`}</small></figcaption>
+  <figcaption>${esc(caption)} ${p.ai ? '' : `<small>Photo: <a href="${p.url}" rel="noopener nofollow">${esc(p.author)} / ${esc(p.source)}</a></small>`}</figcaption>
 </figure>`;
 }
 
