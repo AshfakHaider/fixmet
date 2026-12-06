@@ -440,7 +440,7 @@ export const emergencies = [
   {
     slug: 'emergency-plumber',
     trade: 'plumber',
-    towns: ['london', 'cardiff'],
+    towns: ['london', 'croydon', 'cardiff'],
     problems: 'a burst pipe, a leak through the ceiling, a blocked or overflowing toilet, or no water to a tap',
     jobKeys: ['burst-pipe', 'fix-leak', 'unblock-drain', 'toilet-repair', 'leak-detection', 'stopcock'],
     steps: [
@@ -454,7 +454,7 @@ export const emergencies = [
   {
     slug: 'emergency-electrician',
     trade: 'electrician',
-    towns: ['london', 'cardiff'],
+    towns: ['london', 'croydon', 'cardiff'],
     problems: 'a fuse or trip switch that keeps tripping, no power to part of your home, or a sparking, scorched or buzzing socket',
     jobKeys: ['tripping-fuse', 'socket-switch', 'light-fitting', 'fuse-box', 'new-socket'],
     steps: [
@@ -617,7 +617,7 @@ export const jobPages = [
     faqs: [['Is my old fuse box dangerous?', 'Not always, but boxes without RCD protection don\'t meet today\'s standards. An EICR will show whether it needs replacing.']],
   },
   {
-    slug: 'end-of-tenancy-cleaning', trade: 'cleaner', jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
+    slug: 'end-of-tenancy-cleaning', trade: 'cleaner', towns: ['london', 'croydon', 'cardiff'], jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
     name: 'End of tenancy cleaning',
     what: 'A full clean when you move out, to the standard letting agents check against the inventory.',
     included: ['Kitchen, including inside cupboards, the fridge and the hob', 'Bathrooms descaled', 'Skirting, doors, switches and inside windows', 'Floors vacuumed and mopped'],
