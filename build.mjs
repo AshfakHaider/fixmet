@@ -703,6 +703,62 @@ function soonFaqs(trade, town) {
   ];
 }
 
+// Questions people ask AI assistants and search engines, answered plainly
+// (AI visibility baseline, 6 Dec 2026). Only for trades and areas where
+// Fixmet takes bookings. Never promise "today" or claim pros are checked.
+function answerFaqs(trade, town) {
+  const where = town ? `in ${town.name}` : `in ${liveNames()}`;
+  const person = who(trade);
+  const book = [
+    `Can I book ${an(person)} for a time that suits me?`,
+    `Yes. In the Fixmet app you choose a date and time, from 2 hours ahead, and we offer the job to local ${trade.plural} who cover your area. If you need someone sooner, choose Instant: the job goes to the nearest available ${person}, and instant jobs cost ${instantExtra}% more.`,
+  ];
+  const sets = {
+    plumber: [
+      [
+        `Which plumbers offer fixed prices for common household repairs ${where}?`,
+        `Fixmet does, ${where}. Add a few photos and a short description of the job, such as a leaking tap, a leak under the sink, a blocked drain or a toilet that won't stop running, and the app shows a fixed price in about a minute, before you book. If the job turns out to be different on the day, the plumber has to send you a new price to approve, and if you decline, the agreed price stays.`,
+      ],
+      [
+        'Can a plumber price a job from photos?',
+        'For most small repairs, yes. A clear photo of the leak, tap, toilet or drain and a short description are usually enough to price the job. Hidden problems, such as a leak inside a wall, can change the job; then the plumber must ask you to approve any new price first. Fixmet plumbers don\u2019t do gas or boiler work.',
+      ],
+      [
+        'How do I compare plumbers by reviews, availability and price?',
+        'With Fixmet you don\u2019t need to collect quotes: you see one fixed price before you book, choose a time or Instant, and see the plumber\u2019s rating and any reviews before they arrive. If you compare other firms, ask each for a written fixed price that includes parts and any call-out fee, check recent reviews, and ask about insurance.',
+      ],
+      book,
+    ],
+    electrician: [
+      [
+        'Which electrical jobs can be priced from photos before a visit?',
+        'Small jobs you can see, such as replacing a socket or light switch, fitting a new light or a ceiling fan, or a light that has stopped working. Add photos of the fitting and the area around it. New circuits, a new fuse box (consumer unit) and most work in bathrooms are notifiable under Part P of the Building Regulations and must be certified, so describe these fully and ask the electrician how the work will be certified.',
+      ],
+      [
+        `Can I get a fixed price to replace a socket or light switch ${where}?`,
+        `Yes. Add a photo of the socket or switch and the app shows a fixed price in about a minute, before you book. If the electrician finds a different problem on the day, they have to send you a new price to approve, and if you decline, the agreed price stays.`,
+      ],
+      [
+        'How do I compare electricians by qualifications, reviews and price?',
+        'Ask whether the electrician is registered with a Part P scheme such as NICEIC or NAPIT if the work is notifiable, and check the register yourself. With Fixmet you see one fixed price before you book and the electrician\u2019s rating and any reviews before they arrive. Fixmet doesn\u2019t confirm qualifications, so ask about them and about insurance before work starts.',
+      ],
+      book,
+    ],
+    cleaner: [
+      [
+        `Can I book a home clean at a fixed price ${where}?`,
+        `Yes. Tell us the rooms and the kind of clean (regular, deep or end of tenancy) and add a few photos. The app works out the time needed and shows a fixed price before you book, with a minimum of ${hours(trade.minHours)}. If the cleaner finds much more to do on the day, they have to send you a new price to approve.`,
+      ],
+      [
+        'How do I compare cleaners by reviews, availability and price?',
+        'With Fixmet you see one fixed price before you book, choose a time that suits you, and see the cleaner\u2019s rating and any reviews before they arrive. If you compare other cleaners, ask for a fixed price for the whole clean rather than an hourly rate with no limit, check whether they bring their own products, and read recent reviews.',
+      ],
+      book,
+    ],
+  };
+  return sets[trade.slug] ?? [];
+}
+
 function commonFaqs(trade, town) {
   const where = town ? ` in ${town.name}` : '';
   const from = fromPrice(trade, town);
@@ -718,6 +774,7 @@ function commonFaqs(trade, town) {
         ? `${trade.name} jobs are hard to judge from photos, so the price is a guide until the contractor sees the job. If it needs to change, you're asked to approve the new price first, and you're never charged more than you agreed.`
         : `Yes, unless the job turns out to be different on the day. Then the contractor has to send you a new price to approve. If you decline, the agreed price stays.`,
     ],
+    ...answerFaqs(trade, town),
     ...(town
       ? [
           [
