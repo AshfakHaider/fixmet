@@ -329,6 +329,18 @@
   else if (choice !== 'denied') showBanner();
   $$('[data-cookie-settings]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); showBanner(); }));
 
+  /* Which part of the site a store link was tapped on: "home", "plumber",
+     "blog", "areas" and so on. No personal data. */
+  const section = location.pathname.split('/').filter(Boolean)[0] || 'home';
+  /* Google Play install referrer: Play Console then shows which part of the
+     website installs came from (Statistics > Acquisition > Campaigns). It is a
+     link parameter, not a cookie, and says nothing about the visitor. */
+  $$('a[href*="play.google.com/store/apps/details"]').forEach((a) => {
+    if (/[?&]referrer=/.test(a.href)) return;
+    const ref = 'utm_source=fixmet.co.uk&utm_medium=website&utm_campaign=' + section;
+    a.href += '&referrer=' + encodeURIComponent(ref);
+  });
+
   /* Key clicks, sent only when Analytics is on. */
   document.addEventListener('click', (e) => {
     if (!gaLoaded) return;
@@ -337,7 +349,7 @@
     const href = a.href;
     const contractor = /fixmet-contractors|fixmet_contractors/.test(href);
     if (/apps\.apple\.com|play\.google\.com/.test(href)) {
-      gtag('event', 'app_store_click', { store: /apple/.test(href) ? 'app_store' : 'google_play', app: contractor ? 'contractor' : 'customer', link_text: a.textContent.trim().slice(0, 60) });
+      gtag('event', 'app_store_click', { store: /apple/.test(href) ? 'app_store' : 'google_play', app: contractor ? 'contractor' : 'customer', link_text: a.textContent.trim().slice(0, 60), page_section: section });
     } else if (/^mailto:|^tel:/.test(href)) {
       gtag('event', 'contact_click', { method: href.startsWith('tel:') ? 'phone' : 'email' });
     }

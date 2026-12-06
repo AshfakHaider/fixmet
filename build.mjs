@@ -7,7 +7,8 @@
 //   sitemap-services.xml       for Google Search Console
 // No dependencies: `node build.mjs`.
 
-import { mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, trades, towns, boroughs, boroughTrades, cardiffDistricts, emergencies, jobPages } from './src/data.mjs';
@@ -21,6 +22,15 @@ import { areaGuides, localGuides } from './src/local.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// Each page's last real content change, for the sitemap's lastmod and the
+// page's dateModified. src/page-dates.json keeps a fingerprint of every page;
+// a page gets today's date only when its content changes. Local builds save the
+// file (commit it with the change); Vercel's build reads it and, for a page it
+// doesn't match, uses the build date.
+const DATE_TOKEN = '@@DATE_MODIFIED@@';
+const pageDatesFile = join(root, 'src/page-dates.json');
+const pageDates = existsSync(pageDatesFile) ? JSON.parse(readFileSync(pageDatesFile, 'utf8')) : {};
+const pageDate = (file) => pageDates[file]?.date ?? BUILD_DATE;
 // Bump when the CSS or JS changes so browsers fetch the new files.
 const V = Date.now().toString(36);
 
@@ -179,7 +189,15 @@ const reveal = (i = 0) => ` data-reveal${i ? ` style="--i:${i}"` : ''}`;
 function write(path, html) {
   const file = join(out, path);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, path.endsWith('.html') ? hideEmails(html) : html);
+  if (!path.endsWith('.html')) return writeFileSync(file, html);
+  html = hideEmails(html);
+  // Fingerprint without the parts that change on every build.
+  const fingerprint = createHash('sha256')
+    .update(html.replace(/\?v=[a-z0-9]+/g, '').replace(/\bfm\d+\b/g, 'fm'))
+    .digest('hex')
+    .slice(0, 16);
+  if (pageDates[path]?.hash !== fingerprint) pageDates[path] = { hash: fingerprint, date: BUILD_DATE };
+  writeFileSync(file, html.replaceAll(DATE_TOKEN, pageDates[path].date));
 }
 
 /**
@@ -232,6 +250,10 @@ const organization = {
   url: site.baseUrl,
   logo: { '@type': 'ImageObject', url: url('/assets/fixmet-logo.png'), width: 512, height: 512 },
   legalName: site.company.legalName,
+  // The standard short description (ops/outreach/fixmet-description.md):
+  // keep it identical on every profile so search engines and AI tools agree.
+  description: "Fixmet is a UK home-repair app. Send photos, get a price in about a minute and book a local pro in London, Croydon or Cardiff. You pay when the job is done.",
+  sameAs: [site.appStoreUrl, site.playStoreUrl],
   // The whole UK: Fixmet is growing beyond its live cities.
   areaServed: { '@type': 'Country', name: 'United Kingdom' },
   // The contact page, not the email: the build hides the address from bots,
@@ -305,7 +327,7 @@ function webPageLd({ path, title, description, breadcrumb }) {
     description,
     inLanguage: 'en-GB',
     isPartOf: { '@id': website['@id'] },
-    dateModified: BUILD_DATE,
+    dateModified: DATE_TOKEN,
     breadcrumb,
     primaryImageOfPage: { '@type': 'ImageObject', url: url('/assets/fixmet-og.png'), width: 1200, height: 630 },
   };
@@ -2311,7 +2333,7 @@ write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.filter((p) => !noindexPaths.has(p)).map((p) => `  <url><loc>${url(p)}</loc><lastmod>${BUILD_DATE}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
+${paths.filter((p) => !noindexPaths.has(p)).map((p) => `  <url><loc>${url(p)}</loc><lastmod>${pageDate(p === '/' ? 'index.html' : `${p.replace(/^\//, '')}index.html`)}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
 </urlset>
 `,
 );
@@ -2325,4 +2347,10 @@ write('google1bf61f721282718c.html', 'google-site-verification: google1bf61f7212
 write('0bbef4b82ca55d45060b2eaba735d3ae.txt', '0bbef4b82ca55d45060b2eaba735d3ae');
 
 const hidden = paths.filter((p) => noindexPaths.has(p)).length;
+// Save page dates (local builds only), dropping pages that no longer exist.
+if (!process.env.VERCEL) {
+  const built = new Set(readdirSync(out, { recursive: true }).map(String).filter((f) => f.endsWith('.html')));
+  const kept = Object.fromEntries(Object.entries(pageDates).filter(([f]) => built.has(f)).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(pageDatesFile, JSON.stringify(kept, null, 0).replace(/},"/g, '},\n"') + '\n');
+}
 console.log(`Built ${paths.length} pages into dist/ (${paths.length - hidden} in the sitemap, ${hidden} noindex)`);
