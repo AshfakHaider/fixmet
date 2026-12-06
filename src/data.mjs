@@ -67,7 +67,7 @@ export const trades = [
     name: 'Electrician',
     plural: 'electricians',
     service: 'electrical work',
-    rate: 50,
+    rate: 48,
     callout: 20,
     minHours: 1,
     intro:
