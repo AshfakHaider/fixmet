@@ -809,6 +809,10 @@ function commonFaqs(trade, town) {
             `Add a few photos and your postcode in the Fixmet app and we match you with a local ${who(trade)} who covers your part of ${town.name}${town.areas?.length ? `, including ${town.areas.slice(0, 4).join(', ')}` : ''}. Before they arrive you can see their rating and any reviews.`,
           ],
           [
+            `How much does ${an(who(trade))} charge per day in ${town.name}?`,
+            `With Fixmet a full ${DAY_HOURS}-hour day costs ${gbp(dayPrice(trade, town))}${town.london ? ' at London prices' : ''}: ${trade.callout ? `the ${gbp(round(trade.callout * area(town, trade)))} call-out plus ` : ''}${DAY_HOURS} hours at ${gbp(round(trade.rate * area(town, trade)))}, before parts. Most jobs take far less than a day, so you pay one fixed price for the job, not a day rate.`,
+          ],
+          [
             `Can I get ${an(who(trade))} today in ${town.name}?`,
             `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}; instant jobs cost ${instantExtra}% more. Or book a time from 2 hours ahead.`,
           ],
@@ -890,6 +894,7 @@ function tradeTownPage(trade, town) {
   const otherTrades = tradesIn(town).filter((t) => t.slug !== trade.slug);
   const subAreas = boroughsOf(town, trade);
   const emergency = soon ? null : emergencyFor(trade, town);
+  const costGuide = posts.find((p) => p.slug === `${trade.slug}-cost-${town.slug}`);
   const emergencyTown = townBySlug[town.parent] ?? town;
   const nearby = (town.near ?? []).map((s) => townBySlug[s]).filter((t) => t && (soon || t.live));
 
@@ -970,6 +975,7 @@ ${soon ? '' : trustBar(trade)}
     <p class="note">${soon ? 'Parts and materials are extra.' : 'Parts and materials are added at UK trade prices.'}${cityNote(trade, town)}${soon ? '' : " There's no booking fee."}</p>
     ${trade.guidePrice && !soon ? `<p class="callout">${icon('clock', 20)}<span>${esc(trade.name)} jobs are hard to price from photos, so these are guide prices. The contractor confirms the price when they see the job, and any change needs your approval.</span></p>` : ''}
     ${!soon && jobPagesFor(trade, town).length ? `<h3 style="margin:32px 0 16px">Popular ${esc(trade.service)} jobs in ${esc(emergencyTown.name)}</h3><ul class="chips">${jobPagesFor(trade, town).map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>` : ''}
+    ${!soon && costGuide ? `<p class="callout">${icon('tag', 20)}<span>Price guide: <a href="/blog/${costGuide.slug}/">${esc(withYear(costGuide.title))}</a>, job by job, and what makes a job cost more.</span></p>` : ''}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Emergency? See <a href="/${emergency.slug}/${emergencyTown.slug}/">emergency ${esc(who(trade))}s in ${esc(emergencyTown.name)}</a>: what to do right now, and how to ask for ${esc(an(who(trade)))} straight away.</span></p>` : ''}
   </div>
 </section>
@@ -2147,6 +2153,8 @@ const blogHelpers = {
   gutterFlow: gutterFlowVisual,
   eicrCodes: eicrCodesVisual,
   from: (tradeSlug, townSlug) => gbp(fromPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
+  day: (tradeSlug, townSlug) => gbp(dayPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
+  rate: (tradeSlug, townSlug) => { const t = trades.find((x) => x.slug === tradeSlug); return gbp(round(t.rate * area(townBySlug[townSlug], t))); },
   instant: site.instantPercent,
   t: priceGuides.timePricing,
   prices: (tradeSlug, townSlug, keys) => {
