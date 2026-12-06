@@ -640,6 +640,45 @@ ${h.prices('gutter-cleaning', 'cardiff', ['clean-terrace', 'clean-semi', 'clean-
     ],
   },
   {
+    slug: 'removals-cost-london',
+    seoTitle: 'Removals cost in London ({YEAR} prices, by home size)',
+    seoDescription: 'Removal prices in London and Croydon by home size: man and van, 1 to 4-bed moves and packing, plus hourly rates, parking and ULEZ.',
+    title: 'How much do removals cost in London? ({YEAR} prices)',
+    description: 'Removal prices in London and Croydon by home size: man and van, 1 to 4-bed moves and packing, plus hourly rates, parking permits, ULEZ and how to keep the cost down.',
+    date: '2026-12-06',
+    trade: 'removals',
+    image: { eyebrow: 'Prices · London', icons: ['removals', 'tag', 'pin'], alt: 'Fixmet guide: removal prices in London' },
+    body: (h) => `
+<p>Two movers and a van in London cost about <strong>£57 to £102 an hour</strong>, usually with a two-hour minimum. A full move costs from a few hundred pounds for a one-bed flat to well over £1,000 for a four-bed house. With Fixmet, you add photos and a list of what's moving and see one price in the app before you book.</p>
+<h2>Removal prices in London, by home size</h2>
+${h.prices('removals', 'london', ['few-items', 'move-1bed', 'move-2bed', 'move-3bed', 'move-4bed', 'packing'])}
+<p>Saturday and Sunday moves cost ${h.t.removalsWeekend - 100}% more, and nights and bank holidays ${h.t.plannedNight - 100}% more. Weekday evenings are the normal price. Croydon uses the same prices as the rest of London.</p>
+<h2>What's included, and what isn't</h2>
+<p>A removal price usually covers loading, transport, unloading into the right rooms, blankets and straps, and basic goods-in-transit cover. Packing and boxes, taking furniture apart, storage and parking permits are extra.</p>
+<h2>What makes a London move cost more?</h2>
+<ul>
+<li><strong>Stairs and lifts.</strong> On a London move, the distance from the door to the van can matter more than the distance between homes. Several flights with no lift, or a long walk to the van, slows every load.</li>
+<li><strong>Parking.</strong> Each borough has its own rules for suspending a parking bay. Book it as soon as you know your date. The permit cost isn't included.</li>
+<li><strong>Congestion Charge and ULEZ.</strong> These can be added at cost, depending on the van and the route.</li>
+<li><strong>Heavy items.</strong> Pianos, safes and large wardrobes need more people or equipment.</li>
+<li><strong>Date.</strong> Weekends, bank holidays and the end of the month are the busiest times.</li>
+</ul>
+<h2>How to keep the cost down</h2>
+<ul>
+<li>Give the floor and lift details for both addresses, and book the lift or loading bay at each building.</li>
+<li>Measure your largest item and the narrowest doorway or turn on the stairs.</li>
+<li>In a house, list what's in the loft, garage and shed. They can fill a lot of the van.</li>
+<li>Move on a weekday if you can.</li>
+</ul>
+<p>Book <a href="/removals/london/">removals in London</a> or <a href="/removals/croydon/">removals in Croydon</a>. Moving out of a rental? See our <a href="/blog/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a>.</p>`,
+    faqs: [
+      ['How much does a man and van cost in London?', 'About £57 to £102 an hour for two movers and a van, usually with a two-hour minimum. A short job for a few items is typically about £130.'],
+      ['How much does a 2-bed move cost in London?', 'Typically about £565, depending on stairs, distance, parking and how much you have.'],
+      ['Is packing included?', 'No. Packing is a separate service, and boxes are extra.'],
+      ['Do I need a parking permit for the removal van?', 'Often, yes. Each borough has its own process for suspending a bay. The permit isn’t included in the price.'],
+    ],
+  },
+  {
     slug: 'emergency-plumber-vs-booking-ahead',
     seoTitle: 'Emergency plumber or book ahead? The real price gap',
     title: 'Emergency plumber or book ahead? What the price difference really is',

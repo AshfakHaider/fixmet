@@ -905,7 +905,7 @@ function tradeTownPage(trade, town) {
   const otherTrades = tradesIn(town).filter((t) => t.slug !== trade.slug);
   const subAreas = boroughsOf(town, trade);
   const emergency = soon ? null : emergencyFor(trade, town);
-  const costGuide = posts.find((p) => p.slug === `${trade.slug}-cost-${town.slug}`);
+  const costGuide = posts.find((p) => p.slug === `${trade.slug}-cost-${town.slug}`) ?? (cityOf(town) ? posts.find((p) => p.slug === `${trade.slug}-cost-${cityOf(town)}`) : undefined);
   const emergencyTown = townBySlug[town.parent] ?? town;
   const nearby = (town.near ?? []).map((s) => townBySlug[s]).filter((t) => t && (soon || t.live));
 
@@ -1354,6 +1354,11 @@ function jobPage(job, trade, town) {
   const t = priceGuides.timePricing;
   const emergency = emergencyFor(trade, town);
   const siblings = jobPages.filter((j) => j.trade === trade.slug && j.slug !== job.slug && jobTowns(j).includes(town.slug));
+  // Local advice for this job in this city (job.local[city]), with {range:key}
+  // filled from the price guide, plus a link to the city's price guide post.
+  const fillRange = (text) => text.replace(/\{range:([a-z0-9-]+)\}/g, (_, key) => rangeText(trade, key, town));
+  const jobLocal = job.local?.[town.slug] && { heading: job.local[town.slug].heading, text: job.local[town.slug].text.map(fillRange), faqs: (job.local[town.slug].faqs ?? []).map((qa) => qa.map(fillRange)) };
+  const costGuide = posts.find((p) => p.slug === `${trade.slug}-cost-${town.slug}`) ?? (cityOf(town) ? posts.find((p) => p.slug === `${trade.slug}-cost-${cityOf(town)}`) : undefined);
   const crumbs = breadcrumbs([
     { name: 'Home', path: '/' },
     { name: trade.name, path: `/${trade.slug}/` },
@@ -1380,6 +1385,7 @@ function jobPage(job, trade, town) {
       `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}. Instant jobs cost ${instantExtra}% more. Or book a time from 2 hours ahead.`,
     ],
     ...job.faqs,
+    ...(jobLocal?.faqs ?? []),
   ];
   const service = {
     '@type': 'Service',
@@ -1441,7 +1447,13 @@ ${trustBar(trade)}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Urgent? See <a href="/${emergency.slug}/${town.slug}/">emergency ${esc(who(trade))}s in ${esc(town.name)}</a>.</span></p>` : ''}
   </div>
 </section>
-
+${jobLocal ? `<section class="section" id="local" aria-labelledby="local-h">
+  <div class="wrap prose-wrap">
+    <div class="section-head"${reveal()}><span class="eyebrow">Local advice</span><h2 id="local-h">${esc(jobLocal.heading)}</h2></div>
+    ${jobLocal.text.map((x) => `<p>${esc(x)}</p>`).join('')}
+    ${costGuide ? `<p class="callout">${icon('tag', 20)}<span>Price guide: <a href="/blog/${costGuide.slug}/">${esc(withYear(costGuide.title))}</a>.</span></p>` : ''}
+  </div>
+</section>` : ''}
 ${howItWorks(trade)}
 ${faqSection(faqs, `${job.name} in ${town.name}: your questions`)}
 
@@ -2175,7 +2187,7 @@ const blogHelpers = {
     if (keys && jobs.length !== keys.length) throw new Error(`Blog: unknown job key for ${tradeSlug}`);
     return `<div class="panel"><table class="prices"><caption class="sr-only">${esc(trade.name)} prices in ${esc(town.name)}</caption><thead><tr><th scope="col">Job (${esc(town.name)})</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead><tbody>${jobs
       .map((j) => { const r = jobRange(trade, j, town); return `<tr><td>${esc(j.name)}</td><td>${gbp(r.low)}–${gbp(r.high)}</td><td>${gbp(r.typical)}</td></tr>`; })
-      .join('')}</tbody></table></div><p class="note">Typical prices for weekdays and Saturdays, 08:00 to 18:00, checked against local firms and Fixmet's live price data. ${plusParts(trade) ? 'Labour only; parts are added at trade prices.' : 'Cleaners bring their own products.'} Your exact ${priceWord(trade)} price is shown in the app before you book.</p>`;
+      .join('')}</tbody></table></div><p class="note">Typical prices for ${trade.guideData.timePricingGroup === 'removals' ? 'weekdays' : 'weekdays and Saturdays'}, 08:00 to 18:00, checked against local firms and Fixmet's live price data. ${trade.guideData.timePricingGroup === 'removals' ? 'Boxes, packing materials and parking permits are extra.' : plusParts(trade) ? 'Labour only; parts are added at trade prices.' : 'Cleaners bring their own products.'} Your exact ${priceWord(trade)} price is shown in the app before you book.</p>`;
   },
 };
 
