@@ -504,6 +504,142 @@ ${h.prices('window-cleaner', 'london', ['outside-terrace', 'outside-semi', 'outs
     ],
   },
   {
+    slug: 'handyman-cost-cardiff',
+    seoTitle: 'Handyman cost in Cardiff ({YEAR} prices, job by job)',
+    seoDescription: 'Handyman prices in Cardiff job by job: TV mounting, flat-pack, shelves, pictures and half a day of odd jobs, plus hourly and day rates.',
+    title: 'How much does a handyman cost in Cardiff? ({YEAR} prices)',
+    description: 'Handyman prices in Cardiff job by job: TV mounting, flat-pack, shelves, pictures and half a day of odd jobs, plus hourly and day rates and how landlords can turn a rental round quickly.',
+    date: '2026-12-06',
+    trade: 'handyman',
+    image: { eyebrow: 'Prices · Cardiff', icons: ['handyman', 'tag', 'pin'], alt: 'Fixmet guide: handyman prices in Cardiff' },
+    body: (h) => `
+<p>Most handyman jobs in Cardiff take one to four hours and cost about <strong>£50 to £150</strong>. With Fixmet, the minimum price for a booked handyman job in Cardiff is ${h.from('handyman', 'cardiff')} (the first two hours), and you see one fixed price in the app before you book.</p>
+<h2>Handyman prices in Cardiff, job by job</h2>
+${h.prices('handyman', 'cardiff', ['hang-pictures', 'curtain-pole', 'shelves-few', 'flat-pack', 'tv-mount', 'reseal', 'lock-change', 'half-day'])}
+<p>Handyman work is planned, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
+<h2>How much is a handyman per hour and per day in Cardiff?</h2>
+<p>Cardiff handymen typically charge about <strong>£24 to £47 an hour</strong> (around £33 is common) and <strong>£170 to £305 a day</strong>. Many have a one- or two-hour minimum. With Fixmet the Cardiff rate is ${h.rate('handyman', 'cardiff')} an hour with a two-hour minimum, and the whole job is one fixed price.</p>
+<h2>How do Cardiff prices compare with London?</h2>
+${h.cityCompare('handyman')}
+<h2>Turning round a Cardiff rental</h2>
+<p>Summer is busy for landlords in Cathays and Roath, when many student tenancies change and the gap between tenants can be short.</p>
+<ul>
+<li>List every job (curtain poles, loose handles, worn sealant, furniture) before the old tenants leave, with a photo of each, labelled by room.</li>
+<li>Book the repairs before the end of tenancy clean, because drilling and filling make dust.</li>
+<li>Half a day of odd jobs usually costs less than booking each job separately.</li>
+<li>In Cardiff Bay, add the concierge, entry code and visitor parking details.</li>
+</ul>
+<h2>Old plaster or plasterboard?</h2>
+<p>In older terraces the plaster can be fragile, and in newer flats hollow plasterboard walls need special fixings. Tap the wall and say whether it sounds solid or hollow, so the handyman brings the right fixings.</p>
+<p>Book a <a href="/handyman/cardiff/">handyman in Cardiff</a>, or an <a href="/cleaner/cardiff/end-of-tenancy-cleaning/">end of tenancy clean in Cardiff</a> once the repairs are done.</p>`,
+    faqs: [
+      ['How much does a handyman charge per hour in Cardiff?', 'Usually about £24 to £47 an hour, often with a one- or two-hour minimum. With Fixmet you pay one fixed price for the job, shown in the app before you book.'],
+      ['How much is half a day of handyman work in Cardiff?', 'About £105 to £195. It is usually cheaper than booking several small jobs one by one.'],
+      ['How much does it cost to mount a TV in Cardiff?', 'About £79 with the bracket supplied.'],
+      ['Can a handyman help between student lets in Cardiff?', 'Yes. Send one list with photos of each job, and say when the home will be empty. Check whether each job is the landlord’s or the tenant’s responsibility first.'],
+    ],
+  },
+  {
+    slug: 'cleaner-cost-cardiff',
+    seoTitle: 'Cleaner cost in Cardiff ({YEAR} prices, hourly and end of tenancy)',
+    seoDescription: 'Cleaning prices in Cardiff: regular cleans, end of tenancy cleans by size, ovens and sofas, plus hourly rates and what a student house move-out costs.',
+    title: 'How much does a cleaner cost in Cardiff? ({YEAR} prices)',
+    description: 'Cleaning prices in Cardiff: regular cleans, end of tenancy cleans by size, ovens, range cookers and sofas, plus hourly rates and how to plan a student house move-out clean.',
+    date: '2026-12-06',
+    trade: 'cleaner',
+    image: { eyebrow: 'Prices · Cardiff', icons: ['cleaner', 'tag', 'pin'], alt: 'Fixmet guide: cleaner prices in Cardiff' },
+    body: (h) => `
+<p>A regular clean in Cardiff costs about <strong>£17 an hour</strong>, and an end of tenancy clean about <strong>£195 to £410</strong>, depending on size. With Fixmet, the minimum price for a booked clean in Cardiff is ${h.from('cleaner', 'cardiff')} (two hours), cleaners bring their own products, and you see one fixed price in the app before you book.</p>
+<h2>Cleaning prices in Cardiff, job by job</h2>
+${h.prices('cleaner', 'cardiff', ['regular-clean', 'deep-clean-2bed', 'eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean', 'range-cooker', 'sofa-clean'])}
+<p>Cleaning is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
+<h2>How much is a cleaner per hour in Cardiff?</h2>
+<p>Regular cleaning in Cardiff usually costs about <strong>£14 to £23 an hour</strong> (around £17 is common), and deep cleans about £19 to £28 an hour. Most cleaners have a two-hour minimum. With Fixmet you pay one fixed price for the clean instead of an open-ended hourly rate.</p>
+<h2>How do Cardiff prices compare with London?</h2>
+${h.cityCompare('cleaner')}
+<h2>Planning a student house move-out clean</h2>
+<p>In Cathays and Roath, many student houses change tenants in the summer. Shared kitchens usually need the most work.</p>
+<ul>
+<li>Check your contract. Housemates on one contract are often responsible together; with separate contracts you may only be responsible for your room and a share of the shared rooms.</li>
+<li>Agree one move-out date, so the clean happens once the house is empty.</li>
+<li>Finish repairs and painting first.</li>
+<li>Photograph every shared room, and the oven and fridges with their doors open. Give the number of bedrooms, bathrooms and fridges.</li>
+</ul>
+<p>Book a <a href="/cleaner/cardiff/">cleaner in Cardiff</a>, an <a href="/cleaner/cardiff/end-of-tenancy-cleaning/">end of tenancy clean in Cardiff</a> or <a href="/cleaner/cardiff/oven-cleaning/">oven cleaning in Cardiff</a>.</p>`,
+    faqs: [
+      ['How much is a cleaner per hour in Cardiff?', 'About £14 to £23 an hour for regular cleaning, and £19 to £28 for a deep clean. Most cleaners have a two-hour minimum.'],
+      ['How much is an end of tenancy clean in Cardiff?', 'Typically about £195 for a 2-bed home and £275 for a 3-bed. A large shared house costs more, depending on bedrooms, bathrooms and kitchens.'],
+      ['How much is oven cleaning in Cardiff?', 'About £51 for a single oven and £110 for a range cooker.'],
+      ['Do cleaners bring their own products?', 'Yes. With Fixmet the cleaner brings their own products. Anything special is added to the price before you book.'],
+    ],
+  },
+  {
+    slug: 'window-cleaner-cost-cardiff',
+    seoTitle: 'Window cleaning cost in Cardiff ({YEAR} prices)',
+    seoDescription: 'Window cleaning prices in Cardiff by house type: terraced, semi and detached, inside and out, conservatories, and regular rounds versus one-off cleans.',
+    title: 'How much does window cleaning cost in Cardiff? ({YEAR} prices)',
+    description: 'Window cleaning prices in Cardiff by house type: terraced, semi-detached and detached houses, inside and out, and conservatories, plus how a regular round compares with a one-off clean.',
+    date: '2026-12-06',
+    trade: 'window-cleaner',
+    image: { eyebrow: 'Prices · Cardiff', icons: ['window-cleaner', 'tag', 'pin'], alt: 'Fixmet guide: window cleaning prices in Cardiff' },
+    body: (h) => `
+<p>Cleaning the outside windows of a Cardiff house usually costs about <strong>£25 to £40</strong> a visit. A first or one-off clean costs more than a regular round. With Fixmet, you add photos and see one fixed price in the app before you book.</p>
+<h2>Window cleaning prices in Cardiff, by house</h2>
+${h.prices('window-cleaner', 'cardiff', ['outside-terrace', 'outside-semi', 'outside-detached', 'inside-outside-3bed', 'conservatory'])}
+<p>Window cleaning is planned work, so evenings and weekends are the normal price.</p>
+<h2>Regular round or one-off clean?</h2>
+<p>Window cleaners price per house, not per hour. Regular customers on a 4 to 8 week round pay less per visit. A one-off clean, or the first clean after a long gap, can cost up to twice as much.</p>
+<h2>What makes window cleaning cost more in Cardiff?</h2>
+<ul>
+<li><strong>Reaching the back.</strong> In terraces in Cathays, Roath and Canton, the back is often reached through a rear lane. Say if there is one and whether its gate is locked.</li>
+<li><strong>Height.</strong> Send a photo of the highest window you want cleaned.</li>
+<li><strong>Inside and out.</strong> Cleaning inside too roughly doubles the time.</li>
+<li><strong>Conservatories.</strong> Roof panels take longer than windows and are priced separately.</li>
+</ul>
+<h2>Cardiff Bay apartments</h2>
+<p>In Cardiff Bay blocks, the managing agent often arranges outside cleaning through the service charge. Check with them first; you can still book an inside clean.</p>
+<p>Book a <a href="/window-cleaner/cardiff/">window cleaner in Cardiff</a>, or <a href="/gutter-cleaning/cardiff/">gutter cleaning in Cardiff</a> at the same time.</p>`,
+    faqs: [
+      ['How much does window cleaning cost in Cardiff?', 'About £25 to £40 a visit for the outside of a typical house. Inside and outside for a 3-bed house is about £47.'],
+      ['How often should windows be cleaned?', 'Most homes are on a 4 to 8 week round. Regular cleans cost less per visit than one-off cleans.'],
+      ['Who cleans the outside windows of a Cardiff Bay apartment?', 'Often the managing agent, through the service charge. Check with them first. You can still book an inside clean.'],
+      ['How much is a conservatory clean in Cardiff?', 'Typically about £74, depending on size and how dirty the roof is.'],
+    ],
+  },
+  {
+    slug: 'gutter-cleaning-cost-cardiff',
+    seoTitle: 'Gutter cleaning cost in Cardiff ({YEAR} prices)',
+    seoDescription: 'Gutter cleaning prices in Cardiff by house type: terraced, semi, detached and three-storey, plus when to clean and who pays for a shared gutter.',
+    title: 'How much does gutter cleaning cost in Cardiff? ({YEAR} prices)',
+    description: 'Gutter cleaning prices in Cardiff by house type: terraced, semi-detached, detached and three-storey homes, plus the best time to clean and who pays for a shared terrace gutter.',
+    date: '2026-12-06',
+    trade: 'gutter-cleaning',
+    image: { eyebrow: 'Prices · Cardiff', icons: ['gutter-cleaning', 'tag', 'pin'], alt: 'Fixmet guide: gutter cleaning prices in Cardiff' },
+    body: (h) => `
+<p>Gutter cleaning in Cardiff costs about <strong>£70</strong> for a small terraced house and <strong>£80</strong> for a semi. With Fixmet, the minimum price for a booked gutter clean in Cardiff is ${h.from('gutter-cleaning', 'cardiff')}, and you see one fixed price in the app before you book.</p>
+<h2>Gutter cleaning prices in Cardiff, by house</h2>
+${h.prices('gutter-cleaning', 'cardiff', ['clean-terrace', 'clean-semi', 'clean-detached', 'clean-three-storey'])}
+<p>Gutter cleaning is priced per house and number of storeys. Where firms charge by the hour, it's about £20 to £35. Gutter cleaning is planned work, so evenings and weekends are the normal price.</p>
+<h2>What makes gutter cleaning cost more?</h2>
+<ul>
+<li><strong>Height.</strong> A three-storey house needs a gutter vacuum or tower, which costs more than a ladder job.</li>
+<li><strong>Cast iron.</strong> Older cast-iron gutters take more care than plastic ones.</li>
+<li><strong>Repairs.</strong> A leaking joint or broken bracket found during the clean is priced separately. With Fixmet, any extra needs your approval first.</li>
+<li><strong>Plants and moss.</strong> Gutters left for years can be packed solid.</li>
+</ul>
+<h2>Shared gutters on Cardiff terraces</h2>
+<p>In terraces in Roath, Cathays, Canton and Splott, one gutter often runs past several houses. A blockage next door can make water spill over on your side. Each owner usually looks after their own length, but check your deeds, and speak to your neighbour first: the contractor needs their permission to work on their side. Clearing a few houses at once can fix the cause instead of moving it along.</p>
+<h2>When is the best time to clean gutters in Cardiff?</h2>
+<p>Late autumn, once most leaves have fallen, and again in spring if you have trees nearby. Signs your gutters need clearing are covered in <a href="/blog/blocked-gutters-signs-and-risks/">blocked gutters: the signs and risks</a>.</p>
+<p>Book <a href="/gutter-cleaning/cardiff/">gutter cleaning in Cardiff</a>, or a <a href="/window-cleaner/cardiff/">window cleaner in Cardiff</a> at the same time.</p>`,
+    faqs: [
+      ['How much does gutter cleaning cost in Cardiff?', 'About £70 for a small terraced house, £80 for a semi and £135 for a detached 4-bed. A three-storey house is about £215.'],
+      ['Who pays to clean a shared gutter on a Cardiff terrace?', 'Each owner usually looks after their own length, but your deeds may say something different. Speak to your neighbour first if the blockage is on their side.'],
+      ['How often should gutters be cleaned?', 'Once a year for most homes, in late autumn. Twice a year if you have trees nearby.'],
+      ['Are gutter repairs included?', 'No. Repairs found during the clean, such as a leaking joint, are priced separately and need your approval first.'],
+    ],
+  },
+  {
     slug: 'emergency-plumber-vs-booking-ahead',
     seoTitle: 'Emergency plumber or book ahead? The real price gap',
     title: 'Emergency plumber or book ahead? What the price difference really is',
