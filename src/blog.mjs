@@ -195,6 +195,94 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
     ],
   },
   {
+    slug: 'electrician-cost-london',
+    seoTitle: 'Electrician cost in London ({YEAR} prices, job by job)',
+    seoDescription: 'Electrician prices in London job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates.',
+    title: 'How much does an electrician cost in London? ({YEAR} prices)',
+    description: 'Electrician prices in London job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates and what makes a job cost more.',
+    date: '2026-12-06',
+    trade: 'electrician',
+    image: { eyebrow: 'Prices · London', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in London' },
+    body: (h) => `
+<p>Most small electrical jobs in London cost about <strong>£85 to £130</strong> at local firms, and the first hour often costs £85 to £140. With Fixmet, the minimum price for a booked electrical job in London is ${h.from('electrician', 'london')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price always sits inside the range for the job in the table below.</p>
+<h2>Electrician prices in London, job by job</h2>
+${h.prices('electrician', 'london', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instant - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
+<h2>How much is an electrician per hour and per day in London?</h2>
+<p>London electricians typically charge about <strong>£45 to £95 an hour</strong> (around £65 is common) and <strong>£330 to £465 a day</strong>. Emergency work is usually £75 to £110 an hour.</p>
+<p>With Fixmet the London rate is ${h.rate('electrician', 'london')} an hour, and a full 8-hour day works out at ${h.day('electrician', 'london')} before parts. Most household jobs take an hour or two, so you pay one fixed price for the job rather than a day rate. For a long job like a fuse box change, the fixed price is shown before you book, the same as a small one.</p>
+<h2>How do London prices compare with Cardiff?</h2>
+${h.cityCompare('electrician')}
+<h2>What makes an electrical job cost more?</h2>
+<ul>
+<li><strong>Finding the fault.</strong> A tripping circuit can take minutes or hours to trace, depending on how many appliances and cables are on it.</li>
+<li><strong>Chasing cables into walls.</strong> A new socket with cable hidden in the plaster takes longer than surface trunking.</li>
+<li><strong>Certificates.</strong> Work like a new circuit or fuse box must be certified under Building Regulations (Part P), which is part of the price.</li>
+<li><strong>Age of the wiring.</strong> Many London homes are Victorian or Edwardian terraces and conversions with older wiring, so small fixes are often found along the way. With Fixmet, anything extra needs your approval first.</li>
+<li><strong>Parking and access.</strong> Paid parking and congestion charges add to an electrician's costs in central London, which is part of why London prices are higher.</li>
+</ul>
+<h2>When should you call an electrician?</h2>
+<ul>
+<li>A fuse or switch keeps tripping, or won't reset (see <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a>).</li>
+<li>A socket or switch is scorched, buzzing, warm or smells of burning. Stop using it and switch it off at the fuse box.</li>
+<li>Lights flicker or dim across the house, not just one bulb.</li>
+<li>You are adding a socket, circuit, outdoor light or EV charger.</li>
+<li>You let out a property: landlords in England need an EICR at least every five years (see our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a>).</li>
+</ul>
+<h2>Do I need a qualified electrician?</h2>
+<p>For anything beyond swapping a like-for-like fitting, yes. Ask whether they are registered with a scheme such as NICEIC or NAPIT, which lets them self-certify notifiable work. Check the registration on the scheme's website, and ask to see proof of insurance. If you book with Fixmet, you can see the contractor's rating and any reviews before they arrive, but still ask about registration and insurance for the work you need.</p>
+<p>Book an <a href="/electrician/london/">electrician in London</a>, an <a href="/electrician/london/eicr/">EICR in London</a>, or for something urgent, an <a href="/emergency-electrician/london/">emergency electrician in London</a>. In Cardiff? See <a href="/blog/electrician-cost-cardiff/">electrician prices in Cardiff</a>.</p>`,
+    faqs: [
+      ['How much is an electrician per day in London?', 'Usually about £330 to £465 a day at London firms. With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
+      ['What is the minimum charge for an electrician in London?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
+      ['How much is an EICR in London?', 'Typically about £140 for a studio or 1-bed flat and £235 for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['Is an emergency electrician more expensive?', 'An instant job costs 25% more than booking a time. At night the night rate applies instead; the two do not add together.'],
+      ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
+    ],
+  },
+  {
+    slug: 'carpenter-cost-london',
+    seoTitle: 'Carpenter cost in London ({YEAR} prices, job by job)',
+    seoDescription: 'Carpenter prices in London job by job: sticking doors, hanging doors, skirting and more, plus hourly and day rates and how to find a good carpenter.',
+    title: 'How much does a carpenter cost in London? ({YEAR} prices)',
+    description: 'Carpenter prices in London job by job: easing a sticking door, hanging a new door and fitting skirting, plus hourly and day rates, how London compares with Cardiff, and how to find a good carpenter.',
+    date: '2026-12-06',
+    trade: 'carpenter',
+    image: { eyebrow: 'Prices · London', icons: ['carpenter', 'tag', 'pin'], alt: 'Fixmet guide: carpenter prices in London' },
+    body: (h) => `
+<p>Easing a sticking door costs about <strong>£95</strong> in London, and hanging a new internal door costs about <strong>£205</strong> including a basic softwood door. With Fixmet, the minimum price for a booked carpentry job in London is ${h.from('carpenter', 'london')}, and you see one fixed price in the app before you book.</p>
+<h2>Carpenter prices in London, job by job</h2>
+${h.prices('carpenter', 'london', ['ease-door', 'hang-door-softwood', 'skirting-room'])}
+<p>Carpentry is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
+<h2>How much is a carpenter per hour and per day in London?</h2>
+<p>London carpenters typically charge about <strong>£38 to £56 an hour</strong> and <strong>£235 to £420 a day</strong>. In Cardiff it is about £25 to £42 an hour and £160 to £260 a day.</p>
+<p>With Fixmet the London rate is ${h.rate('carpenter', 'london')} an hour, and a full 8-hour day works out at ${h.day('carpenter', 'london')} before materials. Most small jobs, like a door that sticks or a new handle, take an hour or two, so you pay a fixed price for the job, not a day rate.</p>
+<h2>How do London prices compare with Cardiff?</h2>
+${h.cityCompare('carpenter')}
+<h2>What makes a carpentry job cost more?</h2>
+<ul>
+<li><strong>Door sizes.</strong> Older London homes often have non-standard openings, so a new door has to be cut and planed to fit, which takes longer.</li>
+<li><strong>Hardwood or made-to-measure.</strong> Hardwood doors and bespoke joinery cost more in materials and time than softwood.</li>
+<li><strong>What's behind the job.</strong> A door that keeps dropping can mean loose hinges, or a frame that has moved. Skirting on uneven walls needs scribing to fit.</li>
+<li><strong>Finishing.</strong> Filling, sanding and painting are extra unless agreed up front. With Fixmet, anything extra needs your approval first.</li>
+</ul>
+<h2>How do I find a good carpenter in London?</h2>
+<ul>
+<li>Ask for a fixed price for the whole job, not an open-ended hourly rate.</li>
+<li>Check what's included: the door or timber, ironmongery, removing waste, and painting.</li>
+<li>Ask to see photos of similar work, and proof of public liability insurance.</li>
+<li>Agree a time. Small jobs rarely need more than a morning.</li>
+</ul>
+<p>With Fixmet you add photos of the job and get a fixed price in about a minute, and you can see the carpenter's rating and any reviews before they arrive.</p>
+<p>Book a <a href="/carpenter/london/">carpenter in London</a> or a <a href="/carpenter/london/door-repair/">door repair in London</a>.</p>`,
+    faqs: [
+      ['How much does a carpenter cost per day in London?', 'Usually about £235 to £420 a day at London firms. With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
+      ['How much does it cost to hang a door in London?', 'About £205 for an internal door including a basic softwood door, or more for hardwood or a non-standard size.'],
+      ['How much does it cost to fix a sticking door?', 'About £95 in London. The carpenter planes the door or adjusts the hinges so it closes cleanly.'],
+      ['Do I pay for materials separately?', 'Some prices include materials, such as a softwood door. Otherwise timber, hinges and handles are added at trade prices and shown before the work goes ahead.'],
+    ],
+  },
+  {
     slug: 'emergency-plumber-vs-booking-ahead',
     seoTitle: 'Emergency plumber or book ahead? The real price gap',
     title: 'Emergency plumber or book ahead? What the price difference really is',
