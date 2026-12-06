@@ -1231,7 +1231,7 @@ function emergencyPage(e, town) {
     ],
     [
       `Can I get ${an(person)} at night or on a Sunday?`,
-      `Yes, if a ${person} is online. Evenings (18:00 to 22:00) cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}% more, and nights (22:00 to 08:00) and bank holidays ${t.night - 100}% more. The app shows the price for the time before you book.`,
+      `Yes, if ${an(person)} is online. Evenings (18:00 to 22:00) cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}% more, and nights (22:00 to 08:00) and bank holidays ${t.night - 100}% more. The app shows the price for the time before you book.`,
     ],
     ...(e.trade === 'plumber'
       ? [['Do you fix boilers or gas leaks?', 'No. Gas work must be done by a Gas Safe registered engineer, and Fixmet doesn\'t offer it. If you smell gas, call the National Gas Emergency Service on 0800 111 999.']]
