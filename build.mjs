@@ -208,7 +208,11 @@ function hideEmails(html) {
       i % 4 === 2
         ? part.replace(textPattern, shown)
         : i % 4 === 0
-          ? part.replace(
+          ? part
+              // Inside attribute values (meta descriptions, titles, alt text)
+              // a <span> would show up as raw code, so use plain text there.
+              .replace(/="[^"<>]*"/g, (attr) => attr.replace(textPattern, shown))
+              .replace(
               textPattern,
               '<span class="js-email" data-e="' + reversed + '">' + shown + '</span>',
             )
@@ -335,7 +339,7 @@ function header(town) {
       <a href="/contractors/">For contractors</a>
     </nav>
     <div class="header-actions">
-      <button class="search-btn" type="button" data-search aria-label="Search services and areas">${icon('search', 18)}<span>Search services or towns</span><kbd>/</kbd></button>
+      <button class="search-btn" type="button" data-search aria-label="Search services or towns">${icon('search', 18)}<span>Search services or towns</span><kbd>/</kbd></button>
       ${mainButton('Get a price', 'btn btn--primary btn--sm', town)}
       <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menu">${icon('menu', 22)}</button>
     </div>
@@ -853,7 +857,11 @@ function tradeTownPage(trade, town) {
     : liveTownTitle(trade, town, from);
   const description = soon
     ? `Fixmet is coming to ${town.name} but isn't taking bookings there yet. See what ${an(who(trade))} is expected to cost, from ${gbp(from)}.`
-    : `Need ${an(who(trade))} near you in ${town.name}? Book local ${trade.plural} at a ${priceWord(trade)} price from ${gbp(from)}. Get a price from photos in a minute; pay when it's done.`;
+    : [
+        `Need ${an(who(trade))} near you in ${town.name}? Book local ${trade.plural} at a ${priceWord(trade)} price from ${gbp(from)}. Get a price from photos in a minute; pay when it's done.`,
+        // Shorter form for long trade names, to stay within about 160 characters.
+        `Book local ${trade.plural} in ${town.name} at a ${priceWord(trade)} price from ${gbp(from)}. Get a price from photos in a minute; pay when it's done.`,
+      ].find((d) => d.length <= 160) ?? `Book local ${trade.plural} in ${town.name} from ${gbp(from)}. Pay when it's done.`;
   const otherTrades = tradesIn(town).filter((t) => t.slug !== trade.slug);
   const subAreas = boroughsOf(town, trade);
   const emergency = soon ? null : emergencyFor(trade, town);
@@ -1088,10 +1096,16 @@ function townHubPage(town) {
   const hasGuidePrices = tradesIn(town).some((t) => t.guidePrice);
   const title = soon
     ? `Tradespeople in ${town.name}: expected prices (coming soon) | Fixmet`
-    : `Tradespeople in ${town.name} ${hasGuidePrices ? '| Clear prices' : 'at fixed prices'} | Fixmet`;
+    : [
+        `Tradespeople in ${town.name} ${hasGuidePrices ? '| Clear prices' : 'at fixed prices'} | Fixmet`,
+        `Tradespeople in ${town.name} | Fixmet`,
+      ].find((t) => t.length <= 60) ?? `${town.name} tradespeople | Fixmet`;
   const description = soon
     ? `Fixmet is coming to ${town.name} but isn't taking bookings there yet. See expected prices for plumbers, electricians, cleaners, handymen and more.`
-    : `Plumbers, electricians, cleaners, handymen and more in ${town.name}. Get a ${hasGuidePrices ? '' : 'fixed '}price from your photos in about a minute and pay when the job is done.`;
+    : [
+        `Plumbers, electricians, cleaners, handymen and more in ${town.name}. Get a ${hasGuidePrices ? '' : 'fixed '}price from your photos in about a minute and pay when the job is done.`,
+        `Plumbers, electricians, cleaners and more in ${town.name}. Get a ${hasGuidePrices ? '' : 'fixed '}price from your photos and pay when the job is done.`,
+      ].find((d) => d.length <= 155) ?? `Tradespeople in ${town.name}. Pay when the job is done.`;
   const nearby = (town.near ?? []).map((s) => townBySlug[s]).filter((t) => t && (soon || t.live));
   const guide = areaGuide(town);
   const body = `
@@ -1310,7 +1324,10 @@ function jobPage(job, trade, town) {
     `${job.short ?? job.name} in ${town.name} | From ${gbp(from)} | Fixmet`,
     `${job.name} in ${town.name} | Fixmet`,
   ].find((x) => x.length <= 60) ?? `${job.name} | Fixmet`;
-  const description = `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. A local ${who(trade)}, a fixed price from your photos in about a minute, and you pay when it's done.`;
+  const description = [
+    `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. A local ${who(trade)}, a fixed price from your photos in about a minute, and you pay when it's done.`,
+    `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. A fixed price from your photos in about a minute; pay when it's done.`,
+  ].find((d) => d.length <= 160) ?? `${job.name} in ${town.name} from ${gbp(from)}. Pay when it's done.`;
   const faqs = [
     [
       `How much does ${job.name.toLowerCase()} cost in ${town.name}?`,
@@ -1640,7 +1657,7 @@ ${faqSection(generalFaqs, 'Questions about booking')}`;
 function pricingPage() {
   const path = '/pricing/';
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Pricing', path }]);
-  const title = 'Fixmet pricing | Hourly rates, call-out fees and how prices work';
+  const title = 'Fixmet pricing: rates, call-out fees and how prices work';
   const description = 'See how Fixmet prices home jobs: hourly rates, call-out fees and minimum times for every trade, plus instant and London prices. No booking fees.';
   const body = `
 ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent">worked out the same way</span> every time', lead: 'Our system estimates the work from your photos. A rate card for each trade turns that into your price. It also depends on where you live and when you book.' })}
@@ -1848,7 +1865,7 @@ function contactPage() {
   const path = '/contact/';
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Contact us', path }]);
   const title = 'Contact Fixmet | Customer and contractor support';
-  const description = `Get in touch with Fixmet. Email ${site.supportEmail} for help with a job, your account, joining as a contractor or anything else.`;
+  const description = 'Contact Fixmet for help with a job, your account or joining as a contractor. Email us, or use Report a problem in the app.';
   const body = `
 ${pageHero({ crumbs, eyebrow: 'Contact', h1: 'Talk to <span class="accent">our team</span>', lead: 'The quickest way to get help with a job is in the app. For anything else, email us and we\'ll reply within 2 working days.' })}
 <section class="section" aria-label="Ways to contact us">
@@ -2122,7 +2139,11 @@ function blogPostPage(post) {
   post = { ...post, title: withYear(post.title), description: withYear(post.description) };
   const path = `/blog/${post.slug}/`;
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: post.title, path }]);
-  const title = post.title.length <= 52 ? `${post.title} | Fixmet` : post.title;
+  // seoTitle / seoDescription: shorter versions for search results only
+  // (Google cuts titles at about 60 characters and descriptions at about 160).
+  // The page heading and intro still use title and description.
+  const title = post.seoTitle ?? (post.title.length <= 52 ? `${post.title} | Fixmet` : post.title);
+  const metaDescription = post.seoDescription ?? post.description;
   const trade = trades.find((t) => t.slug === post.trade);
   const others = posts.filter((x) => x.slug !== post.slug);
   const body = `
@@ -2148,7 +2169,7 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.tit
     publisher: { '@id': organization['@id'] },
     image: url(post.image ? `/assets/blog/${post.slug}.jpg` : '/assets/fixmet-og.png'),
   };
-  write(`blog/${post.slug}/index.html`, layout({ title, description: post.description, path, body, image: post.image ? { path: `/assets/blog/${post.slug}.jpg`, alt: post.image.alt } : undefined, graph: [webPageLd({ path, title, description: post.description, breadcrumb: crumbs.ld }), crumbs.ld, article, ...(post.faqs?.length ? [faqLd(post.faqs)] : [])] }));
+  write(`blog/${post.slug}/index.html`, layout({ title, description: metaDescription, path, body, image: post.image ? { path: `/assets/blog/${post.slug}.jpg`, alt: post.image.alt } : undefined, graph: [webPageLd({ path, title, description: metaDescription, breadcrumb: crumbs.ld }), crumbs.ld, article, ...(post.faqs?.length ? [faqLd(post.faqs)] : [])] }));
   return path;
 }
 

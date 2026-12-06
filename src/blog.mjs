@@ -165,6 +165,7 @@ ${h.prices('electrician', 'cardiff', ['eicr-flat', 'eicr', 'fuse-box'])}
   },
   {
     slug: 'electrician-cost-cardiff',
+    seoDescription: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, and how Cardiff compares with London.',
     title: 'How much does an electrician cost in Cardiff? ({YEAR} prices)',
     description: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus how Cardiff compares with London and what makes a job cost more.',
     date: '2026-12-01',
@@ -195,6 +196,7 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
   },
   {
     slug: 'emergency-plumber-vs-booking-ahead',
+    seoTitle: 'Emergency plumber or book ahead? The real price gap',
     title: 'Emergency plumber or book ahead? What the price difference really is',
     description: 'How much more an emergency plumber costs in London and Cardiff, day and night, why the extras don\'t stack with Fixmet, and when a leak can safely wait.',
     date: '2026-12-01',
@@ -235,6 +237,7 @@ ${h.stopSteps()}
   },
   {
     slug: 'landlord-checklist-between-tenants',
+    seoDescription: 'What landlords in England and Wales must fix, clean and certify between tenants: gas, EICR, alarms, EPC, Rent Smart Wales and typical costs.',
     title: 'Landlord\'s checklist between tenants (England and Wales)',
     description: 'What landlords in England and Wales need to fix, clean and certify between tenants: gas, EICR, alarms, EPC, Rent Smart Wales, paperwork, and typical costs in London and Cardiff.',
     date: '2026-12-01',
@@ -326,6 +329,8 @@ ${h.appCard('plumber', 'london')}
   },
   {
     slug: 'blocked-gutters-signs-and-risks',
+    seoTitle: 'Blocked gutters: signs, risks and how often to clean',
+    seoDescription: 'How to tell your gutters are blocked, what happens if you leave them, how often to clean them, and when a ladder job is safe to do yourself.',
     title: 'Blocked gutters: the signs, the risks and how often to clean them',
     description: 'How to tell your gutters are blocked, what happens if you leave them, how often to clean them, when a ladder job is safe to do yourself, and when it is really a repair.',
     date: '2026-12-05',
@@ -400,6 +405,7 @@ ${h.prices('gutter-cleaning', 'london', ['clean-terrace', 'clean-semi', 'clean-d
   },
   {
     slug: 'frozen-pipes-prevent-and-thaw',
+    seoTitle: 'How to stop pipes freezing, and what to do if one does',
     title: 'How to stop pipes freezing this winter, and what to do if one does',
     description: 'Which pipes freeze first, simple ways to stop it, how to thaw a frozen pipe safely, what to do if it bursts, and who is responsible if you rent.',
     date: '2026-12-05',
@@ -465,6 +471,8 @@ ${h.prices('plumber', 'london', ['fix-leak', 'burst-pipe', 'outside-tap', 'stopc
   },
   {
     slug: 'electricity-keeps-tripping',
+    seoTitle: 'Why does my electricity keep tripping? RCDs and fuses',
+    seoDescription: 'What it means when your power trips, RCDs versus circuit breakers, a safe way to find the faulty appliance, and when to call an electrician.',
     title: 'Why does my electricity keep tripping? A safe guide to RCDs and fuses',
     description: 'What it means when your power trips, how to tell an RCD from a circuit breaker, a safe step-by-step way to find the faulty appliance, and when to stop and call an electrician.',
     date: '2026-12-05',
