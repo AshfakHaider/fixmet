@@ -178,6 +178,66 @@ export const localGuides = {
         ['Why has my London shower gone weak?', 'Limescale in the shower head is one possible cause, because London\'s water is hard. A partly closed valve, a leak or low water pressure can do the same. If every tap is weak, ask your neighbours and check with your water company first.'],
       ],
     },
+    westminster: {
+      heading: 'Plumbing in Westminster mansion blocks and period homes',
+      text: [
+        'Much of Westminster is mansion blocks and period houses in Marylebone, Maida Vale, Pimlico and St John\'s Wood. In a mansion block, risers and stopcocks are often shared, and the porter or managing agent may need to isolate the water. Many blocks only allow work at set hours, so check before you book.',
+        'Fixing a leak you can see is usually {range:fix-leak}, and clearing a blocked sink or toilet {range:unblock-drain}. In a listed building or a conservation area, visible pipework outside may need consent, but repairs inside the flat usually don\'t.',
+      ],
+      tips: ['Ask the porter or managing agent where your stopcock is and what it turns off', 'Check the block\'s working hours and whether contractors must sign in', 'Add parking details: most Westminster streets are permit-only'],
+      faqs: [
+        ['Can a plumber turn off the water in my Westminster mansion block?', 'Only for your own supply. If the stopcock serves several flats, the porter or managing agent usually has to agree and tell your neighbours first.'],
+        ['Is there parking for a plumber in Westminster?', 'Most streets are permit or pay-by-phone only. Tell us if your block has visitor parking. Any parking charge is shown in the app before you book.'],
+      ],
+    },
+    camden: {
+      heading: 'Plumbing in Camden terraces and converted flats',
+      text: [
+        'Camden is mostly Victorian and Georgian terraces, many split into flats, from Kentish Town and Camden Town to Hampstead and Kilburn. Pipes in a conversion often run through other flats, so a leak in your ceiling may start upstairs. Old lead or iron pipework is still found in some houses.',
+        'Fixing a leak you can see is usually {range:fix-leak}, and a running or leaking toilet {range:toilet-repair}. If several flats have blocked drains at once, the shared drain may be blocked, and Thames Water or the freeholder may be responsible.',
+      ],
+      tips: ['If water comes through your ceiling, tell the flat above first', 'Ask neighbours if their sinks drain slowly too', 'Photograph old grey or dull pipes; they may be lead'],
+      faqs: [
+        ['Who fixes a shared drain in a Camden conversion?', 'Usually the freeholder for drains inside the boundary that serve several flats, and Thames Water for public sewers. Check your lease, and tell the other flats.'],
+        ['Should I replace lead pipes in my Camden home?', 'Lead pipes can affect drinking water. A plumber can tell you if you have them and price replacing the pipes inside your home. Thames Water looks after the pipe up to your property boundary.'],
+      ],
+    },
+    lambeth: {
+      heading: 'Plumbing in Lambeth houses and flats',
+      text: [
+        'Lambeth is mostly Victorian and Edwardian houses in Brixton, Clapham, Stockwell and Streatham, many converted into flats, with newer blocks by the river in Vauxhall. In a converted house, one stopcock can turn off every flat, and waste pipes are often shared.',
+        'Fixing a leak you can see is usually {range:fix-leak}, and clearing a blocked sink or toilet {range:unblock-drain}. In newer Vauxhall blocks, water often comes through a building pump, so low pressure in every flat is a building problem, not a plumbing one.',
+      ],
+      tips: ['Find out what your stopcock controls before you need it', 'In a new-build block, check whether neighbours have low pressure too', 'Send photos of under the sink and the pipes around the leak'],
+      faqs: [
+        ['Why is my water pressure low in a Vauxhall flat?', 'In many newer blocks the water is pumped up the building. If every flat is affected, contact the managing agent. If it\'s only your flat or one tap, a plumber can check the valves.'],
+        ['Who pays for a leak between two Lambeth flats?', 'Usually the owner of the pipe that leaked. Check your lease, tell your neighbour and take photos. Your insurer may want them.'],
+      ],
+    },
+    southwark: {
+      heading: 'Plumbing in Southwark homes, from Bermondsey to Dulwich',
+      text: [
+        'Southwark runs from riverside flats and warehouse conversions in Bermondsey and Rotherhithe to Victorian family houses in Peckham, Camberwell and East Dulwich. Older houses often have long runs of pipe to a back extension, and outside drains that block with leaves and roots.',
+        'Fixing a leak you can see is usually {range:fix-leak}, and unblocking an outside drain {range:external-drain}. In a warehouse conversion, pipes can run in shared ducts, so the managing agent may need to give access.',
+      ],
+      tips: ['Lift the drain cover and photograph it if it is safe to do so', 'Ask next door whether their drain is backing up too', 'In a converted block, ask the managing agent about access to shared ducts'],
+      faqs: [
+        ['Who fixes a blocked drain shared with my Southwark neighbours?', 'Thames Water usually looks after drains shared with neighbours once they leave your property. Pipes that serve only your home are usually yours.'],
+        ['Can a plumber reach pipes in a Bermondsey warehouse flat?', 'Usually, but shared ducts may need the managing agent to open them. Tell us how to get access when you book.'],
+      ],
+    },
+    wandsworth: {
+      heading: 'Plumbing in Wandsworth family homes',
+      text: [
+        'Wandsworth has rows of Victorian and Edwardian family houses in Battersea, Balham, Tooting and Earlsfield, many with loft conversions and kitchen extensions, plus riverside flats in Putney. A loft bathroom or new kitchen often has newer pipes joined to older ones, and the joins are a common place for leaks.',
+        'Fixing a leak you can see is usually {range:fix-leak}, and replacing a tap {range:replace-tap}. Fitting a radiator in an extension is usually {range:fit-radiator}, before parts.',
+      ],
+      tips: ['Say if the leak is near a loft bathroom or kitchen extension', 'Photograph the pipe joins, not just the drip', 'Check whether the stopcock is in the kitchen extension or the old front room'],
+      faqs: [
+        ['Why does my Wandsworth loft bathroom have low pressure?', 'Water has further to climb, and older supply pipes can be narrow. A plumber can check valves and pipes; if the whole street is affected, ask Thames Water.'],
+        ['Can a plumber fit a radiator in my Wandsworth extension?', 'Yes. Fitting a radiator is usually priced as one job. Fixmet doesn\'t do boiler or gas work, so anything on the boiler needs a Gas Safe engineer.'],
+      ],
+    },
     croydon: {
       heading: 'Plumbing and water supply in Croydon',
       text: [
@@ -215,6 +275,66 @@ export const localGuides = {
       faqs: [
         ['Who fixes the electrics in the shared parts of a London block?', 'Usually the freeholder or managing agent, including hall lights and shared supplies. Wiring inside your flat is often yours to look after, but check your lease.'],
         ['Does a new fuse box mean my London home has been rewired?', 'No. A new fuse box can be connected to older cables. Inspecting and testing the wiring (an EICR) is how to find out its condition.'],
+      ],
+    },
+    westminster: {
+      heading: 'Electrical work in Westminster mansion blocks and period homes',
+      text: [
+        'In Westminster mansion blocks, the meter and main switch are often in a shared cupboard, and the building may have rules on when work can happen. Period houses in Marylebone, Pimlico and St John\'s Wood can have wiring from several decades mixed together.',
+        'Finding out why a circuit keeps tripping is usually {range:tripping-fuse}. An electrical safety certificate (EICR) for a studio or 1-bed flat is usually {range:eicr-flat}. Landlords in England need one at least every five years.',
+      ],
+      tips: ['Ask the porter where your meter and main switch are', 'Check the block\'s working hours and sign-in rules', 'For a listed building, mention it: surface wiring may not be allowed'],
+      faqs: [
+        ['Do I need consent for electrical work in a listed Westminster flat?', 'Repairs inside usually don\'t, but changes that alter the building\'s character, like new surface trunking on period walls, may need listed building consent. Check with Westminster council first.'],
+        ['Who looks after the lights in my Westminster block\'s corridors?', 'Usually the freeholder or managing agent. Wiring inside your flat is often yours, but check your lease.'],
+      ],
+    },
+    camden: {
+      heading: 'Electrical work in Camden conversions and older homes',
+      text: [
+        'Many Camden homes are Victorian and Georgian houses split into flats, in Kentish Town, Camden Town, Belsize Park and Hampstead. Wiring was often added flat by flat, so circuits, meters and fuse boxes don\'t always match the layout you see.',
+        'Finding out why a circuit keeps tripping is usually {range:tripping-fuse}, and replacing a socket or switch {range:socket-switch}. A full EICR for a 2–3 bed home is usually {range:eicr}.',
+      ],
+      tips: ['Photograph your fuse box and meter, and say where they are', 'Note which rooms lost power and what was switched on', 'If hall lights are off too, tell the freeholder'],
+      faqs: [
+        ['Do I need an EICR for my Camden rental?', 'Yes. Private landlords in England need an EICR at least every five years, and must give a copy to tenants.'],
+        ['Why does a socket in my Camden flat run off another fuse box?', 'In converted houses, wiring was sometimes extended from the old house supply. An electrician can trace it and tell you which board each circuit is on.'],
+      ],
+    },
+    lambeth: {
+      heading: 'Electrical work in Lambeth homes',
+      text: [
+        'Lambeth has Victorian and Edwardian houses in Brixton, Clapham, Stockwell and Streatham, many converted into flats, and newer blocks by the river in Vauxhall. In older conversions, old and new wiring often meet. In new-build flats, faults are more often in appliances, extractor fans or outdoor lights.',
+        'Finding out why a circuit keeps tripping is usually {range:tripping-fuse}, and adding a new socket {range:new-socket}. An EICR for a studio or 1-bed flat is usually {range:eicr-flat}.',
+      ],
+      tips: ['Unplug everything on the tripping circuit and see if it still trips', 'Photograph the fuse box with its labels', 'In a new-build, check if the fault is covered by the developer\'s warranty'],
+      faqs: [
+        ['Is my new-build Vauxhall flat still under warranty for electrics?', 'Many new homes come with a builder\'s warranty for the first years. Check your documents before booking a repair you might not need to pay for.'],
+        ['Do I need an EICR for my Lambeth rental?', 'Yes. Private landlords in England need an EICR at least every five years, and must give a copy to tenants.'],
+      ],
+    },
+    southwark: {
+      heading: 'Electrical work in Southwark homes',
+      text: [
+        'Southwark ranges from riverside flats and warehouse conversions in Bermondsey and Rotherhithe to Victorian houses in Peckham, Camberwell and East Dulwich. Older houses often have outdoor lights, sheds and extensions wired at different times; in conversions, the fuse box may be in a shared hall.',
+        'Finding out why a circuit keeps tripping is usually {range:tripping-fuse}, and replacing a light fitting {range:light-fitting}. Replacing an old fuse box is usually {range:fuse-box}.',
+      ],
+      tips: ['Say if the tripping started after rain: outdoor lights and sockets are a common cause', 'Photograph the fuse box and say where it is', 'List any garden, shed or extension wiring'],
+      faqs: [
+        ['Why does my Southwark electricity trip when it rains?', 'Water getting into an outdoor light, socket or cable is a common cause. Switch the outdoor circuit off if you can and book an electrician to find the fault.'],
+        ['Do I need a new fuse box in my older Southwark house?', 'Not always. An electrician can test the existing one and tell you if it needs replacing.'],
+      ],
+    },
+    wandsworth: {
+      heading: 'Electrical work in Wandsworth family homes',
+      text: [
+        'Wandsworth\'s Victorian and Edwardian houses in Battersea, Balham, Tooting and Earlsfield often have loft conversions and kitchen extensions wired years after the rest of the house. When a circuit trips, it is often on the newer extension, with more appliances on it.',
+        'Finding out why a circuit keeps tripping is usually {range:tripping-fuse}. Adding a new socket is usually {range:new-socket}, and an EV charger, with the charger, {range:ev-charger}.',
+      ],
+      tips: ['Say which part of the house lost power: loft, extension or original rooms', 'Note what was running when it tripped', 'For an EV charger, photograph the fuse box and where the car parks'],
+      faqs: [
+        ['Can I get an EV charger at my Wandsworth home?', 'Usually, if you have off-street parking. The electrician checks your fuse box and supply first. Without a driveway, ask Wandsworth council about on-street charging.'],
+        ['Why does my kitchen extension keep tripping?', 'A faulty appliance is the most common cause, then a damp outdoor socket or an overloaded circuit. Unplug appliances one by one, and if it still trips, book an electrician.'],
       ],
     },
     croydon: {
