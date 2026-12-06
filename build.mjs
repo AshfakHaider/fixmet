@@ -66,6 +66,15 @@ const plusParts = (trade) => (trade.slug === 'cleaner' ? '' : 'plus parts');
 // A full working day (8 hours on site) at Fixmet's rate card, plus the call-out.
 const DAY_HOURS = 8;
 const dayPrice = (trade, town) => round((trade.callout + DAY_HOURS * trade.rate) * area(town, trade));
+// The usual local day rate ("£330–£465 a day") from the price guide's own
+// text for London or Cardiff, or null when the guide doesn't give one.
+const localDayRange = (trade, town) => {
+  const city = cityOf(town);
+  if (!city) return null;
+  const part = trade.guideData.rates.split(/[.;]\s*/).find((x) => x.startsWith(city === 'london' ? 'London' : 'Cardiff'));
+  const m = part?.match(/£([\d,]+)–£([\d,]+) a day/);
+  return m ? `£${m[1]}–£${m[2]}` : null;
+};
 
 // Price guides: the same ranges the app's pricing model keeps quotes inside.
 const priceGuides = JSON.parse(readFileSync(join(root, 'src/price-guides.json'), 'utf8'));
@@ -674,7 +683,7 @@ function breakdown(trade, town) {
           <div><dt>Hourly rate</dt><dd>${gbp(rate)}</dd></div>
           <div><dt>Call-out fee</dt><dd>${trade.callout ? gbp(callout) : 'None'}</dd></div>
           <div><dt>Minimum time</dt><dd>${hours(trade.minHours)}</dd></div>
-          <div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>
+          ${localDayRange(trade, town) ? `<div><dt>Typical day rate in ${cityOf(town) === 'london' ? 'London' : 'Cardiff'}</dt><dd>${localDayRange(trade, town)}</dd></div>` : `<div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>`}
           ${showDayRate ? `<div><dt>${isSoon(town) ? 'Estimated' : 'Typical'} day rate${cityOf(town) ? ` in ${town.name}` : town ? '' : ' outside London'}</dt><dd>${gbp(round(dayRate.low * area(town, trade)))}–${gbp(round(dayRate.high * area(town, trade)))}</dd></div>` : ''}
           ${isSoon(town) ? '' : `<div><dt>Instant jobs</dt><dd>+${instantExtra}%</dd></div>`}
         </dl>
@@ -810,7 +819,9 @@ function commonFaqs(trade, town) {
           ],
           [
             `How much does ${an(who(trade))} charge per day in ${town.name}?`,
-            `With Fixmet a full ${DAY_HOURS}-hour day costs ${gbp(dayPrice(trade, town))}${town.london ? ' at London prices' : ''}: ${trade.callout ? `the ${gbp(round(trade.callout * area(town, trade)))} call-out plus ` : ''}${DAY_HOURS} hours at ${gbp(round(trade.rate * area(town, trade)))}, before parts. Most jobs take far less than a day, so you pay one fixed price for the job, not a day rate.`,
+            localDayRange(trade, town)
+              ? `Most ${trade.plural} in ${cityOf(town) === 'london' ? 'London' : 'Cardiff'} charge about ${localDayRange(trade, town)} a day. With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. Most small jobs take far less than a day.`
+              : `With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. It's worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${trade.callout ? ` and a ${gbp(round(trade.callout * area(town, trade)))} call-out` : ''}, and most small jobs take far less than a day.`,
           ],
           [
             `Can I get ${an(who(trade))} today in ${town.name}?`,
