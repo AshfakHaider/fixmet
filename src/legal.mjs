@@ -146,7 +146,7 @@ export const terms = (site) => {
       'We may suspend or close accounts that break these terms.',
     ]],
     ['Contractor terms', [
-      'If you join as a contractor, you also agree to the contractor terms shown in the Fixmet Contractors app, including how jobs are offered, Fixmet\'s fee, payouts and the rules on cancellations.',
+      'If you join as a contractor, you also agree to our Contractor terms (www.fixmet.co.uk/contractor-terms), including how jobs are offered, Fixmet\'s fee, payouts and the rules on cancellations.',
     ]],
     ['Our responsibility to you', [
       'We are responsible for losses you suffer that are a foreseeable result of us breaking these terms or failing to use reasonable care and skill. We are not responsible for losses that were not foreseeable, or for business losses. Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud, or for anything else that cannot be limited by law.',
@@ -181,3 +181,104 @@ export const cookies = (site) => [
     `Questions? Email ${site.supportEmail}.`,
   ]],
 ];
+
+/**
+ * Terms for contractors (Fixmet Contractors app). Figures match the live
+ * defaults in the backend (operations settings and DEFAULT_PLATFORM_FEE_PERCENT);
+ * update both together.
+ */
+export const CONTRACTOR_TERMS_VERSION = '2026-12-07';
+
+export const contractorTerms = (site) => {
+  const c = site.company;
+  return [
+    ['About these terms', [
+      `These terms apply when you use the Fixmet Contractors app to find and do work. They are an agreement between you and ${c.legalName}, registered in England & Wales (company no. ${c.number}), ${c.address} ("Fixmet", "we"). You accept them when you create a contractor account or tick to accept them in the app. Our Terms of service and Privacy policy also apply.`,
+    ]],
+    ['Your status: an independent business', [
+      'You are a self-employed tradesperson or a company, not an employee or worker of Fixmet. You decide when you are online, which jobs you accept and how you do the work. You may work for anyone else, including other platforms.',
+      'You are responsible for your own tax, National Insurance and VAT (if you are registered), your tools, materials, vehicle and transport, and any staff you use. Fixmet does not deduct tax from your payouts.',
+      'The contract for each job is between you and the customer. Fixmet arranges the booking, takes payment for you and supports both sides.',
+    ]],
+    ['Who can join', [
+      [
+        'You must be 18 or over and have the right to work in the UK. We will ask you for evidence and may check it with the Home Office, including by video call.',
+        'You must hold the qualifications, registrations and insurance the law and good practice require for your trade. The app lists the documents we ask for each trade.',
+        'Fixmet does not take gas work. Never work on gas appliances or pipes through Fixmet.',
+        'You must give us accurate information and tell us straight away if anything changes, for example if your insurance ends or a registration is withdrawn.',
+      ],
+      'An admin must approve your account before you can take jobs. We may ask for documents at any time, including after approval, and may pause your account if they are missing, out of date or rejected.',
+    ]],
+    ['Documents and checks', [
+      'You confirm that every document you upload is genuine, belongs to you or your business, and is current. Sending a false document is a serious breach of these terms and we may report it.',
+      'Our checks help us decide who can use Fixmet. They do not replace your own legal duties, and they are not a promise to customers about your work.',
+    ]],
+    ['Insurance', [
+      'Unless your trade is listed in the app as not needing it, you must hold public liability insurance of at least £1 million (£2 million for roofing and building work) while you are online or doing a Fixmet job, and keep it up to date in the app. You are responsible for any other insurance your work needs, such as employers\' liability if you have staff.',
+    ]],
+    ['Getting jobs', [
+      [
+        'When you are online, the app may offer you jobs near you. You can accept or ignore any offer.',
+        'Only go online when you are ready to take work. If you accept a job, you agree to do it at the price shown, at the time agreed.',
+        'Instant jobs need you to set off straight away. For scheduled jobs, the app tells you when to set off.',
+        'Each offer shows the customer\'s price and what you will earn. The customer\'s exact address is shared once you accept.',
+      ],
+    ]],
+    ['Prices and changing the price', [
+      'Fixmet sets the customer\'s price from a rate card for each trade, with parts where needed. If the job is different from the description when you arrive, you can send the customer a new price with a reason in the app. The new price only applies if the customer approves it. If they decline, you can do the job at the agreed price or cancel without a fee to either side.',
+      'Never ask a customer for more money outside the app, and never arrange to be paid directly for a job you got through Fixmet.',
+    ]],
+    ['Fixmet\'s fee', [
+      'Fixmet keeps a service fee from each job price. The fee is 20% unless the app shows a different rate for your trade (for example 15% for building work). The app shows what you will earn before you accept. Tips go 100% to you.',
+      'We will tell you in the app at least 14 days before we raise our fee. The new fee only applies to jobs you accept after that date.',
+    ]],
+    ['Payment and payouts', [
+      'Customers pay through the app. The card is held when they book and charged when you mark the job as finished.',
+      'We pay you once the customer confirms the job is done. If they neither confirm nor report a problem, we pay you automatically, normally 24 hours after you finish.',
+      'Payouts are made by our payment provider, Stripe, to the bank account you add in the app. To receive payouts you must give Stripe the identity and bank details it asks for. These go straight to Stripe and Fixmet does not store your bank details. Stripe\'s Connected Account Agreement also applies.',
+      'If a customer reports a problem, we hold the payout for that job until it is resolved. If we refund the customer because the work was not done, or not done with reasonable care and skill, we may reduce or recover the payout for that job, after hearing your side.',
+    ]],
+    ['Cancellations and no-shows', [
+      [
+        'If a customer cancels after the free period and before work starts, you receive most of the cancellation fee (currently 75%).',
+        'When you arrive, tap "I\'ve arrived" in the app (we check your location). If the customer is not there after the free wait (currently 10 minutes), you may report a no-show and receive most of the no-show fee (currently 75%).',
+        'Only cancel an accepted job if you really must, and tell the customer through the app. Repeated late cancellations or not turning up may lead to fewer offers or a paused account.',
+      ],
+    ]],
+    ['Doing the work', [
+      [
+        'Do the work with reasonable care and skill, safely, and in line with the law, building regulations and your trade\'s standards.',
+        'Use the app for the job: confirm arrival, start and finish, and keep messages with the customer in the app chat.',
+        'Use suitable materials and give the customer any certificates the work needs (for example an electrical certificate).',
+        'Treat customers, their homes and our team with respect. We do not tolerate abuse, discrimination, harassment or unsafe behaviour.',
+        'If you feel unsafe, leave and use the SOS button in the app. In an emergency, call 999.',
+      ],
+    ]],
+    ['The Fixmet guarantee', [
+      `Customers can tell us within 7 days if work is not right. If it is your work, we will ask you to go back and put it right at no extra cost, at a time that suits the customer. If that is not possible, or the customer does not want you back, we may arrange another contractor or a refund, and section 9 applies.`,
+    ]],
+    ['Ratings', [
+      'Customers rate each job and you rate each customer. Ratings help keep Fixmet fair. Do not ask for, offer anything for, or fake ratings. A low average rating, or serious complaints, may lead to fewer offers or a paused account.',
+    ]],
+    ['Customer data', [
+      'You will see some personal data about customers, such as their name, address and photos of the job. Use it only to do that job, keep it safe and never share it. Do not contact customers outside the app for marketing. Our Privacy policy explains how we use your data.',
+    ]],
+    ['Pausing or closing your account', [
+      'You can stop using Fixmet and delete your account at any time in the app, once you have no job in progress.',
+      'We may pause or close your account if you break these terms, if your documents are missing or not valid, if we receive serious complaints, or if we have to by law. Where it is safe and lawful, we will tell you why and give you a chance to respond. Money already due to you for completed work will still be paid, less any amount under section 9.',
+    ]],
+    ['Responsibility', [
+      'You are responsible for your work and for any loss or damage you cause to a customer or their property. Fixmet is not responsible for the work you do.',
+      'We are responsible for losses you suffer that are a foreseeable result of us breaking these terms. We are not responsible for loss of business, profit or opportunity, or for times when the app is unavailable. Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud, or for anything else that cannot be limited by law.',
+    ]],
+    ['Changes to these terms', [
+      'We may update these terms. If a change matters to you, we will tell you in the app or by email at least 14 days before it takes effect, and may ask you to accept the new version before you take more jobs.',
+    ]],
+    ['Questions and complaints', [
+      `Contact us in the app or at ${site.supportEmail}. We aim to reply within 2 working days.`,
+    ]],
+    ['Law', [
+      'These terms are governed by the law of England and Wales, and the courts of England and Wales can decide any dispute. If you are based in Scotland or Northern Ireland, you can also use your local courts.',
+    ]],
+  ];
+};
