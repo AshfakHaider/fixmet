@@ -1035,6 +1035,7 @@ ${h.prices('electrician', 'london', ['tripping-fuse', 'socket-switch', 'fuse-box
 ${h.cistern()}
 <h2>First: find the isolation valve</h2>
 <p>Before you touch anything, find the small valve on the pipe that feeds the cistern, usually low down behind or beside the toilet. Turn the slot a quarter turn with a flat screwdriver (or turn the little lever) so it sits across the pipe. That stops water reaching the cistern without turning off the whole house. If there isn't one, use the main stopcock.</p>
+${h.photo('toilet-dual-flush', 'A white toilet cistern with a round dual-flush push button', 'Most UK toilets have a push-button cistern like this. The parts that cause most problems sit inside, under the lid.')}
 <h2>Toilet keeps running</h2>
 <p>If you hear water trickling, or see a thin stream running down the back of the pan long after a flush, water is either escaping through the flush valve or the cistern is overfilling into the overflow.</p>
 <ul>
@@ -1118,6 +1119,7 @@ ${h.gutterJoint()}
 <li><strong>Water spills near the downpipe, or leaks from the downpipe joints</strong>, and nothing comes out at the bottom: the <strong>downpipe is blocked</strong>.</li>
 <li><strong>A stain or green streak</strong> on the wall below one spot is a strong sign of a leaking joint above it.</li>
 </ul>
+${h.photo('gutter-dripping', 'Rainwater dripping from the end of a house gutter', 'Drips from the underside of a gutter, at the same spot every time it rains, usually mean a joint or end cap is leaking.')}
 <h2>Why gutter joints leak</h2>
 <ul>
 <li><strong>Perished seals.</strong> Plastic gutters are joined with union brackets that hold a rubber seal. After 10 to 20 years the seals harden, crack and stop sealing.</li>
@@ -1208,6 +1210,7 @@ ${h.steps('Patch, re-cover or replace a garage roof', [
   ['close', 'Replace the deck too', 'The boards feel soft or spongy, sag, or are black and rotten from the underside. A new covering on a rotten deck won\'t last.'],
   ['shield', 'Sheet roofs', 'A cracked metal or plastic sheet can usually be swapped. Cement sheets: get them tested for asbestos first.'],
 ])}
+${h.photo('flat-roof-torch-on', 'New torch-on felt being rolled out across a flat roof', 'Re-covering a flat roof: the old covering is stripped and new felt is laid and sealed across the whole roof.')}
 <h2>Shared garage blocks: who's responsible?</h2>
 <p>Many garages in Croydon, Selsdon and across London are in blocks or courts with one continuous roof. If you rent the garage from the council or a housing association, the roof is usually theirs to repair, so report it. If you own a garage on a lease, check the lease: the roof may belong to the freeholder, with the cost shared through a service charge. If you own the freehold of your garage, the roof is yours, but a repair on a shared roof often needs the neighbours on board, because water runs from one roof to the next.</p>
 <h2>Typical prices</h2>

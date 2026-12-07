@@ -5,6 +5,27 @@
 // Files live in assets/blog/photo-<key>.webp and .jpg (1400 px on the long
 // side for landscape, 1000 px for portrait).
 export const photos = {
+  'toilet-dual-flush': {
+    w: 1400, h: 933,
+    author: 'Алексей Вечерин',
+    source: 'Pexels',
+    url: 'https://www.pexels.com/photo/a-white-ceramic-toilet-bowl-with-dual-flash-9562388/',
+    licence: 'Pexels License (free to use, no credit required)',
+  },
+  'gutter-dripping': {
+    w: 666, h: 1000,
+    author: 'Zeynep Sude Emek',
+    source: 'Pexels',
+    url: 'https://www.pexels.com/photo/water-drops-in-gutter-20113440/',
+    licence: 'Pexels License (free to use, no credit required)',
+  },
+  'flat-roof-torch-on': {
+    w: 562, h: 1000,
+    author: 'Bulat843',
+    source: 'Pexels',
+    url: 'https://www.pexels.com/photo/professional-roofer-applying-torch-down-membrane-38510717/',
+    licence: 'Pexels License (free to use, no credit required)',
+  },
   'gutter-overflowing': {
     w: 1400, h: 1050,
     author: 'Terrance Moon',
