@@ -536,7 +536,7 @@ export const cardiffDistricts = [
  */
 export const jobPages = [
   {
-    slug: 'blocked-drain', trade: 'plumber', jobKeys: ['unblock-drain', 'external-drain'],
+    slug: 'blocked-drain', trade: 'plumber', guides: ['toilet-running-leaking-or-blocked'], jobKeys: ['unblock-drain', 'external-drain'],
     name: 'Blocked drain or toilet',
     what: 'A sink, bath, shower or toilet that drains slowly or not at all, or an outside drain that is backing up.',
     included: ['Clearing the blockage with plungers, augers or drain rods', 'Checking the water runs away freely afterwards', 'Advice if the problem is further down the pipe'],
@@ -546,7 +546,7 @@ export const jobPages = [
     faqs: [['Who pays for a blocked shared drain?', 'Inside your boundary the pipe is usually yours to fix. Shared sewers and drains outside your property are usually the water company\'s. If several homes back up at once, call your water company first.']],
   },
   {
-    slug: 'leak-repair', trade: 'plumber', jobKeys: ['fix-leak', 'burst-pipe', 'leak-detection'],
+    slug: 'leak-repair', trade: 'plumber', guides: ['burst-pipe-what-to-do', 'frozen-pipes-prevent-and-thaw'], jobKeys: ['fix-leak', 'burst-pipe', 'leak-detection'],
     local: {
       cardiff: {
         heading: 'Leaks in Cardiff terraces and flats',
@@ -566,7 +566,7 @@ export const jobPages = [
     faqs: [['Is a leak from the flat upstairs my job to fix?', 'Usually not. Tell your neighbour or the building\'s managing agent straight away. You can still book a plumber to stop damage on your side.']],
   },
   {
-    slug: 'toilet-repair', trade: 'plumber', jobKeys: ['toilet-repair', 'toilet-fit'],
+    slug: 'toilet-repair', trade: 'plumber', guides: ['toilet-running-leaking-or-blocked'], jobKeys: ['toilet-repair', 'toilet-fit'],
     local: {
       cardiff: {
         heading: 'Toilet repairs in Cardiff homes and student lets',
@@ -606,7 +606,7 @@ export const jobPages = [
     faqs: [['Do you work on boilers?', 'No. Fixmet doesn\'t do gas or boiler work. Radiators and pipework on the water side are fine.']],
   },
   {
-    slug: 'eicr', trade: 'electrician', jobKeys: ['eicr-flat', 'eicr'],
+    slug: 'eicr', trade: 'electrician', guides: ['eicr-landlords-guide'], jobKeys: ['eicr-flat', 'eicr'],
     local: {
       cardiff: {
         heading: 'EICRs for Cardiff landlords',
@@ -637,17 +637,18 @@ export const jobPages = [
     faqs: [['Can you add a socket in a kitchen or bathroom?', 'Kitchens yes. Bathrooms have strict rules about distance from water; the electrician will tell you what is allowed.']],
   },
   {
-    slug: 'fuse-box-replacement', trade: 'electrician', jobKeys: ['fuse-box', 'tripping-fuse'],
+    slug: 'fuse-box-replacement', trade: 'electrician', guides: ['electricity-keeps-tripping'], jobKeys: ['fuse-box', 'tripping-fuse'],
     name: 'Fuse box replacement',
+    titleName: 'Fuse box & consumer unit replacement',
     what: 'Replacing an old fuse box with a modern consumer unit with RCD protection, or finding why the electrics keep tripping.',
     included: ['Fitting a new consumer unit', 'Testing every circuit', 'Building regulations notification and a certificate for a full replacement'],
     time: 'Usually a full day for a replacement. Finding a trip fault takes 1 to 3 hours.',
     factors: ['Faults found on circuits during testing', 'Moving the fuse box', 'Home size and number of circuits'],
     tryFirst: ['If something trips, unplug everything on that circuit and reset it to find the faulty appliance'],
-    faqs: [['Is my old fuse box dangerous?', 'Not always, but boxes without RCD protection don\'t meet today\'s standards. An EICR will show whether it needs replacing.']],
+    faqs: [['Is a consumer unit the same as a fuse box?', 'Yes. Consumer unit is the electricians\' name for a fuse box. Modern ones have circuit breakers and RCD protection instead of rewireable fuses.'], ['Is my old fuse box dangerous?', 'Not always, but boxes without RCD protection don\'t meet today\'s standards. An EICR will show whether it needs replacing.']],
   },
   {
-    slug: 'end-of-tenancy-cleaning', trade: 'cleaner', towns: ['london', 'croydon', 'cardiff'], jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
+    slug: 'end-of-tenancy-cleaning', trade: 'cleaner', guides: ['end-of-tenancy-cleaning-checklist', 'landlord-checklist-between-tenants'], towns: ['london', 'croydon', 'cardiff'], jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
     name: 'End of tenancy cleaning',
     what: 'A full clean when you move out, to the standard letting agents check against the inventory.',
     included: ['Kitchen, including inside cupboards, the fridge and the hob', 'Bathrooms descaled', 'Skirting, doors, switches and inside windows', 'Floors vacuumed and mopped'],
@@ -717,7 +718,7 @@ export const jobPages = [
     faqs: [['Do you supply the door?', 'For a new softwood door the price includes it; for other doors you supply it and the carpenter fits it.']],
   },
   {
-    slug: 'gutter-repair', trade: 'gutter-cleaning', towns: ['london', 'croydon', 'cardiff'], jobKeys: ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'],
+    slug: 'gutter-repair', trade: 'gutter-cleaning', guides: ['gutter-leaking-at-the-joint', 'blocked-gutters-signs-and-risks'], towns: ['london', 'croydon', 'cardiff'], jobKeys: ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'],
     name: 'Gutter repair',
     what: 'A gutter that drips at a join, sags or has come loose, or a cracked downpipe.',
     included: ['Labour for the repair in your booking', 'Work on the joint, gutter or downpipe you describe', 'Advice if more of the gutter needs replacing'],
@@ -728,5 +729,38 @@ export const jobPages = [
       ['Do I need a gutter repair or a clean?', 'Water pouring over the edge usually means a blockage. Drips from a join, a sagging length or a crack usually need a repair. If you\'re not sure, send photos of both.'],
       ['Can one joint be replaced without a new gutter?', 'Often, yes, if the gutter on each side is sound and a matching part is available. Old or unusual shapes can be harder to match.'],
     ],
+  },
+  {
+    slug: 'roof-leak-repair', trade: 'roofer', towns: ['london', 'croydon', 'cardiff'], jobKeys: ['roof-leak', 'slipped-tiles', 'make-safe', 'roof-inspection'],
+    name: 'Roof leak repair',
+    what: 'Water coming through a ceiling or into the loft, slipped or broken tiles, or a leak you need made safe before a full repair.',
+    included: ['Finding where the water gets in, from the loft and the roof', 'Replacing slipped or broken tiles, or repairing the flashing or valley at fault', 'A temporary make-safe if a full repair has to wait'],
+    time: 'Small tile repairs usually take 1 to 3 hours. Finding a hidden leak can take longer.',
+    factors: ['Height and access: scaffold or a tower adds cost', 'Tiles, slate or a flat roof', 'Whether the leak is at a chimney, valley or flashing'],
+    tryFirst: ['Put a bucket under the drip and move anything valuable', 'Check the loft with a torch for wet patches, and photograph them', 'Don\'t go on the roof yourself'],
+    guides: ['leaking-garage-roof'],
+    faqs: [['Is the price fixed for a roof repair?', 'Roofing prices are guides. Your photos give a guide price, and the roofer confirms it when they can see the roof, before any work starts.']],
+  },
+  {
+    slug: 'flat-roof-repair', trade: 'roofer', towns: ['london', 'croydon', 'cardiff'], jobKeys: ['roof-leak', 'flat-roof-m2', 'lead-flashing-m', 'roof-inspection'],
+    name: 'Flat and garage roof repair',
+    short: 'Flat roof repair',
+    what: 'A leaking garage roof, extension or dormer: split or blistered felt, a failed patch, or flashing that has come away from the wall.',
+    included: ['Finding the split, blister or failed joint', 'Patching felt, rubber (EPDM) or GRP, or re-dressing the flashing', 'Advice if the deck underneath is rotten and the roof needs replacing'],
+    time: 'A patch repair is usually 2 to 4 hours. Replacing a whole garage roof is a bigger job, priced separately.',
+    factors: ['How many square metres need patching', 'The roof covering: felt, rubber or GRP', 'Whether the boards underneath are sound', 'Old corrugated sheet roofs may contain asbestos and need a specialist'],
+    tryFirst: ['Photograph the ceiling stain and, if safe from a ladder, the roof surface', 'Sweep leaves and standing water off the roof edge if you can do it safely from the ground', 'Note when it leaks: during rain, or only in heavy, wind-driven rain'],
+    guides: ['leaking-garage-roof'],
+    local: {
+      croydon: {
+        heading: 'Garage and flat roofs in Croydon',
+        text: [
+          'Many semi-detached and detached homes in Croydon, Selsdon, Sanderstead and Purley have a garage or rear extension with a felt flat roof. Felt usually lasts 10 to 20 years, so older roofs often split or blister at the joins and where the roof meets the house wall.',
+          'Patching a flat roof in Croydon is usually {range:flat-roof-m2} per square metre, and finding and fixing a leak {range:roof-leak}. Croydon is priced at London rates.',
+        ],
+        faqs: [['Can a felt garage roof be patched, or does it need replacing?', 'A small split or blister can usually be patched. If the roof is soft underfoot, leaks in several places, or the felt is cracked all over, replacing it is often better value. The roofer will tell you which, with photos.']],
+      },
+    },
+    faqs: [['Is the price fixed for a flat roof repair?', 'Roofing prices are guides. Your photos give a guide price, and the roofer confirms it on site before any work starts.']],
   },
 ];
