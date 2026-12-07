@@ -60,12 +60,25 @@ const liveTowns = () => towns.filter((t) => t.live);
 const liveNames = () => liveTowns().map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
 // Paths of pages written with noindex, so the sitemap can leave them out.
 const noindexPaths = new Set();
-const fromPrice = (trade, town) => round((trade.callout + trade.minHours * trade.rate) * area(town, trade));
+// A city may set the call-out apart from the hourly level (Cardiff plumbers
+// charge about £60 for the first hour with no call-out).
+const calloutArea = (town, trade) => {
+  const own = trade.guideData.calloutPercent?.[cityOf(town)];
+  return own ? own / 100 : area(town, trade);
+};
+const calloutFor = (trade, town) => round(trade.callout * calloutArea(town, trade));
+const fromPrice = (trade, town) => round(trade.callout * calloutArea(town, trade) + trade.minHours * trade.rate * area(town, trade));
+// Only plumbing, electrical and roofing cost more when instant: local firms
+// in other trades charge no more for same-day work, so neither does Fixmet.
+const INSTANT_TRADES = new Set(['plumbing', 'electrician', 'roofer']);
+const instantExtraFor = (trade) => (INSTANT_TRADES.has(trade.guide) ? site.instantPercent - 100 : 0);
+const instantSentence = (trade) =>
+  instantExtraFor(trade) ? `instant jobs cost ${instantExtraFor(trade)}% more` : 'instant jobs cost the same as booking a time';
 // Cleaners bring their own products, so their prices carry no "plus parts".
 const plusParts = (trade) => (trade.slug === 'cleaner' ? '' : 'plus parts');
 // A full working day (8 hours on site) at Fixmet's rate card, plus the call-out.
 const DAY_HOURS = 8;
-const dayPrice = (trade, town) => round((trade.callout + DAY_HOURS * trade.rate) * area(town, trade));
+const dayPrice = (trade, town) => round(trade.callout * calloutArea(town, trade) + DAY_HOURS * trade.rate * area(town, trade));
 // The usual local day rate ("£330–£465 a day") from the price guide's own
 // text for London or Cardiff, or null when the guide doesn't give one.
 const localDayRange = (trade, town) => {
@@ -118,6 +131,7 @@ const withYear = (s) => s.replaceAll('{YEAR}', priceGuides.updated.slice(0, 4));
 const GUIDES_MONTH = new Date(`${priceGuides.updated}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const hours = (h) => (h === 1 ? '1 hour' : `${h} hours`);
 const instantExtra = site.instantPercent - 100;
+const instantNote = `Instant plumbing, electrical and roofing jobs cost ${instantExtra}% more than booking a time; other trades cost the same.`;
 
 // ---------- helpers ----------
 
@@ -649,7 +663,7 @@ function priceTable(trade, town, id) {
   return `<div class="panel"${reveal()}>
         <div class="panel-head">
           <h3>Common ${esc(trade.service)} jobs</h3>
-          ${isSoon(town) ? '' : `<div class="toggle" data-price-toggle data-instant="${site.instantPercent}" data-target="${id}" role="group" aria-label="Booking type" hidden>
+          ${isSoon(town) || !instantExtraFor(trade) ? '' : `<div class="toggle" data-price-toggle data-instant="${site.instantPercent}" data-target="${id}" role="group" aria-label="Booking type" hidden>
             <span class="thumb"></span>
             <button type="button" data-mode="scheduled" aria-pressed="true">Book a time</button>
             <button type="button" data-mode="instant" aria-pressed="false">${icon('bolt', 14)}Instant +${instantExtra}%</button>
@@ -679,7 +693,7 @@ function breakdown(trade, town) {
   const { dayRate, rates } = trade.guideData;
   const showDayRate = !(cityOf(town) && /\ba day\b/.test(rates));
   const rate = round(trade.rate * area(town, trade));
-  const callout = round(trade.callout * area(town, trade));
+  const callout = calloutFor(trade, town);
   return `<div class="panel breakdown"${reveal(1)}>
         <h3>${isSoon(town) ? 'How we estimate the minimum' : 'How the price is worked out'}</h3>
         <dl>
@@ -688,7 +702,7 @@ function breakdown(trade, town) {
           <div><dt>Minimum time</dt><dd>${hours(trade.minHours)}</dd></div>
           ${localDayRange(trade, town) ? `<div><dt>Typical day rate in ${cityOf(town) === 'london' ? 'London' : 'Cardiff'}</dt><dd>${localDayRange(trade, town)}</dd></div>` : `<div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>`}
           ${showDayRate ? `<div><dt>${isSoon(town) ? 'Estimated' : 'Typical'} day rate${cityOf(town) ? ` in ${town.name}` : town ? '' : ' outside London'}</dt><dd>${gbp(round(dayRate.low * area(town, trade)))}–${gbp(round(dayRate.high * area(town, trade)))}</dd></div>` : ''}
-          ${isSoon(town) ? '' : `<div><dt>Instant jobs</dt><dd>+${instantExtra}%</dd></div>`}
+          ${isSoon(town) ? '' : `<div><dt>Instant jobs</dt><dd>${instantExtraFor(trade) ? `+${instantExtraFor(trade)}%` : 'Same price'}</dd></div>`}
         </dl>
         <p class="formula">${trade.callout ? `${gbp(callout)} call-out + ` : ''}${hours(trade.minHours)} × ${gbp(rate)} = <strong>${gbp(fromPrice(trade, town))}</strong> ${isSoon(town) ? 'expected ' : ''}minimum, plus any parts.</p>
       </div>`;
@@ -750,7 +764,7 @@ function answerFaqs(trade, town) {
   const person = who(trade);
   const book = [
     `Can I book ${an(person)} for a time that suits me?`,
-    `Yes. In the Fixmet app you choose a date and time, from 2 hours ahead, and we offer the job to local ${trade.plural} who cover your area. If you need someone sooner, choose Instant: the job goes to the nearest available ${person}, and instant jobs cost ${instantExtra}% more.`,
+    `Yes. In the Fixmet app you choose a date and time, from 2 hours ahead, and we offer the job to local ${trade.plural} who cover your area. If you need someone sooner, choose Instant: the job goes to the nearest available ${person}, and ${instantSentence(trade)}.`,
   ];
   const sets = {
     plumber: [
@@ -805,7 +819,7 @@ function commonFaqs(trade, town) {
   return [
     [
       `How much does ${an(who(trade))} cost${where}?`,
-      `Jobs start from ${gbp(from)}${town?.london ? ' at London prices' : ''}. The price is worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${trade.callout ? `, a ${gbp(round(trade.callout * area(town, trade)))} call-out fee` : ''} and a minimum of ${hours(trade.minHours)}, plus parts. ${trade.guidePrice ? 'You see a guide price in the app before you book, and the contractor confirms it on site.' : 'You see the exact fixed price in the app before you book.'}`,
+      `Jobs start from ${gbp(from)}${town?.london ? ' at London prices' : ''}. The price is worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${trade.callout ? `, a ${gbp(calloutFor(trade, town))} call-out fee` : ''} and a minimum of ${hours(trade.minHours)}, plus parts. ${trade.guidePrice ? 'You see a guide price in the app before you book, and the contractor confirms it on site.' : 'You see the exact fixed price in the app before you book.'}`,
     ],
     [
       'Is the price really fixed?',
@@ -824,15 +838,15 @@ function commonFaqs(trade, town) {
             `How much does ${an(who(trade))} charge per day in ${town.name}?`,
             localDayRange(trade, town)
               ? `Most ${trade.plural} in ${cityOf(town) === 'london' ? 'London' : 'Cardiff'} charge about ${localDayRange(trade, town)} a day. With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. Most small jobs take far less than a day.`
-              : `With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. It's worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${trade.callout ? ` and a ${gbp(round(trade.callout * area(town, trade)))} call-out` : ''}, and most small jobs take far less than a day.`,
+              : `With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. It's worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${trade.callout ? ` and a ${gbp(calloutFor(trade, town))} call-out` : ''}, and most small jobs take far less than a day.`,
           ],
           [
             `Can I get ${an(who(trade))} today in ${town.name}?`,
-            `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}; instant jobs cost ${instantExtra}% more. Or book a time from 2 hours ahead.`,
+            `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}; ${instantSentence(trade)}. Or book a time from 2 hours ahead.`,
           ],
         ]
       : []),
-    ['When do I pay?', `Your card is held when you book and only charged when the work is finished. Instant jobs cost ${instantExtra}% more than booking a time.`],
+    ['When do I pay?', `Your card is held when you book and only charged when the work is finished. ${instantExtraFor(trade) ? `Instant jobs cost ${instantExtraFor(trade)}% more than booking a time.` : 'Instant jobs cost the same as booking a time.'}`],
     [
       `Are your ${trade.plural} checked?`,
       `We approve each contractor's account before they can take jobs, but that doesn't confirm their qualifications or insurance. The app shows their rating and any reviews. Before work starts, ask about insurance, and any registration or certificates the job needs.`,
@@ -1194,7 +1208,7 @@ ${guide ? `<section class="section section--tint" id="local" aria-labelledby="lo
         </table>
       </div>
     </div>
-    <p class="note">Booking a time, including our minimum charge but not parts. Instant jobs cost ${instantExtra}% more. Roofing and building prices are guides until the contractor sees the job.</p>
+    <p class="note">Booking a time, including our minimum charge but not parts. ${instantNote} Roofing and building prices are guides until the contractor sees the job.</p>
   </div>
 </section>` : ''}
 ${howItWorks(null, town)}
@@ -1224,7 +1238,7 @@ function emergencyPage(e, town) {
   const path = `/${e.slug}/${town.slug}/`;
   const from = fromPrice(trade, town);
   const instantFrom = round((from * site.instantPercent) / 100);
-  const callout = round(trade.callout * area(town, trade));
+  const callout = calloutFor(trade, town);
   const t = priceGuides.timePricing;
   const jobs = e.jobKeys.map((k) => trade.guideData.jobs.find((j) => j.key === k)).filter(Boolean);
   const crumbs = breadcrumbs([
@@ -1393,7 +1407,7 @@ function jobPage(job, trade, town) {
     ],
     [
       'Can someone come today?',
-      `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}. Instant jobs cost ${instantExtra}% more. Or book a time from 2 hours ahead.`,
+      `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}. ${instantSentence(trade).replace(/^i/, 'I')}. Or book a time from 2 hours ahead.`,
     ],
     ...job.faqs,
     ...(jobLocal?.faqs ?? []),
@@ -1581,7 +1595,7 @@ function contractorStoreButtons({ light = false } = {}) {
 }
 
 const generalFaqs = [
-  ['How does Fixmet work out the price?', `Each trade has a rate card: an hourly rate, a call-out fee and a minimum time. When you send photos and a description, our system estimates the hours and parts, and the rate card turns that into a price. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Each price is then checked against a price guide of typical UK prices for the job, so it's never below or above the usual range unless your photos show a clear reason, which you're told. Instant jobs cost ${instantExtra}% more than booking a time. London and Cardiff prices follow what local firms charge for each trade.`],
+  ['How does Fixmet work out the price?', `Each trade has a rate card: an hourly rate, a call-out fee and a minimum time. When you send photos and a description, our system estimates the hours and parts, and the rate card turns that into a price. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Each price is then checked against a price guide of typical UK prices for the job, so it's never below or above the usual range unless your photos show a clear reason, which you're told. ${instantNote} London and Cardiff prices follow what local firms charge for each trade.`],
   ['When am I charged?', 'Your card is held when you book and only charged the final price after the job is finished. If the contractor needs to change the price on the day, you have to approve it first.'],
   ['Are the tradespeople checked?', 'We approve each contractor\'s account before they can take jobs, but that doesn\'t confirm their qualifications, insurance or DBS status. The app shows their rating and any reviews. Before work starts, ask about insurance, and any registration or certificates the job needs.'],
   ['Can someone come today?', 'Choose "As soon as possible" and we offer your job to available tradespeople near you straight away. Someone can come today if one of them is free and accepts. You can also pick a time that suits you.'],
@@ -1745,7 +1759,7 @@ ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent"
     <div class="grid-3">
       <div class="card"${reveal()}><span class="ico ico--lg">${icon('clock', 24)}</span><h3>Time × hourly rate</h3><p>We estimate the hours from your photos and description. You never pay for less than the trade's minimum time.</p></div>
       <div class="card"${reveal(1)}><span class="ico ico--lg">${icon('route', 24)}</span><h3>Plus call-out and parts</h3><p>Some trades add a call-out fee for travel and set-up. Parts are added at UK trade prices.</p></div>
-      <div class="card"${reveal(2)}><span class="ico ico--lg">${icon('bolt', 24)}</span><h3>Instant and London</h3><p>Instant jobs cost ${instantExtra}% more than booking a time. London and Cardiff have their own prices for each trade, checked against local firms.</p></div>
+      <div class="card"${reveal(2)}><span class="ico ico--lg">${icon('bolt', 24)}</span><h3>Instant and London</h3><p>${instantNote} London and Cardiff have their own prices for each trade, checked against local firms.</p></div>
     </div>
     <p class="formula" style="margin-top:20px"${reveal()}>${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const london = towns.find((x) => x.slug === 'london'); const base = fromPrice(t, null); return `Example: a leak fixed outside London, booked for a time: ${gbp(t.callout)} call-out + ${hours(t.minHours)} × ${gbp(t.rate)} = <strong>${gbp(base)}</strong>. As an instant job: <strong>${gbp(round((base * site.instantPercent) / 100))}</strong>. In London, instant: <strong>${gbp(round((fromPrice(t, london) * site.instantPercent) / 100))}</strong>.`; })()}</p>
     <div class="card" style="margin-top:20px"${reveal()}><h3>${icon('shield', 20)} Checked against a price guide</h3><p>Every price is then checked against a price guide of what UK customers typically pay for that job (for example, fixing a leak: ${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const j = t.guideData.jobs.find((x) => x.key === 'fix-leak'); const r = jobRange(t, j, null); return `${gbp(r.low)}–${gbp(r.high)}`; })()} outside London and Cardiff). Your price never goes below the range, and only goes above it when your photos show a clear reason, such as hidden pipework or an emergency call-out, which the app tells you. Each trade's page shows its full price guide, what's included and what can raise the price.</p></div>

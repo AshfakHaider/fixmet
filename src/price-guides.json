@@ -3,7 +3,7 @@
   "currency": "GBP",
   "urgentRaiser": {
     "key": "urgent",
-    "label": "Instant job: a pro is sent straight away"
+    "label": "Instant job: offered to available pros straight away"
   },
   "timePricing": {
     "evening": 135,
@@ -27,6 +27,9 @@
       "cityPercent": {
         "london": 110,
         "cardiff": 95
+      },
+      "calloutPercent": {
+        "cardiff": 30
       },
       "jobs": [
         {
@@ -1261,7 +1264,7 @@
       },
       "cityPercent": {
         "london": 130,
-        "cardiff": 95
+        "cardiff": 85
       },
       "jobs": [
         {
@@ -1373,7 +1376,7 @@
       },
       "cityPercent": {
         "london": 145,
-        "cardiff": 95
+        "cardiff": 85
       },
       "jobs": [
         {
@@ -1695,7 +1698,7 @@
       },
       "cityPercent": {
         "london": 110,
-        "cardiff": 95
+        "cardiff": 85
       },
       "jobs": [
         {
@@ -2332,8 +2335,8 @@
         "high": 520
       },
       "cityPercent": {
-        "london": 115,
-        "cardiff": 95
+        "london": 107,
+        "cardiff": 89
       },
       "jobs": [
         {
