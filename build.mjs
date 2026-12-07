@@ -2246,13 +2246,13 @@ ${pageHero({ crumbs, eyebrow: 'Guides', h1: 'The Fixmet <span class="accent">blo
   return path;
 }
 
-function legalPage({ slug, name, h1, lead, sections, description }) {
+function legalPage({ slug, name, h1, lead, sections, description, updated = LEGAL_UPDATED }) {
   const path = `/${slug}/`;
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name, path }]);
   const title = `${name} | Fixmet`;
   const para = (p) => (Array.isArray(p) ? `<ul>${p.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(p)}</p>`);
   const body = `
-${pageHero({ crumbs, eyebrow: `Last updated ${LEGAL_UPDATED}`, h1, lead })}
+${pageHero({ crumbs, eyebrow: `Last updated ${updated}`, h1, lead })}
 <section class="section section--legal">
   <div class="wrap faq-layout">
     <nav class="section-head toc" aria-label="Contents"><span class="eyebrow">Contents</span><ol>${sections.map(([h], i) => `<li><a href="#s${i + 1}">${esc(h)}</a></li>`).join('')}</ol></nav>
@@ -2341,7 +2341,7 @@ const paths = [
   homePage(), howItWorksPage(), pricingPage(), contractorsPage(), aboutPage(), helpPage(), contactPage(),
   legalPage({ slug: 'privacy', name: 'Privacy policy', h1: 'Privacy <span class="accent">policy</span>', lead: 'What personal data Fixmet collects, why, who we share it with and your rights.', description: 'How Fixmet Solutions Ltd collects, uses and protects personal data in the Fixmet apps and website, and your rights under UK data protection law.', sections: privacy(site) }),
   legalPage({ slug: 'terms', name: 'Terms of service', h1: 'Terms of <span class="accent">service</span>', lead: 'The rules for using Fixmet, including prices, payment, cancellations and the Fixmet guarantee.', description: 'Terms of service for the Fixmet apps and website: bookings, prices, payment, cancellations, the Fixmet guarantee and your rights.', sections: terms(site) }),
-  legalPage({ slug: 'contractor-terms', name: 'Contractor terms', h1: 'Contractor <span class="accent">terms</span>', lead: 'The agreement between Fixmet and the independent tradespeople who take jobs through the Fixmet Contractors app.', description: 'Terms for contractors using Fixmet Contractors: self-employed status, documents, insurance, Fixmet\'s fee, payouts, cancellations, the guarantee and ratings.', sections: contractorTerms(site) }),
+  legalPage({ slug: 'contractor-terms', name: 'Contractor terms', h1: 'Contractor <span class="accent">terms</span>', lead: 'The agreement between Fixmet and the independent tradespeople who take jobs through the Fixmet Contractors app.', description: 'Terms for contractors using Fixmet Contractors: self-employed status, documents, insurance, Fixmet\'s fee, payouts, cancellations, the guarantee and ratings.', sections: contractorTerms(site), updated: '7 December 2026' }),
   legalPage({ slug: 'cookies', name: 'Cookie policy', h1: 'Cookie <span class="accent">policy</span>', lead: 'Short version: we use Google Analytics cookies only if you accept them, and never advertising cookies.', description: 'Fixmet\'s cookie policy: Google Analytics cookies only with your consent, no advertising cookies. How our apps store data on your phone.', sections: cookies(site) }),
   deleteAccountPage(),
   servicesPage(), areasPage(),
