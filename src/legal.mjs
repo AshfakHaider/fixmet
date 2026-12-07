@@ -229,7 +229,7 @@ export const contractorTerms = (site) => {
       'Never ask a customer for more money outside the app, and never arrange to be paid directly for a job you got through Fixmet.',
     ]],
     ['Fixmet\'s fee', [
-      'Fixmet keeps a service fee from each job price. The fee is 20% unless the app shows a different rate for your trade (for example 15% for building work). The app shows what you will earn before you accept. Tips go 100% to you.',
+      'Fixmet keeps a service fee from each job price. The fee is currently 15% for every trade. The app shows what you will earn before you accept. Tips go 100% to you.',
       'We will tell you in the app at least 14 days before we raise our fee. The new fee only applies to jobs you accept after that date.',
     ]],
     ['Payment and payouts', [
@@ -240,7 +240,7 @@ export const contractorTerms = (site) => {
     ]],
     ['Cancellations and no-shows', [
       [
-        'If a customer cancels after the free period and before work starts, you receive most of the cancellation fee (currently 75%).',
+        'If a customer cancels after the free period and before work starts, you receive most of the cancellation fee (currently 90%).',
         'When you arrive, tap "I\'ve arrived" in the app (we check your location). If the customer is not there after the free wait (currently 10 minutes), you may report a no-show and receive most of the no-show fee (currently 75%).',
         'Only cancel an accepted job if you really must, and tell the customer through the app. Repeated late cancellations or not turning up may lead to fewer offers or a paused account.',
       ],
