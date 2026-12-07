@@ -2198,8 +2198,8 @@ function blogPostPage(post) {
   // seoTitle / seoDescription: shorter versions for search results only
   // (Google cuts titles at about 60 characters and descriptions at about 160).
   // The page heading and intro still use title and description.
-  const title = post.seoTitle ?? (post.title.length <= 52 ? `${post.title} | Fixmet` : post.title);
-  const metaDescription = post.seoDescription ?? post.description;
+  const title = post.seoTitle ? withYear(post.seoTitle) : (post.title.length <= 52 ? `${post.title} | Fixmet` : post.title);
+  const metaDescription = post.seoDescription ? withYear(post.seoDescription) : post.description;
   const trade = trades.find((t) => t.slug === post.trade);
   const others = posts.filter((x) => x.slug !== post.slug);
   const body = `
@@ -2208,7 +2208,7 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.tit
   <div class="wrap prose-wrap">
     ${post.image ? `<picture class="blog-hero"><source srcset="/assets/blog/${post.slug}.webp" type="image/webp"><img src="/assets/blog/${post.slug}.jpg" width="1200" height="630" alt="${esc(post.image.alt)}" fetchpriority="high"></picture>` : ''}
     <article class="prose blog">${post.body(blogHelpers)}${post.faqs?.length ? `<h2>Questions</h2>${post.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : ''}</article>
-    ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a fixed price from your photos in about a minute: <a href="/${trade.slug}/london/">${esc(trade.name)} in London</a> · <a href="/${trade.slug}/cardiff/">${esc(trade.name)} in Cardiff</a>.</span></p>` : ''}
+    ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a ${priceWord(trade)} price from your photos in about a minute: <a href="/${trade.slug}/london/">${esc(trade.name)} in London</a> · <a href="/${trade.slug}/cardiff/">${esc(trade.name)} in Cardiff</a>.</span></p>` : ''}
     <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
     <ul class="chips">${others.map((x) => `<li><a href="/blog/${x.slug}/">${esc(withYear(x.title))}</a></li>`).join('')}</ul>
   </div>
