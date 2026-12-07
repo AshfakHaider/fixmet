@@ -189,7 +189,7 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
 <p>Book an <a href="/electrician/cardiff/">electrician in Cardiff</a>, an <a href="/electrician/cardiff/eicr/">EICR in Cardiff</a>, or for something urgent, an <a href="/emergency-electrician/cardiff/">emergency electrician in Cardiff</a>.</p>`,
     faqs: [
       ['What is the minimum charge for an electrician in Cardiff?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
-      ['How much is an EICR in Cardiff?', 'Typically about £97 for a studio or 1-bed flat and £117 for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['How much is an EICR in Cardiff?', 'Typically about {job:electrician/eicr-flat/cardiff} for a studio or 1-bed flat and {job:electrician/eicr/cardiff} for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
       ['Is an emergency electrician more expensive?', 'An instant job in Cardiff costs 15% more than booking a time. At night the night rate applies instead; the two do not add together.'],
       ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
     ],
@@ -235,7 +235,7 @@ ${h.cityCompare('electrician')}
     faqs: [
       ['How much is an electrician per day in London?', 'Usually about £330 to £465 a day at London firms. With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
       ['What is the minimum charge for an electrician in London?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
-      ['How much is an EICR in London?', 'Typically about £122 for a studio or 1-bed flat and £235 for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['How much is an EICR in London?', 'Typically about {job:electrician/eicr-flat/london} for a studio or 1-bed flat and {job:electrician/eicr/london} for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
       ['Is an emergency electrician more expensive?', 'An instant job in London costs 10% more than booking a time. At night the night rate applies instead; the two do not add together.'],
       ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
     ],
@@ -250,7 +250,7 @@ ${h.cityCompare('electrician')}
     trade: 'carpenter',
     image: { eyebrow: 'Prices · London', icons: ['carpenter', 'tag', 'pin'], alt: 'Fixmet guide: carpenter prices in London' },
     body: (h) => `
-<p>Easing a sticking door costs about <strong>£95</strong> in London, and hanging a new internal door costs about <strong>£205</strong> including a basic softwood door. With Fixmet, the minimum price for a booked carpentry job in London is ${h.from('carpenter', 'london')}, and you see one fixed price in the app before you book.</p>
+<p>Easing a sticking door costs about <strong>{job:carpenter/ease-door/london}</strong> in London, and hanging a new internal door costs about <strong>{job:carpenter/hang-door-softwood/london}</strong> including a basic softwood door. With Fixmet, the minimum price for a booked carpentry job in London is ${h.from('carpenter', 'london')}, and you see one fixed price in the app before you book.</p>
 <h2>Carpenter prices in London, job by job</h2>
 ${h.prices('carpenter', 'london', ['ease-door', 'hang-door-softwood', 'skirting-room'])}
 <p>Carpentry is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
@@ -277,8 +277,8 @@ ${h.cityCompare('carpenter')}
 <p>Book a <a href="/carpenter/london/">carpenter in London</a> or a <a href="/carpenter/london/door-repair/">door repair in London</a>.</p>`,
     faqs: [
       ['How much does a carpenter cost per day in London?', 'Usually about £235 to £420 a day at London firms. With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
-      ['How much does it cost to hang a door in London?', 'About £205 for an internal door including a basic softwood door, or more for hardwood or a non-standard size.'],
-      ['How much does it cost to fix a sticking door?', 'About £95 in London. The carpenter planes the door or adjusts the hinges so it closes cleanly.'],
+      ['How much does it cost to hang a door in London?', 'About {job:carpenter/hang-door-softwood/london} for an internal door including a basic softwood door, or more for hardwood or a non-standard size.'],
+      ['How much does it cost to fix a sticking door?', 'About {job:carpenter/ease-door/london} in London. The carpenter planes the door or adjusts the hinges so it closes cleanly.'],
       ['Do I pay for materials separately?', 'Some prices include materials, such as a softwood door. Otherwise timber, hinges and handles are added at trade prices and shown before the work goes ahead.'],
     ],
   },
@@ -318,8 +318,8 @@ ${h.cityCompare('plumber')}
 <p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
     faqs: [
       ['How much is a plumber per hour in Cardiff?', 'Usually about £40 to £90 for the first hour at Cardiff firms. With Fixmet you pay one fixed price for the job instead, shown in the app before you book.'],
-      ['How much does it cost to fix a leak in Cardiff?', 'Fixing a leak you can see, on a pipe, tap or under the sink, is typically about £130. A hidden leak behind a wall or floor costs more because it has to be found first.'],
-      ['How much does it cost to unblock a toilet or sink in Cardiff?', 'Typically about £110. An outside drain is usually about £135, and a CCTV drain survey about £360.'],
+      ['How much does it cost to fix a leak in Cardiff?', 'Fixing a leak you can see, on a pipe, tap or under the sink, is typically about {job:plumber/fix-leak/cardiff}. A hidden leak behind a wall or floor costs more because it has to be found first.'],
+      ['How much does it cost to unblock a toilet or sink in Cardiff?', 'Typically about {job:plumber/unblock-drain/cardiff}. An outside drain is usually about {job:plumber/external-drain/cardiff}, and a CCTV drain survey about {job:plumber/drain-cctv/cardiff}.'],
       ['Do I pay for parts separately?', 'Yes. Valves, fittings and pipe are added at trade prices and shown before the work goes ahead.'],
     ],
   },
@@ -333,7 +333,7 @@ ${h.cityCompare('plumber')}
     trade: 'roofer',
     image: { eyebrow: 'Prices · Cardiff', icons: ['roofer', 'tag', 'pin'], alt: 'Fixmet guide: roofer prices in Cardiff' },
     body: (h) => `
-<p>Replacing a few slipped tiles or slates from a ladder in Cardiff usually costs about <strong>£115 to £370</strong>, and finding and fixing a roof leak about <strong>£150 to £885</strong>, depending on where it is. Roof jobs are hard to judge from photos, so Fixmet gives a guide price from ${h.from('roofer', 'cardiff')} in Cardiff, and the roofer confirms it on site. Any change needs your approval first.</p>
+<p>Replacing a few slipped tiles or slates from a ladder in Cardiff usually costs about <strong>{job:roofer/slipped-tiles/cardiff/low} to {job:roofer/slipped-tiles/cardiff/high}</strong>, and finding and fixing a roof leak about <strong>{job:roofer/roof-leak/cardiff/low} to {job:roofer/roof-leak/cardiff/high}</strong>, depending on where it is. Roof jobs are hard to judge from photos, so Fixmet gives a guide price from ${h.from('roofer', 'cardiff')} in Cardiff, and the roofer confirms it on site. Any change needs your approval first.</p>
 <h2>Roofer prices in Cardiff, job by job</h2>
 ${h.prices('roofer', 'cardiff', ['slipped-tiles', 'roof-leak', 'roof-inspection', 'make-safe'])}
 <p>Larger repairs are priced by area. Repairing natural slate usually costs about £140 to £210 per m², clay tiles about £105 to £150 per m², and concrete tiles about £85 to £115 per m². Scaffolding is extra.</p>
@@ -356,8 +356,8 @@ ${h.prices('roofer', 'cardiff', ['slipped-tiles', 'roof-leak', 'roof-inspection'
 </ul>
 <p>Book a <a href="/roofer/cardiff/">roofer in Cardiff</a>, or see <a href="/blog/blocked-gutters-signs-and-risks/">the signs of blocked gutters</a>, which are a common cause of damp that looks like a roof leak.</p>`,
     faqs: [
-      ['How much does it cost to replace a slipped slate in Cardiff?', 'A few slipped tiles or slates from a ladder usually cost about £115 to £370. The roofer also checks the slates around them, because several slipping together can mean their fixings are failing.'],
-      ['How much is a roof inspection in Cardiff?', 'Typically about £140 for an inspection and report.'],
+      ['How much does it cost to replace a slipped slate in Cardiff?', 'A few slipped tiles or slates from a ladder usually cost about {job:roofer/slipped-tiles/cardiff/low} to {job:roofer/slipped-tiles/cardiff/high}. The roofer also checks the slates around them, because several slipping together can mean their fixings are failing.'],
+      ['How much is a roof inspection in Cardiff?', 'Typically about {job:roofer/roof-inspection/cardiff} for an inspection and report.'],
       ['Is scaffolding included?', 'No. Guide prices assume ladder access. If scaffolding is needed, it is added to the price and you approve it first.'],
       ['Why is a roofer price a guide price?', 'Roof jobs are hard to judge from photos. The roofer confirms the price on site, and if it needs to change you are asked to approve the new price first.'],
     ],
@@ -396,7 +396,7 @@ ${h.prices('plumber', 'croydon', ['fix-leak', 'unblock-drain', 'toilet-repair', 
 <p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
     faqs: [
       ['How much is a plumber per hour in Croydon?', 'Usually about £65 to £145 for the first hour, the same as the rest of London. With Fixmet you pay one fixed price for the job instead, shown in the app before you book.'],
-      ['How much does it cost to unblock a toilet in Croydon?', 'Typically about £95. An outside drain is usually about £185.'],
+      ['How much does it cost to unblock a toilet in Croydon?', 'Typically about {job:plumber/unblock-drain/croydon}. An outside drain is usually about {job:plumber/external-drain/croydon}.'],
       ['Who supplies water in Croydon?', 'Thames Water supplies most of the borough and SES Water supplies the south. Your bill shows which one you have.'],
       ['Do I pay for parts separately?', 'Yes. Valves, fittings and pipe are added at trade prices and shown before the work goes ahead.'],
     ],
@@ -431,8 +431,8 @@ ${h.prices('handyman', 'london', ['hang-pictures', 'curtain-pole', 'shelves-few'
 <p>Book a <a href="/handyman/london/">handyman in London</a> or a <a href="/handyman/croydon/">handyman in Croydon</a>.</p>`,
     faqs: [
       ['How much does a handyman charge per hour in London?', 'Usually about £38 to £84 an hour, often with a one- or two-hour minimum. With Fixmet you pay one fixed price for the job, shown in the app before you book.'],
-      ['How much does it cost to mount a TV in London?', 'About £105 with the bracket supplied, or about £170 with the cables hidden in the wall.'],
-      ['How much is half a day of handyman work in London?', 'About £190 to £240. It is usually cheaper than booking several small jobs one by one.'],
+      ['How much does it cost to mount a TV in London?', 'About {job:handyman/tv-mount/london} with the bracket supplied, or about {job:handyman/tv-mount-hidden/london} with the cables hidden in the wall.'],
+      ['How much is half a day of handyman work in London?', 'About {job:handyman/half-day/london/low} to {job:handyman/half-day/london/high}. It is usually cheaper than booking several small jobs one by one.'],
       ['Can I drill into the walls of a rented London flat?', 'Check your tenancy agreement and get your landlord’s permission in writing first. You may have to fill the holes when you leave.'],
     ],
   },
@@ -446,7 +446,7 @@ ${h.prices('handyman', 'london', ['hang-pictures', 'curtain-pole', 'shelves-few'
     trade: 'roofer',
     image: { eyebrow: 'Prices · London', icons: ['roofer', 'tag', 'pin'], alt: 'Fixmet guide: roofer prices in London' },
     body: (h) => `
-<p>Replacing a few slipped tiles from a ladder in London usually costs about <strong>£166</strong>, and finding and fixing a roof leak about <strong>£325</strong>, though a hard-to-find leak can cost much more. Roof jobs are hard to judge from photos, so Fixmet gives a guide price from ${h.from('roofer', 'london')} in London, and the roofer confirms it on site. Any change needs your approval first.</p>
+<p>Replacing a few slipped tiles from a ladder in London usually costs about <strong>{job:roofer/slipped-tiles/london}</strong>, and finding and fixing a roof leak about <strong>{job:roofer/roof-leak/london}</strong>, though a hard-to-find leak can cost much more. Roof jobs are hard to judge from photos, so Fixmet gives a guide price from ${h.from('roofer', 'london')} in London, and the roofer confirms it on site. Any change needs your approval first.</p>
 <h2>Roofer prices in London, job by job</h2>
 ${h.prices('roofer', 'london', ['slipped-tiles', 'roof-leak', 'roof-inspection', 'make-safe'])}
 <p>Larger repairs are priced by area or length. In London, repairing natural slate usually costs about £180 to £265 per m², clay tiles about £130 to £190 per m², and a flat roof patch about £120 to £215 per m². Replacing stepped lead flashing is about £76 to £140 a metre, and a dry ridge system about £72 to £130 a metre. Scaffolding is extra.</p>
@@ -464,8 +464,8 @@ ${h.prices('roofer', 'london', ['slipped-tiles', 'roof-leak', 'roof-inspection',
 <p>If you own a flat, your lease decides. The freeholder often arranges roof repairs, with the cost shared between the flats, so tell them or the managing agent before you book.</p>
 <p>Book a <a href="/roofer/london/">roofer in London</a> or a <a href="/roofer/croydon/">roofer in Croydon</a>. In Cardiff? See <a href="/blog/roofer-cost-cardiff/">roofer prices in Cardiff</a>.</p>`,
     faqs: [
-      ['How much does it cost to fix a roof leak in London?', 'Typically about £325 to find and repair a leak, but it can be £190 to over £1,000 depending on where it is and how hard it is to reach.'],
-      ['How much does it cost to replace slipped roof tiles in London?', 'About £235 for a few tiles reached from a ladder. Scaffolding is extra.'],
+      ['How much does it cost to fix a roof leak in London?', 'Typically about {job:roofer/roof-leak/london} to find and repair a leak, but it can be {job:roofer/roof-leak/london/low} to over £1,000 depending on where it is and how hard it is to reach.'],
+      ['How much does it cost to replace slipped roof tiles in London?', 'About {job:roofer/slipped-tiles/london} for a few tiles reached from a ladder. Scaffolding is extra.'],
       ['Is scaffolding included?', 'No. Guide prices assume ladder access. If scaffolding is needed, it is added to the price and you approve it first.'],
       ['Why is a roofer price a guide price?', 'Roof jobs are hard to judge from photos. The roofer confirms the price on site, and if it needs to change you are asked to approve the new price first.'],
     ],
@@ -480,7 +480,7 @@ ${h.prices('roofer', 'london', ['slipped-tiles', 'roof-leak', 'roof-inspection',
     trade: 'window-cleaner',
     image: { eyebrow: 'Prices · London', icons: ['window-cleaner', 'tag', 'pin'], alt: 'Fixmet guide: window cleaning prices in London' },
     body: (h) => `
-<p>Cleaning the outside windows of a London house usually costs about <strong>£30 to £50</strong> a visit. A first or one-off clean costs more than a regular round. With Fixmet, you add photos and see one fixed price in the app before you book.</p>
+<p>Cleaning the outside windows of a London house usually costs about <strong>{job:window-cleaner/outside-terrace/london} to {job:window-cleaner/outside-detached/london}</strong> a visit. A first or one-off clean costs more than a regular round. With Fixmet, you add photos and see one fixed price in the app before you book.</p>
 <h2>Window cleaning prices in London, by house</h2>
 ${h.prices('window-cleaner', 'london', ['outside-terrace', 'outside-semi', 'outside-detached', 'inside-outside-3bed', 'conservatory'])}
 <p>Window cleaning is planned work, so evenings and weekends are the normal price.</p>
@@ -497,7 +497,7 @@ ${h.prices('window-cleaner', 'london', ['outside-terrace', 'outside-semi', 'outs
 <p>Many blocks arrange outside cleaning for the whole building through the service charge, so you may only need the inside done. Ask your building manager first, then add photos from outside if you need the outside cleaned too.</p>
 <p>Book a <a href="/window-cleaner/london/">window cleaner in London</a> or a <a href="/window-cleaner/croydon/">window cleaner in Croydon</a>. While someone's up there, check your gutters: see <a href="/blog/blocked-gutters-signs-and-risks/">the signs of blocked gutters</a>.</p>`,
     faqs: [
-      ['How much does window cleaning cost in London?', 'About £30 to £50 a visit for the outside of a typical house. Inside and outside for a 3-bed house is about £70.'],
+      ['How much does window cleaning cost in London?', 'About {job:window-cleaner/outside-terrace/london} to {job:window-cleaner/outside-detached/london} a visit for the outside of a typical house. Inside and outside for a 3-bed house is about {job:window-cleaner/inside-outside-3bed/london}.'],
       ['How often should windows be cleaned?', 'Most homes are on a 4 to 8 week round. Regular cleans cost less per visit than one-off cleans.'],
       ['Do you clean sash windows?', 'Yes. Lots of small panes take longer, so send a close photo. Mention old paint or loose putty too.'],
       ['Can you clean the outside windows of a London flat?', 'It depends on the floor, the access and your building’s rules. Windows above the second floor can cost more, and some can’t be reached safely.'],
@@ -534,8 +534,8 @@ ${h.cityCompare('handyman')}
 <p>Book a <a href="/handyman/cardiff/">handyman in Cardiff</a>, or an <a href="/cleaner/cardiff/end-of-tenancy-cleaning/">end of tenancy clean in Cardiff</a> once the repairs are done.</p>`,
     faqs: [
       ['How much does a handyman charge per hour in Cardiff?', 'Usually about £24 to £47 an hour, often with a one- or two-hour minimum. With Fixmet you pay one fixed price for the job, shown in the app before you book.'],
-      ['How much is half a day of handyman work in Cardiff?', 'About £105 to £195. It is usually cheaper than booking several small jobs one by one.'],
-      ['How much does it cost to mount a TV in Cardiff?', 'About £79 with the bracket supplied.'],
+      ['How much is half a day of handyman work in Cardiff?', 'About {job:handyman/half-day/cardiff/low} to {job:handyman/half-day/cardiff/high}. It is usually cheaper than booking several small jobs one by one.'],
+      ['How much does it cost to mount a TV in Cardiff?', 'About {job:handyman/tv-mount/cardiff} with the bracket supplied.'],
       ['Can a handyman help between student lets in Cardiff?', 'Yes. Send one list with photos of each job, and say when the home will be empty. Check whether each job is the landlord’s or the tenant’s responsibility first.'],
     ],
   },
@@ -549,7 +549,7 @@ ${h.cityCompare('handyman')}
     trade: 'cleaner',
     image: { eyebrow: 'Prices · Cardiff', icons: ['cleaner', 'tag', 'pin'], alt: 'Fixmet guide: cleaner prices in Cardiff' },
     body: (h) => `
-<p>A regular clean in Cardiff costs about <strong>£17 an hour</strong>, and an end of tenancy clean about <strong>£195 to £410</strong>, depending on size. With Fixmet, the minimum price for a booked clean in Cardiff is ${h.from('cleaner', 'cardiff')} (two hours), cleaners bring their own products, and you see one fixed price in the app before you book.</p>
+<p>A regular clean in Cardiff costs about <strong>£17 an hour</strong>, and an end of tenancy clean about <strong>{job:cleaner/eot-2bed/cardiff} to {job:cleaner/eot-3bed/cardiff/high}</strong>, depending on size. With Fixmet, the minimum price for a booked clean in Cardiff is ${h.from('cleaner', 'cardiff')} (two hours), cleaners bring their own products, and you see one fixed price in the app before you book.</p>
 <h2>Cleaning prices in Cardiff, job by job</h2>
 ${h.prices('cleaner', 'cardiff', ['regular-clean', 'deep-clean-2bed', 'eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean', 'range-cooker', 'sofa-clean'])}
 <p>Cleaning is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
@@ -568,8 +568,8 @@ ${h.cityCompare('cleaner')}
 <p>Book a <a href="/cleaner/cardiff/">cleaner in Cardiff</a>, an <a href="/cleaner/cardiff/end-of-tenancy-cleaning/">end of tenancy clean in Cardiff</a> or <a href="/cleaner/cardiff/oven-cleaning/">oven cleaning in Cardiff</a>.</p>`,
     faqs: [
       ['How much is a cleaner per hour in Cardiff?', 'About £14 to £23 an hour for regular cleaning, and £19 to £28 for a deep clean. Most cleaners have a two-hour minimum.'],
-      ['How much is an end of tenancy clean in Cardiff?', 'Typically about £195 for a 2-bed home and £275 for a 3-bed. A large shared house costs more, depending on bedrooms, bathrooms and kitchens.'],
-      ['How much is oven cleaning in Cardiff?', 'About £51 for a single oven and £110 for a range cooker.'],
+      ['How much is an end of tenancy clean in Cardiff?', 'Typically about {job:cleaner/eot-2bed/cardiff} for a 2-bed home and {job:cleaner/eot-3bed/cardiff} for a 3-bed. A large shared house costs more, depending on bedrooms, bathrooms and kitchens.'],
+      ['How much is oven cleaning in Cardiff?', 'About {job:cleaner/oven-clean/cardiff} for a single oven and {job:cleaner/range-cooker/cardiff} for a range cooker.'],
       ['Do cleaners bring their own products?', 'Yes. With Fixmet the cleaner brings their own products. Anything special is added to the price before you book.'],
     ],
   },
@@ -583,7 +583,7 @@ ${h.cityCompare('cleaner')}
     trade: 'window-cleaner',
     image: { eyebrow: 'Prices · Cardiff', icons: ['window-cleaner', 'tag', 'pin'], alt: 'Fixmet guide: window cleaning prices in Cardiff' },
     body: (h) => `
-<p>Cleaning the outside windows of a Cardiff house usually costs about <strong>£25 to £40</strong> a visit. A first or one-off clean costs more than a regular round. With Fixmet, you add photos and see one fixed price in the app before you book.</p>
+<p>Cleaning the outside windows of a Cardiff house usually costs about <strong>{job:window-cleaner/outside-terrace/cardiff} to {job:window-cleaner/outside-detached/cardiff}</strong> a visit. A first or one-off clean costs more than a regular round. With Fixmet, you add photos and see one fixed price in the app before you book.</p>
 <h2>Window cleaning prices in Cardiff, by house</h2>
 ${h.prices('window-cleaner', 'cardiff', ['outside-terrace', 'outside-semi', 'outside-detached', 'inside-outside-3bed', 'conservatory'])}
 <p>Window cleaning is planned work, so evenings and weekends are the normal price.</p>
@@ -600,10 +600,10 @@ ${h.prices('window-cleaner', 'cardiff', ['outside-terrace', 'outside-semi', 'out
 <p>In Cardiff Bay blocks, the managing agent often arranges outside cleaning through the service charge. Check with them first; you can still book an inside clean.</p>
 <p>Book a <a href="/window-cleaner/cardiff/">window cleaner in Cardiff</a>, or <a href="/gutter-cleaning/cardiff/">gutter cleaning in Cardiff</a> at the same time.</p>`,
     faqs: [
-      ['How much does window cleaning cost in Cardiff?', 'About £25 to £40 a visit for the outside of a typical house. Inside and outside for a 3-bed house is about £47.'],
+      ['How much does window cleaning cost in Cardiff?', 'About {job:window-cleaner/outside-terrace/cardiff} to {job:window-cleaner/outside-detached/cardiff} a visit for the outside of a typical house. Inside and outside for a 3-bed house is about {job:window-cleaner/inside-outside-3bed/cardiff}.'],
       ['How often should windows be cleaned?', 'Most homes are on a 4 to 8 week round. Regular cleans cost less per visit than one-off cleans.'],
       ['Who cleans the outside windows of a Cardiff Bay apartment?', 'Often the managing agent, through the service charge. Check with them first. You can still book an inside clean.'],
-      ['How much is a conservatory clean in Cardiff?', 'Typically about £74, depending on size and how dirty the roof is.'],
+      ['How much is a conservatory clean in Cardiff?', 'Typically about {job:window-cleaner/conservatory/cardiff}, depending on size and how dirty the roof is.'],
     ],
   },
   {
@@ -616,7 +616,7 @@ ${h.prices('window-cleaner', 'cardiff', ['outside-terrace', 'outside-semi', 'out
     trade: 'gutter-cleaning',
     image: { eyebrow: 'Prices · Cardiff', icons: ['gutter-cleaning', 'tag', 'pin'], alt: 'Fixmet guide: gutter cleaning prices in Cardiff' },
     body: (h) => `
-<p>Gutter cleaning in Cardiff costs about <strong>£70</strong> for a small terraced house and <strong>£80</strong> for a semi. With Fixmet, the minimum price for a booked gutter clean in Cardiff is ${h.from('gutter-cleaning', 'cardiff')}, and you see one fixed price in the app before you book.</p>
+<p>Gutter cleaning in Cardiff costs about <strong>{job:gutter-cleaning/clean-terrace/cardiff}</strong> for a small terraced house and <strong>{job:gutter-cleaning/clean-semi/cardiff}</strong> for a semi. With Fixmet, the minimum price for a booked gutter clean in Cardiff is ${h.from('gutter-cleaning', 'cardiff')}, and you see one fixed price in the app before you book.</p>
 <h2>Gutter cleaning prices in Cardiff, by house</h2>
 ${h.prices('gutter-cleaning', 'cardiff', ['clean-terrace', 'clean-semi', 'clean-detached', 'clean-three-storey'])}
 <p>Gutter cleaning is priced per house and number of storeys. Where firms charge by the hour, it's about £20 to £35. Gutter cleaning is planned work, so evenings and weekends are the normal price.</p>
@@ -633,7 +633,7 @@ ${h.prices('gutter-cleaning', 'cardiff', ['clean-terrace', 'clean-semi', 'clean-
 <p>Late autumn, once most leaves have fallen, and again in spring if you have trees nearby. Signs your gutters need clearing are covered in <a href="/blog/blocked-gutters-signs-and-risks/">blocked gutters: the signs and risks</a>.</p>
 <p>Book <a href="/gutter-cleaning/cardiff/">gutter cleaning in Cardiff</a>, or a <a href="/window-cleaner/cardiff/">window cleaner in Cardiff</a> at the same time.</p>`,
     faqs: [
-      ['How much does gutter cleaning cost in Cardiff?', 'About £70 for a small terraced house, £80 for a semi and £135 for a detached 4-bed. A three-storey house is about £215.'],
+      ['How much does gutter cleaning cost in Cardiff?', 'About {job:gutter-cleaning/clean-terrace/cardiff} for a small terraced house, {job:gutter-cleaning/clean-semi/cardiff} for a semi and {job:gutter-cleaning/clean-detached/cardiff} for a detached 4-bed. A three-storey house is about {job:gutter-cleaning/clean-three-storey/cardiff}.'],
       ['Who pays to clean a shared gutter on a Cardiff terrace?', 'Each owner usually looks after their own length, but your deeds may say something different. Speak to your neighbour first if the blockage is on their side.'],
       ['How often should gutters be cleaned?', 'Once a year for most homes, in late autumn. Twice a year if you have trees nearby.'],
       ['Are gutter repairs included?', 'No. Repairs found during the clean, such as a leaking joint, are priced separately and need your approval first.'],
@@ -672,8 +672,8 @@ ${h.prices('removals', 'london', ['few-items', 'move-1bed', 'move-2bed', 'move-3
 </ul>
 <p>Book <a href="/removals/london/">removals in London</a> or <a href="/removals/croydon/">removals in Croydon</a>. Moving out of a rental? See our <a href="/blog/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a>.</p>`,
     faqs: [
-      ['How much does a man and van cost in London?', 'About £57 to £102 an hour for two movers and a van, usually with a two-hour minimum. A short job for a few items is typically about £130.'],
-      ['How much does a 2-bed move cost in London?', 'Typically about £565, depending on stairs, distance, parking and how much you have.'],
+      ['How much does a man and van cost in London?', 'About £57 to £102 an hour for two movers and a van, usually with a two-hour minimum. A short job for a few items is typically about {job:removals/few-items/london}.'],
+      ['How much does a 2-bed move cost in London?', 'Typically about {job:removals/move-2bed/london}, depending on stairs, distance, parking and how much you have.'],
       ['Is packing included?', 'No. Packing is a separate service, and boxes are extra.'],
       ['Do I need a parking permit for the removal van?', 'Often, yes. Each borough has its own process for suspending a bay. The permit isn’t included in the price.'],
     ],
@@ -713,7 +713,7 @@ ${h.stopSteps()}
 <p>Some firms quote a low "from" price and add call-out, parking and per-hour charges later. Ask for a fixed price before anyone comes, and only pay when the job is done.</p>
 <p>Book an <a href="/emergency-plumber/london/">emergency plumber in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>, or <a href="/plumber/london/">book a plumber for a time</a>.</p>`,
     faqs: [
-      ['How much does an emergency plumber cost in London?', 'With Fixmet, an instant daytime job like a blocked toilet or a burst pipe typically costs about £90 to £173, plus parts. At night the night rate applies instead, about 75% more than the daytime booked price.'],
+      ['How much does an emergency plumber cost in London?', 'With Fixmet, an instant daytime job like a blocked toilet or a burst pipe typically costs about {instant:plumber/unblock-drain/london} to {instant:plumber/burst-pipe/london}, plus parts. At night the night rate applies instead, about 75% more than the daytime booked price.'],
       ['Is there a call-out fee on top?', 'No. With Fixmet the call-out is already inside the fixed price you see.'],
       ['Can I book a plumber for later today instead?', 'Yes, if one is free. Booking a time from 2 hours ahead avoids the 5% instant charge.'],
       ['Do you fix boilers?', 'No. Gas and boiler work needs a Gas Safe registered engineer.'],

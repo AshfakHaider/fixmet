@@ -2326,8 +2326,35 @@ const blogHelpers = {
   },
 };
 
-function blogPostPage(post) {
-  post = { ...post, title: withYear(post.title), description: withYear(post.description) };
+// Blog prices from the price guide: {job:plumber/fix-leak/cardiff} is the
+// typical price, and /low or /high picks the end of the range;
+// {instant:...} is the same job booked as instant. A wrong
+// trade, job or town stops the build, so a blog price can't drift from
+// the app's.
+const fillJobPrices = (text) =>
+  text.replace(/\{job:([a-z-]+)\/([a-z0-9-]+)\/([a-z-]+)(?:\/(low|typical|high))?\}/g, (token, tradeSlug, key, townSlug, field = 'typical') => {
+    const trade = trades.find((t) => t.slug === tradeSlug);
+    const job = trade?.guideData.jobs.find((j) => j.key === key);
+    const town = townBySlug[townSlug];
+    if (!job || !town) throw new Error(`Blog: unknown price ${token}`);
+    return gbp(jobRange(trade, job, town)[field]);
+  }).replace(/\{instant:([a-z-]+)\/([a-z0-9-]+)\/([a-z-]+)\}/g, (token, tradeSlug, key, townSlug) => {
+    // The instant (same-day) price of a job's typical price.
+    const trade = trades.find((t) => t.slug === tradeSlug);
+    const job = trade?.guideData.jobs.find((j) => j.key === key);
+    const town = townBySlug[townSlug];
+    if (!job || !town) throw new Error(`Blog: unknown price ${token}`);
+    return gbp(instantPrice(trade, job, town, jobRange(trade, job, town).typical));
+  });
+
+function blogPostPage(source) {
+  const post = {
+    ...source,
+    title: withYear(source.title),
+    description: withYear(source.description),
+    body: (h) => fillJobPrices(source.body(h)),
+    faqs: source.faqs?.map((qa) => qa.map(fillJobPrices)),
+  };
   const path = `/blog/${post.slug}/`;
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: post.title, path }]);
   // seoTitle / seoDescription: shorter versions for search results only
