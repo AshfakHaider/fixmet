@@ -57,7 +57,7 @@ export const trades = [
       ],
       [
         'Can a plumber come today?',
-        'Yes, if one is free nearby. Choose "Instant" in the app and we offer the job to available plumbers near you straight away. Instant jobs cost 25% more. You can also pick a time that suits you.',
+        'Yes, if one is free nearby. Choose "Instant" in the app and we offer the job to available plumbers near you straight away. Instant jobs cost 5% more in London and 15% more in Cardiff. You can also pick a time that suits you.',
       ],
     ],
   },

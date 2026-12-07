@@ -71,13 +71,31 @@ const fromPrice = (trade, town) => round(trade.callout * calloutArea(town, trade
 // Only plumbing, electrical and roofing cost more when instant: local firms
 // in other trades charge no more for same-day work, so neither does Fixmet.
 const INSTANT_TRADES = new Set(['plumbing', 'electrician', 'roofer']);
-// London same-day firms charge their normal weekday rate, so London's
-// instant extra is capped lower (priceGuides.instantCap).
-const instantPctFor = (town) => Math.min(site.instantPercent, priceGuides.instantCap?.[cityOf(town)] ?? Infinity);
-const instantExtraFor = (trade, town = null) => (INSTANT_TRADES.has(trade.guide) ? instantPctFor(town) - 100 : 0);
+// Each emergency trade has its own instant extra per city, set from local
+// firms' same-day prices (priceGuides.instantPercent, from the backend).
+const LONDON = { london: true };
+const CARDIFF = { slug: 'cardiff' };
+const instantPctFor = (trade, town) => {
+  if (!INSTANT_TRADES.has(trade.guide)) return 100;
+  const own = priceGuides.instantPercent?.[trade.guide]?.[cityOf(town)];
+  return Math.min(site.instantPercent, own ?? priceGuides.instantPercentElsewhere ?? site.instantPercent);
+};
+const instantExtraFor = (trade, town = null) => instantPctFor(trade, town) - 100;
+// An instant job never costs more than a local firm's same-day price for it
+// (job.instantMax), and never less than the booked price.
+const instantPrice = (trade, job, town, booked) => {
+  const raised = round((booked * instantPctFor(trade, town)) / 100);
+  const max = job?.instantMax?.[cityOf(town)];
+  return max ? Math.max(booked, Math.min(raised, max)) : raised;
+};
+// The lowest and highest instant extra across trades and cities, e.g. "5–15%".
 const instantSentence = (trade, town = null) => {
   if (!INSTANT_TRADES.has(trade.guide)) return 'instant jobs cost the same as booking a time';
-  if (!town) return `instant jobs cost ${instantPctFor({ london: true }) - 100}% more in London and ${site.instantPercent - 100}% more in Cardiff`;
+  if (!town) {
+    const l = instantExtraFor(trade, LONDON);
+    const c = instantExtraFor(trade, CARDIFF);
+    return l === c ? `instant jobs cost ${l}% more` : `instant jobs cost ${l}% more in London and ${c}% more in Cardiff`;
+  }
   return `instant jobs cost ${instantExtraFor(trade, town)}% more`;
 };
 // Cleaners bring their own products, so their prices carry no "plus parts".
@@ -137,7 +155,9 @@ const withYear = (s) => s.replaceAll('{YEAR}', priceGuides.updated.slice(0, 4));
 const GUIDES_MONTH = new Date(`${priceGuides.updated}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const hours = (h) => (h === 1 ? '1 hour' : `${h} hours`);
 const instantExtra = site.instantPercent - 100;
-const instantNote = `Instant plumbing, electrical and roofing jobs cost ${instantPctFor({ london: true }) - 100}% more than booking a time in London and ${instantExtra}% more in Cardiff; other trades cost the same.`;
+const instantExtras = INSTANT_TRADES.size ? [...INSTANT_TRADES].flatMap((g) => [LONDON, CARDIFF].map((t) => instantPctFor({ guide: g }, t) - 100)) : [0];
+const instantRange = `${Math.min(...instantExtras)}–${Math.max(...instantExtras)}%`;
+const instantNote = `Instant plumbing, electrical and roofing jobs cost ${instantRange} more than booking a time, depending on the trade and city; other trades cost the same. You see the exact price before you book.`;
 
 // ---------- helpers ----------
 
@@ -669,7 +689,7 @@ function priceTable(trade, town, id) {
   return `<div class="panel"${reveal()}>
         <div class="panel-head">
           <h3>Common ${esc(trade.service)} jobs</h3>
-          ${isSoon(town) || !instantExtraFor(trade, town) ? '' : `<div class="toggle" data-price-toggle data-instant="${instantPctFor(town)}" data-target="${id}" role="group" aria-label="Booking type" hidden>
+          ${isSoon(town) || !instantExtraFor(trade, town) ? '' : `<div class="toggle" data-price-toggle data-instant="${instantPctFor(trade, town)}" data-target="${id}" role="group" aria-label="Booking type" hidden>
             <span class="thumb"></span>
             <button type="button" data-mode="scheduled" aria-pressed="true">Book a time</button>
             <button type="button" data-mode="instant" aria-pressed="false">${icon('bolt', 14)}Instant +${instantExtraFor(trade, town)}%</button>
@@ -1243,7 +1263,7 @@ function emergencyPage(e, town) {
   const person = who(trade);
   const path = `/${e.slug}/${town.slug}/`;
   const from = fromPrice(trade, town);
-  const instantFrom = round((from * instantPctFor(town)) / 100);
+  const instantFrom = round((from * instantPctFor(trade, town)) / 100);
   const callout = calloutFor(trade, town);
   const t = priceGuides.timePricing;
   const jobs = e.jobKeys.map((k) => trade.guideData.jobs.find((j) => j.key === k)).filter(Boolean);
@@ -1266,7 +1286,7 @@ function emergencyPage(e, town) {
     ],
     [
       `How much does an emergency ${person} cost in ${town.name}?`,
-      `Instant jobs start from ${gbp(instantFrom)} in ${town.name}, plus parts. That's ${instantPctFor(town) - 100}% more than booking a time. You see the exact fixed price in the app before anyone is sent, worked out from photos of the problem.`,
+      `Instant jobs start from ${gbp(instantFrom)} in ${town.name}, plus parts. That's ${instantExtraFor(trade, town)}% more than booking a time. You see the exact fixed price in the app before anyone is sent, worked out from photos of the problem.`,
     ],
     [
       'Is there a call-out fee?',
@@ -1322,12 +1342,12 @@ ${trustBar(trade)}
 
 <section class="section section--tint" id="prices" aria-labelledby="prices-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">Emergency ${esc(person)} prices in ${esc(town.name)}</h2><p class="lead">Typical prices for urgent jobs${town.london ? ', at London rates' : ''}. Instant jobs cost ${instantPctFor(town) - 100}% more than booking a time. Your exact price is fixed from your photos before anyone is sent.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">Emergency ${esc(person)} prices in ${esc(town.name)}</h2><p class="lead">Typical prices for urgent jobs${town.london ? ', at London rates' : ''}. Instant jobs cost up to ${instantExtraFor(trade, town)}% more than booking a time. Your exact price is fixed from your photos before anyone is sent.</p></div>
     <div class="panel"${reveal()}>
       <table class="prices">
         <caption class="sr-only">Emergency ${esc(person)} prices in ${esc(town.name)}</caption>
         <thead><tr><th scope="col">Job</th><th scope="col">Booked for a time</th><th scope="col">Instant</th></tr></thead>
-        <tbody>${jobs.map((job) => { const booked = Math.max(jobRange(trade, job, town).typical, from); return `<tr><td>${esc(job.name)}</td><td>${gbp(booked)}</td><td>${gbp(round((booked * instantPctFor(town)) / 100))}</td></tr>`; }).join('')}</tbody>
+        <tbody>${jobs.map((job) => { const booked = Math.max(jobRange(trade, job, town).typical, from); return `<tr><td>${esc(job.name)}</td><td>${gbp(booked)}</td><td>${gbp(instantPrice(trade, job, town, booked))}</td></tr>`; }).join('')}</tbody>
       </table>
     </div>
     <p class="note">Typical prices on weekdays and Saturdays, 08:00 to 18:00, plus parts. Evenings cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}% and nights and bank holidays ${t.night - 100}%. See every <a href="/${trade.slug}/${town.slug}/">${esc(trade.service)} price in ${esc(town.name)}</a>.</p>
@@ -1374,7 +1394,7 @@ function jobPage(job, trade, town) {
   const typical = Math.max(ranges[0].r.typical, from);
   // Per-metre prices show in the table, but aren't a whole-job price.
   const whole = ranges.filter((x) => !x.job.unit);
-  const instant = (n) => round((n * instantPctFor(town)) / 100);
+  const instant = (n, j = job) => instantPrice(trade, j, town, n);
   const t = priceGuides.timePricing;
   const emergency = emergencyFor(trade, town);
   const siblings = jobPages.filter((j) => j.trade === trade.slug && j.slug !== job.slug && jobTowns(j).includes(town.slug));
@@ -1459,7 +1479,7 @@ ${trustBar(trade)}
         <thead><tr><th scope="col">Job</th><th scope="col">Price range</th><th scope="col">Typical</th><th scope="col">Instant</th></tr></thead>
         <tbody>${ranges.map(({ job: j, r }) => {
           const unit = j.unit ? ` <small class="unit">${esc(j.unit)}</small>` : '';
-          return `<tr><td>${esc(j.name)}${unit}</td><td>${r.low === r.high ? gbp(r.low) : `${gbp(r.low)}–${gbp(r.high)}`}</td><td>${gbp(r.typical)}</td><td>${gbp(instant(r.typical))}</td></tr>`;
+          return `<tr><td>${esc(j.name)}${unit}</td><td>${r.low === r.high ? gbp(r.low) : `${gbp(r.low)}–${gbp(r.high)}`}</td><td>${gbp(r.typical)}</td><td>${gbp(instant(r.typical, j))}</td></tr>`;
         }).join('')}</tbody>
       </table>
     </div>
@@ -1767,7 +1787,7 @@ ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent"
       <div class="card"${reveal(1)}><span class="ico ico--lg">${icon('route', 24)}</span><h3>Plus call-out and parts</h3><p>Some trades add a call-out fee for travel and set-up. Parts are added at UK trade prices.</p></div>
       <div class="card"${reveal(2)}><span class="ico ico--lg">${icon('bolt', 24)}</span><h3>Instant and London</h3><p>${instantNote} London and Cardiff have their own prices for each trade, checked against local firms.</p></div>
     </div>
-    <p class="formula" style="margin-top:20px"${reveal()}>${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const london = towns.find((x) => x.slug === 'london'); const base = fromPrice(t, null); return `Example: a leak fixed outside London, booked for a time: ${gbp(t.callout)} call-out + ${hours(t.minHours)} × ${gbp(t.rate)} = <strong>${gbp(base)}</strong>. As an instant job: <strong>${gbp(round((base * site.instantPercent) / 100))}</strong>. In London, instant: <strong>${gbp(round((fromPrice(t, london) * instantPctFor(london)) / 100))}</strong>.`; })()}</p>
+    <p class="formula" style="margin-top:20px"${reveal()}>${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const london = towns.find((x) => x.slug === 'london'); const base = fromPrice(t, null); return `Example: a leak fixed outside London, booked for a time: ${gbp(t.callout)} call-out + ${hours(t.minHours)} × ${gbp(t.rate)} = <strong>${gbp(base)}</strong>. As an instant job: <strong>${gbp(round((base * instantPctFor(t, null)) / 100))}</strong>. In London, instant: <strong>${gbp(round((fromPrice(t, london) * instantPctFor(t, london)) / 100))}</strong>.`; })()}</p>
     <div class="card" style="margin-top:20px"${reveal()}><h3>${icon('shield', 20)} Checked against a price guide</h3><p>Every price is then checked against a price guide of what UK customers typically pay for that job (for example, fixing a leak: ${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const j = t.guideData.jobs.find((x) => x.key === 'fix-leak'); const r = jobRange(t, j, null); return `${gbp(r.low)}–${gbp(r.high)}`; })()} outside London and Cardiff). Your price never goes below the range, and only goes above it when your photos show a clear reason, such as hidden pipework or an emergency call-out, which the app tells you. Each trade's page shows its full price guide, what's included and what can raise the price.</p></div>
   </div>
 </section>
@@ -2003,8 +2023,9 @@ function upliftsVisual() {
   const t = priceGuides.timePricing;
   const rows = [
     ['Booked, weekday daytime', 100],
-    ['Instant (sent now), London', instantPctFor({ london: true })],
-    ['Instant (sent now), Cardiff', site.instantPercent],
+    ['Instant plumber, London', instantPctFor({ guide: 'plumbing' }, LONDON)],
+    ['Instant electrician, London', instantPctFor({ guide: 'electrician' }, LONDON)],
+    ['Instant, Cardiff', instantPctFor({ guide: 'plumbing' }, CARDIFF)],
     ['Sunday', t.sunday],
     ['Evening, 18:00–22:00', t.evening],
     ['Night or bank holiday', t.night],
@@ -2028,7 +2049,7 @@ function emergencyTableVisual(tradeSlug, keys, townSlugs) {
     for (const s of townSlugs) {
       const town = townBySlug[s];
       const typ = Math.max(jobRange(trade, job, town).typical, Math.min(fromPrice(trade, town), jobRange(trade, job, town).high));
-      rows.push(`<tr><td>${esc(job.name)}</td><td>${esc(town.name)}</td><td>${gbp(typ)}</td><td>${gbp(pct(typ, instantPctFor(town)))}</td><td>${gbp(pct(typ, Math.max(t.night, instantPctFor(town))))}</td></tr>`);
+      rows.push(`<tr><td>${esc(job.name)}</td><td>${esc(town.name)}</td><td>${gbp(typ)}</td><td>${gbp(instantPrice(trade, job, town, typ))}</td><td>${gbp(pct(typ, Math.max(t.night, instantPctFor(trade, town))))}</td></tr>`);
     }
   }
   return `<div class="panel"><table class="prices"><caption class="sr-only">Booked, instant and night prices</caption><thead><tr><th scope="col">Job</th><th scope="col">City</th><th scope="col">Booked, weekday</th><th scope="col">Instant, daytime</th><th scope="col">Instant, at night</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><p class="note">Typical prices checked against local firms and Fixmet's live price data. Labour only; parts are added at trade prices. Your exact fixed price is shown in the app before you book.</p>`;
@@ -2291,8 +2312,8 @@ const blogHelpers = {
   from: (tradeSlug, townSlug) => gbp(fromPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
   day: (tradeSlug, townSlug) => gbp(dayPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
   rate: (tradeSlug, townSlug) => { const t = trades.find((x) => x.slug === tradeSlug); return gbp(round(t.rate * area(townBySlug[townSlug], t))); },
-  instant: site.instantPercent,
-  instantLondon: instantPctFor({ london: true }),
+  // Instant percent for a trade's guide in a city: h.instantIn('plumbing', 'london').
+  instantIn: (guide, city) => instantPctFor({ guide }, city === 'london' ? LONDON : city === 'cardiff' ? CARDIFF : null),
   t: priceGuides.timePricing,
   prices: (tradeSlug, townSlug, keys) => {
     const trade = trades.find((t) => t.slug === tradeSlug);

@@ -5,9 +5,21 @@
     "key": "urgent",
     "label": "Instant job: offered to available pros straight away"
   },
-  "instantCap": {
-    "london": 110
+  "instantPercent": {
+    "plumbing": {
+      "london": 105,
+      "cardiff": 115
+    },
+    "electrician": {
+      "london": 110,
+      "cardiff": 115
+    },
+    "roofer": {
+      "london": 115,
+      "cardiff": 115
+    }
   },
+  "instantPercentElsewhere": 115,
   "timePricing": {
     "evening": 135,
     "sunday": 120,
@@ -42,6 +54,9 @@
           "low": 80,
           "typical": 135,
           "high": 195,
+          "instantMax": {
+            "london": 110
+          },
           "cities": {
             "london": {
               "low": 76,
@@ -61,6 +76,9 @@
           "low": 85,
           "typical": 115,
           "high": 175,
+          "instantMax": {
+            "london": 90
+          },
           "cities": {
             "london": {
               "low": 67,
@@ -80,6 +98,9 @@
           "low": 60,
           "typical": 88,
           "high": 115,
+          "instantMax": {
+            "london": 95
+          },
           "cities": {
             "london": {
               "low": 76,
@@ -99,6 +120,9 @@
           "low": 80,
           "typical": 115,
           "high": 145,
+          "instantMax": {
+            "london": 110
+          },
           "cities": {
             "london": {
               "low": 67,
@@ -118,6 +142,9 @@
           "low": 43,
           "typical": 150,
           "high": 340,
+          "instantMax": {
+            "london": 205
+          },
           "cities": {
             "london": {
               "low": 48,
@@ -217,6 +244,9 @@
           "low": 86,
           "typical": 210,
           "high": 365,
+          "instantMax": {
+            "london": 210
+          },
           "cities": {
             "london": {
               "low": 95,
@@ -231,6 +261,9 @@
           "low": 140,
           "typical": 195,
           "high": 295,
+          "instantMax": {
+            "london": 140
+          },
           "cities": {
             "london": {
               "low": 130,
@@ -302,6 +335,9 @@
           "low": 58,
           "typical": 77,
           "high": 120,
+          "instantMax": {
+            "london": 103
+          },
           "cities": {
             "cardiff": {
               "low": 55,
@@ -321,6 +357,9 @@
           "low": 41,
           "typical": 73,
           "high": 97,
+          "instantMax": {
+            "london": 103
+          },
           "cities": {
             "cardiff": {
               "low": 39,
@@ -340,6 +379,9 @@
           "low": 66,
           "typical": 115,
           "high": 160,
+          "instantMax": {
+            "london": 154
+          },
           "cities": {
             "london": {
               "low": 76,

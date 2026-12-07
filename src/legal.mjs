@@ -106,7 +106,7 @@ export const terms = (site) => {
     ['Prices', [
       'When you describe a job, we show you a price before you book. It is worked out from a rate card for each trade (hourly rate, call-out fee and minimum time), plus parts, and is checked by our system against your photos and description.',
       [
-        'Instant ("as soon as possible") plumbing, electrical and roofing jobs cost more than booking a time. The app shows the difference before you book.',
+        'Instant ("as soon as possible") plumbing, electrical and roofing jobs cost a little more than booking a time (currently 5% to 15%, depending on the trade and city). The app shows the exact price before you book.',
         'Jobs in London cost more, in line with local trade rates.',
         'Some larger jobs, such as roofing and building work, show a guide price because they are hard to judge from photos.',
       ],
@@ -229,7 +229,7 @@ export const contractorTerms = (site) => {
       'Never ask a customer for more money outside the app, and never arrange to be paid directly for a job you got through Fixmet.',
     ]],
     ['Fixmet\'s fee', [
-      'Fixmet keeps a service fee from each job price. The fee is currently 20% for every trade. We may change it, but it will stay between 10% and 20%, and we will tell you before any change. The app shows what you will earn before you accept. Tips go 100% to you.',
+      'Fixmet keeps a service fee from each job price. The fee is currently 20% for every trade, and 10% on instant jobs. We may change it, but it will stay between 10% and 20%, and we will tell you before any change. The app shows what you will earn before you accept. Tips go 100% to you.',
       'We will tell you in the app at least 14 days before we raise our fee. The new fee only applies to jobs you accept after that date.',
     ]],
     ['Payment and payouts', [
