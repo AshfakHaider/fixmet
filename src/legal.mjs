@@ -229,7 +229,7 @@ export const contractorTerms = (site) => {
       'Never ask a customer for more money outside the app, and never arrange to be paid directly for a job you got through Fixmet.',
     ]],
     ['Fixmet\'s fee', [
-      'Fixmet keeps a service fee of between 10% and 20% of each job price. The standard fee is 20%. It can be lower: for example on instant jobs, through perks and offers, or a personal rate we agree with you in writing. A personal rate applies to jobs you accept after we set it. The app shows what you will earn before you accept. Tips go 100% to you.',
+      'Fixmet keeps a service fee of between 10% and 20% of each job price. The standard fee is 20%. From time to time we may lower it, for example at weekends or on bank holidays, for some types of job, through perks and offers, or with a personal rate we agree with you in writing. A personal rate applies to jobs you accept after we set it. The app shows what you will earn before you accept. Tips go 100% to you.',
       'We will tell you in the app at least 14 days before we raise our fee. The new fee only applies to jobs you accept after that date.',
     ]],
     ['Payment and payouts', [
