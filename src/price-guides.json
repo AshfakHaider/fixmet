@@ -5,6 +5,9 @@
     "key": "urgent",
     "label": "Instant job: offered to available pros straight away"
   },
+  "instantCap": {
+    "london": 110
+  },
   "timePricing": {
     "evening": 135,
     "sunday": 120,
@@ -29,6 +32,7 @@
         "cardiff": 95
       },
       "calloutPercent": {
+        "london": 90,
         "cardiff": 30
       },
       "jobs": [
@@ -41,7 +45,7 @@
           "cities": {
             "london": {
               "low": 76,
-              "typical": 140,
+              "typical": 108,
               "high": 280
             },
             "cardiff": {
@@ -60,7 +64,7 @@
           "cities": {
             "london": {
               "low": 67,
-              "typical": 93,
+              "typical": 88,
               "high": 185
             },
             "cardiff": {
@@ -79,7 +83,7 @@
           "cities": {
             "london": {
               "low": 76,
-              "typical": 120,
+              "typical": 93,
               "high": 220
             },
             "cardiff": {
@@ -98,7 +102,7 @@
           "cities": {
             "london": {
               "low": 67,
-              "typical": 120,
+              "typical": 108,
               "high": 280
             },
             "cardiff": {
@@ -216,7 +220,7 @@
           "cities": {
             "london": {
               "low": 95,
-              "typical": 235,
+              "typical": 205,
               "high": 405
             }
           }
@@ -229,8 +233,8 @@
           "high": 295,
           "cities": {
             "london": {
-              "low": 135,
-              "typical": 185,
+              "low": 130,
+              "typical": 137,
               "high": 280
             },
             "cardiff": {
@@ -285,8 +289,11 @@
         "high": 410
       },
       "cityPercent": {
-        "london": 115,
+        "london": 94,
         "cardiff": 95
+      },
+      "calloutPercent": {
+        "london": 165
       },
       "jobs": [
         {
@@ -296,6 +303,11 @@
           "typical": 77,
           "high": 120,
           "cities": {
+            "cardiff": {
+              "low": 55,
+              "typical": 66,
+              "high": 114
+            },
             "london": {
               "low": 67,
               "typical": 88,
@@ -310,6 +322,11 @@
           "typical": 73,
           "high": 97,
           "cities": {
+            "cardiff": {
+              "low": 39,
+              "typical": 66,
+              "high": 92
+            },
             "london": {
               "low": 48,
               "typical": 84,
@@ -359,8 +376,8 @@
             },
             "cardiff": {
               "low": 115,
-              "typical": 175,
-              "high": 280
+              "typical": 117,
+              "high": 136
             }
           }
         },
@@ -392,12 +409,12 @@
           "cities": {
             "london": {
               "low": 65,
-              "typical": 140,
+              "typical": 122,
               "high": 185
             },
             "cardiff": {
               "low": 81,
-              "typical": 120,
+              "typical": 97,
               "high": 165
             }
           }
@@ -470,8 +487,8 @@
         "high": 225
       },
       "cityPercent": {
-        "london": 120,
-        "cardiff": 95
+        "london": 108,
+        "cardiff": 80
       },
       "jobs": [
         {
@@ -483,7 +500,7 @@
           "cities": {
             "london": {
               "low": 50,
-              "typical": 63,
+              "typical": 58,
               "high": 78
             },
             "cardiff": {
@@ -515,7 +532,7 @@
           "high": 215,
           "cities": {
             "london": {
-              "low": 150,
+              "low": 137,
               "typical": 205,
               "high": 260
             }
@@ -582,7 +599,7 @@
           "cities": {
             "london": {
               "low": 57,
-              "typical": 82,
+              "typical": 73,
               "high": 110
             },
             "cardiff": {
@@ -658,8 +675,8 @@
           "high": 115,
           "cities": {
             "london": {
-              "low": 88,
-              "typical": 110,
+              "low": 85,
+              "typical": 91,
               "high": 140
             }
           }
@@ -673,7 +690,7 @@
           "cities": {
             "london": {
               "low": 33,
-              "typical": 47,
+              "typical": 35,
               "high": 60
             }
           }
@@ -1057,7 +1074,7 @@
         "high": 315
       },
       "cityPercent": {
-        "london": 130,
+        "london": 125,
         "cardiff": 95
       },
       "jobs": [
@@ -1070,7 +1087,7 @@
           "cities": {
             "london": {
               "low": 38,
-              "typical": 79,
+              "typical": 49,
               "high": 150
             },
             "cardiff": {
@@ -1088,8 +1105,8 @@
           "high": 105,
           "cities": {
             "london": {
-              "low": 48,
-              "typical": 84,
+              "low": 45,
+              "typical": 49,
               "high": 140
             }
           }
@@ -1532,7 +1549,7 @@
         "high": 290
       },
       "cityPercent": {
-        "london": 120,
+        "london": 111,
         "cardiff": 95
       },
       "jobs": [
@@ -1544,8 +1561,8 @@
           "high": 390,
           "cities": {
             "london": {
-              "low": 145,
-              "typical": 235,
+              "low": 122,
+              "typical": 166,
               "high": 465
             }
           }
@@ -1558,7 +1575,7 @@
           "high": 930,
           "cities": {
             "london": {
-              "low": 190,
+              "low": 146,
               "typical": 325,
               "high": 1115
             }
@@ -1697,8 +1714,11 @@
         "high": 250
       },
       "cityPercent": {
-        "london": 110,
-        "cardiff": 85
+        "london": 95,
+        "cardiff": 82
+      },
+      "calloutPercent": {
+        "cardiff": 0
       },
       "jobs": [
         {
@@ -1710,11 +1730,11 @@
           "cities": {
             "london": {
               "low": 62,
-              "typical": 88,
+              "typical": 75,
               "high": 105
             },
             "cardiff": {
-              "low": 57,
+              "low": 48,
               "typical": 70,
               "high": 84
             }
@@ -1729,7 +1749,7 @@
           "cities": {
             "london": {
               "low": 65,
-              "typical": 105,
+              "typical": 96,
               "high": 170
             },
             "cardiff": {
@@ -1747,8 +1767,8 @@
           "high": 190,
           "cities": {
             "london": {
-              "low": 105,
-              "typical": 145,
+              "low": 100,
+              "typical": 117,
               "high": 215
             },
             "cardiff": {
@@ -1766,9 +1786,9 @@
           "high": 295,
           "cities": {
             "london": {
-              "low": 115,
-              "typical": 205,
-              "high": 325
+              "low": 90,
+              "typical": 96,
+              "high": 140
             },
             "cardiff": {
               "low": 145,
@@ -2120,8 +2140,8 @@
           "high": 145,
           "cities": {
             "london": {
-              "low": 86,
-              "typical": 110,
+              "low": 79,
+              "typical": 81,
               "high": 140
             },
             "cardiff": {
@@ -2212,7 +2232,7 @@
             },
             "cardiff": {
               "low": 29,
-              "typical": 45,
+              "typical": 40,
               "high": 60
             }
           }
@@ -2335,7 +2355,7 @@
         "high": 520
       },
       "cityPercent": {
-        "london": 107,
+        "london": 95,
         "cardiff": 89
       },
       "jobs": [
@@ -2347,8 +2367,8 @@
           "high": 145,
           "cities": {
             "london": {
-              "low": 115,
-              "typical": 130,
+              "low": 110,
+              "typical": 117,
               "high": 205
             },
             "cardiff": {
@@ -2489,7 +2509,7 @@
           "high": 205,
           "cities": {
             "london": {
-              "low": 90,
+              "low": 78,
               "typical": 165,
               "high": 195
             },
@@ -2577,7 +2597,7 @@
           "cities": {
             "london": {
               "low": 140,
-              "typical": 230,
+              "typical": 195,
               "high": 420
             },
             "cardiff": {

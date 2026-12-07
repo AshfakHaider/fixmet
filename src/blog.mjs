@@ -6,7 +6,7 @@
  *
  * body(h) returns HTML. h.prices(trade, town, keys?) is a price table;
  * h.from(trade, town) is the "from" price; h.instant is the instant uplift
- * in percent; h.t is the out-of-hours pricing. Visuals: h.cityCompare,
+ * in percent (h.instantLondon in London); h.t is the out-of-hours pricing. Visuals: h.cityCompare,
  * h.uplifts, h.emergencyTable, h.stopSteps, h.rulesSplit, h.checklist,
  * h.compare, h.appCard (all read live data; never put prices in images).
  * image: the post's featured image (scripts/blog-images.mjs renders it).
@@ -24,7 +24,7 @@ export const posts = [
 <p>Most small plumbing jobs in London cost about <strong>£95 to £140</strong>, done in one visit. Fixmet's minimum price for a booked job in London is ${h.from('plumber', 'london')} (the visit and first hour), and every Fixmet price sits inside the ranges below, which show what London firms charge.</p>
 <h2>Plumber prices in London, job by job</h2>
 ${h.prices('plumber', 'london')}
-<p>Prices are for weekdays and Saturdays, 08:00 to 18:00, before parts. Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. If you need someone straight away, an instant job costs ${h.instant - 100}% more than booking a time.</p>
+<p>Prices are for weekdays and Saturdays, 08:00 to 18:00, before parts. Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. If you need someone straight away, an instant job costs ${h.instantLondon - 100}% more than booking a time.</p>
 <h2>How do London prices compare with Cardiff?</h2>
 ${h.cityCompare('plumber')}
 <p>London plumbing costs about 10% more than the UK average, mostly because of travel, parking and congestion charges. In Cardiff the same jobs are about 5% below the UK average:</p>
@@ -73,7 +73,7 @@ ${h.stopSteps()}
 <h2>5. Get it repaired</h2>
 <p>A burst pipe usually needs a plumber the same day. In London, repairing a burst pipe typically costs:</p>
 ${h.prices('plumber', 'london', ['burst-pipe', 'fix-leak', 'leak-detection', 'stopcock'])}
-<p>An instant job, offered to available plumbers nearby straight away, costs ${h.instant - 100}% more. See <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>
+<p>An instant job, offered to available plumbers nearby straight away, costs ${h.instantLondon - 100}% more in London and ${h.instant - 100}% more in Cardiff. See <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>
 <h2>Frozen pipes</h2>
 <p>In a cold snap, a pipe can freeze and split. If a tap gives no water and the pipe feels icy, turn off the stopcock and thaw it slowly with a hairdryer or hot-water bottle, working from the tap end. Never use a flame. Lagging pipes in lofts and garages helps prevent it.</p>
 <h2>Who pays?</h2>
@@ -189,7 +189,7 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
 <p>Book an <a href="/electrician/cardiff/">electrician in Cardiff</a>, an <a href="/electrician/cardiff/eicr/">EICR in Cardiff</a>, or for something urgent, an <a href="/emergency-electrician/cardiff/">emergency electrician in Cardiff</a>.</p>`,
     faqs: [
       ['What is the minimum charge for an electrician in Cardiff?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
-      ['How much is an EICR in Cardiff?', 'Typically about £120 for a studio or 1-bed flat and £175 for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['How much is an EICR in Cardiff?', 'Typically about £97 for a studio or 1-bed flat and £117 for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
       ['Is an emergency electrician more expensive?', 'An instant job costs 25% more than booking a time. At night the night rate applies instead; the two do not add together.'],
       ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
     ],
@@ -207,7 +207,7 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
 <p>Most small electrical jobs in London cost about <strong>£85 to £130</strong> at local firms, and the first hour often costs £85 to £140. With Fixmet, the minimum price for a booked electrical job in London is ${h.from('electrician', 'london')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price always sits inside the range for the job in the table below.</p>
 <h2>Electrician prices in London, job by job</h2>
 ${h.prices('electrician', 'london', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
-<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instant - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instantLondon - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
 <h2>How much is an electrician per hour and per day in London?</h2>
 <p>London electricians typically charge about <strong>£45 to £95 an hour</strong> (around £65 is common) and <strong>£330 to £465 a day</strong>. Emergency work is usually £75 to £110 an hour.</p>
 <p>With Fixmet the London rate is ${h.rate('electrician', 'london')} an hour, and a full 8-hour day works out at ${h.day('electrician', 'london')} before parts. Most household jobs take an hour or two, so you pay one fixed price for the job rather than a day rate. For a long job like a fuse box change, the fixed price is shown before you book, the same as a small one.</p>
@@ -235,8 +235,8 @@ ${h.cityCompare('electrician')}
     faqs: [
       ['How much is an electrician per day in London?', 'Usually about £330 to £465 a day at London firms. With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
       ['What is the minimum charge for an electrician in London?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
-      ['How much is an EICR in London?', 'Typically about £140 for a studio or 1-bed flat and £235 for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
-      ['Is an emergency electrician more expensive?', 'An instant job costs 25% more than booking a time. At night the night rate applies instead; the two do not add together.'],
+      ['How much is an EICR in London?', 'Typically about £122 for a studio or 1-bed flat and £235 for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['Is an emergency electrician more expensive?', 'An instant job in London costs 10% more than booking a time. At night the night rate applies instead; the two do not add together.'],
       ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
     ],
   },
@@ -446,7 +446,7 @@ ${h.prices('handyman', 'london', ['hang-pictures', 'curtain-pole', 'shelves-few'
     trade: 'roofer',
     image: { eyebrow: 'Prices · London', icons: ['roofer', 'tag', 'pin'], alt: 'Fixmet guide: roofer prices in London' },
     body: (h) => `
-<p>Replacing a few slipped tiles from a ladder in London usually costs about <strong>£235</strong>, and finding and fixing a roof leak about <strong>£325</strong>, though a hard-to-find leak can cost much more. Roof jobs are hard to judge from photos, so Fixmet gives a guide price from ${h.from('roofer', 'london')} in London, and the roofer confirms it on site. Any change needs your approval first.</p>
+<p>Replacing a few slipped tiles from a ladder in London usually costs about <strong>£166</strong>, and finding and fixing a roof leak about <strong>£325</strong>, though a hard-to-find leak can cost much more. Roof jobs are hard to judge from photos, so Fixmet gives a guide price from ${h.from('roofer', 'london')} in London, and the roofer confirms it on site. Any change needs your approval first.</p>
 <h2>Roofer prices in London, job by job</h2>
 ${h.prices('roofer', 'london', ['slipped-tiles', 'roof-leak', 'roof-inspection', 'make-safe'])}
 <p>Larger repairs are priced by area or length. In London, repairing natural slate usually costs about £180 to £265 per m², clay tiles about £130 to £190 per m², and a flat roof patch about £120 to £215 per m². Replacing stepped lead flashing is about £76 to £140 a metre, and a dry ridge system about £72 to £130 a metre. Scaffolding is extra.</p>
@@ -713,9 +713,9 @@ ${h.stopSteps()}
 <p>Some firms quote a low "from" price and add call-out, parking and per-hour charges later. Ask for a fixed price before anyone comes, and only pay when the job is done.</p>
 <p>Book an <a href="/emergency-plumber/london/">emergency plumber in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>, or <a href="/plumber/london/">book a plumber for a time</a>.</p>`,
     faqs: [
-      ['How much does an emergency plumber cost in London?', 'With Fixmet, an instant daytime job like a blocked toilet or a burst pipe typically costs about £120 to £206, plus parts. At night the night rate applies instead, about 75% more than the daytime booked price.'],
+      ['How much does an emergency plumber cost in London?', 'With Fixmet, an instant daytime job like a blocked toilet or a burst pipe typically costs about £97 to £182, plus parts. At night the night rate applies instead, about 75% more than the daytime booked price.'],
       ['Is there a call-out fee on top?', 'No. With Fixmet the call-out is already inside the fixed price you see.'],
-      ['Can I book a plumber for later today instead?', 'Yes, if one is free. Booking a time from 2 hours ahead avoids the 25% instant charge.'],
+      ['Can I book a plumber for later today instead?', 'Yes, if one is free. Booking a time from 2 hours ahead avoids the 10% instant charge.'],
       ['Do you fix boilers?', 'No. Gas and boiler work needs a Gas Safe registered engineer.'],
     ],
   },
