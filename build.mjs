@@ -139,6 +139,9 @@ const boroughTowns = [
 // A job can name its own towns (job.towns) when people search for it elsewhere.
 const JOB_TOWNS = ['london', 'cardiff'];
 const jobTowns = (job) => job.towns ?? JOB_TOWNS;
+// Advice posts (not the per-city cost guides) for a trade, so service pages
+// link to the how-to articles as well as the price guides.
+const howToGuides = (tradeSlug) => posts.filter((p) => p.trade === tradeSlug && !/-cost-/.test(p.slug));
 const jobPagesFor = (trade, town) => {
   const city = town?.parent ?? town?.slug;
   return jobPages.filter((j) => j.trade === trade.slug && jobTowns(j).includes(city)).map((j) => ({ ...j, city }));
@@ -987,6 +990,7 @@ ${soon ? '' : trustBar(trade)}
     ${trade.guidePrice && !soon ? `<p class="callout">${icon('clock', 20)}<span>${esc(trade.name)} jobs are hard to price from photos, so these are guide prices. The contractor confirms the price when they see the job, and any change needs your approval.</span></p>` : ''}
     ${!soon && jobPagesFor(trade, town).length ? `<h3 style="margin:32px 0 16px">Popular ${esc(trade.service)} jobs in ${esc(emergencyTown.name)}</h3><ul class="chips">${jobPagesFor(trade, town).map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>` : ''}
     ${!soon && costGuide ? `<p class="callout">${icon('tag', 20)}<span>Price guide: <a href="/blog/${costGuide.slug}/">${esc(withYear(costGuide.title))}</a>, job by job, and what makes a job cost more.</span></p>` : ''}
+    ${!soon && howToGuides(trade.slug).length ? `<h3 style="margin:32px 0 16px">${esc(cap(trade.service))} advice</h3><ul class="chips">${howToGuides(trade.slug).map((g) => `<li><a href="/blog/${g.slug}/">${esc(withYear(g.title))}</a></li>`).join('')}</ul>` : ''}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Emergency? See <a href="/${emergency.slug}/${emergencyTown.slug}/">emergency ${esc(who(trade))}s in ${esc(emergencyTown.name)}</a>: what to do right now, and how to ask for ${esc(an(who(trade)))} straight away.</span></p>` : ''}
   </div>
 </section>
@@ -1359,26 +1363,33 @@ function jobPage(job, trade, town) {
   const fillRange = (text) => text.replace(/\{range:([a-z0-9-]+)\}/g, (_, key) => rangeText(trade, key, town));
   const jobLocal = job.local?.[town.slug] && { heading: job.local[town.slug].heading, text: job.local[town.slug].text.map(fillRange), faqs: (job.local[town.slug].faqs ?? []).map((qa) => qa.map(fillRange)) };
   const costGuide = posts.find((p) => p.slug === `${trade.slug}-cost-${town.slug}`) ?? (cityOf(town) ? posts.find((p) => p.slug === `${trade.slug}-cost-${cityOf(town)}`) : undefined);
+  const jobGuides = (job.guides ?? []).map((slug) => {
+    const g = posts.find((p) => p.slug === slug);
+    if (!g) throw new Error(`Unknown guide ${slug} on job ${job.slug}`);
+    return g;
+  });
   const crumbs = breadcrumbs([
     { name: 'Home', path: '/' },
     { name: trade.name, path: `/${trade.slug}/` },
     { name: town.name, path: `/${trade.slug}/${town.slug}/` },
     { name: job.name, path },
   ]);
+  const fixedOrGuide = trade.guidePrice ? 'a guide price' : 'a fixed price';
   const title = [
+    ...(job.titleName ? [`${job.titleName} in ${town.name} | From ${gbp(from)} | Fixmet`, `${job.titleName} ${town.name} | From ${gbp(from)} | Fixmet`, `${job.titleName} ${town.name} | From ${gbp(from)}`] : []),
     `${job.name} in ${town.name} | From ${gbp(from)} | Fixmet`,
     `${job.name} ${town.name} | From ${gbp(from)} | Fixmet`,
     `${job.short ?? job.name} in ${town.name} | From ${gbp(from)} | Fixmet`,
     `${job.name} in ${town.name} | Fixmet`,
   ].find((x) => x.length <= 60) ?? `${job.name} | Fixmet`;
   const description = [
-    `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. A local ${who(trade)}, a fixed price from your photos in about a minute, and you pay when it's done.`,
-    `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. A fixed price from your photos in about a minute; pay when it's done.`,
+    `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. A local ${who(trade)}, ${fixedOrGuide} from your photos in about a minute, and you pay when it's done.`,
+    `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. ${cap(fixedOrGuide)} from your photos in about a minute; pay when it's done.`,
   ].find((d) => d.length <= 160) ?? `${job.name} in ${town.name} from ${gbp(from)}. Pay when it's done.`;
   const faqs = [
     [
       `How much does ${job.name.toLowerCase()} cost in ${town.name}?`,
-      `With Fixmet, ${job.name.toLowerCase()} in ${town.name} costs from ${gbp(from)}, typically ${gbp(typical)}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}. Local firms charge ${gbp(ranges[0].r.low)}–${gbp(ranges[0].r.high)}. Your exact price is fixed from your photos before you book.`,
+      `With Fixmet, ${job.name.toLowerCase()} in ${town.name} costs from ${gbp(from)}, typically ${gbp(typical)}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}. Local firms charge ${gbp(ranges[0].r.low)}–${gbp(ranges[0].r.high)}. ${trade.guidePrice ? 'Your photos give a guide price, and the contractor confirms it when they see the job.' : 'Your exact price is fixed from your photos before you book.'}`,
     ],
     [
       'Can someone come today?',
@@ -1408,7 +1419,7 @@ function jobPage(job, trade, town) {
       <div class="hero-copy">
         <span class="pill"><span class="dot">${icon(trade.slug, 14)}</span>${esc(cap(trade.plural))} in ${esc(town.name)}</span>
         <h1>${esc(job.name)} in <span class="accent">${esc(town.name)}</span></h1>
-        <p class="lead">${esc(job.what)} Send a few photos, get a fixed price in about a minute, then book a local ${esc(who(trade))} for a time that suits you, or today if one is free nearby.</p>
+        <p class="lead">${esc(job.what)} Send a few photos, get ${fixedOrGuide} in about a minute, then book a local ${esc(who(trade))} for a time that suits you, or today if one is free nearby.</p>
         <p class="from">From <strong>${gbp(from)}</strong><small>typically ${gbp(typical)}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}</small></p>
         <div class="cta-row" data-hero-cta>${storeButtons()}</div>
       </div>
@@ -1421,7 +1432,7 @@ ${trustBar(trade)}
 
 <section class="section" id="prices" aria-labelledby="prices-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">${esc(job.name)} prices in ${esc(town.name)}</h2><p class="lead">What local firms charge${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked ${esc(who(trade))} is ${gbp(fromPrice(trade, town))} (${minimumCovers(trade)}); your price sits inside these ranges and is fixed before you book.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">${esc(job.name)} prices in ${esc(town.name)}</h2><p class="lead">What local firms charge${town.london ? ', at London rates' : ''}. Fixmet's minimum for a booked ${esc(who(trade))} is ${gbp(fromPrice(trade, town))} (${minimumCovers(trade)}); ${trade.guidePrice ? 'your guide price sits inside these ranges and is confirmed on site.' : 'your price sits inside these ranges and is fixed before you book.'}</p></div>
     <div class="panel"${reveal()}>
       <table class="prices prices--job">
         <caption class="sr-only">${esc(job.name)} prices in ${esc(town.name)}</caption>
@@ -1445,6 +1456,7 @@ ${trustBar(trade)}
       <div class="card"${reveal(2)}><h3>Before you book</h3>${list(job.tryFirst)}</div>
     </div>
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Urgent? See <a href="/${emergency.slug}/${town.slug}/">emergency ${esc(who(trade))}s in ${esc(town.name)}</a>.</span></p>` : ''}
+    ${jobGuides.length ? `<p class="callout">${icon('tag', 20)}<span>Read first: ${jobGuides.map((g) => `<a href="/blog/${g.slug}/">${esc(withYear(g.title))}</a>`).join(' · ')}</span></p>` : ''}
   </div>
 </section>
 ${jobLocal ? `<section class="section" id="local" aria-labelledby="local-h">
