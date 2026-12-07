@@ -2158,6 +2158,83 @@ function gutterFlowVisual() {
 </figure>`;
 }
 
+// A UK push-button cistern: fill valve, float, overflow and flush valve.
+function cisternVisual() {
+  return `<figure class="visual visual--plain"><figcaption>Inside a typical UK push-button cistern</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 320" role="img" aria-label="A cistern cut away. Water enters through the fill valve on the left, which a float shuts off. The overflow tube is in the middle of the flush valve on the right. The water line should sit about 2 cm below the top of the overflow. The flush valve seal at the bottom lets water into the pan when you press the button.">
+    <rect x="150" y="40" width="340" height="200" rx="12" class="fb-box"/>
+    <rect x="152" y="112" width="336" height="126" rx="10" class="dg-water"/>
+    <path d="M152 112 h336" class="dg-line"/>
+    <rect x="196" y="70" width="22" height="168" rx="4" class="dg-part"/>
+    <rect x="182" y="132" width="50" height="26" rx="6" class="dg-float"/>
+    <path d="M207 240 v40" class="dg-pipe"/>
+    <rect x="360" y="64" width="20" height="160" rx="4" class="dg-part"/>
+    <rect x="336" y="222" width="68" height="16" rx="5" class="dg-seal"/>
+    <rect x="352" y="22" width="36" height="18" rx="5" class="fb-unit"/>
+    <path d="M370 40 v24" class="dg-line"/>
+    <path d="M370 240 v40" class="dg-pipe"/>
+    <text x="30" y="80" class="fb-label">Fill valve</text><path d="M110 76 L194 96" class="fb-arrow"/>
+    <text x="30" y="150" class="fb-label">Float</text><path d="M76 146 L180 146" class="fb-arrow"/>
+    <text x="30" y="296" class="fb-small">From the isolation valve</text>
+    <text x="510" y="70" class="fb-label">Overflow tube</text><path d="M508 66 L384 74" class="fb-arrow"/>
+    <text x="510" y="112" class="fb-label">Water line</text><text x="510" y="130" class="fb-small">about 2 cm below</text><text x="510" y="146" class="fb-small">the overflow top</text>
+    <text x="510" y="232" class="fb-label fb-warn">Flush valve seal</text><path d="M508 228 L406 230" class="fb-arrow"/>
+    <text x="400" y="30" class="fb-small">Push button</text>
+    <text x="384" y="296" class="fb-small">To the pan</text>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}Turn off the isolation valve before you put your hands in the cistern.</p>
+</figure>`;
+}
+
+// Two plastic gutter sections meeting in a union bracket with a rubber seal.
+function gutterJointVisual() {
+  return `<figure class="visual visual--plain"><figcaption>Where a plastic gutter joint leaks</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 300" role="img" aria-label="Two gutter sections meet inside a union bracket fixed to the fascia board. A rubber seal sits inside the union. When the seal perishes, or dirt lifts the gutter off it, water drips from underneath the joint and stains the wall below.">
+    <rect x="40" y="60" width="560" height="34" class="gf-wall"/>
+    <text x="52" y="82" class="fb-small">Fascia board</text>
+    <path d="M60 100 h250 v34 a14 14 0 0 1 -14 14 h-222 a14 14 0 0 1 -14 -14 z" class="gf-gutter"/>
+    <path d="M330 100 h250 v34 a14 14 0 0 1 -14 14 h-222 a14 14 0 0 1 -14 -14 z" class="gf-gutter"/>
+    <rect x="276" y="94" width="88" height="62" rx="8" class="dg-union"/>
+    <rect x="286" y="140" width="68" height="8" rx="3" class="dg-seal"/>
+    <rect x="116" y="94" width="16" height="58" rx="3" class="dg-bracket"/>
+    <rect x="490" y="94" width="16" height="58" rx="3" class="dg-bracket"/>
+    <path d="M314 160 q-4 22 0 40" class="gf-spill"/><path d="M328 160 q4 26 0 52" class="gf-spill"/>
+    <rect x="40" y="226" width="560" height="56" class="gf-wall"/>
+    <path d="M300 226 q20 30 0 56 h40 q-20 -26 0 -56 z" class="dg-stain"/>
+    <text x="388" y="40" class="fb-label">Union bracket</text><path d="M386 36 L350 92" class="fb-arrow"/>
+    <text x="400" y="186" class="fb-label fb-warn">Perished or lifted seal</text><path d="M398 182 L356 148" class="fb-arrow"/>
+    <text x="76" y="186" class="fb-label">Gutter bracket</text><path d="M126 172 L124 154" class="fb-arrow"/>
+    <text x="360" y="262" class="fb-label fb-warn">Drips and a stain on the wall below</text>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}Only work from a ladder at single-storey height. Anything higher is a job for a pro.</p>
+</figure>`;
+}
+
+// A flat garage roof against a house wall: where it usually leaks.
+function garageRoofVisual() {
+  return `<figure class="visual visual--plain"><figcaption>Where flat garage roofs usually leak</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 300" role="img" aria-label="A garage with a flat felt roof joined to a house wall. Leaks usually start at the flashing where the roof meets the wall, at splits and blisters in the felt, at seams, where water ponds in a dip, and at the edge trim above the gutter.">
+    <rect x="20" y="20" width="90" height="270" class="gf-wall"/>
+    <text x="34" y="44" class="fb-small">House wall</text>
+    <path d="M110 100 L560 124" class="dg-felt"/>
+    <path d="M110 108 L560 132" class="dg-deck"/>
+    <rect x="110" y="134" width="450" height="156" class="gf-wall"/>
+    <rect x="130" y="110" width="12" height="20" class="dg-bracket"/><rect x="250" y="116" width="12" height="20" class="dg-bracket"/><rect x="370" y="122" width="12" height="20" class="dg-bracket"/><rect x="490" y="128" width="12" height="20" class="dg-bracket"/>
+    <path d="M110 70 v34 h24" class="dg-flash"/>
+    <rect x="552" y="124" width="40" height="14" rx="4" class="gf-gutter"/>
+    <ellipse cx="330" cy="110" rx="46" ry="5" class="dg-water"/>
+    <circle cx="226" cy="104" r="6" class="gf-leaf"/>
+    <text x="140" y="40" class="fb-label fb-warn">1. Flashing at the wall</text><path d="M168 46 L118 74" class="fb-arrow"/>
+    <text x="200" y="76" class="fb-label fb-warn">2. Splits and blisters</text><path d="M232 82 L228 98" class="fb-arrow"/>
+    <text x="360" y="84" class="fb-label fb-warn">3. Ponding in a dip</text><path d="M380 90 L344 106" class="fb-arrow"/>
+    <text x="456" y="100" class="fb-label fb-warn">4. Edge trim and gutter</text><path d="M548 106 L566 122" class="fb-arrow"/>
+    <text x="170" y="214" class="fb-label">Felt on boards (the deck), on timber joists</text>
+    <text x="170" y="236" class="fb-small">Water runs along the deck, so the drip inside is often downhill of the hole</text>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}Never stand on grey cement sheets: they are fragile and may contain asbestos.</p>
+</figure>`;
+}
+
 // ---------- blog ----------
 
 const postDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -2174,6 +2251,9 @@ const blogHelpers = {
   steps: stepsVisual,
   fuseBox: fuseBoxVisual,
   gutterFlow: gutterFlowVisual,
+  cistern: cisternVisual,
+  gutterJoint: gutterJointVisual,
+  garageRoof: garageRoofVisual,
   eicrCodes: eicrCodesVisual,
   from: (tradeSlug, townSlug) => gbp(fromPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
   day: (tradeSlug, townSlug) => gbp(dayPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),

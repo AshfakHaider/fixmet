@@ -858,7 +858,7 @@ ${h.photo('gutter-icicle', 'An icicle hanging from the end of a downpipe in wint
 <h2>Cleaning or repair?</h2>
 <p>A gutter that overflows only in heavy rain and drips nowhere else usually just needs cleaning. It's more likely to be a repair if:</p>
 <ul>
-<li>a joint keeps dripping after the gutter has been cleared</li>
+<li>a joint keeps dripping after the gutter has been cleared (see <a href="/blog/gutter-leaking-at-the-joint/">why gutters leak at the joint</a>)</li>
 <li>the gutter sags or sits away from the wall, or water collects in a dip</li>
 <li>a section is cracked or split (common on old cast iron)</li>
 <li>a downpipe is cracked, loose or blocked lower down</li>
@@ -1019,6 +1019,207 @@ ${h.prices('electrician', 'london', ['tripping-fuse', 'socket-switch', 'fuse-box
       ['What if my RCD will not reset?', 'If it trips again with everything unplugged and wired-in appliances switched off, there is likely a fault in the wiring. Leave it off and call an electrician.'],
       ['Why does my electricity trip when it rains?', 'Usually water getting into an outside light, socket or cable, or through a roof into a ceiling light. Keep that circuit off and have an electrician find where the water gets in.'],
       ['Is it safe to keep resetting a tripping switch?', 'No. Resetting it again and again without finding the cause can be dangerous. Find the faulty appliance or call an electrician.'],
+    ],
+  },
+  {
+    slug: 'toilet-running-leaking-or-blocked',
+    seoTitle: 'Toilet running, leaking or blocked? What to fix yourself',
+    seoDescription: 'Why a toilet keeps running, leaks at the base or flushes weakly, how to clear a blockage safely, and when to call a plumber. UK push-button cisterns.',
+    title: 'Toilet running, leaking or blocked? What you can fix and when to call a plumber',
+    description: 'Why a toilet keeps running, leaks at the base or flushes weakly, how to clear a blockage safely, what to do with a concealed cistern, and who pays if you rent.',
+    date: '2026-12-07',
+    trade: 'plumber',
+    image: { eyebrow: 'Guide · Plumbing', icons: ['plumber', 'check', 'shield'], alt: 'Fixmet guide: toilet running, leaking or blocked' },
+    body: (h) => `
+<p>Most toilet problems come down to a few parts inside the cistern, the seal underneath it, or something stuck in the pan. <strong>A running toilet is usually a worn flush valve seal or a fill valve set too high. A leak at the base is usually a seal or the pan connector. A blockage usually clears with a plunger.</strong> Here's how to tell which one you have, what's safe to try, and when to stop and call a plumber.</p>
+${h.cistern()}
+<h2>First: find the isolation valve</h2>
+<p>Before you touch anything, find the small valve on the pipe that feeds the cistern, usually low down behind or beside the toilet. Turn the slot a quarter turn with a flat screwdriver (or turn the little lever) so it sits across the pipe. That stops water reaching the cistern without turning off the whole house. If there isn't one, use the main stopcock.</p>
+<h2>Toilet keeps running</h2>
+<p>If you hear water trickling, or see a thin stream running down the back of the pan long after a flush, water is either escaping through the flush valve or the cistern is overfilling into the overflow.</p>
+<ul>
+<li><strong>Check the water level.</strong> Lift the lid. The water should stop about 2 cm below the top of the overflow tube (most cisterns have a mark). If it's running into the overflow, the fill valve is set too high or isn't shutting off.</li>
+<li><strong>Lower the float.</strong> Most modern fill valves have a float that slides on the valve body, with a clip or adjusting screw. Set it a little lower and flush to test.</li>
+<li><strong>Do the food colouring test.</strong> If the level is fine, put a few drops of food colouring in the cistern and don't flush for 30 minutes. Colour in the pan means the flush valve seal is letting water through. The washer is a cheap part, but fitting it means taking the flush valve out, so many people call a plumber here.</li>
+<li><strong>Fill valve hissing and never stopping?</strong> It may be worn or blocked with grit or limescale. Replacing it is a common plumber's job.</li>
+</ul>
+<p>A running toilet wastes a lot of water, and if you're on a water meter you pay for every litre. It's worth fixing even if it only trickles.</p>
+<h2>Water on the floor around the toilet</h2>
+<p>Dry everything with a towel, then wipe each joint with dry tissue to see where the water comes from.</p>
+<ul>
+<li><strong>From under the cistern</strong> (where it sits on the pan): the seal between them or the cistern bolts. Common on close-coupled toilets.</li>
+<li><strong>From the supply pipe or isolation valve</strong>: a loose or worn fitting.</li>
+<li><strong>From the back of the pan</strong>, where it joins the soil pipe: the pan connector. This is dirty water, so clean up with gloves and disinfectant.</li>
+<li><strong>Beads of water all over the cistern</strong> on cold days: probably condensation, not a leak. Better ventilation usually helps.</li>
+</ul>
+<p>Don't keep tightening plastic nuts or cistern bolts hard: ceramic cracks easily. If water is coming through the ceiling below, turn off the isolation valve or stopcock and call a plumber.</p>
+<h2>Weak flush, or it doesn't flush at all</h2>
+<ul>
+<li><strong>Not enough water in the cistern</strong>: raise the float slightly, or check the isolation valve is fully open.</li>
+<li><strong>The button does nothing</strong>: on push-button cisterns, the button often works the valve through a rod or cable. A rod that has dropped out of place is an easy fix. A snapped cable or worn button needs a new part.</li>
+<li><strong>A slow, weak swirl</strong>: limescale in the rim holes or a partial blockage further down. Try the plunger before anything else.</li>
+</ul>
+<h2>Blocked toilet: what to try</h2>
+${h.steps('How to clear a blocked toilet safely', [
+  ['close', 'Stop flushing', 'Flushing again just fills the pan higher. Turn off the isolation valve if it keeps refilling.'],
+  ['shield', 'Gloves on, floor covered', 'Put old towels down. Bail some water out if the pan is very full.'],
+  ['check', 'Use a flange plunger', 'The kind with a soft extra lip that fits the outlet. Push slowly to start, then pump firmly 10 to 15 times, keeping it sealed.'],
+  ['clock', 'Try hot, not boiling, water', 'A squeeze of washing-up liquid and a bucket of hot tap water, poured from waist height, then wait 20 minutes. Boiling water can crack the pan.'],
+  ['phone', 'Still blocked? Call a plumber', 'They have toilet augers and drain rods, and can check whether the blockage is further down the pipe.'],
+])}
+<p><strong>Don't mix drain chemicals</strong>, and never use them before you plunge: they can splash back and they don't shift wipes. Most blockages are caused by wet wipes (even ones sold as flushable), cotton pads, sanitary products or too much paper at once.</p>
+<p>If other drains gurgle or back up too, such as the bath or a downstairs sink, the blockage is in the main drain, not the toilet. See <a href="/plumber/london/blocked-drain/">blocked drains in London</a>. A blockage in a sewer you share with neighbours is usually the water company's job, so call them first.</p>
+<h2>Concealed cisterns</h2>
+<p>If your cistern is hidden in the wall or behind a unit and you only see a flush plate, the parts are usually reached by taking the flush plate off. Some makes are easy to service this way, others need the panel removed. If you can't see how it comes apart, leave it to a plumber rather than forcing it.</p>
+<h2>Stop and call a plumber if</h2>
+<ul>
+<li>water is coming through a ceiling or spreading across the floor</li>
+<li>the pan or cistern is cracked</li>
+<li>the blockage won't clear with a plunger, or other drains are backing up</li>
+<li>it's a concealed cistern and you can't reach the parts</li>
+<li>you'd need to take the cistern off the pan or the pan off the floor</li>
+</ul>
+<p>If water is pouring out and won't stop, turn off the stopcock and see <a href="/blog/emergency-plumber-vs-booking-ahead/">when you need an emergency plumber and when you can book ahead</a>.</p>
+<h2>Tenants and landlords: who pays?</h2>
+<ul>
+<li><strong>Landlords</strong> are usually responsible for keeping toilets, pipes and drains in repair, under the repairing duties in your tenancy (England) or occupation contract (Wales). Report the fault in writing with photos.</li>
+<li><strong>Tenants</strong> may be asked to pay if the blockage was caused by misuse, such as wipes or sanitary products. Check your agreement.</li>
+<li><strong>Landlords</strong>: a toilet check is worth adding to your <a href="/blog/landlord-checklist-between-tenants/">between-tenants checklist</a>.</li>
+</ul>
+<h2>Typical prices</h2>
+<p>In London and Croydon, toilet jobs typically cost:</p>
+${h.prices('plumber', 'london', ['toilet-repair', 'toilet-fit', 'unblock-drain'])}
+<p>For Cardiff prices and to book, see <a href="/plumber/london/toilet-repair/">toilet repair in London</a>, <a href="/plumber/cardiff/toilet-repair/">in Cardiff</a> or <a href="/plumber/croydon/">plumbers in Croydon</a>. Not sure who to use? Read <a href="/blog/how-to-choose-a-tradesperson/">how to choose a trustworthy tradesperson</a>.</p>`,
+    faqs: [
+      ['Why does my toilet keep running?', 'Usually either the fill valve is set too high, so water runs into the overflow, or the flush valve seal is worn and lets water through into the pan. Check the water level first, then try the food colouring test.'],
+      ['How do I stop a toilet running straight away?', 'Turn off the isolation valve on the pipe feeding the cistern (a quarter turn with a flat screwdriver). If there is no valve, turn off the main stopcock.'],
+      ['Why is water leaking from the bottom of my toilet?', 'Usually the seal between the cistern and the pan, the cistern bolts, the supply fitting, or the pan connector at the back. Dry everything and wipe each joint with tissue to find which one.'],
+      ['Can I use boiling water to unblock a toilet?', 'No. Boiling water can crack the ceramic pan. Use hot tap water with washing-up liquid, and a flange plunger.'],
+      ['Who pays for a blocked toilet in a rented home?', 'Repairs are usually the landlord\'s job, but if the blockage was caused by misuse, such as wet wipes, the tenant may be asked to pay. Check your agreement.'],
+    ],
+  },
+  {
+    slug: 'gutter-leaking-at-the-joint',
+    seoTitle: 'Gutter dripping at the joint? Why gutters leak and the fix',
+    seoDescription: 'How to tell a leaking gutter joint from an overflow or a blocked downpipe, why joints leak in winter, how they are repaired, and when to replace.',
+    title: 'Gutter dripping at the joint? Why gutters leak in winter and how they’re fixed',
+    description: 'How to tell a leaking joint from an overflowing gutter or a blocked downpipe, why gutter joints leak in winter, how plastic and cast iron joints are repaired, and when it is time to replace.',
+    date: '2026-12-07',
+    trade: 'gutter-cleaning',
+    image: { eyebrow: 'Guide · Gutters', icons: ['gutter-cleaning', 'check', 'shield'], alt: 'Fixmet guide: why gutters leak at the joint' },
+    body: (h) => `
+<p>If water drips from the underside of your gutter at the same spot every time it rains, and keeps dripping after the rain stops, <strong>a joint is leaking</strong>. On plastic gutters it's usually a perished rubber seal, dirt under the seal, or a joint that has pulled apart. On cast iron it's usually old sealant or rust. Most leaking joints are a quick repair. Here's how to tell what you're dealing with, why it happens in winter, and when it's time to replace the gutter.</p>
+${h.gutterJoint()}
+<h2>Leak, overflow or blocked downpipe?</h2>
+<p>They look similar from the ground, but the fix is different. Watch in rain:</p>
+<ul>
+<li><strong>Drips from underneath, at a joint or corner</strong>, even in light rain and after it stops: a <strong>leaking joint</strong>.</li>
+<li><strong>Water pours over the front edge</strong> in heavy rain: the gutter is <strong>overflowing</strong>, usually because it's blocked or sagging. See <a href="/blog/blocked-gutters-signs-and-risks/">blocked gutters: the signs and the risks</a>.</li>
+<li><strong>Water spills near the downpipe, or leaks from the downpipe joints</strong>, and nothing comes out at the bottom: the <strong>downpipe is blocked</strong>.</li>
+<li><strong>A stain or green streak</strong> on the wall below one spot is a strong sign of a leaking joint above it.</li>
+</ul>
+<h2>Why gutter joints leak</h2>
+<ul>
+<li><strong>Perished seals.</strong> Plastic gutters are joined with union brackets that hold a rubber seal. After 10 to 20 years the seals harden, crack and stop sealing.</li>
+<li><strong>Dirt under the seal.</strong> Leaves and silt build up at joints and lift the gutter off the seal.</li>
+<li><strong>Cold weather movement.</strong> Plastic shrinks in the cold and expands in the sun. Each joint is made with a small gap to allow for this, but if a section was fitted badly or has slipped, the gutter can pull out of the joint in winter.</li>
+<li><strong>Sagging brackets.</strong> If a bracket has broken or the fascia board behind it has gone soft, the gutter dips, water sits at the joint and finds its way out.</li>
+<li><strong>Old cast iron.</strong> Cast iron sections are bolted together with sealant or putty in between. The sealant dries out and the iron rusts at the joint.</li>
+</ul>
+<h2>What a repair involves</h2>
+<ol>
+<li><strong>Clean the gutter</strong> along the whole run, so the repair seals onto a clean surface and the water can drain.</li>
+<li><strong>Plastic gutters</strong>: unclip the joint, clean it, and fit a new union bracket or seal of the same make and profile. Reset the gutter in the joint with the right gap.</li>
+<li><strong>Cast iron</strong>: undo the bolt, scrape out the old sealant, clean off the rust, re-seal with new sealant and a new bolt, then paint. A cracked section is replaced.</li>
+<li><strong>Check the brackets and the fall</strong>: the gutter should run slightly downhill to the outlet, with no dips where water collects. Loose or broken brackets are refixed or replaced.</li>
+<li><strong>Test with water</strong> to show the joint no longer drips.</li>
+</ol>
+<p>A blob of sealant or tape over a leaking plastic joint often fails within a season, because the gutter keeps moving. A new seal or union bracket lasts much longer.</p>
+<h2>Is it safe to do yourself?</h2>
+<p>Only from a ladder at single-storey height, such as a garage, porch or bungalow, on firm, level ground, with someone footing the ladder and the 1 in 4 angle (one out for every four up). Don't lean out: move the ladder. For a two-storey house or higher, or in wind, rain or frost, use a pro with the right access kit. Ladder falls are one of the most common causes of serious injuries at home.</p>
+<h2>Repair or replace?</h2>
+<p>A single leaking joint on a gutter in good shape is a repair. It's more likely to be time to replace a run of gutter if:</p>
+<ul>
+<li>several joints leak, or the plastic has gone brittle and faded</li>
+<li>sections are cracked or split, or cast iron has rusted through</li>
+<li>the fascia board behind is rotten, so the brackets have nothing solid to hold</li>
+<li>the gutter is too small for the roof and overflows even when clean</li>
+</ul>
+<p>If you live in a conservation area or a listed building, check with your council before swapping cast iron for plastic.</p>
+<h2>Typical prices</h2>
+<p>In London and Croydon, gutter repairs typically cost:</p>
+${h.prices('gutter-cleaning', 'london', ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'])}
+<p>For Cardiff prices and to book, see <a href="/gutter-cleaning/croydon/gutter-repair/">gutter repair in Croydon</a>, <a href="/gutter-cleaning/london/gutter-repair/">in London</a> or <a href="/gutter-cleaning/cardiff/gutter-repair/">in Cardiff</a>. If the leak is coming from the roof edge above the gutter, see <a href="/roofer/croydon/">roofers in Croydon</a>.</p>`,
+    faqs: [
+      ['Why is my gutter dripping at the joint?', 'On plastic gutters it is usually a perished rubber seal, dirt lifting the seal, or a section that has pulled out of the joint. On cast iron it is usually dried-out sealant or rust.'],
+      ['Why do gutters leak more in winter?', 'Plastic shrinks in the cold, which can open a badly fitted joint, and heavy rain and wet leaves put more water and weight on every joint.'],
+      ['Can I just put sealant on a leaking gutter joint?', 'It may stop the drip for a while, but plastic gutters move with the temperature and sealant often fails within a season. Fitting a new seal or union bracket lasts longer.'],
+      ['How do I tell a leaking gutter from an overflowing one?', 'A leak drips from underneath at a joint, even in light rain and after the rain stops. An overflow pours over the front edge in heavy rain.'],
+      ['Should I repair or replace my gutters?', 'Repair a single leaking joint on a gutter in good condition. Consider replacing a run if several joints leak, the plastic is brittle, sections are cracked or the fascia behind is rotten.'],
+    ],
+  },
+  {
+    slug: 'leaking-garage-roof',
+    seoTitle: 'Leaking garage roof: find the cause, patch or replace?',
+    seoDescription: 'Leak or condensation, where garage roofs usually leak, felt, rubber and sheet roofs, asbestos warnings, temporary fixes, and when to patch, re-cover or replace.',
+    title: 'Leaking garage roof: find the cause, patch or replace?',
+    description: 'How to tell a leak from condensation, where garage roofs usually leak, what your roof is made of (and the asbestos warning), safe temporary fixes, and when to patch, re-cover or replace.',
+    date: '2026-12-07',
+    trade: 'roofer',
+    image: { eyebrow: 'Guide · Roofing', icons: ['roofer', 'shield', 'check'], alt: 'Fixmet guide: leaking garage roof' },
+    body: (h) => `
+<p>Most garage roofs are flat or shallow, so water sits on them longer than on a house roof, and small splits turn into drips fast. <strong>The usual causes are split or blistered felt, a failed seam, or the flashing where the roof meets the house wall.</strong> A small split on a sound roof can be patched. Widespread blisters, several leaks or soft boards underneath mean it's time to re-cover. Before anything else, check it really is a leak and not condensation, and find out whether the roof sheets could contain asbestos.</p>
+${h.garageRoof()}
+<h2>Leak or condensation?</h2>
+<p>Unheated garages, especially ones with metal or cement sheet roofs, often get condensation on the underside of the roof on cold mornings. It drips just like a leak.</p>
+<ul>
+<li><strong>Drips on cold, dry mornings</strong>, all over the ceiling, with no rain: probably condensation. More ventilation helps (air bricks, a vent, or leaving the door open a little on dry days).</li>
+<li><strong>Drips only during or after rain</strong>, from the same places: a leak.</li>
+<li><strong>Water running down the back wall</strong> where the garage joins the house: often the flashing.</li>
+</ul>
+<h2>Where garage roofs usually leak</h2>
+<ul>
+<li><strong>Splits, cracks and blisters in the felt</strong>, from age, sun and frost. Mineral felt typically lasts around 10 to 20 years.</li>
+<li><strong>Seams and laps</strong> where two pieces of felt or sheet overlap.</li>
+<li><strong>Flashing</strong> where the roof meets a wall, often a strip of lead or felt that has lifted or cracked.</li>
+<li><strong>Edges and trims</strong>, where the felt turns down over the edge or into the gutter.</li>
+<li><strong>Ponding</strong>: puddles that sit for days after rain, because the deck has sagged.</li>
+<li><strong>The gutter</strong> at the low edge overflowing back under the felt. See <a href="/blog/blocked-gutters-signs-and-risks/">blocked gutters</a>.</li>
+</ul>
+<p>Water travels along the deck before it drips, so the drip inside isn't always under the hole. Look on the roof a little uphill from the drip.</p>
+<h2>What is your garage roof made of?</h2>
+<ul>
+<li><strong>Mineral felt</strong> (bitumen felt with a gritty top): the most common. Can be patched, or stripped and re-felted.</li>
+<li><strong>Rubber (EPDM) or fibreglass (GRP)</strong>: a smooth single membrane, usually newer. Repaired with the same material.</li>
+<li><strong>Corrugated sheets</strong> of metal, plastic or cement (grey ridged sheets).</li>
+</ul>
+<p><strong>Asbestos warning.</strong> Grey cement sheets on garages built before 2000 may contain asbestos. Don't drill, cut, break, sand or pressure-wash them, and don't climb on them. Get a sample tested, and use a licensed or suitably trained contractor for removal. Cement sheets are also fragile: falls through garage and shed roofs cause serious injuries every year.</p>
+<h2>Safe temporary fixes</h2>
+<ul>
+<li><strong>From inside</strong>: put a bucket under the drip and move anything that can't get wet.</li>
+<li><strong>From a ladder at the edge</strong>, on a dry day: roof repair tape or bitumen sealant over a small, visible split, on a clean, dry surface. It buys time, not a fix.</li>
+<li><strong>A tarpaulin</strong> held down at the edges with timber battens (not bricks on the roof) can protect the roof through a wet spell.</li>
+<li><strong>Don't walk on the roof</strong> unless you know the deck is sound, and never on cement or plastic sheets.</li>
+</ul>
+<h2>Patch, re-cover or replace?</h2>
+${h.steps('Patch, re-cover or replace a garage roof', [
+  ['check', 'Patch', 'One or two small splits or a lifted seam on felt that is otherwise sound, and boards underneath that feel firm.'],
+  ['roofer', 'Re-cover', 'Blistering or cracking across the roof, several leaks, or felt well past its life. Strip it and lay new felt or a rubber (EPDM) or fibreglass (GRP) roof.'],
+  ['close', 'Replace the deck too', 'The boards feel soft or spongy, sag, or are black and rotten from the underside. A new covering on a rotten deck won\'t last.'],
+  ['shield', 'Sheet roofs', 'A cracked metal or plastic sheet can usually be swapped. Cement sheets: get them tested for asbestos first.'],
+])}
+<h2>Shared garage blocks: who's responsible?</h2>
+<p>Many garages in Croydon, Selsdon and across London are in blocks or courts with one continuous roof. If you rent the garage from the council or a housing association, the roof is usually theirs to repair, so report it. If you own a garage on a lease, check the lease: the roof may belong to the freeholder, with the cost shared through a service charge. If you own the freehold of your garage, the roof is yours, but a repair on a shared roof often needs the neighbours on board, because water runs from one roof to the next.</p>
+<h2>Typical prices</h2>
+<p>Roofing jobs are hard to price exactly from photos, so these are guide prices that the roofer confirms when they see the roof. In London and Croydon:</p>
+${h.prices('roofer', 'london', ['roof-leak', 'flat-roof-m2', 'lead-flashing-m', 'roof-inspection'])}
+<p>To book, see <a href="/roofer/croydon/">roofers in Croydon</a>, <a href="/roofer/london/">in London</a> or <a href="/roofer/cardiff/">in Cardiff</a>. If water is coming from the gutter, see <a href="/gutter-cleaning/croydon/gutter-repair/">gutter repair in Croydon</a>. Not sure who to use? Read <a href="/blog/how-to-choose-a-tradesperson/">how to choose a trustworthy tradesperson</a>.</p>`,
+    faqs: [
+      ['Why is my garage roof leaking?', 'Usually split or blistered felt, a failed seam, lifted flashing where the roof meets a wall, or water ponding on a sagging deck. Check it is not condensation first.'],
+      ['Is it a leak or condensation in my garage?', 'Condensation drips on cold, dry mornings, often all over the ceiling. A leak drips during or after rain, from the same places each time.'],
+      ['Can I patch a felt garage roof?', 'Yes, for one or two small splits on felt that is otherwise sound. If the felt is blistered or cracked across the roof, or the boards underneath are soft, it needs re-covering.'],
+      ['Could my garage roof contain asbestos?', 'Grey cement sheets on garages built before 2000 may contain asbestos. Do not drill, cut, break or pressure-wash them. Get a sample tested before any work.'],
+      ['Who repairs the roof on a garage block?', 'If you rent the garage from a council or housing association, usually them. If you own it on a lease, check the lease: the freeholder may be responsible. Freehold owners repair their own roof.'],
     ],
   },
 ];

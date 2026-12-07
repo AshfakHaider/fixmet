@@ -665,6 +665,18 @@ body.menu-open { overflow: hidden; }
 .gf-pipe { fill: var(--brand-deep); }
 .gf-drain { fill: var(--ink-3); }
 .gf-leaf { fill: var(--amber-line); stroke: var(--amber-ink); stroke-width: 1; }
+.dg-water { fill: var(--brand-tint); }
+.dg-line { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+.dg-part { fill: var(--white); stroke: var(--ink-3); stroke-width: 1.5; }
+.dg-float { fill: var(--brand); }
+.dg-pipe { stroke: var(--ink-3); stroke-width: 10; fill: none; }
+.dg-seal { fill: var(--amber-bg); stroke: var(--amber-ink); stroke-width: 2; }
+.dg-union { fill: var(--ink-2); opacity: .85; }
+.dg-bracket { fill: var(--ink-3); }
+.dg-stain { fill: var(--amber-line); opacity: .35; }
+.dg-felt { stroke: var(--ink-2); stroke-width: 8; fill: none; }
+.dg-deck { stroke: var(--brand-deep); stroke-width: 6; fill: none; }
+.dg-flash { stroke: var(--amber-ink); stroke-width: 5; fill: none; stroke-linejoin: round; }
 .gf-spill { fill: none; stroke: var(--brand); stroke-width: 3; stroke-dasharray: 6 6; }
 .vbar { display: grid; grid-template-columns: minmax(110px, 34%) 1fr 92px; align-items: center; gap: 12px; margin: 8px 0; font-size: .95rem; }
 .vbar-track { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
