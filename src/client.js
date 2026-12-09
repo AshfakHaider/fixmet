@@ -356,6 +356,89 @@
   });
 
 
+
+  /* ---------- Guide cards: filters (home + /blog/) ----------
+     Every card is in the HTML at build time; these filters only toggle
+     `hidden`, so search engines and no-JS visitors see every link. */
+  const press = (btns, on) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+
+  /* No lonely card: when the last row would hold one card, that card
+     spans the row (laid out side by side). */
+  const fitGrid = (grid) => {
+    const cards = $$('.gcard', grid);
+    cards.forEach((c) => c.classList.remove('is-wide'));
+    if (!grid.offsetParent) return;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+    if (cols < 2) return;
+    const shown = cards.filter((c) => !c.hidden);
+    let slots = 0;
+    shown.forEach((c) => {
+      const big = c.classList.contains('gcard--big') && !grid.classList.contains('is-filtered');
+      slots += big ? (cols >= 3 ? 4 : cols) : 1;
+    });
+    if (shown.length > 1 && slots % cols === 1) shown[shown.length - 1].classList.add('is-wide');
+  };
+  const fitAll = () => $$('[data-fit]').forEach(fitGrid);
+  let fitTimer;
+  window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 120); });
+
+  const homeGrid = $('[data-guides-home]');
+  if (homeGrid) {
+    const chips = $$('[data-filter]', homeGrid.parentElement);
+    chips.forEach((b) => b.addEventListener('click', () => {
+      const t = b.dataset.filter;
+      press(chips, b);
+      let n = 0;
+      $$('.gcard', homeGrid).forEach((c) => {
+        const show = t === 'all' ? !c.hasAttribute('data-extra') : (c.dataset.trade === t || !c.dataset.trade) && n < 6;
+        if (show) n++;
+        c.hidden = !show;
+      });
+      homeGrid.classList.toggle('is-filtered', t !== 'all');
+      fitGrid(homeGrid);
+    }));
+  }
+
+  const blog = $('[data-guides-blog]');
+  if (blog) {
+    const q = $('[data-q]', blog);
+    const cityBtns = $$('[data-city]', blog);
+    const tradeBtns = $$('.b-chips [data-trade]', blog);
+    const results = $('[data-results]', blog);
+    const count = $('.b-count', blog);
+    const empty = $('.b-empty', blog);
+    const state = { trade: '', city: '', q: '' };
+    const apply = () => {
+      const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      const on = !!(state.trade || state.city || words.length);
+      blog.classList.toggle('is-filtering', on);
+      let n = 0;
+      $$('.gcard', results).forEach((c) => {
+        const d = c.dataset;
+        const show = (!state.trade || !d.trade || d.trade === state.trade)
+          && (!state.city || !d.city || d.city === state.city)
+          && words.every((w) => (d.text || '').includes(w));
+        c.hidden = !show;
+        if (show) n++;
+      });
+      count.textContent = n === 1 ? '1 guide' : `${n} guides`;
+      empty.hidden = n > 0;
+      results.hidden = n === 0;
+      if (on) fitGrid(results); else fitAll();
+    };
+    let qTimer;
+    q.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = q.value.trim(); apply(); }, 120); });
+    cityBtns.forEach((b) => b.addEventListener('click', () => { state.city = b.dataset.city; press(cityBtns, b); apply(); }));
+    tradeBtns.forEach((b) => b.addEventListener('click', () => { state.trade = b.dataset.trade; press(tradeBtns, b); apply(); }));
+    $('[data-reset]', blog).addEventListener('click', () => {
+      state.trade = ''; state.city = ''; state.q = ''; q.value = '';
+      press(cityBtns, cityBtns[0]); press(tradeBtns, tradeBtns[0]); apply(); q.focus();
+    });
+    const pq = new URLSearchParams(location.search).get('q');
+    if (pq) { q.value = pq; state.q = pq.trim(); apply(); }
+  }
+  fitAll();
+
   /* ---------- Printable checklists on blog posts ---------- */
   $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 

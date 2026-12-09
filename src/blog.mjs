@@ -11,10 +11,15 @@
  * h.compare, h.appCard (all read live data; never put prices in images).
  * image: the post's featured image (scripts/blog-images.mjs renders it).
  * faqs: optional [question, answer] pairs, shown with FAQPage schema.
+ * cardPhoto: key of a real photo in src/photos.mjs / assets/blog/photo-<key>
+ * for the guide cards on the home page and /blog/ (never the title cover).
+ * Posts without one show a tile with the trade icon. trade: null = a general
+ * guide (shows under every trade filter).
  */
 export const posts = [
   {
     slug: 'plumber-cost-london',
+    cardPhoto: 'ai-plumber-sink',
     image: { eyebrow: 'Prices · London', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in London' },
     title: 'How much does a plumber cost in London? ({YEAR} prices)',
     description: 'Real {YEAR} plumber prices in London and Cardiff, job by job: leaks, blocked drains, toilets, taps and radiators, plus what makes a price go up.',
@@ -49,6 +54,7 @@ ${h.prices('plumber', 'cardiff', ['fix-leak', 'unblock-drain', 'toilet-repair', 
   },
   {
     slug: 'burst-pipe-what-to-do',
+    cardPhoto: 'frozen-drain-outlet',
     image: { eyebrow: 'Guide · Emergency', icons: ['plumber', 'bolt', 'shield'], alt: 'Fixmet guide: what to do when a pipe bursts' },
     title: 'Burst pipe? What to do in the first 10 minutes',
     description: 'A step-by-step guide to a burst or leaking pipe: find the stopcock, protect your electrics, limit the damage, and what a repair costs in London and Cardiff.',
@@ -81,6 +87,7 @@ ${h.prices('plumber', 'london', ['burst-pipe', 'fix-leak', 'leak-detection', 'st
   },
   {
     slug: 'end-of-tenancy-cleaning-checklist',
+    cardPhoto: 'ai-tenancy-clean',
     image: { eyebrow: 'Checklist · Cleaning', icons: ['cleaner', 'check', 'tag'], alt: 'Fixmet guide: end of tenancy cleaning checklist' },
     title: 'End of tenancy cleaning checklist: get your deposit back',
     description: 'A room-by-room end of tenancy cleaning checklist used by professional cleaners, plus {YEAR} prices in London and Cardiff and how deposit disputes work.',
@@ -132,6 +139,7 @@ ${h.prices('cleaner', 'cardiff', ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed'
   },
   {
     slug: 'eicr-landlords-guide',
+    cardPhoto: 'ai-fuse-box',
     image: { eyebrow: 'Landlords · Electrics', icons: ['electrician', 'shield', 'check'], alt: 'Fixmet guide: EICR for landlords' },
     title: 'EICR for landlords in England and Wales: a plain guide',
     description: 'What an EICR is, how often landlords in England and Wales need one, what C1, C2 and C3 codes mean, and what an EICR costs in London and Cardiff in {YEAR}.',
@@ -165,6 +173,7 @@ ${h.prices('electrician', 'cardiff', ['eicr-flat', 'eicr', 'fuse-box'])}
   },
   {
     slug: 'electrician-cost-cardiff',
+    cardPhoto: 'electrician-socket',
     seoDescription: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, and how Cardiff compares with London.',
     title: 'How much does an electrician cost in Cardiff? ({YEAR} prices)',
     description: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus how Cardiff compares with London and what makes a job cost more.',
@@ -196,6 +205,7 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
   },
   {
     slug: 'electrician-cost-london',
+    cardPhoto: 'electrician-socket',
     seoTitle: 'Electrician cost in London ({YEAR} prices, job by job)',
     seoDescription: 'Electrician prices in London job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates.',
     title: 'How much does an electrician cost in London? ({YEAR} prices)',
@@ -242,6 +252,7 @@ ${h.cityCompare('electrician')}
   },
   {
     slug: 'carpenter-cost-london',
+    cardPhoto: 'carpenter-door',
     seoTitle: 'Carpenter cost in London ({YEAR} prices, job by job)',
     seoDescription: 'Carpenter prices in London job by job: sticking doors, hanging doors, skirting and more, plus hourly and day rates and how to find a good carpenter.',
     title: 'How much does a carpenter cost in London? ({YEAR} prices)',
@@ -284,6 +295,7 @@ ${h.cityCompare('carpenter')}
   },
   {
     slug: 'plumber-cost-cardiff',
+    cardPhoto: 'plumber-wrench',
     seoTitle: 'Plumber cost in Cardiff ({YEAR} prices, job by job)',
     seoDescription: 'Plumber prices in Cardiff job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus first-hour and day rates.',
     title: 'How much does a plumber cost in Cardiff? ({YEAR} prices)',
@@ -325,6 +337,7 @@ ${h.cityCompare('plumber')}
   },
   {
     slug: 'roofer-cost-cardiff',
+    cardPhoto: 'flat-roof-torch-on',
     seoTitle: 'Roofer cost in Cardiff ({YEAR} prices, job by job)',
     seoDescription: 'Roof repair prices in Cardiff: slipped slates and tiles, leaks, inspections and emergency make-safe, plus per m² repair costs and day rates.',
     title: 'How much does a roofer cost in Cardiff? ({YEAR} prices)',
@@ -364,6 +377,7 @@ ${h.prices('roofer', 'cardiff', ['slipped-tiles', 'roof-leak', 'roof-inspection'
   },
   {
     slug: 'plumber-cost-croydon',
+    cardPhoto: 'plumber-radiator',
     seoTitle: 'Plumber cost in Croydon ({YEAR} prices, job by job)',
     seoDescription: 'Plumber prices in Croydon job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus who to call when the water is off.',
     title: 'How much does a plumber cost in Croydon? ({YEAR} prices)',
@@ -403,6 +417,7 @@ ${h.prices('plumber', 'croydon', ['fix-leak', 'unblock-drain', 'toilet-repair', 
   },
   {
     slug: 'handyman-cost-london',
+    cardPhoto: 'handyman-shelf',
     seoTitle: 'Handyman cost in London ({YEAR} prices, job by job)',
     seoDescription: 'Handyman prices in London job by job: TV mounting, shelves, flat-pack, curtain poles, locks and half a day of odd jobs, plus hourly and day rates.',
     title: 'How much does a handyman cost in London? ({YEAR} prices)',
@@ -438,6 +453,7 @@ ${h.prices('handyman', 'london', ['hang-pictures', 'curtain-pole', 'shelves-few'
   },
   {
     slug: 'roofer-cost-london',
+    cardPhoto: 'flat-roof-torch-on',
     seoTitle: 'Roofer cost in London ({YEAR} prices, job by job)',
     seoDescription: 'Roof repair prices in London: slipped tiles, leaks, flashing, ridge and emergency make-safe, plus per m² repair costs, day rates and scaffolding.',
     title: 'How much does a roofer cost in London? ({YEAR} prices)',
@@ -472,6 +488,7 @@ ${h.prices('roofer', 'london', ['slipped-tiles', 'roof-leak', 'roof-inspection',
   },
   {
     slug: 'window-cleaner-cost-london',
+    cardPhoto: 'window-pole',
     seoTitle: 'Window cleaning cost in London ({YEAR} prices)',
     seoDescription: 'Window cleaning prices in London by house type: terraced, semi and detached, inside and out, conservatories, and how regular rounds compare with one-off cleans.',
     title: 'How much does window cleaning cost in London? ({YEAR} prices)',
@@ -505,6 +522,7 @@ ${h.prices('window-cleaner', 'london', ['outside-terrace', 'outside-semi', 'outs
   },
   {
     slug: 'handyman-cost-cardiff',
+    cardPhoto: 'handyman-toolbox',
     seoTitle: 'Handyman cost in Cardiff ({YEAR} prices, job by job)',
     seoDescription: 'Handyman prices in Cardiff job by job: TV mounting, flat-pack, shelves, pictures and half a day of odd jobs, plus hourly and day rates.',
     title: 'How much does a handyman cost in Cardiff? ({YEAR} prices)',
@@ -541,6 +559,7 @@ ${h.cityCompare('handyman')}
   },
   {
     slug: 'cleaner-cost-cardiff',
+    cardPhoto: 'ai-tenancy-clean',
     seoTitle: 'Cleaner cost in Cardiff ({YEAR} prices, hourly and end of tenancy)',
     seoDescription: 'Cleaning prices in Cardiff: regular cleans, end of tenancy cleans by size, ovens and sofas, plus hourly rates and what a student house move-out costs.',
     title: 'How much does a cleaner cost in Cardiff? ({YEAR} prices)',
@@ -575,6 +594,7 @@ ${h.cityCompare('cleaner')}
   },
   {
     slug: 'window-cleaner-cost-cardiff',
+    cardPhoto: 'window-squeegee',
     seoTitle: 'Window cleaning cost in Cardiff ({YEAR} prices)',
     seoDescription: 'Window cleaning prices in Cardiff by house type: terraced, semi and detached, inside and out, conservatories, and regular rounds versus one-off cleans.',
     title: 'How much does window cleaning cost in Cardiff? ({YEAR} prices)',
@@ -608,6 +628,7 @@ ${h.prices('window-cleaner', 'cardiff', ['outside-terrace', 'outside-semi', 'out
   },
   {
     slug: 'gutter-cleaning-cost-cardiff',
+    cardPhoto: 'ai-gutter-terrace',
     seoTitle: 'Gutter cleaning cost in Cardiff ({YEAR} prices)',
     seoDescription: 'Gutter cleaning prices in Cardiff by house type: terraced, semi, detached and three-storey, plus when to clean and who pays for a shared gutter.',
     title: 'How much does gutter cleaning cost in Cardiff? ({YEAR} prices)',
@@ -641,6 +662,7 @@ ${h.prices('gutter-cleaning', 'cardiff', ['clean-terrace', 'clean-semi', 'clean-
   },
   {
     slug: 'removals-cost-london',
+    cardPhoto: 'removals-boxes',
     seoTitle: 'Removals cost in London ({YEAR} prices, by home size)',
     seoDescription: 'Removal prices in London and Croydon by home size: man and van, 1 to 4-bed moves and packing, plus hourly rates, parking and ULEZ.',
     title: 'How much do removals cost in London? ({YEAR} prices)',
@@ -680,6 +702,7 @@ ${h.prices('removals', 'london', ['few-items', 'move-1bed', 'move-2bed', 'move-3
   },
   {
     slug: 'emergency-plumber-vs-booking-ahead',
+    cardPhoto: 'ai-plumber-sink',
     seoTitle: 'Emergency plumber or book ahead? The real price gap',
     title: 'Emergency plumber or book ahead? What the price difference really is',
     description: 'How much more an emergency plumber costs in London and Cardiff, day and night, why the extras don\'t stack with Fixmet, and when a leak can safely wait.',
@@ -721,6 +744,7 @@ ${h.stopSteps()}
   },
   {
     slug: 'landlord-checklist-between-tenants',
+    cardPhoto: 'ai-tenancy-clean',
     seoDescription: 'What landlords in England and Wales must fix, clean and certify between tenants: gas, EICR, alarms, EPC, Rent Smart Wales and typical costs.',
     title: 'Landlord\'s checklist between tenants (England and Wales)',
     description: 'What landlords in England and Wales need to fix, clean and certify between tenants: gas, EICR, alarms, EPC, Rent Smart Wales, paperwork, and typical costs in London and Cardiff.',
@@ -770,10 +794,12 @@ ${h.compare([['cleaner', 'eot-2bed'], ['electrician', 'eicr'], ['plumber', 'toil
   },
   {
     slug: 'how-to-choose-a-tradesperson',
+    cardPhoto: 'carpenter-door',
     title: 'How to choose a trustworthy tradesperson',
     description: 'How to find a good plumber, electrician or cleaner: what to check before you book, the warning signs of a rogue trader, and how to pay safely.',
     date: '2026-12-01',
-    trade: 'plumber',
+    // General guide: no trade, so it shows under every trade filter.
+    trade: null,
     image: { eyebrow: 'Guide · Hiring', icons: ['shield', 'id', 'star'], alt: 'Fixmet guide: how to choose a trustworthy tradesperson' },
     body: (h) => `
 <p>Whether you need a good plumber for a leak, an electrician for a new socket or a cleaner at the end of a tenancy, a trustworthy tradesperson is easy to check before they arrive: they can show who they are, that they are insured, what past customers say, and a clear price. Here is what to check, and the warning signs of a rogue trader.</p>
@@ -813,6 +839,7 @@ ${h.appCard('plumber', 'london')}
   },
   {
     slug: 'blocked-gutters-signs-and-risks',
+    cardPhoto: 'gutter-overflowing',
     seoTitle: 'Blocked gutters: signs, risks and how often to clean',
     seoDescription: 'How to tell your gutters are blocked, what happens if you leave them, how often to clean them, and when a ladder job is safe to do yourself.',
     title: 'Blocked gutters: the signs, the risks and how often to clean them',
@@ -889,6 +916,7 @@ ${h.prices('gutter-cleaning', 'london', ['clean-terrace', 'clean-semi', 'clean-d
   },
   {
     slug: 'frozen-pipes-prevent-and-thaw',
+    cardPhoto: 'frozen-outdoor-tap',
     seoTitle: 'How to stop pipes freezing, and what to do if one does',
     title: 'How to stop pipes freezing this winter, and what to do if one does',
     description: 'Which pipes freeze first, simple ways to stop it, how to thaw a frozen pipe safely, what to do if it bursts, and who is responsible if you rent.',
@@ -955,6 +983,7 @@ ${h.prices('plumber', 'london', ['fix-leak', 'burst-pipe', 'outside-tap', 'stopc
   },
   {
     slug: 'electricity-keeps-tripping',
+    cardPhoto: 'ai-fuse-box',
     seoTitle: 'Why does my electricity keep tripping? RCDs and fuses',
     seoDescription: 'What it means when your power trips, RCDs versus circuit breakers, a safe way to find the faulty appliance, and when to call an electrician.',
     title: 'Why does my electricity keep tripping? A safe guide to RCDs and fuses',
@@ -1023,6 +1052,7 @@ ${h.prices('electrician', 'london', ['tripping-fuse', 'socket-switch', 'fuse-box
   },
   {
     slug: 'toilet-running-leaking-or-blocked',
+    cardPhoto: 'toilet-dual-flush',
     seoTitle: 'Toilet running, leaking or blocked? What to fix yourself',
     seoDescription: 'Why a toilet keeps running, leaks at the base or flushes weakly, how to clear a blockage safely, and when to call a plumber. UK push-button cisterns.',
     title: 'Toilet running, leaking or blocked? What you can fix and when to call a plumber',
@@ -1101,6 +1131,7 @@ ${h.prices('plumber', 'london', ['toilet-repair', 'toilet-fit', 'unblock-drain']
   },
   {
     slug: 'gutter-leaking-at-the-joint',
+    cardPhoto: 'gutter-dripping',
     seoTitle: 'Gutter dripping at the joint? Why gutters leak and the fix',
     seoDescription: 'How to tell a leaking gutter joint from an overflow or a blocked downpipe, why joints leak in winter, how they are repaired, and when to replace.',
     title: 'Gutter dripping at the joint? Why gutters leak in winter and how they’re fixed',
@@ -1162,6 +1193,7 @@ ${h.prices('gutter-cleaning', 'london', ['gutter-joint', 'repair-upvc-m', 'repai
   },
   {
     slug: 'leaking-garage-roof',
+    cardPhoto: 'flat-roof-torch-on',
     seoTitle: 'Leaking garage roof: find the cause, patch or replace?',
     seoDescription: 'Leak or condensation, where garage roofs usually leak, felt, rubber and sheet roofs, asbestos warnings, temporary fixes, and when to patch, re-cover or replace.',
     title: 'Leaking garage roof: find the cause, patch or replace?',
