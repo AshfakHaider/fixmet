@@ -229,6 +229,7 @@ function guideCard(p, { big = false, row = false, kind = false, city = false, hi
     `<span class="gcard__tag">${esc(label)}</span>`,
     city && town ? `<span class="gcard__city">${icon('pin', 13)}${GUIDE_CITIES[town]}</span>` : '',
     `<span>${kind ? `${isPriceGuide(p) ? 'Prices' : 'Fix it'} · ` : ''}${readMins(p)} min read</span>`,
+    isPriceGuide(p) ? `<span class="gcard__date">Updated <time datetime="${p.updated || p.date}">${new Date(p.updated || p.date).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</time></span>` : '',
   ].join('');
   const cls = ['gcard', big && 'gcard--big', row && 'gcard--row'].filter(Boolean).join(' ');
   const data = ` data-trade="${p.trade ?? ''}" data-city="${town}" data-text="${esc(`${title} ${description} ${label}`.toLowerCase())}"`;
