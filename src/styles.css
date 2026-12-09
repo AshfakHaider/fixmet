@@ -690,6 +690,13 @@ html:not(.js) .b-tools { display: none; }
 .b-feature .gcard--big .gcard__img { aspect-ratio: auto; flex: 1; min-height: 300px; }
 .b-feature .gcard--big .gcard__body { flex: 0 0 auto; padding: 22px 24px 24px; }
 .b-side { display: grid; gap: 20px; }
+/* Side cards stack photo over text and share the featured card's height,
+   so neither leaves an empty block of white. */
+.b-side { grid-template-rows: 1fr 1fr; }
+.b-side .gcard--row { flex-direction: column; }
+.b-side .gcard--row .gcard__img { width: auto; flex: 1 1 0; min-height: 150px; }
+.b-side .gcard--row .gcard__body { flex: 0 0 auto; }
+.b-side .gcard--row p { display: -webkit-box; }
 .b-finder { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--white); }
 .b-row { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); align-items: center; border-top: 1px solid var(--line); }
 .b-row > span { padding: 14px 20px; }
@@ -718,6 +725,8 @@ html:not(.js) .b-tools { display: none; }
   .b-feature { grid-template-columns: 1fr; }
   .b-feature .gcard--big .gcard__img { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
   .b-side { grid-template-columns: 1fr 1fr; }
+  .b-side { grid-template-rows: auto; }
+  .b-side .gcard--row .gcard__img { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
 }
 @media (max-width: 640px) {
   .ggrid, .ggrid--home, .b-side { grid-template-columns: 1fr; }
