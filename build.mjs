@@ -182,6 +182,58 @@ const jobTowns = (job) => job.towns ?? JOB_TOWNS;
 // Advice posts (not the per-city cost guides) for a trade, so service pages
 // link to the how-to articles as well as the price guides.
 const howToGuides = (tradeSlug) => posts.filter((p) => p.trade === tradeSlug && !/-cost-/.test(p.slug));
+// ---------- Guide cards (home page "Before you book" and /blog/) ----------
+// One card design for both pages. Every card is real HTML at build time; the
+// filters in client.js only toggle `hidden`, so search engines see every link.
+const GUIDE_TRADES = {
+  plumber: 'Plumbing', electrician: 'Electrical', roofer: 'Roofing', 'gutter-cleaning': 'Gutters',
+  carpenter: 'Carpentry', handyman: 'Handyman', cleaner: 'Cleaning', 'window-cleaner': 'Windows',
+  removals: 'Removals', 'painter-decorator': 'Painting', gardener: 'Gardening', builder: 'Building',
+};
+const GUIDE_CITIES = { london: 'London', croydon: 'Croydon', cardiff: 'Cardiff' };
+const guideCity = (p) => p.slug.match(/-(london|croydon|cardiff)$/)?.[1] ?? '';
+const isPriceGuide = (p) => /-cost-/.test(p.slug);
+const isLandlordGuide = (p) => /landlord|tenancy|eicr/.test(p.slug);
+const guidesNewestFirst = () => [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const readMinsCache = new Map();
+const readMins = (p) => {
+  if (!readMinsCache.has(p.slug)) {
+    const text = fillJobPrices(p.body(blogHelpers)).replace(/<[^>]+>/g, ' ');
+    const words = text.split(/\s+/).filter(Boolean).length + (p.faqs ?? []).flat().join(' ').split(/\s+/).length;
+    readMinsCache.set(p.slug, Math.max(2, Math.round(words / 220)));
+  }
+  return readMinsCache.get(p.slug);
+};
+const cardPhotoSrc = (key, big) => {
+  // card-<key>.webp is an 800 px copy for normal cards; big cards and photos
+  // that are already small use the full photo.
+  const small = `assets/blog/card-${key}.webp`;
+  return !big && existsSync(join(root, small)) ? `/${small}` : `/assets/blog/photo-${key}.webp`;
+};
+function guideCard(p, { big = false, row = false, kind = false, city = false, hidden = false, extra = false, coverFallback = false } = {}) {
+  const label = GUIDE_TRADES[p.trade] ?? 'Guide';
+  const town = guideCity(p);
+  const title = withYear(p.title);
+  const description = withYear(p.description);
+  let media;
+  if (p.cardPhoto) {
+    if (!existsSync(join(root, `assets/blog/photo-${p.cardPhoto}.webp`))) throw new Error(`Blog: no photo ${p.cardPhoto} for ${p.slug}`);
+    media = `<img src="${cardPhotoSrc(p.cardPhoto, big)}" width="1200" height="630" alt="" loading="lazy" decoding="async">`;
+  } else if (coverFallback && p.image) {
+    media = `<img src="/assets/blog/${p.slug}.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">`;
+  } else {
+    media = `${icon(p.trade || 'tag', 34)}<b>${esc(label)}</b>`;
+  }
+  const tile = !p.cardPhoto && !(coverFallback && p.image);
+  const meta = [
+    `<span class="gcard__tag">${esc(label)}</span>`,
+    city && town ? `<span class="gcard__city">${icon('pin', 13)}${GUIDE_CITIES[town]}</span>` : '',
+    `<span>${kind ? `${isPriceGuide(p) ? 'Prices' : 'Fix it'} · ` : ''}${readMins(p)} min read</span>`,
+  ].join('');
+  const cls = ['gcard', big && 'gcard--big', row && 'gcard--row'].filter(Boolean).join(' ');
+  const data = ` data-trade="${p.trade ?? ''}" data-city="${town}" data-text="${esc(`${title} ${description} ${label}`.toLowerCase())}"`;
+  return `<a class="${cls}" href="/blog/${p.slug}/"${data}${extra ? ' data-extra' : ''}${hidden ? ' hidden' : ''}><div class="gcard__img${tile ? ' gcard__img--tile' : ''}">${media}</div><div class="gcard__body"><div class="gcard__meta">${meta}</div><h3>${esc(title)}</h3><p>${esc(description)}</p><span class="gcard__more">Read guide ${icon('arrow', 16)}</span></div></a>`;
+}
 const jobPagesFor = (trade, town) => {
   const city = town?.parent ?? town?.slug;
   return jobPages.filter((j) => j.trade === trade.slug && jobTowns(j).includes(city)).map((j) => ({ ...j, city }));
@@ -1697,7 +1749,7 @@ ${whySection(null)}
       <div style="display:grid;gap:14px"><span class="eyebrow">Guides</span><h2 id="guides-h">Before you book</h2></div>
       <a class="btn btn--outline btn--sm" href="/blog/">All guides ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
     </div>
-    <div class="blog-list">${[...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map((p) => `<a class="card blog-card" href="/blog/${p.slug}/"><h3>${esc(withYear(p.title))}</h3><p>${esc(withYear(p.description))}</p></a>`).join('')}</div>
+    ${homeGuides()}
   </div>
 </section>
 <section class="section" id="contractors" aria-labelledby="pro-h">
@@ -2391,20 +2443,70 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.tit
   return path;
 }
 
+// Home page "Before you book": the 6 newest guides (the newest as a big
+// card), plus up to 6 per trade filter rendered hidden (data-extra).
+const HOME_GUIDE_TRADES = ['plumber', 'gutter-cleaning', 'roofer', 'electrician', 'carpenter'];
+function homeGuides() {
+  const sorted = guidesNewestFirst();
+  const top = sorted.slice(0, 6);
+  const filters = HOME_GUIDE_TRADES.filter((t) => sorted.some((p) => p.trade === t));
+  const extras = [];
+  for (const t of filters) {
+    for (const p of sorted.filter((x) => x.trade === t || !x.trade).slice(0, 6)) if (!top.includes(p) && !extras.includes(p)) extras.push(p);
+  }
+  const chip = (value, label, on) => `<button class="gfilter" type="button" data-filter="${value}" aria-pressed="${on}">${esc(label)}</button>`;
+  return `<div class="gfilters" role="group" aria-label="Filter guides by trade">${chip('all', 'All', true)}${filters.map((t) => chip(t, GUIDE_TRADES[t], false)).join('')}</div>
+    <div class="ggrid ggrid--home" data-guides-home data-fit>${top.map((p, i) => guideCard(p, { big: i === 0, kind: true, coverFallback: true })).join('')}${extras.map((p) => guideCard(p, { kind: true, coverFallback: true, hidden: true, extra: true })).join('')}</div>`;
+}
+
+const BLOG_TRADE_ORDER = ['plumber', 'electrician', 'roofer', 'gutter-cleaning', 'carpenter', 'handyman', 'cleaner', 'window-cleaner', 'removals', 'painter-decorator', 'gardener', 'builder'];
 function blogIndexPage() {
   const path = '/blog/';
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path }]);
   const title = 'Home repair guides and prices | Fixmet blog';
-  const description = 'Plain guides to home repairs in London and Cardiff: what jobs cost, what to do in an emergency, and what landlords and tenants need to know.';
-  const sorted = [...posts].map((p) => ({ ...p, title: withYear(p.title), description: withYear(p.description) })).sort((a, b) => b.date.localeCompare(a.date));
+  const description = 'Plain guides to home repairs in London, Croydon and Cardiff: what jobs cost, what to do in an emergency, and what landlords and tenants need to know.';
+  const sorted = guidesNewestFirst();
+  const latest = sorted[0];
+  const side = sorted.filter((p) => p !== latest && !isPriceGuide(p)).slice(0, 2);
+  const fixIt = sorted.filter((p) => !isPriceGuide(p) && !isLandlordGuide(p) && p !== latest && !side.includes(p));
+  const landlords = sorted.filter(isLandlordGuide);
+  const priceTrades = [...new Set(sorted.filter(isPriceGuide).map((p) => p.trade))].sort((a, b) => GUIDE_TRADES[a].localeCompare(GUIDE_TRADES[b]));
+  const chipTrades = BLOG_TRADE_ORDER.filter((t) => posts.some((p) => p.trade === t));
+  const cities = Object.entries(GUIDE_CITIES);
+  const cell = (trade, city, name) => {
+    const p = posts.find((x) => x.slug === `${trade}-cost-${city}`);
+    return `<span role="cell">${p ? `<a href="/blog/${p.slug}/"><span class="b-long">${name} prices</span><span class="b-short">${name}</span>${icon('arrow', 14)}</a>` : '<span class="b-soon"><span class="b-long">Coming soon</span><span class="b-short">soon</span></span>'}</span>`;
+  };
+  const section = (id, h, sub, inner) => `<section class="b-sec" aria-labelledby="${id}"><div class="wrap"><h2 id="${id}">${h}</h2><p class="b-sub">${sub}</p>${inner}</div></section>`;
+  const card = (p, o = {}) => guideCard(p, { city: true, ...o });
   const body = `
 ${pageHero({ crumbs, eyebrow: 'Guides', h1: 'The Fixmet <span class="accent">blog</span>', lead: esc(description) })}
-<section class="section">
-  <div class="wrap">
-    <div class="blog-list">${sorted.map((p) => `<a class="card blog-card" href="/blog/${p.slug}/">${p.image ? `<img src="/assets/blog/${p.slug}.webp" width="1200" height="630" alt="" loading="lazy">` : ''}<small>${postDate(p.date)}</small><h2 class="h3">${esc(p.title)}</h2><p>${esc(p.description)}</p></a>`).join('')}</div>
+<div class="bguides" data-guides-blog>
+  <div class="b-tools">
+    <div class="wrap">
+      <div class="b-toolrow">
+        <label class="b-search">${icon('search', 18)}<span class="sr-only">Search guides</span><input type="search" placeholder="Search guides, e.g. leak, EICR, gutter" autocomplete="off" data-q></label>
+        <div class="b-seg" role="group" aria-label="Filter guides by area"><button type="button" data-city="" aria-pressed="true">All areas</button>${cities.map(([slug, name]) => `<button type="button" data-city="${slug}" aria-pressed="false">${name}</button>`).join('')}</div>
+      </div>
+      <div class="b-chips" role="group" aria-label="Filter guides by trade"><button class="gfilter" type="button" data-trade="" aria-pressed="true">All trades</button>${chipTrades.map((t) => `<button class="gfilter" type="button" data-trade="${t}" aria-pressed="false">${icon(t, 16)}${GUIDE_TRADES[t]}</button>`).join('')}</div>
+    </div>
   </div>
-</section>`;
-  write('blog/index.html', layout({ title, description, path, body, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, itemListLd('Blog posts', sorted.map((p) => ({ name: p.title, path: `/blog/${p.slug}/` })))] }));
+  <div class="b-browse">
+    ${section('latest-h', 'Latest guides', 'The newest guides first.', `<div class="b-feature">${card(latest, { big: true })}<div class="b-side">${side.map((p) => card(p, { row: true })).join('')}</div></div>`)}
+    ${section('costs-h', 'What it costs', 'Typical prices from local firms, job by job. Pick your trade and area.', `<div class="b-finder" role="table" aria-label="Price guides by trade and area"><div class="b-row b-row--head" role="row"><span role="columnheader">Trade</span>${cities.map(([, name]) => `<span role="columnheader">${icon('pin', 14)}${name}</span>`).join('')}</div>${priceTrades.map((t) => `<div class="b-row" role="row"><span role="rowheader" class="b-trade">${icon(t, 18)}${GUIDE_TRADES[t]}</span>${cities.map(([slug, name]) => cell(t, slug, name)).join('')}</div>`).join('')}</div>`)}
+    ${section('fixit-h', 'Fix it or call a pro', 'What you can safely do yourself, and when to book someone.', `<div class="ggrid" data-fit>${fixIt.map((p) => card(p)).join('')}</div>`)}
+    ${section('landlords-h', 'Landlords and tenants', 'Checks, certificates and deposits in England and Wales.', `<div class="ggrid" data-fit>${landlords.map((p) => card(p)).join('')}</div>`)}
+  </div>
+  <section class="b-results" aria-labelledby="results-h">
+    <div class="wrap">
+      <h2 id="results-h" class="sr-only">Matching guides</h2>
+      <p class="b-count" aria-live="polite">${sorted.length} guides</p>
+      <div class="ggrid" data-fit data-results>${sorted.map((p) => card(p)).join('')}</div>
+      <div class="b-empty" hidden><p>No guides match that yet.</p><button class="btn btn--outline btn--sm" type="button" data-reset>Show all guides</button></div>
+    </div>
+  </section>
+</div>`;
+  write('blog/index.html', layout({ title, description, path, body, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, itemListLd('Blog posts', sorted.map((p) => ({ name: withYear(p.title), path: `/blog/${p.slug}/` })))] }));
   return path;
 }
 
