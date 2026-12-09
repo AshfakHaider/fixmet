@@ -1,0 +1,83 @@
+{
+  "carpenter-door": {
+    "w": 1400,
+    "h": 934,
+    "author": "Ksenia Chernaya",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/crop-person-screwing-door-hinge-5691502/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Carpenter screwing a hinge onto a white painted door frame with a cordless drill"
+  },
+  "handyman-shelf": {
+    "w": 1400,
+    "h": 934,
+    "author": "Ksenia Chernaya",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/crop-man-painting-walls-in-room-5691679/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Handyman drilling into a white wall in a home, partly hidden behind the wall"
+  },
+  "handyman-toolbox": {
+    "w": 1400,
+    "h": 934,
+    "author": "Sóc Năng Động",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-hands-assembling-wooden-furniture-31755424/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Hands assembling a wooden stool with a hex key"
+  },
+  "window-squeegee": {
+    "w": 1400,
+    "h": 927,
+    "author": "Blissful Place Cleaning company in Perth",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/person-cleaning-window-with-squeegee-and-gloves-31435403/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Gloved hand wiping a soapy window with a squeegee"
+  },
+  "window-pole": {
+    "w": 1400,
+    "h": 933,
+    "author": "atelierbyvineeth . . .",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/woman-cleaning-green-exterior-window-in-ireland-36825199/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Cleaner wiping a green painted window frame from outside the house"
+  },
+  "removals-boxes": {
+    "w": 1400,
+    "h": 787,
+    "author": "Artem Podrez",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/man-stacking-boxes-in-a-van-5025665/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Man loading cardboard boxes into the back of a van"
+  },
+  "plumber-wrench": {
+    "w": 1400,
+    "h": 933,
+    "author": "Anıl Karakaya",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/plumber-installs-pipe-fittings-6419128/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Plumber's hands tightening a brass fitting on steel water pipes"
+  },
+  "plumber-radiator": {
+    "w": 1400,
+    "h": 930,
+    "author": "BOOM 💥 Photography",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/hand-of-a-person-turning-the-radiator-valve-12644994/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Hand turning the thermostatic valve on a white radiator"
+  },
+  "electrician-socket": {
+    "w": 1400,
+    "h": 933,
+    "author": "Antoni Shkraba",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/a-man-using-power-tool-4981794/",
+    "licence": "Pexels License (free to use, no credit required)",
+    "alt": "Gloved hands fitting a wall switch with a cordless drill"
+  }
+}
