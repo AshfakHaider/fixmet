@@ -173,7 +173,7 @@ ${h.prices('electrician', 'cardiff', ['eicr-flat', 'eicr', 'fuse-box'])}
   },
   {
     slug: 'electrician-cost-cardiff',
-    cardPhoto: 'ai-fuse-box',
+    cardPhoto: 'electrician-socket',
     seoDescription: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, and how Cardiff compares with London.',
     title: 'How much does an electrician cost in Cardiff? ({YEAR} prices)',
     description: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus how Cardiff compares with London and what makes a job cost more.',
@@ -205,7 +205,7 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
   },
   {
     slug: 'electrician-cost-london',
-    cardPhoto: 'ai-fuse-box',
+    cardPhoto: 'electrician-socket',
     seoTitle: 'Electrician cost in London ({YEAR} prices, job by job)',
     seoDescription: 'Electrician prices in London job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates.',
     title: 'How much does an electrician cost in London? ({YEAR} prices)',
@@ -252,6 +252,7 @@ ${h.cityCompare('electrician')}
   },
   {
     slug: 'carpenter-cost-london',
+    cardPhoto: 'carpenter-door',
     seoTitle: 'Carpenter cost in London ({YEAR} prices, job by job)',
     seoDescription: 'Carpenter prices in London job by job: sticking doors, hanging doors, skirting and more, plus hourly and day rates and how to find a good carpenter.',
     title: 'How much does a carpenter cost in London? ({YEAR} prices)',
@@ -294,7 +295,7 @@ ${h.cityCompare('carpenter')}
   },
   {
     slug: 'plumber-cost-cardiff',
-    cardPhoto: 'ai-plumber-sink',
+    cardPhoto: 'plumber-wrench',
     seoTitle: 'Plumber cost in Cardiff ({YEAR} prices, job by job)',
     seoDescription: 'Plumber prices in Cardiff job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus first-hour and day rates.',
     title: 'How much does a plumber cost in Cardiff? ({YEAR} prices)',
@@ -376,7 +377,7 @@ ${h.prices('roofer', 'cardiff', ['slipped-tiles', 'roof-leak', 'roof-inspection'
   },
   {
     slug: 'plumber-cost-croydon',
-    cardPhoto: 'ai-plumber-sink',
+    cardPhoto: 'plumber-radiator',
     seoTitle: 'Plumber cost in Croydon ({YEAR} prices, job by job)',
     seoDescription: 'Plumber prices in Croydon job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus who to call when the water is off.',
     title: 'How much does a plumber cost in Croydon? ({YEAR} prices)',
@@ -416,6 +417,7 @@ ${h.prices('plumber', 'croydon', ['fix-leak', 'unblock-drain', 'toilet-repair', 
   },
   {
     slug: 'handyman-cost-london',
+    cardPhoto: 'handyman-shelf',
     seoTitle: 'Handyman cost in London ({YEAR} prices, job by job)',
     seoDescription: 'Handyman prices in London job by job: TV mounting, shelves, flat-pack, curtain poles, locks and half a day of odd jobs, plus hourly and day rates.',
     title: 'How much does a handyman cost in London? ({YEAR} prices)',
@@ -486,6 +488,7 @@ ${h.prices('roofer', 'london', ['slipped-tiles', 'roof-leak', 'roof-inspection',
   },
   {
     slug: 'window-cleaner-cost-london',
+    cardPhoto: 'window-pole',
     seoTitle: 'Window cleaning cost in London ({YEAR} prices)',
     seoDescription: 'Window cleaning prices in London by house type: terraced, semi and detached, inside and out, conservatories, and how regular rounds compare with one-off cleans.',
     title: 'How much does window cleaning cost in London? ({YEAR} prices)',
@@ -519,6 +522,7 @@ ${h.prices('window-cleaner', 'london', ['outside-terrace', 'outside-semi', 'outs
   },
   {
     slug: 'handyman-cost-cardiff',
+    cardPhoto: 'handyman-toolbox',
     seoTitle: 'Handyman cost in Cardiff ({YEAR} prices, job by job)',
     seoDescription: 'Handyman prices in Cardiff job by job: TV mounting, flat-pack, shelves, pictures and half a day of odd jobs, plus hourly and day rates.',
     title: 'How much does a handyman cost in Cardiff? ({YEAR} prices)',
@@ -590,6 +594,7 @@ ${h.cityCompare('cleaner')}
   },
   {
     slug: 'window-cleaner-cost-cardiff',
+    cardPhoto: 'window-squeegee',
     seoTitle: 'Window cleaning cost in Cardiff ({YEAR} prices)',
     seoDescription: 'Window cleaning prices in Cardiff by house type: terraced, semi and detached, inside and out, conservatories, and regular rounds versus one-off cleans.',
     title: 'How much does window cleaning cost in Cardiff? ({YEAR} prices)',
@@ -657,6 +662,7 @@ ${h.prices('gutter-cleaning', 'cardiff', ['clean-terrace', 'clean-semi', 'clean-
   },
   {
     slug: 'removals-cost-london',
+    cardPhoto: 'removals-boxes',
     seoTitle: 'Removals cost in London ({YEAR} prices, by home size)',
     seoDescription: 'Removal prices in London and Croydon by home size: man and van, 1 to 4-bed moves and packing, plus hourly rates, parking and ULEZ.',
     title: 'How much do removals cost in London? ({YEAR} prices)',
@@ -788,7 +794,7 @@ ${h.compare([['cleaner', 'eot-2bed'], ['electrician', 'eicr'], ['plumber', 'toil
   },
   {
     slug: 'how-to-choose-a-tradesperson',
-    cardPhoto: 'ai-plumber-sink',
+    cardPhoto: 'carpenter-door',
     title: 'How to choose a trustworthy tradesperson',
     description: 'How to find a good plumber, electrician or cleaner: what to check before you book, the warning signs of a rogue trader, and how to pay safely.',
     date: '2026-12-01',
