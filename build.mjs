@@ -71,7 +71,16 @@ const round = (n) => Math.round(n);
 // London and Cardiff have their own prices for each trade (from the price
 // guides). Other towns use the national figures times their estimated
 // price level (see towns in data.mjs) until we check them.
-const cityOf = (town) => (town?.london ? 'london' : town?.slug === 'cardiff' || town?.parent === 'cardiff' ? 'cardiff' : null);
+// Towns with their own price levels in the backend price guides.
+const PRICE_CITIES = { london: 'London', cardiff: 'Cardiff', birmingham: 'Birmingham', sheffield: 'Sheffield' };
+const cityOf = (town) =>
+  town?.london
+    ? 'london'
+    : town?.slug === 'cardiff' || town?.parent === 'cardiff'
+      ? 'cardiff'
+      : PRICE_CITIES[town?.slug] && town?.slug !== 'london'
+        ? town.slug
+        : null;
 const area = (town, trade) => {
   const city = cityOf(town);
   if (city) return trade.guideData.cityPercent[city] / 100;
@@ -85,7 +94,10 @@ const area = (town, trade) => {
 // "Coming soon" badge and expected prices, but are noindex and left out of the
 // sitemap until the town has `live: true` (set it only when contractors there
 // are ready, and check the town's prices first).
-const isSoon = (town) => Boolean(town) && !town.live;
+// A town may open trade by trade (`liveTrades`: trade slugs). Its other
+// trade pages stay "Coming soon".
+const isSoon = (town, trade) =>
+  Boolean(town) && (!town.live || Boolean(trade && town.liveTrades && !town.liveTrades.includes(trade.slug)));
 const soonBadge = '<span class="badge badge--amber">Coming soon</span>';
 const liveTowns = () => towns.filter((t) => t.live);
 const liveNames = () => liveTowns().map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
@@ -139,7 +151,7 @@ const dayPrice = (trade, town) => round(trade.callout * calloutArea(town, trade)
 const localDayRange = (trade, town) => {
   const city = cityOf(town);
   if (!city) return null;
-  const part = trade.guideData.rates.split(/[.;]\s*/).find((x) => x.startsWith(city === 'london' ? 'London' : 'Cardiff'));
+  const part = trade.guideData.rates.split(/[.;]\s*/).find((x) => x.startsWith(PRICE_CITIES[city]));
   const m = part?.match(/£([\d,]+)–£([\d,]+) a day/);
   return m ? `£${m[1]}–£${m[2]}` : null;
 };
@@ -168,13 +180,13 @@ const jobPrice = (trade, job, town) => jobRange(trade, job, town).typical;
 const cityNote = (trade, town) => {
   const city = cityOf(town);
   if (!city) {
-    if (!isSoon(town)) return '';
+    if (!isSoon(town, trade)) return '';
     const level = Math.round(area(town, trade) * 100) - 100;
     const vs = Math.abs(level) < 3 ? 'about the same as the UK average' : `about ${Math.abs(level)}% ${level > 0 ? 'above' : 'below'} the UK average`;
     return ` These are expected ${town.name} prices, ${vs}. We'll check them against local firms before we open in ${town.name}.`;
   }
   const pct = trade.guideData.cityPercent[city] - 100;
-  const name = city === 'london' ? 'London' : 'Cardiff';
+  const name = PRICE_CITIES[city];
   if (Math.abs(pct) < 3) return ` ${name} prices are about the same as elsewhere in the UK.`;
   return ` ${name} ${trade.service} prices are about ${Math.abs(pct)}% ${pct > 0 ? 'higher' : 'lower'} than elsewhere in the UK, in line with local firms.`;
 };
@@ -451,8 +463,8 @@ const appButton = (label, cls = 'btn btn--primary') =>
   `<a class="${cls}" href="${site.appStoreUrl}" data-app-link rel="noopener">${esc(label)}${icon('arrow', 18).replace('<svg', '<svg class="i-arrow"')}</a>`;
 
 // The main button. Coming-soon pages link to the live areas instead of the app.
-const mainButton = (label, cls, town) =>
-  isSoon(town) ? `<a class="${cls ?? 'btn btn--primary'}" href="/areas/">See live areas</a>` : appButton(label, cls);
+const mainButton = (label, cls, town, trade) =>
+  isSoon(town, trade) ? `<a class="${cls ?? 'btn btn--primary'}" href="/areas/">See live areas</a>` : appButton(label, cls);
 
 function breadcrumbs(items) {
   const html = `<nav aria-label="Breadcrumb"><ol class="crumbs">${items
@@ -586,7 +598,7 @@ function palette() {
 </dialog>`;
 }
 
-function layout({ title, description, path, body, graph = [], mobileCta, cta, town, noindex = isSoon(town), image, trade }) {
+function layout({ title, description, path, body, graph = [], mobileCta, cta, town, trade, noindex = isSoon(town, trade), image }) {
   if (noindex) noindexPaths.add(path);
   const ogImage = image ? url(image.path) : url('/assets/fixmet-og.png');
   const ogAlt = image ? image.alt : 'Fixmet: home repairs, priced from your photos';
@@ -636,7 +648,7 @@ ${body}
 ${cta ?? finalCta(trade, town)}
 </main>
 ${footer(town)}
-<div class="mobile-cta">${mobileCta ?? ''}${mainButton(trade ? `Get a ${priceWord(trade)} price` : 'Get a price', undefined, town)}</div>
+<div class="mobile-cta">${mobileCta ?? ''}${mainButton(trade ? `Get a ${priceWord(trade)} price` : 'Get a price', undefined, town, trade)}</div>
 ${palette()}
 </body>
 </html>
@@ -671,17 +683,17 @@ function mockCard(trade, town, shown) {
   const job = shown ?? trade.jobs[0];
   return `<div class="mock" aria-hidden="true">
         <div class="mock-card">
-          <div class="mock-head">${markSvg({ size: 36, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}<span><b>${isSoon(town) ? 'Example job' : 'Your Fixmet price'}</b><small>${isSoon(town) ? 'Not open here yet' : 'From 3 photos'}</small></span><span class="badge">${isSoon(town) ? 'Expected price' : trade.guidePrice ? 'Guide price' : 'Fixed price'}</span></div>
+          <div class="mock-head">${markSvg({ size: 36, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}<span><b>${isSoon(town, trade) ? 'Example job' : 'Your Fixmet price'}</b><small>${isSoon(town, trade) ? 'Not open here yet' : 'From 3 photos'}</small></span><span class="badge">${isSoon(town, trade) ? 'Expected price' : trade.guidePrice ? 'Guide price' : 'Fixed price'}</span></div>
           <div class="mock-photos"><span>${icon('camera', 22)}</span><span>${icon(trade.slug, 22)}</span><span>${icon('chat', 22)}</span></div>
           <div class="mock-progress"><i></i></div>
           <div class="mock-price"><div><span>${esc(job.name)}</span><strong>${gbp(jobPrice(trade, job, town))}</strong></div></div>
           <div class="mock-meta">
             <div><span>Area</span><b>${esc(town ? town.name : 'Near you')}</b></div>
-            <div><span>Contractor</span><b>${isSoon(town) ? 'Coming soon' : 'At a time you pick'}</b></div>
+            <div><span>Contractor</span><b>${isSoon(town, trade) ? 'Coming soon' : 'At a time you pick'}</b></div>
             <div><span>Charged</span><b>When the job is done</b></div>
           </div>
         </div>
-        ${isSoon(town) ? '' : `<div class="mock-toast"><span class="ico">${icon('star', 18)}</span><span><b>See who's coming</b><small>Rating and any reviews</small></span></div>`}
+        ${isSoon(town, trade) ? '' : `<div class="mock-toast"><span class="ico">${icon('star', 18)}</span><span><b>See who's coming</b><small>Rating and any reviews</small></span></div>`}
       </div>`;
 }
 
@@ -700,7 +712,7 @@ function trustBar(trade) {
 }
 
 function howItWorks(trade, town) {
-  const soon = isSoon(town);
+  const soon = isSoon(town, trade);
   const steps = [
     ['camera', 'Show us the job', 'Take a few photos and add a voice note or a line of text. No forms, and no waiting for call-backs.'],
     ['tag', `Get a ${priceWord(trade)} price`, `In about a minute you see a price based on typical UK ${trade ? trade.service : 'trade'} rates. ${soon ? 'Then pick a time.' : 'Then pick a time, or choose Instant to see if someone is free now.'}`],
@@ -721,7 +733,7 @@ function howItWorks(trade, town) {
 }
 
 function whySection(trade, town) {
-  const soon = isSoon(town);
+  const soon = isSoon(town, trade);
   const person = trade ? who(trade) : 'tradesperson';
   return `<section class="section" id="why" aria-labelledby="why-h">
   <div class="wrap">
@@ -757,7 +769,7 @@ function whySection(trade, town) {
     <div class="band" style="margin-top:20px"${reveal()}>
       <span class="ico ico--lg">${icon('shield', 26)}</span>
       <div><h3 style="font-size:1.4rem;margin-bottom:8px">The Fixmet guarantee</h3><p>${esc(site.guarantee)}</p></div>
-      ${mainButton('Get a price', 'btn btn--light', town)}
+      ${mainButton('Get a price', 'btn btn--light', town, trade)}
       <div class="band-mark">${markSvg({ size: 260, variant: 'white', title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</div>
     </div>
   </div>
@@ -780,7 +792,7 @@ function faqSection(faqs, heading) {
 }
 
 function finalCta(trade, town) {
-  const soon = isSoon(town);
+  const soon = isSoon(town, trade);
   return `<section class="section section--tight" id="get-app" aria-labelledby="cta-h">
   <div class="wrap">
     <div class="band cta-final"${reveal()}>
@@ -798,14 +810,14 @@ function priceTable(trade, town, id) {
   return `<div class="panel"${reveal()}>
         <div class="panel-head">
           <h3>Common ${esc(trade.service)} jobs</h3>
-          ${isSoon(town) || !instantExtraFor(trade, town) ? '' : `<div class="toggle" data-price-toggle data-instant="${instantPctFor(trade, town)}" data-target="${id}" role="group" aria-label="Booking type" hidden>
+          ${isSoon(town, trade) || !instantExtraFor(trade, town) ? '' : `<div class="toggle" data-price-toggle data-instant="${instantPctFor(trade, town)}" data-target="${id}" role="group" aria-label="Booking type" hidden>
             <span class="thumb"></span>
             <button type="button" data-mode="scheduled" aria-pressed="true">Book a time</button>
             <button type="button" data-mode="instant" aria-pressed="false">${icon('bolt', 14)}Instant +${instantExtraFor(trade, town)}%</button>
           </div>`}
         </div>
         <table class="prices" id="${id}">
-          <caption class="sr-only">${isSoon(town) ? 'Expected ' : ''}${esc(isSoon(town) ? trade.name.toLowerCase() : trade.name)} prices${town ? ` in ${esc(town.name)}` : ''}</caption>
+          <caption class="sr-only">${isSoon(town, trade) ? 'Expected ' : ''}${esc(isSoon(town, trade) ? trade.name.toLowerCase() : trade.name)} prices${town ? ` in ${esc(town.name)}` : ''}</caption>
           <thead><tr><th scope="col">Job</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead>
           <tbody aria-live="polite">${trade.guideData.jobs
             .map((job) => {
@@ -830,16 +842,16 @@ function breakdown(trade, town) {
   const rate = round(trade.rate * area(town, trade));
   const callout = calloutFor(trade, town);
   return `<div class="panel breakdown"${reveal(1)}>
-        <h3>${isSoon(town) ? 'How we estimate the minimum' : 'How the price is worked out'}</h3>
+        <h3>${isSoon(town, trade) ? 'How we estimate the minimum' : 'How the price is worked out'}</h3>
         <dl>
           <div><dt>Hourly rate</dt><dd>${gbp(rate)}</dd></div>
           <div><dt>Call-out fee</dt><dd>${callout ? gbp(callout) : 'None'}</dd></div>
           <div><dt>Minimum time</dt><dd>${hours(trade.minHours)}</dd></div>
-          ${localDayRange(trade, town) ? `<div><dt>Typical day rate in ${cityOf(town) === 'london' ? 'London' : 'Cardiff'}</dt><dd>${localDayRange(trade, town)}</dd></div>` : `<div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>`}
-          ${showDayRate ? `<div><dt>${isSoon(town) ? 'Estimated' : 'Typical'} day rate${cityOf(town) ? ` in ${town.name}` : town ? '' : ' outside London'}</dt><dd>${gbp(round(dayRate.low * area(town, trade)))}–${gbp(round(dayRate.high * area(town, trade)))}</dd></div>` : ''}
-          ${isSoon(town) ? '' : `<div><dt>Instant jobs</dt><dd>${instantExtraFor(trade, town) ? `+${instantExtraFor(trade, town)}%` : 'Same price'}</dd></div>`}
+          ${localDayRange(trade, town) ? `<div><dt>Typical day rate in ${PRICE_CITIES[cityOf(town)]}</dt><dd>${localDayRange(trade, town)}</dd></div>` : `<div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>`}
+          ${showDayRate ? `<div><dt>${isSoon(town, trade) ? 'Estimated' : 'Typical'} day rate${cityOf(town) ? ` in ${town.name}` : town ? '' : ' outside London'}</dt><dd>${gbp(round(dayRate.low * area(town, trade)))}–${gbp(round(dayRate.high * area(town, trade)))}</dd></div>` : ''}
+          ${isSoon(town, trade) ? '' : `<div><dt>Instant jobs</dt><dd>${instantExtraFor(trade, town) ? `+${instantExtraFor(trade, town)}%` : 'Same price'}</dd></div>`}
         </dl>
-        <p class="formula">${callout ? `${gbp(callout)} call-out + ` : ''}${hours(trade.minHours)} × ${gbp(rate)} = <strong>${gbp(fromPrice(trade, town))}</strong> ${isSoon(town) ? 'expected ' : ''}minimum, plus any parts.</p>
+        <p class="formula">${callout ? `${gbp(callout)} call-out + ` : ''}${hours(trade.minHours)} × ${gbp(rate)} = <strong>${gbp(fromPrice(trade, town))}</strong> ${isSoon(town, trade) ? 'expected ' : ''}minimum, plus any parts.</p>
       </div>`;
 }
 
@@ -859,7 +871,7 @@ function outOfHoursNote(g) {
 
 function guideDetails(trade, town) {
   const g = trade.guideData;
-  const soon = isSoon(town);
+  const soon = isSoon(town, trade);
   return `<div class="guide-grid">
       <div class="card"${reveal()}><h3>${icon('check', 20)} What's included</h3><p>${esc(g.included)}</p></div>
       <div class="card"${reveal(1)}><h3>Not included</h3><p>${esc(g.notIncluded)}</p></div>
@@ -950,7 +962,7 @@ function answerFaqs(trade, town) {
 function commonFaqs(trade, town) {
   const where = town ? ` in ${town.name}` : '';
   const from = fromPrice(trade, town);
-  if (isSoon(town)) return soonFaqs(trade, town);
+  if (isSoon(town, trade)) return soonFaqs(trade, town);
   return [
     [
       `How much does ${an(who(trade))} cost${where}?`,
@@ -972,7 +984,7 @@ function commonFaqs(trade, town) {
           [
             `How much does ${an(who(trade))} charge per day in ${town.name}?`,
             localDayRange(trade, town)
-              ? `Most ${trade.plural} in ${cityOf(town) === 'london' ? 'London' : 'Cardiff'} charge about ${localDayRange(trade, town)} a day. With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. Most small jobs take far less than a day.`
+              ? `Most ${trade.plural} in ${PRICE_CITIES[cityOf(town)]} charge about ${localDayRange(trade, town)} a day. With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. Most small jobs take far less than a day.`
               : `With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. It's worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${calloutFor(trade, town) ? ` and a ${gbp(calloutFor(trade, town))} call-out` : ''}, and most small jobs take far less than a day.`,
           ],
           [
@@ -991,9 +1003,9 @@ function commonFaqs(trade, town) {
 }
 
 const tradeTile = (t, town) =>
-  `<a class="tile" href="/${t.slug}/${town ? `${town.slug}/` : ''}"><span class="ico">${icon(t.slug, 22)}</span><span><b>${esc(t.name)}</b><small>${isSoon(town) ? 'Expected from' : 'From'} <strong>${gbp(fromPrice(t, town))}</strong></small></span><span class="tile-go">${icon('chevron', 20)}</span></a>`;
+  `<a class="tile" href="/${t.slug}/${town ? `${town.slug}/` : ''}"><span class="ico">${icon(t.slug, 22)}</span><span><b>${esc(t.name)}</b><small>${isSoon(town, t) ? 'Expected from' : 'From'} <strong>${gbp(fromPrice(t, town))}</strong></small></span><span class="tile-go">${icon('chevron', 20)}</span></a>`;
 const townTile = (t, trade) =>
-  `<a class="tile" href="${trade ? `/${trade.slug}/${t.slug}/` : `/areas/${t.slug}/`}"><span class="ico">${icon('pin', 22)}</span><span><b>${esc(trade ? `${trade.name} in ${t.name}` : t.name)}${isSoon(t) ? ` ${soonBadge}` : ''}</b><small>${trade ? `${isSoon(t) ? 'Expected from' : 'From'} <strong>${gbp(fromPrice(trade, t))}</strong>` : esc(t.partOf ? `Part of ${t.partOf}` : t.region)}</small></span><span class="tile-go">${icon('chevron', 20)}</span></a>`;
+  `<a class="tile" href="${trade ? `/${trade.slug}/${t.slug}/` : `/areas/${t.slug}/`}"><span class="ico">${icon('pin', 22)}</span><span><b>${esc(trade ? `${trade.name} in ${t.name}` : t.name)}${isSoon(t, trade) ? ` ${soonBadge}` : ''}</b><small>${trade ? `${isSoon(t, trade) ? 'Expected from' : 'From'} <strong>${gbp(fromPrice(trade, t))}</strong>` : esc(t.partOf ? `Part of ${t.partOf}` : t.region)}</small></span><span class="tile-go">${icon('chevron', 20)}</span></a>`;
 
 function simpleHero({ crumbs, eyebrow, h1, lead, extra = '' }) {
   return `<section class="hero">
@@ -1043,7 +1055,7 @@ function tradeTownPage(trade, town) {
   ]);
   const local = localGuide(trade, town);
   const faqs = [...(local?.faqs ?? []), ...commonFaqs(trade, town)];
-  const soon = isSoon(town);
+  const soon = isSoon(town, trade);
   const title = soon
     ? `${trade.name} in ${town.name}: prices from ${gbp(from)} (coming soon) | Fixmet`
     : liveTownTitle(trade, town, from);
@@ -1117,7 +1129,7 @@ ${soon ? '' : trustBar(trade)}
       <li><a href="#faqs">Questions</a></li>
       <li><a href="#areas">${soon ? 'Planned areas' : 'Areas covered'}</a></li>
     </ul>
-    ${mainButton(`From ${gbp(from)} · Get a price`, 'btn btn--primary btn--sm', town)}
+    ${mainButton(`From ${gbp(from)} · Get a price`, 'btn btn--primary btn--sm', town, trade)}
   </div>
 </nav>
 
@@ -1171,7 +1183,7 @@ ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`)}
       </div>
       <div class="card"${reveal(1)}>
         <h3>${soon ? 'Other areas' : `${esc(cap(trade.plural))} nearby`}</h3>
-        <ul class="chips">${nearby.map((t) => `<li><a href="/${trade.slug}/${t.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(t.name)}${isSoon(t) ? ' (soon)' : ''}</a></li>`).join('')}<li><a href="/${trade.slug}/">${esc(trade.name)}: all areas</a></li></ul>
+        <ul class="chips">${nearby.map((t) => `<li><a href="/${trade.slug}/${t.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(t.name)}${isSoon(t, trade) ? ' (soon)' : ''}</a></li>`).join('')}<li><a href="/${trade.slug}/">${esc(trade.name)}: all areas</a></li></ul>
       </div>
     </div>
     ${subAreas.length ? `<h3 style="margin:40px 0 16px"${reveal()}>${esc(cap(trade.plural))} by ${esc(town.name)} ${partsWord(town)}</h3>
