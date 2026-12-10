@@ -71,7 +71,16 @@ const round = (n) => Math.round(n);
 // London and Cardiff have their own prices for each trade (from the price
 // guides). Other towns use the national figures times their estimated
 // price level (see towns in data.mjs) until we check them.
-const cityOf = (town) => (town?.london ? 'london' : town?.slug === 'cardiff' || town?.parent === 'cardiff' ? 'cardiff' : null);
+// Towns with their own price levels in the backend price guides.
+const PRICE_CITIES = { london: 'London', cardiff: 'Cardiff', birmingham: 'Birmingham', sheffield: 'Sheffield' };
+const cityOf = (town) =>
+  town?.london
+    ? 'london'
+    : town?.slug === 'cardiff' || town?.parent === 'cardiff'
+      ? 'cardiff'
+      : PRICE_CITIES[town?.slug] && town?.slug !== 'london'
+        ? town.slug
+        : null;
 const area = (town, trade) => {
   const city = cityOf(town);
   if (city) return trade.guideData.cityPercent[city] / 100;
@@ -142,7 +151,7 @@ const dayPrice = (trade, town) => round(trade.callout * calloutArea(town, trade)
 const localDayRange = (trade, town) => {
   const city = cityOf(town);
   if (!city) return null;
-  const part = trade.guideData.rates.split(/[.;]\s*/).find((x) => x.startsWith(city === 'london' ? 'London' : 'Cardiff'));
+  const part = trade.guideData.rates.split(/[.;]\s*/).find((x) => x.startsWith(PRICE_CITIES[city]));
   const m = part?.match(/£([\d,]+)–£([\d,]+) a day/);
   return m ? `£${m[1]}–£${m[2]}` : null;
 };
@@ -177,7 +186,7 @@ const cityNote = (trade, town) => {
     return ` These are expected ${town.name} prices, ${vs}. We'll check them against local firms before we open in ${town.name}.`;
   }
   const pct = trade.guideData.cityPercent[city] - 100;
-  const name = city === 'london' ? 'London' : 'Cardiff';
+  const name = PRICE_CITIES[city];
   if (Math.abs(pct) < 3) return ` ${name} prices are about the same as elsewhere in the UK.`;
   return ` ${name} ${trade.service} prices are about ${Math.abs(pct)}% ${pct > 0 ? 'higher' : 'lower'} than elsewhere in the UK, in line with local firms.`;
 };
@@ -838,7 +847,7 @@ function breakdown(trade, town) {
           <div><dt>Hourly rate</dt><dd>${gbp(rate)}</dd></div>
           <div><dt>Call-out fee</dt><dd>${callout ? gbp(callout) : 'None'}</dd></div>
           <div><dt>Minimum time</dt><dd>${hours(trade.minHours)}</dd></div>
-          ${localDayRange(trade, town) ? `<div><dt>Typical day rate in ${cityOf(town) === 'london' ? 'London' : 'Cardiff'}</dt><dd>${localDayRange(trade, town)}</dd></div>` : `<div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>`}
+          ${localDayRange(trade, town) ? `<div><dt>Typical day rate in ${PRICE_CITIES[cityOf(town)]}</dt><dd>${localDayRange(trade, town)}</dd></div>` : `<div><dt>Full day (${DAY_HOURS} hours)</dt><dd>${gbp(dayPrice(trade, town))}</dd></div>`}
           ${showDayRate ? `<div><dt>${isSoon(town, trade) ? 'Estimated' : 'Typical'} day rate${cityOf(town) ? ` in ${town.name}` : town ? '' : ' outside London'}</dt><dd>${gbp(round(dayRate.low * area(town, trade)))}–${gbp(round(dayRate.high * area(town, trade)))}</dd></div>` : ''}
           ${isSoon(town, trade) ? '' : `<div><dt>Instant jobs</dt><dd>${instantExtraFor(trade, town) ? `+${instantExtraFor(trade, town)}%` : 'Same price'}</dd></div>`}
         </dl>
@@ -975,7 +984,7 @@ function commonFaqs(trade, town) {
           [
             `How much does ${an(who(trade))} charge per day in ${town.name}?`,
             localDayRange(trade, town)
-              ? `Most ${trade.plural} in ${cityOf(town) === 'london' ? 'London' : 'Cardiff'} charge about ${localDayRange(trade, town)} a day. With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. Most small jobs take far less than a day.`
+              ? `Most ${trade.plural} in ${PRICE_CITIES[cityOf(town)]} charge about ${localDayRange(trade, town)} a day. With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. Most small jobs take far less than a day.`
               : `With Fixmet you don't pay a day rate: you pay one ${priceWord(trade)} price for the job, shown in the app before you book. It's worked out from ${gbp(round(trade.rate * area(town, trade)))} an hour${calloutFor(trade, town) ? ` and a ${gbp(calloutFor(trade, town))} call-out` : ''}, and most small jobs take far less than a day.`,
           ],
           [

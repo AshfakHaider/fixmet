@@ -8,15 +8,21 @@
   "instantPercent": {
     "plumbing": {
       "london": 105,
-      "cardiff": 115
+      "cardiff": 115,
+      "birmingham": 110,
+      "sheffield": 105
     },
     "electrician": {
       "london": 110,
-      "cardiff": 115
+      "cardiff": 115,
+      "birmingham": 110,
+      "sheffield": 110
     },
     "roofer": {
       "london": 115,
-      "cardiff": 115
+      "cardiff": 115,
+      "birmingham": 110,
+      "sheffield": 110
     }
   },
   "instantPercentElsewhere": 115,
@@ -41,7 +47,9 @@
       },
       "cityPercent": {
         "london": 110,
-        "cardiff": 95
+        "cardiff": 95,
+        "birmingham": 95,
+        "sheffield": 76
       },
       "calloutPercent": {
         "london": 90,
@@ -323,7 +331,9 @@
       },
       "cityPercent": {
         "london": 94,
-        "cardiff": 95
+        "cardiff": 95,
+        "birmingham": 95,
+        "sheffield": 85
       },
       "calloutPercent": {
         "london": 165
@@ -530,7 +540,9 @@
       },
       "cityPercent": {
         "london": 108,
-        "cardiff": 80
+        "cardiff": 80,
+        "birmingham": 90,
+        "sheffield": 80
       },
       "jobs": [
         {
@@ -769,7 +781,9 @@
       },
       "cityPercent": {
         "london": 100,
-        "cardiff": 100
+        "cardiff": 100,
+        "birmingham": 85,
+        "sheffield": 70
       },
       "jobs": [
         {
@@ -846,6 +860,11 @@
               "low": 3,
               "typical": 6.5,
               "high": 14
+            },
+            "birmingham": {
+              "low": 3,
+              "typical": 6,
+              "high": 10
             }
           },
           "unit": "per m²"
@@ -939,7 +958,9 @@
       },
       "cityPercent": {
         "london": 120,
-        "cardiff": 95
+        "cardiff": 95,
+        "birmingham": 85,
+        "sheffield": 70
       },
       "jobs": [
         {
@@ -1008,6 +1029,11 @@
               "low": 375,
               "typical": 730,
               "high": 1095
+            },
+            "sheffield": {
+              "low": 225,
+              "typical": 439,
+              "high": 658
             }
           }
         },
@@ -1117,7 +1143,9 @@
       },
       "cityPercent": {
         "london": 125,
-        "cardiff": 95
+        "cardiff": 95,
+        "birmingham": 75,
+        "sheffield": 75
       },
       "jobs": [
         {
@@ -1323,7 +1351,9 @@
       },
       "cityPercent": {
         "london": 130,
-        "cardiff": 85
+        "cardiff": 85,
+        "birmingham": 95,
+        "sheffield": 75
       },
       "jobs": [
         {
@@ -1435,7 +1465,9 @@
       },
       "cityPercent": {
         "london": 145,
-        "cardiff": 85
+        "cardiff": 85,
+        "birmingham": 95,
+        "sheffield": 88
       },
       "jobs": [
         {
@@ -1592,7 +1624,9 @@
       },
       "cityPercent": {
         "london": 111,
-        "cardiff": 95
+        "cardiff": 95,
+        "birmingham": 85,
+        "sheffield": 75
       },
       "jobs": [
         {
@@ -1757,10 +1791,13 @@
       },
       "cityPercent": {
         "london": 95,
-        "cardiff": 82
+        "cardiff": 82,
+        "birmingham": 95,
+        "sheffield": 90
       },
       "calloutPercent": {
-        "cardiff": 0
+        "cardiff": 0,
+        "sheffield": 0
       },
       "jobs": [
         {
@@ -1927,7 +1964,9 @@
       },
       "cityPercent": {
         "london": 115,
-        "cardiff": 95
+        "cardiff": 95,
+        "birmingham": 95,
+        "sheffield": 85
       },
       "jobs": [
         {
@@ -2061,7 +2100,9 @@
       },
       "cityPercent": {
         "london": 95,
-        "cardiff": 95
+        "cardiff": 95,
+        "birmingham": 90,
+        "sheffield": 80
       },
       "jobs": [
         {
@@ -2257,7 +2298,9 @@
       },
       "cityPercent": {
         "london": 135,
-        "cardiff": 95
+        "cardiff": 95,
+        "birmingham": 85,
+        "sheffield": 75
       },
       "jobs": [
         {
@@ -2271,6 +2314,11 @@
               "low": 38,
               "typical": 65,
               "high": 93
+            },
+            "sheffield": {
+              "low": 20,
+              "typical": 27,
+              "high": 37
             },
             "cardiff": {
               "low": 29,
@@ -2398,7 +2446,9 @@
       },
       "cityPercent": {
         "london": 95,
-        "cardiff": 89
+        "cardiff": 89,
+        "birmingham": 85,
+        "sheffield": 68
       },
       "jobs": [
         {
@@ -2431,6 +2481,11 @@
               "low": 190,
               "typical": 355,
               "high": 520
+            },
+            "sheffield": {
+              "low": 140,
+              "typical": 180,
+              "high": 270
             }
           }
         },
@@ -2526,7 +2581,9 @@
       },
       "cityPercent": {
         "london": 100,
-        "cardiff": 100
+        "cardiff": 100,
+        "birmingham": 95,
+        "sheffield": 90
       },
       "jobs": [
         {
