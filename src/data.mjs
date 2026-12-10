@@ -284,6 +284,7 @@ export const towns = [
     slug: 'birmingham',
     name: 'Birmingham',
     region: 'West Midlands',
+    live: true,
     priceLevel: 98,
     districts: ['B1', 'B5', 'B13', 'B15', 'B17', 'B29', 'B30'],
     areas: ['City Centre', 'Edgbaston', 'Moseley', 'Harborne', 'Selly Oak', 'Kings Heath'],
@@ -311,6 +312,9 @@ export const towns = [
     slug: 'sheffield',
     name: 'Sheffield',
     region: 'South Yorkshire',
+    live: true,
+    // Only plumbing is open in Sheffield so far (backend "Trades open in Sheffield").
+    liveTrades: ['plumber'],
     priceLevel: 95,
     districts: ['S1', 'S2', 'S7', 'S10', 'S11'],
     areas: ['City Centre', 'Ecclesall', 'Crookes', 'Nether Edge', 'Hillsborough'],
