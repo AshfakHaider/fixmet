@@ -2460,6 +2460,8 @@ function homeGuides() {
     <div class="ggrid ggrid--home" data-guides-home data-fit>${top.map((p, i) => guideCard(p, { big: i === 0, kind: true, coverFallback: true })).join('')}${extras.map((p) => guideCard(p, { kind: true, coverFallback: true, hidden: true, extra: true })).join('')}</div>`;
 }
 
+// "Get a price" strip under the /blog/ price table and the filtered results.
+const priceCta = (h, text) => `<div class="b-cta"><div class="b-cta__text"><p class="b-cta__h">${h}</p><p>${text}</p></div>${appButton('Get a price', 'btn btn--primary')}</div>`;
 const BLOG_TRADE_ORDER = ['plumber', 'electrician', 'roofer', 'gutter-cleaning', 'carpenter', 'handyman', 'cleaner', 'window-cleaner', 'removals', 'painter-decorator', 'gardener', 'builder'];
 function blogIndexPage() {
   const path = '/blog/';
@@ -2494,7 +2496,7 @@ ${pageHero({ crumbs, eyebrow: 'Guides', h1: 'The Fixmet <span class="accent">blo
   </div>
   <div class="b-browse">
     ${section('latest-h', 'Latest guides', 'The newest guides first.', `<div class="b-feature">${card(latest, { big: true })}<div class="b-side">${side.map((p) => card(p, { row: true })).join('')}</div></div>`)}
-    ${section('costs-h', 'What it costs', 'Typical prices from local firms, job by job. Pick your trade and area.', `<div class="b-finder" role="table" aria-label="Price guides by trade and area"><div class="b-row b-row--head" role="row"><span role="columnheader">Trade</span>${cities.map(([, name]) => `<span role="columnheader">${icon('pin', 14)}${name}</span>`).join('')}</div>${priceTrades.map((t) => `<div class="b-row" role="row"><span role="rowheader" class="b-trade">${icon(t, 18)}${GUIDE_TRADES[t]}</span>${cities.map(([slug, name]) => cell(t, slug, name)).join('')}</div>`).join('')}</div>`)}
+    ${section('costs-h', 'What it costs', 'Typical prices from local firms, job by job. Pick your trade and area.', `<div class="b-finder" role="table" aria-label="Price guides by trade and area"><div class="b-row b-row--head" role="row"><span role="columnheader">Trade</span>${cities.map(([, name]) => `<span role="columnheader">${icon('pin', 14)}${name}</span>`).join('')}</div>${priceTrades.map((t) => `<div class="b-row" role="row"><span role="rowheader" class="b-trade">${icon(t, 18)}${GUIDE_TRADES[t]}</span>${cities.map(([slug, name]) => cell(t, slug, name)).join('')}</div>`).join('')}</div>${priceCta('Want an exact price for your job?', 'Send a few photos in the Fixmet app and get a price in about a minute. Your card is only charged when the job is done.')}`)}
     ${section('fixit-h', 'Fix it or call a pro', 'What you can safely do yourself, and when to book someone.', `<div class="ggrid" data-fit>${fixIt.map((p) => card(p)).join('')}</div>`)}
     ${section('landlords-h', 'Landlords and tenants', 'Checks, certificates and deposits in England and Wales.', `<div class="ggrid" data-fit>${landlords.map((p) => card(p)).join('')}</div>`)}
   </div>
@@ -2503,6 +2505,7 @@ ${pageHero({ crumbs, eyebrow: 'Guides', h1: 'The Fixmet <span class="accent">blo
       <h2 id="results-h" class="sr-only">Matching guides</h2>
       <p class="b-count" aria-live="polite">${sorted.length} guides</p>
       <div class="ggrid" data-fit data-results>${sorted.map((p) => card(p)).join('')}</div>
+      ${priceCta('Ready to book?', 'Get a price from photos in about a minute in the Fixmet app.')}
       <div class="b-empty" hidden><p>No guides match that yet.</p><button class="btn btn--outline btn--sm" type="button" data-reset>Show all guides</button></div>
     </div>
   </section>
