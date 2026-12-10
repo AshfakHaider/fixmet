@@ -34,6 +34,37 @@ const pageDate = (file) => pageDates[file]?.date ?? BUILD_DATE;
 // Bump when the CSS or JS changes so browsers fetch the new files.
 const V = Date.now().toString(36);
 
+// ---------- CSS and JS minifying (no dependencies) ----------
+// CSS: drop comments and spare spaces, leaving quoted strings alone.
+function minifyCss(css) {
+  let out = '';
+  for (let i = 0; i < css.length; i++) {
+    const c = css[i];
+    if (c === '"' || c === "'") { const j = css.indexOf(c, i + 1); out += css.slice(i, j + 1); i = j; continue; }
+    if (c === '/' && css[i + 1] === '*') { i = css.indexOf('*/', i + 2) + 1; continue; }
+    if (/\s/.test(c)) { if (out && !/[\s{};,>:]$/.test(out)) out += ' '; continue; }
+    if ('{};,>'.includes(c)) out = out.replace(/ $/, '');
+    if (c === ':' && out.endsWith(' ') && /[{;] *$/.test(out)) out = out.replace(/ $/, '');
+    out += c;
+  }
+  return out.replace(/;}/g, '}').trim();
+}
+// JS: drop whole-line comments, indentation and blank lines. Code is left
+// as written, so this is safe without a parser.
+function minifyJs(js) {
+  const lines = [];
+  let inBlock = false;
+  for (const raw of js.split('\n')) {
+    const line = raw.trim();
+    if (inBlock) { if (line.includes('*/')) inBlock = false; continue; }
+    if (line.startsWith('/*')) { if (!line.includes('*/')) inBlock = true; continue; }
+    if (!line || line.startsWith('//')) continue;
+    lines.push(line);
+  }
+  return lines.join('\n');
+}
+const CSS = minifyCss(readFileSync(join(root, 'src/styles.css'), 'utf8'));
+
 // ---------- prices (same formula as the app) ----------
 
 const round = (n) => Math.round(n);
@@ -204,6 +235,21 @@ const readMins = (p) => {
   }
   return readMinsCache.get(p.slug);
 };
+// Responsive images: assets/blog/<name>-<w>w.webp copies (480/640/800 px,
+// made once with an image tool and committed) let phones download a smaller
+// file. srcsetFor lists the copies that exist plus the full-size file.
+const VARIANT_WIDTHS = [480, 640, 800];
+const srcsetFor = (src, fullW) => {
+  const base = src.replace(/\.webp$/, '');
+  const parts = VARIANT_WIDTHS.filter((w) => w < fullW && existsSync(join(root, `${base.slice(1)}-${w}w.webp`))).map((w) => `${base}-${w}w.webp ${w}w`);
+  return [...parts, `${src} ${fullW}w`].join(', ');
+};
+const SIZES = {
+  card: '(max-width: 640px) calc(100vw - 40px), (max-width: 960px) calc(50vw - 30px), 520px',
+  bigCard: '(max-width: 960px) calc(100vw - 40px), 800px',
+  article: '(max-width: 880px) calc(100vw - 40px), 820px',
+  hero: '(max-width: 960px) calc(100vw - 40px), 520px',
+};
 const cardPhotoSrc = (key, big) => {
   // card-<key>.webp is an 800 px copy for normal cards; big cards and photos
   // that are already small use the full photo.
@@ -218,9 +264,10 @@ function guideCard(p, { big = false, row = false, kind = false, city = false, hi
   let media;
   if (p.cardPhoto) {
     if (!existsSync(join(root, `assets/blog/photo-${p.cardPhoto}.webp`))) throw new Error(`Blog: no photo ${p.cardPhoto} for ${p.slug}`);
-    media = `<img src="${cardPhotoSrc(p.cardPhoto, big)}" width="1200" height="630" alt="" loading="lazy" decoding="async">`;
+    const full = `/assets/blog/photo-${p.cardPhoto}.webp`;
+    media = `<img src="${cardPhotoSrc(p.cardPhoto, big)}" srcset="${srcsetFor(full, photos[p.cardPhoto].w)}" sizes="${big ? SIZES.bigCard : SIZES.card}" width="1200" height="630" alt="" loading="lazy" decoding="async">`;
   } else if (coverFallback && p.image) {
-    media = `<img src="/assets/blog/${p.slug}.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">`;
+    media = `<img src="/assets/blog/${p.slug}.webp" srcset="${srcsetFor(`/assets/blog/${p.slug}.webp`, 1200)}" sizes="${big ? SIZES.bigCard : SIZES.card}" width="1200" height="630" alt="" loading="lazy" decoding="async">`;
   } else {
     media = `${icon(p.trade || 'tag', 34)}<b>${esc(label)}</b>`;
   }
@@ -300,7 +347,16 @@ function write(path, html) {
   html = hideEmails(html);
   // Fingerprint without the parts that change on every build.
   const fingerprint = createHash('sha256')
-    .update(html.replace(/\?v=[a-z0-9]+/g, '').replace(/\bfm\d+\b/g, 'fm'))
+    .update(
+      html
+        .replace(/\?v=[a-z0-9]+/g, '')
+        .replace(/\bfm\d+\b/g, 'fm')
+        // Styling and image sizes are not content: a CSS or srcset change
+        // must not move every page's date.
+        .replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="/assets/fixmet-pages.css">')
+        .replace(/<source srcset="[^"]*?([^ ,"]+\.webp) \d+w" sizes="[^"]*"/g, '<source srcset="$1"')
+        .replace(/ srcset="[^"]*" sizes="[^"]*"/g, ''),
+    )
     .digest('hex')
     .slice(0, 16);
   if (pageDates[path]?.hash !== fingerprint) pageDates[path] = { hash: fingerprint, date: BUILD_DATE };
@@ -565,7 +621,7 @@ function layout({ title, description, path, body, graph = [], mobileCta, cta, to
 <link rel="apple-touch-icon" href="/assets/fixmet-logo.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fixmet-pages.css?v=${V}">
+<style>${CSS}</style>
 <!-- Changing this script? Update its sha256 in vercel.json's Content-Security-Policy. -->
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/fixmet-pages.js?v=${V}" defer></script>
@@ -2182,7 +2238,7 @@ function photoVisual(key, alt, caption) {
   if (!p) throw new Error(`Blog: unknown photo ${key}`);
   const portrait = p.h > p.w;
   return `<figure class="visual visual--photo${portrait ? ' visual--portrait' : ''}">
-  <picture><source srcset="/assets/blog/photo-${key}.webp" type="image/webp"><img src="/assets/blog/photo-${key}.jpg" width="${p.w}" height="${p.h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>
+  <picture><source srcset="${srcsetFor(`/assets/blog/photo-${key}.webp`, p.w)}" sizes="${portrait ? '(max-width: 640px) calc(100vw - 40px), 420px' : SIZES.article}" type="image/webp"><img src="/assets/blog/photo-${key}.jpg" width="${p.w}" height="${p.h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>
   <figcaption>${esc(caption)} ${p.ai ? '' : `<small>Photo: <a href="${p.url}" rel="noopener nofollow">${esc(p.author)} / ${esc(p.source)}</a></small>`}</figcaption>
 </figure>`;
 }
@@ -2201,7 +2257,7 @@ function heroVisual(trade, town) {
   const [key, alt, side] = h;
   const p = photos[key];
   return `<div class="hero-media hero-media--${side}">
-        <picture class="hero-photo"><source srcset="/assets/blog/photo-${key}.webp" type="image/webp"><img src="/assets/blog/photo-${key}.jpg" width="${p.w}" height="${p.h}" alt="${esc(alt)}" fetchpriority="high"></picture>
+        <picture class="hero-photo"><source srcset="${srcsetFor(`/assets/blog/photo-${key}.webp`, p.w)}" sizes="${SIZES.hero}" type="image/webp"><img src="/assets/blog/photo-${key}.jpg" width="${p.w}" height="${p.h}" alt="${esc(alt)}" fetchpriority="high"></picture>
         ${mockCard(trade, town)}
       </div>`;
 }
@@ -2421,7 +2477,7 @@ function blogPostPage(source) {
 ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.title), lead: esc(post.description) })}
 <section class="section section--legal">
   <div class="wrap prose-wrap">
-    ${post.image ? `<picture class="blog-hero"><source srcset="/assets/blog/${post.slug}.webp" type="image/webp"><img src="/assets/blog/${post.slug}.jpg" width="1200" height="630" alt="${esc(post.image.alt)}" fetchpriority="high"></picture>` : ''}
+    ${post.image ? `<picture class="blog-hero"><source srcset="${srcsetFor(`/assets/blog/${post.slug}.webp`, 1200)}" sizes="${SIZES.article}" type="image/webp"><img src="/assets/blog/${post.slug}.jpg" width="1200" height="630" alt="${esc(post.image.alt)}" fetchpriority="high"></picture>` : ''}
     <article class="prose blog">${post.body(blogHelpers)}${post.faqs?.length ? `<h2>Questions</h2>${post.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : ''}</article>
     ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a ${priceWord(trade)} price from your photos in about a minute: <a href="/${trade.slug}/london/">${esc(trade.name)} in London</a> · <a href="/${trade.slug}/cardiff/">${esc(trade.name)} in Cardiff</a>.</span></p>` : ''}
     <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
@@ -2585,7 +2641,9 @@ function notFoundPage() {
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'assets'), { recursive: true });
-copyFileSync(join(root, 'src/styles.css'), join(out, 'assets/fixmet-pages.css'));
+// The CSS is inlined in every page (no render-blocking request); the file
+// stays for anything that still links it.
+writeFileSync(join(out, 'assets/fixmet-pages.css'), CSS);
 copyFileSync(join(root, 'assets/fixmet-og.png'), join(out, 'assets/fixmet-og.png'));
 copyFileSync(join(root, 'assets/fixmet-logo.png'), join(out, 'assets/fixmet-logo.png'));
 // Fonts are served from our own domain (faster first paint, and no visitor
@@ -2603,7 +2661,7 @@ const index = {
   icons: Object.fromEntries([...trades.map((t) => [t.slug, icon(t.slug, 18)]), ['pin', icon('pin', 18)], ['arrow', icon('arrow', 16)], ['menu', icon('menu', 22)], ['close', icon('close', 22)]]),
   play: site.playStoreUrl,
 };
-write('assets/fixmet-pages.js', readFileSync(join(root, 'src/client.js'), 'utf8').replace('__INDEX__', JSON.stringify(index)));
+write('assets/fixmet-pages.js', minifyJs(readFileSync(join(root, 'src/client.js'), 'utf8')).replace('__INDEX__', JSON.stringify(index)));
 
 const paths = [
   homePage(), howItWorksPage(), pricingPage(), contractorsPage(), aboutPage(), helpPage(), contactPage(),
