@@ -245,6 +245,7 @@ body.menu-open { overflow: hidden; }
 /* App mock card in the hero */
 .mock { position: relative; justify-self: center; width: min(400px, 100%); }
 .hero-media { position: relative; justify-self: center; display: grid; width: min(540px, 100%); }
+.hero-photo { width: 100%; }
 .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow); }
 .hero-media .mock { zoom: .7; width: 400px; margin-top: -150px; }
 .hero-media--left { justify-items: start; }
