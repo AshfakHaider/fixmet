@@ -347,7 +347,16 @@ function write(path, html) {
   html = hideEmails(html);
   // Fingerprint without the parts that change on every build.
   const fingerprint = createHash('sha256')
-    .update(html.replace(/\?v=[a-z0-9]+/g, '').replace(/\bfm\d+\b/g, 'fm'))
+    .update(
+      html
+        .replace(/\?v=[a-z0-9]+/g, '')
+        .replace(/\bfm\d+\b/g, 'fm')
+        // Styling and image sizes are not content: a CSS or srcset change
+        // must not move every page's date.
+        .replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="/assets/fixmet-pages.css">')
+        .replace(/<source srcset="[^"]*?([^ ,"]+\.webp) \d+w" sizes="[^"]*"/g, '<source srcset="$1"')
+        .replace(/ srcset="[^"]*" sizes="[^"]*"/g, ''),
+    )
     .digest('hex')
     .slice(0, 16);
   if (pageDates[path]?.hash !== fingerprint) pageDates[path] = { hash: fingerprint, date: BUILD_DATE };
