@@ -765,6 +765,13 @@ html:not(.js) .b-tools { display: none; }
 }
 .prose.blog .panel { margin: 8px 0 20px; overflow-x: auto; }
 .prose.blog table { font-size: .95rem; }
+.byline { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 0 0 22px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: .9rem; color: var(--ink-2); }
+.byline b { color: var(--ink); font-weight: 600; }
+.byline a { color: var(--brand-strong); font-weight: 500; }
+.editorial-note { margin-top: 28px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: .92rem; color: var(--ink-2); }
+.editorial-note h2 { font-size: 1rem; margin: 0 0 6px; color: var(--ink); }
+.editorial-note p { margin: 0; line-height: 1.6; }
+.editorial-note a { color: var(--brand-strong); }
 
 /* Blog visuals: built from live data, so no prices in images. */
 .blog-hero img { display: block; width: 100%; height: auto; border-radius: var(--r); margin: 0 0 28px; }

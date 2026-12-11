@@ -310,4 +310,520 @@ export const townLocal = {
       },
     ],
   },
+
+  // ---------- London boroughs ----------
+
+  camden: {
+    lead: 'Camden stretches from Bloomsbury squares and King\'s Cross apartments to Georgian terraces in Kentish Town and hillside period villas in Hampstead and Belsize Park.',
+    homes: [
+      ['Hampstead and Belsize Park (NW3)', 'Large Victorian villas, red-brick mansion blocks and period conversions on hilly streets, much of it within conservation areas.'],
+      ['Camden Town and Kentish Town (NW1, NW5)', 'Tall terraced houses divided into multiple flats, with basement kitchens, shared soil stacks and narrow street parking.'],
+      ['Bloomsbury and Fitzrovia (WC1)', 'Georgian listed terraces and university-quarter flats inside the Congestion Charge zone, often with porterage or strict daytime access.'],
+      ['Kilburn and West Hampstead (NW6)', 'Mansion flats and Victorian terraces where loft conversions and older plumbing runs are common.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Camden parking zones and Congestion Charge',
+        text: 'Camden operates controlled parking zones (CA-C through CA-X) across almost every residential street, and southern postcodes like WC1 sit inside the Congestion Charge zone. Mention if you can supply a Camden visitor e-permit, because paid bays and charges can raise a job price.',
+      },
+      {
+        trades: ['plumber', 'cleaner'],
+        title: 'Basement flats, shared stacks and Thames Water',
+        text: 'Converted Camden townhouses often put bathrooms above living rooms and run waste into one shared stack. When sinks gurgle across two floors, the blockage is usually in the shared run. Hard Thames Water supply also leaves stubborn scale on shower glass and cistern valves.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Converted townhouse wiring and Camden HMOs',
+        text: 'Camden operates borough-wide additional licensing for most shared houses and converted flats occupied by three or more unrelated people. Landlords need an up-to-date five-year EICR and safe communal fire-alarm wiring. For a street power cut, ring 105 (UK Power Networks).',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Fragile period plaster and Camden conservation rules',
+        text: 'More than half of Camden falls inside a conservation area, and many Bloomsbury and Hampstead properties are listed. Inside, crumbling lath-and-plaster walls require timber-stud or heavy cavity fixings for shelves and TVs; outside, check Camden Council rules before fitting vents, aerials or brackets.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Check-out cleans in Camden flat conversions',
+        text: 'Tenancy agreements in converted NW1 and NW5 flats normally cover only your private rooms, leaving communal stairs to the freeholder. High Georgian ceilings, sash-window sills and hard-water lime deposits in en-suites are the spots inventory clerks inspect most closely.',
+      },
+    ],
+  },
+
+  islington: {
+    lead: 'Islington packs Georgian townhouses in Canonbury and Barnsbury, dense Victorian terraces around Highbury and Holloway, and modern flats near Angel and Clerkenwell.',
+    homes: [
+      ['Angel, Barnsbury and Canonbury (N1)', 'Grade II listed Georgian squares and stucco terraces, many split into garden and upper maisonettes with basement vaults.'],
+      ['Highbury and Finsbury Park (N5, N4)', 'Broad Victorian villas and four-storey terraces with bay fronts, deep gardens and loft rooms.'],
+      ['Holloway and Archway (N7, N19)', 'Mixed Victorian conversions, council estates and high-street flats above shops along Holloway Road.'],
+      ['Clerkenwell and Bunhill (EC1)', 'Converted printworks, loft apartments and modern residential blocks right beside the City, inside the Congestion Charge boundary.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Matchday restrictions and Islington parking',
+        text: 'Islington enforces strict matchday parking controls around Emirates Stadium in N5 and N7 alongside borough-wide controlled parking zones, and EC1 sits inside the Congestion Charge. Check Arsenal home fixtures before booking an afternoon visit and share any visitor voucher code.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Georgian pipe runs and basement pumps',
+        text: 'Lower-ground flats in Barnsbury and Canonbury frequently sit below street sewer level and rely on macerators or sump pumps. Mention any pumped drainage before booking, and note where your individual isolation valve sits if the main stopcock is in a communal hallway.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Old meter cupboards and listed interior surfaces',
+        text: 'In N1 conversions, electric meters are often grouped in a cramped basement cupboard while consumer units sit inside each flat. Chasing cables into historic lime plaster or listed panelling needs extra care; UK Power Networks runs the street supply (call 105 in an outage).',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Flats above shops and loft-style Clerkenwell walls',
+        text: 'Exposed brickwork and concrete columns in EC1 warehouse apartments need masonry bits and resin or sleeve anchors, whereas Victorian partitions in Holloway are often thin lath-and-plaster. Send a photo of the wall surface and say if entry is via a rear stairway.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Dense rental turnover around Angel and Holloway',
+        text: 'Islington has one of the highest proportions of private renters in north London. When vacating a flat in N1 or N7, remove all belongings first, defrost the freezer, and photograph the oven, extractor hood and bathroom grout for your deposit scheme.',
+      },
+    ],
+  },
+
+  hackney: {
+    lead: 'Hackney blends Victorian terraces in Stoke Newington and Clapton with new-build apartment blocks around Dalston, Hackney Wick and Hoxton.',
+    homes: [
+      ['Stoke Newington and Clapton (N16, E5)', 'Victorian family terraces and split-level conversions along tree-lined streets, often with back extensions and garden studios.'],
+      ['Dalston and Hackney Central (E8)', 'High-density modern blocks, flats above Kingsland Road shops and Georgian pockets around London Fields.'],
+      ['Hoxton and Shoreditch (E2, N1)', 'Converted workshops, former warehouse lofts and post-war estates close to the City fringe.'],
+      ['Homerton and Hackney Wick (E9)', 'Waterside new-builds beside the Lea Navigation alongside terraced streets near Victoria Park.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Hackney low-traffic neighbourhoods and CPZs',
+        text: 'Hackney uses camera-enforced low-traffic filters and school streets across N16, E8 and E5, plus borough-wide permit zones. Give clear approach directions and mention if you hold a Hackney visitor parking voucher so the tradesperson does not get caught in restricted turns.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Hard water and compact loft conversions',
+        text: 'Thames Water supplies hard water across Hackney, clogging mixer-tap aerators and electric-shower heating cans. In E5 and N16 Victorian terraces with added loft showers, low upstairs pressure is common — say which floor the bathroom is on when taking photos.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Shared flats, selective licensing and communal heating',
+        text: 'Hackney enforces selective and additional HMO licensing in designated wards, requiring valid five-year EICRs and working smoke alarms. Many E8 and E9 new-builds run electric-only heating and HIU heat-interface units; photograph the consumer unit labels so circuits are clear.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Stud walls in new builds vs solid brick in N16',
+        text: 'Dalston and Hackney Wick apartments typically have metal-stud plasterboard walls that need spring toggles or timber battens for heavy mirrors and TVs. Older Clapton and Stoke Newington terraces are solid Victorian brick behind soft lime plaster.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Flat-share move-outs and balcony glass',
+        text: 'In E8 and E2 flat shares, kitchen grease, limescale on dark bathroom tiles and dusty Juliet balconies are the biggest time-sinks during an end-of-tenancy clean. Confirm whether the oven, fridge and balcony doors are included before booking.',
+      },
+    ],
+  },
+
+  'tower-hamlets': {
+    lead: 'Tower Hamlets runs from high-rise Canary Wharf and Isle of Dogs towers to riverside warehouse conversions in Wapping and Limehouse and terraced streets in Bow and Bethnal Green.',
+    homes: [
+      ['Canary Wharf and Isle of Dogs (E14)', 'High-rise residential towers with 24-hour concierges, service lifts, fob-only doors and underground loading bays.'],
+      ['Wapping and Limehouse (E1, E14)', 'Converted dockside warehouses and gated marina blocks with thick brick walls, timber beams and strict managing-agent rules.'],
+      ['Whitechapel and Spitalfields (E1)', 'Historic Georgian weavers\' houses in conservation areas alongside dense modern blocks and flats above commercial units.'],
+      ['Bethnal Green and Bow (E2, E3)', 'Victorian terraces around Roman Road, ex-local-authority blocks and canalside flats near Victoria Park.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Concierge sign-in, loading bays and E14 access',
+        text: 'Most E14 and riverside blocks require contractors to sign in with building security, present photo ID and book a loading bay or service lift in advance. Always check your development\'s permitted working hours (usually weekdays only) and add concierge phone numbers in the access notes.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Boosted water systems and concealed cisterns',
+        text: 'Modern flats in Canary Wharf, Limehouse and Bow almost always have concealed toilet cisterns behind tiled panels and building-wide boosted water pumps. If every tap in the block loses pressure, contact your managing agent; for a running concealed toilet, photograph the flush plate and any access hatch.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'All-electric towers and Tower Hamlets landlord rules',
+        text: 'High-rise flats in E14 rarely have gas, relying on electric immersion heaters, induction hobs and mechanical ventilation (MVHR). Tower Hamlets also runs selective landlord licensing in specific wards alongside England\'s mandatory five-year EICR rule. Street outages go to 105.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Thick concrete cores and warehouse masonry',
+        text: 'Partition walls in E14 towers are hollow drywall, while external and party walls are reinforced concrete that needs hammer-drilling within strict weekday noise windows. In Wapping warehouses, avoid drilling near concealed sprinkler lines.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Floor-to-ceiling glass and high-turnover E14 lets',
+        text: 'Canary Wharf and Limehouse apartments feature large internal windows, integrated appliances and glass shower enclosures that mark quickly in London\'s hard water. Check if your building allows cleaners to pick up keys from the concierge.',
+      },
+    ],
+  },
+
+  southwark: {
+    lead: 'Southwark spans riverside warehouse conversions in Bermondsey and Rotherhithe, historic flats near Borough, and Victorian family terraces across Peckham, Camberwell and East Dulwich.',
+    homes: [
+      ['Borough, Bankside and Bermondsey (SE1)', 'Converted spice and tea warehouses, modern riverfront blocks and Georgian terraces close to London Bridge.'],
+      ['Rotherhithe and Canada Water (SE16)', '1980s riverside developments, modern high-rise apartments and quiet cul-de-sacs around Greenland Dock.'],
+      ['Peckham and Camberwell (SE15, SE5)', 'Victorian terraces and villas, many converted into flats, plus large post-war council and housing-association estates.'],
+      ['East Dulwich and Dulwich Village (SE22)', 'Bay-fronted Victorian and Edwardian family homes with loft extensions and generous back gardens; Dulwich Estate schemes govern outside changes in parts of SE21/SE22.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Southwark CPZs and the Dulwich Estate',
+        text: 'Controlled parking zones cover SE1, SE16 and large stretches of SE5 and SE15, while parts of East Dulwich remain unrestricted outside peak hours. In Dulwich, the Dulwich Estate Scheme of Management applies on top of council planning for external alterations.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Tree roots in SE22 drains and shared SE1 ducts',
+        text: 'Mature street and garden trees in East Dulwich and Camberwell regularly push roots into older clay outside drains. In SE1 and SE16 converted warehouses, soil and water risers often sit behind locked communal service panels controlled by the managing agent.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Garden studios, extensions and selective licensing',
+        text: 'Southwark operates selective and additional HMO licensing across multiple wards, requiring valid five-year EICRs. In SE22 and SE15 family homes, tripping circuits often trace back to garden lighting, summerhouses or older kitchen extensions.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Warehouse brick, concrete ceilings and period bays',
+        text: 'Hanging heavy fixtures in Bermondsey loft conversions calls for masonry anchors and cable detectors, whereas bay-fronted homes in East Dulwich often need custom-bent curtain tracks and solid fixings into timber battens above sash boxes.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Open-plan lofts and multi-storey family houses',
+        text: 'Large open-plan living rooms in SE1 and SE16 collect dust along exposed beams and tall glazing, while three-storey SE22 houses with kitchen extensions and loft en-suites take longer than standard flat cleans. Count every bathroom and oven cavity when booking.',
+      },
+    ],
+  },
+
+  lambeth: {
+    lead: 'Lambeth stretches from new riverside towers in Vauxhall and Georgian terraces in Kennington to Victorian conversions in Brixton, Clapham and Stockwell and leafy semis in Streatham.',
+    homes: [
+      ['Vauxhall and Nine Elms edge (SW8)', 'Modern high-rise residential towers with concierges, fob access, underground deliveries and district heating systems.'],
+      ['Kennington and Waterloo (SE11)', 'Georgian conservation-area terraces, mansion blocks and housing estates inside or bordering the Congestion Charge zone.'],
+      ['Brixton, Clapham and Stockwell (SW2, SW4, SW9)', 'Victorian and Edwardian terraces widely divided into flat shares and garden flats, with high rental demand.'],
+      ['Streatham and West Norwood (SW16)', 'Broader Edwardian semis, 1930s family houses and mansion flats along Streatham High Road.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Lambeth parking zones and Congestion Charge border',
+        text: 'SE11 sits right on the Congestion Charge boundary, and Lambeth enforces tight controlled parking zones across Clapham, Brixton, Stockwell and Kennington (many running until 20:30). Mention whether you can issue a Lambeth visitor parking permit.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Shared stopcocks in Victorian splits vs Vauxhall pumps',
+        text: 'Many SW2, SW4 and SW9 conversions still share one incoming cold main, so turning off the water may affect upstairs or downstairs neighbours. In SW8 towers, whole-building water pressure is controlled by communal booster pumps maintained by the estate.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Builder warranties in SW8 and older wiring in SW2/SW16',
+        text: 'Recent Vauxhall developments may still have developer snagging or NHBC warranty cover for wiring defects — check before paying privately. In Victorian conversions across Brixton and Streatham, mixed old and new circuits often show up during five-year landlord EICRs.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Hollow new-build walls vs solid Streatham brickwork',
+        text: 'Internal walls in SW8 apartments are almost always plasterboard over metal studs, needing hollow-wall anchors for TVs and floating shelves. Older terraces in Clapham and Kennington have solid brick party walls and soft lime plaster.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Busy flat-share kitchens in Clapham and Brixton',
+        text: 'Multi-sharer flats in SW4, SW9 and SW2 see heavy wear on ovens, hobs, fridges and shared bathrooms. If moving out of a joint tenancy, book the clean after every housemate\'s furniture is cleared and photograph the rooms against the check-in inventory.',
+      },
+    ],
+  },
+
+  wandsworth: {
+    lead: 'Wandsworth combines Victorian family terraces in Battersea, Balham, Tooting and Earlsfield with riverside developments along Putney and Nine Elms.',
+    homes: [
+      ['Battersea and Clapham Junction (SW11)', 'Victorian cottages and three-storey terraces around Northcote Road alongside large modern apartment blocks by Battersea Power Station.'],
+      ['Balham and Tooting (SW12, SW17)', 'Edwardian family terraces ("Between the Commons" and Heaver Estate) and two-bed maisonettes with their own front doors.'],
+      ['Putney and Roehampton (SW15)', 'Riverside apartment blocks, large detached Victorian villas on Putney Hill and 1930s suburban streets.'],
+      ['Earlsfield and Southfields (SW18)', 'Grid-plan Victorian terraces, many expanded with side-return kitchens and rear-dormer loft conversions.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Wandsworth parking zones and weekday windows',
+        text: 'Some Wandsworth residential zones operate only for a single peak hour (such as 10:00–11:00 or 14:00–15:00) while town centres like Clapham Junction and Putney High Street restrict parking all day. Sharing your street\'s zone times can save parking costs.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Loft en-suites, side-return kitchens and hard water',
+        text: 'Extended SW11, SW12 and SW18 houses often tie brand-new bathroom pipework into narrow Victorian cold mains, leading to weak flow on the top floor and joints hidden behind kitchen units. Hard Thames Water supply also accelerates scale on shower cartridges.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Extended circuits, EV chargers and garden power',
+        text: 'Many Wandsworth houses have been extended twice (side return and loft), leaving two consumer units or heavily loaded kitchen rings. Where properties have front off-street parking in Putney or Balham, an electrician checks main fuse capacity before fitting an EV charger.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Multi-floor family homes and Edwardian maisonettes',
+        text: 'Upper-floor maisonettes in Tooting and Earlsfield have steep narrow staircases that matter when carrying large flat-pack wardrobes or heavy mirrors. Group small jobs — curtain poles, blinds, shelf brackets and stairgates — into one half-day list.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Multi-bathroom houses and bifold glazing',
+        text: 'Extended family homes in SW11, SW12 and SW18 frequently have three bathrooms, a utility room and large rear bifold doors. Mention every floor and bathroom so enough time is allowed for a deep or end-of-tenancy clean.',
+      },
+    ],
+  },
+
+  westminster: {
+    lead: 'Westminster is dominated by portered mansion blocks, Grade II listed stucco terraces and period apartments across Marylebone, Maida Vale, Pimlico, Paddington and St John\'s Wood.',
+    homes: [
+      ['Marylebone and Soho (W1)', 'Georgian townhouses, mansion flats above shops and listed apartments inside the central Congestion Charge zone.'],
+      ['Pimlico and Belgravia (SW1)', 'White-stucco Cubitt terraces split into grand flats and basement apartments, almost entirely within conservation areas.'],
+      ['Maida Vale and Paddington (W9, W2)', 'Red-brick Victorian mansion blocks with wide communal staircases, service lifts and tall sash windows.'],
+      ['St John\'s Wood (NW8)', 'Stucco villas, portered post-war blocks and quiet residential avenues north of Regent\'s Park.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Westminster parking, Congestion Charge and block hours',
+        text: 'Almost every street in W1, SW1 and W2 has strict permit or paid parking (and most lie inside the Congestion Charge zone). Mansion blocks in Marylebone, Maida Vale and NW8 typically restrict noisy contractor work to weekdays (often 09:00–17:00) and require sign-in at the porter\'s desk.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Communal risers and porter-controlled stopcocks',
+        text: 'In Westminster mansion blocks, hot water or heating is often supplied centrally and isolation valves sit in locked communal risers. Ask the porter or managing agent whether your flat has its own stopcock before booking a tap swap or valve repair.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Listed interiors and shared meter rooms',
+        text: 'Westminster has over 11,000 listed buildings. Internal like-for-like repairs rarely need consent, but surface trunking or altering original plasterwork can breach lease or listed-building rules. Check with your managing agent where the flat\'s main fuse and meter live.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Tall period walls, picture rails and porter rules',
+        text: 'High ceilings and heavy mirrors in Pimlico and Maida Vale flats need solid brick or stud fixings rather than lightweight plugs. Confirm drilling hours with your building manager before choosing an evening or Saturday slot.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Delicate stone, parquet and concierge key handover',
+        text: 'Westminster apartments frequently feature marble bathrooms, unsealed limestone or original herringbone parquet that can be etched by acidic descalers. Flag delicate surfaces in your booking notes, and check if the porter can sign keys over to the cleaner.',
+      },
+    ],
+  },
+
+  // ---------- Cardiff districts ----------
+
+  roath: {
+    lead: 'Roath (Plasnewydd and Penylan) mixes tight Victorian brick-and-stone terraces around Albany Road and City Road with wider Edwardian family homes beside Roath Park.',
+    homes: [
+      ['Plasnewydd, Albany Road and City Road (CF24)', 'Compact Victorian terraces, many licensed shared houses or flats, with narrow rear lanes and on-street permit bays.'],
+      ['Roath Park and Penylan (CF23)', 'Larger Edwardian semis and bay-fronted family terraces with loft rooms, long gardens and driveways.'],
+      ['Adamsdown edge (CF24)', 'Two-up two-down Victorian streets close to the city centre, often with kitchens and bathrooms in single-storey rear offshoots.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Roath permit bays and gated rear lanes',
+        text: 'Streets off Albany Road, Wellfield Road and City Road rely heavily on resident-permit bays and short-stay shopping zones. Many terraces have gated back lanes — say whether a van can park outside the front and if rear-lane access is unlocked.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Soft Welsh water and rear-extension pipe runs',
+        text: 'Dŵr Cymru Welsh Water supplies soft water across Roath, so limescale is rarely the culprit behind a dripping tap. In CF24 terraces, long pipe runs out to a cold rear kitchen or downstairs bathroom are prone to joint drips and winter chills.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Plasnewydd HMO licensing and Welsh alarm rules',
+        text: 'Plasnewydd is a designated Cardiff additional HMO licensing area. Under the Renting Homes (Wales) Act, rented homes in Wales must hold a valid five-year EICR and mains-powered, interlinked smoke alarms on every floor. Street power cuts go to 105 (National Grid).',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Old stone/brick walls and summer turnover lists',
+        text: 'Older CF24 terraces mix soft lime plaster over Pennant sandstone or brick, while converted bedsits often add hollow stud partitions. Landlords preparing between June and August tenancies usually save time by bundling handles, sealant, blinds and locks into one visit.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Shared-house kitchens and student move-outs',
+        text: 'Shared homes near Wellfield Road and City Road see heavy wear on ovens, extractors and downstairs bathrooms. Under Welsh law, tenants (contract-holders) should check their occupation contract and photograph every cleaned room before handing back keys.',
+      },
+    ],
+  },
+
+  cathays: {
+    lead: 'Cathays sits right beside Cardiff University, packed with dense Victorian terraced streets around Crwys Road and Woodville Road where student houses and rented flats turn over every summer.',
+    homes: [
+      ['Woodville Road, Senghennydd and Salisbury Road (CF24)', 'Dense rows of 4-to-8-bedroom Victorian student terraces with rear offshoot kitchens, small yards and back lanes.'],
+      ['Crwys Road and Maindy (CF24, CF14)', 'Two- and three-bed Victorian terraces, flats above shops and family homes near Maindy Park.'],
+      ['Cathays Park edge and Gabalfa (CF10, CF14)', 'Period conversions near the civic centre alongside interwar semis further north towards Gabalfa interchange.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Cathays resident parking and peak summer bookings',
+        text: 'Almost every residential street in Cathays is resident-permit only, and parking is tightest during university term time. Late June and early July are the busiest weeks of the year for repairs and move-out cleans as student occupation contracts end together.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Heavy-use toilets, showers and Welsh Water',
+        text: 'Shared CF24 student houses often run two or three bathrooms off one Victorian supply pipe, putting extra wear on cistern valves, shower hoses and trap seals. If you are a contract-holder, report leaks to your landlord or letting agent first and note where the stopcock sits.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Cathays HMO standards and Welsh electrical law',
+        text: 'Cathays is covered by Cardiff Council\'s additional HMO licensing scheme. Landlords must keep a valid five-year electrical test (EICR) and interlinked mains smoke alarms on every floor under Welsh law. Overloaded extension leads in student bedrooms are a frequent cause of tripped circuits.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Pre-inspection fixes for shared houses',
+        text: 'Fire-door closers, bedroom locks, loose banisters, resealing shower trays and replacing broken blinds are the most common handyman jobs in Cathays terraces. Book repairs before painting or cleaning so drilling dust is cleared afterwards.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'End-of-year student cleans in CF24',
+        text: 'Most Cathays tenancies change over in early summer. Empty every bedroom and fridge first, agree whether the oven and carpets are included, and take dated photos once the clean is finished to protect your deposit.',
+      },
+    ],
+  },
+
+  canton: {
+    lead: 'Canton and Pontcanna pair bustling Victorian terraced streets off Cowbridge Road East with broad tree-lined townhouses around Cathedral Road and Victoria Park.',
+    homes: [
+      ['Pontcanna and Cathedral Road (CF11)', 'Grand three- and four-storey Victorian townhouses in a conservation area, many divided into spacious flats with high ceilings.'],
+      ['Canton and Victoria Park (CF5, CF11)', 'Classic bay-fronted Victorian family terraces with stone fronts, rear lanes and compact walled gardens.'],
+      ['Leckwith and Riverside edge (CF11)', 'Tighter two-bedroom terraces and newer infill apartments close to Cardiff City Stadium.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Stadium matchdays and Pontcanna conservation rules',
+        text: 'Event days at Cardiff City Stadium and the Principality Stadium bring heavy traffic and temporary road closures around Cowbridge Road East and Leckwith. Pontcanna and Cathedral Road sit in a Cardiff conservation area, so check council rules before altering front doors, windows or masonry.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Tall Pontcanna conversions and old garden drains',
+        text: 'Three-storey conversions off Cathedral Road can suffer low water pressure on top-floor bathrooms and shared waste runs that cross ceilings below. Older clay drains behind Victoria Park terraces also collect leaves and silt after heavy Cardiff rain.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'High-ceiling lighting and converted-flat supplies',
+        text: 'Pontcanna townhouses often have original ceiling roses over three-metre rooms and older sub-mains feeding split flats. Landlords in Wales need a five-year EICR and mains-linked smoke alarms on each storey; call 105 (National Grid) for street power cuts.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Original woodwork, alcoves and high bay windows',
+        text: 'Victorian homes around Victoria Park and Pontcanna are full of alcoves beside chimney breasts, heavy sash boxes and picture rails. Say if you need shelving fitted into solid brick chimney breasts or tall bay curtain tracks.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Large period flats and family terraces',
+        text: 'High ceilings, tall bay windows and wood floors in Pontcanna flats take longer to dust and mop than compact modern apartments. Soft Welsh Water keeps limescale light, letting cleaners focus on kitchens, ovens and woodwork.',
+      },
+    ],
+  },
+
+  llandaff: {
+    lead: 'Llandaff combines historic stone cottages and Victorian villas around Llandaff Cathedral with family terraces in Llandaff North and post-war semis across Danescourt and Fairwater.',
+    homes: [
+      ['Llandaff Village and Cathedral Green (CF5)', 'Historic stone cottages, Georgian houses and large Victorian villas inside a strict Cardiff conservation area.'],
+      ['Llandaff North (CF14, CF5)', 'Victorian and Edwardian terraces near the River Taff and Taff Trail, plus interwar family semis.'],
+      ['Danescourt and Fairwater (CF5)', '1960s to 1990s semi-detached and detached estate homes with drives, garages and modern cavity walls.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Llandaff conservation area and Article 4 rules',
+        text: 'Parts of Llandaff Village are covered by an Article 4 direction, meaning even minor changes to front windows, doors, roofs or boundary walls can require planning permission from Cardiff Council. Parking is easier on Danescourt and Fairwater drives than around the High Street.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Older stone-cottage pipework vs Danescourt cavity homes',
+        text: 'Period houses near Cathedral Green can have irregular pipe layouts under stone floors, while 1970s–80s homes in Danescourt and Fairwater often have loft cold-water tanks or ageing bathroom isolation valves. Dŵr Cymru Welsh Water supplies soft water throughout CF5.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Older fuse boards, garages and garden power',
+        text: 'Post-war homes in Fairwater and Danescourt frequently still have dated consumer units or detached garage supplies that trip in wet weather. Notifiable work such as a new consumer unit must comply with Part P Building Regulations.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Mixed wall types across CF5',
+        text: 'Cottages in Llandaff Village have thick random-stone walls that require specialist drill bits and anchors, whereas modern Danescourt houses use plasterboard stud walls internally. Mention your home\'s age so the handyman brings the right fixings.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Larger family homes and conservatories',
+        text: 'Three- and four-bedroom semis in Danescourt, Fairwater and Llandaff North often include conservatories, utility rooms and downstairs WCs. Count every bathroom and extra room when requesting a deep or regular clean.',
+      },
+    ],
+  },
+
+  whitchurch: {
+    lead: 'Whitchurch, Rhiwbina and Heath are leafy north-Cardiff suburbs of 1920s to 1960s semi-detached family houses, garden-village cottages and spacious detached homes with drives.',
+    homes: [
+      ['Rhiwbina Garden Village (CF14)', 'Distinctive 1910s–1920s arts-and-crafts cottages and semis in a protected conservation area with strict exterior rules.'],
+      ['Whitchurch Village and Coryton (CF14)', 'Interwar bay-fronted semis, modern cul-de-sacs and family houses with side garages and long back gardens.'],
+      ['Heath and Birchgrove (CF14)', '1930s family semis and terraces near University Hospital of Wales, with a mix of owner-occupiers and rented sharer homes.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Rhiwbina Garden Village rules and hospital-area parking',
+        text: 'Rhiwbina Garden Village is a conservation area with Article 4 protections covering exterior alterations. Most Whitchurch and Rhiwbina homes have driveways, though streets near University Hospital of Wales in Heath have daytime parking controls — note where a van can park.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Outdoor taps, downstairs loos and mature-tree drains',
+        text: 'Large back gardens in Whitchurch and Rhiwbina make outside taps, utility-room plumbing and kitchen extensions popular jobs. Mature hedges and trees along CF14 boundaries can also invade older outside drainage runs; Welsh Water handles shared sewers.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Garage supplies, EV chargers and home offices',
+        text: 'Driveways across CF14 make home EV chargers, garden-office power and outdoor security lighting common electrical requests. For rented homes near Heath Hospital, Welsh law requires five-year EICRs and interlinked mains smoke alarms.',
+      },
+      {
+        trades: ['handyman'],
+        title: '1930s picture rails, lofts and garden-side jobs',
+        text: 'Interwar semis in Whitchurch and Birchgrove typically have solid brick or clinker-block internal walls, bay windows and separate garages or sheds. Grouping small interior jobs with weatherproofing or lock swaps works well for a half-day visit.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Regular cleans for busy north-Cardiff family homes',
+        text: 'Three- and four-bedroom semis with rear kitchen-diners and utility rooms are the norm in CF14. Regular weekly or fortnightly cleans focus on kitchens, bathrooms and floors; add oven cleaning or inside conservatory glass separately if needed.',
+      },
+    ],
+  },
+
+  'cardiff-bay': {
+    lead: 'Cardiff Bay pairs modern waterfront apartment complexes around Mermaid Quay and Atlantic Wharf with Victorian terraced streets in neighbouring Grangetown and Butetown.',
+    homes: [
+      ['Cardiff Bay Waterfront and Century Wharf (CF10)', 'Gated apartment blocks with 24-hour concierges, fob-only doors, lifts and allocated undercroft parking.'],
+      ['Atlantic Wharf and Schooner Way (CF10)', '1990s–2000s town houses and low-rise waterside flats set around former dock basins.'],
+      ['Grangetown and Butetown (CF11, CF10)', 'Victorian brick terraces with narrow street parking and modern social and private infill blocks.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Gated blocks, visitor permits and concierge access',
+        text: 'Waterfront developments like Century Wharf and Celestia use barrier entry, fob lifts and strict contractor sign-in. Ask your concierge about visitor parking passes and permitted weekday working hours before picking a slot.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Communal risers, electric cylinders and concealed loos',
+        text: 'Most CF10 waterfront flats have no gas, using electric hot-water cylinders (unvented or Economy 7) and concealed toilet cisterns behind boxed panels. Find out whether your main stopcock is inside the utility cupboard or in a locked corridor riser.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'All-electric apartments and Welsh landlord compliance',
+        text: 'Cardiff Bay apartments rely heavily on electric panel heaters, immersion switches, extractor fans and cooker circuits. Many CF10 flats are rented out, requiring a valid five-year EICR and mains-linked smoke alarms under Welsh law. Street power cuts go to 105.',
+      },
+      {
+        trades: ['handyman'],
+        title: 'Plasterboard stud walls and balcony access',
+        text: 'Internal walls in modern Cardiff Bay blocks are lightweight plasterboard over metal or timber studs, so heavy TVs and shelves require proper cavity anchors or fixing into studs. In Grangetown terraces, expect older solid brick behind lime plaster.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'Apartment check-outs and waterside glazing',
+        text: 'High rental turnover in CF10 means end-of-tenancy cleans are frequent. Sea breeze and dockside dust collect quickly on balcony doors and sills, while integrated ovens and glass showers are the top items letting agents inspect at check-out.',
+      },
+    ],
+  },
 };

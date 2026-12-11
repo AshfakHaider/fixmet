@@ -232,6 +232,114 @@ export const localGuides = {
         ['Can a handyman fit child safety gates and cupboard locks?', 'Yes. Send photos of where they go and say whether you have bought them already.'],
       ],
     },
+    islington: {
+      heading: 'Handyman work in Islington terraces and Clerkenwell lofts',
+      text: [
+        'Islington walls range from listed lime plaster in Barnsbury and Canonbury to concrete pillars in Clerkenwell loft apartments and narrow stairways above Holloway Road shops. Knowing what lies behind the paint lets a handyman bring the right anchors first time.',
+        'Putting up shelves across a room is usually {range:shelves-room}, hanging heavy mirrors or pictures {range:hang-pictures}, and changing a door lock {range:lock-change}. Group small repairs into a half-day booking ({range:half-day}) to make the visit count.',
+      ],
+      tips: ['Check Arsenal home matchdays in N5 and N7 before picking an afternoon slot', 'Photograph the wall beside a light switch if you are unsure whether it is brick, concrete or lath', 'Measure stair turns if flat-pack boxes have to go up to a top-floor maisonette'],
+      faqs: [
+        ['Can a handyman drill into a listed Georgian wall in Barnsbury?', 'Small internal picture and shelf fixings normally do not need consent, though altering original panelling or historic masonry can. Check with Islington Council if in doubt.'],
+        ['Do you handle flat-pack furniture in EC1 apartment blocks?', 'Yes. Building flat-pack furniture is usually {range:flat-pack}. Let us know if the block has a booked service lift or loading bay.'],
+      ],
+    },
+    hackney: {
+      heading: 'Handyman jobs across Hackney flats and N16 terraces',
+      text: [
+        'In Dalston, Hoxton and Hackney Wick new-builds, internal walls are almost always hollow plasterboard over metal studs, whereas Victorian homes in Stoke Newington and Clapton are solid brick. A quick tap test and a couple of photos stop surprises on the day.',
+        'Mounting a TV on the wall is usually {range:tv-mount}, resealing a bath or shower {range:reseal}, and assembling flat-pack furniture {range:flat-pack}. Many E8 and N16 renters bundle blinds, curtain rails and loose handles into one {range:half-day} half-day visit.',
+      ],
+      tips: ['Share approach directions if your street sits behind a Hackney low-traffic filter', 'Tell us if you need cables hidden when mounting a TV on a stud wall', 'In a rented flat, keep written landlord approval before drilling tiles or walls'],
+      faqs: [
+        ['Can a handyman mount a large TV on a Dalston new-build wall?', 'Usually, yes, using heavy-duty hollow-wall anchors or fixing into the metal or timber studs behind the plasterboard. Send a photo of the wall and bracket first.'],
+        ['Can I book small odd jobs before leaving a Hackney flat share?', 'Yes. Tightening hinges, patching minor scuffs, resealing showers and refitting blinds suit a short or half-day booking before the final clean.'],
+      ],
+    },
+    'tower-hamlets': {
+      heading: 'Handyman jobs in Canary Wharf towers, Wapping and Bow',
+      text: [
+        'Getting small jobs done in E14 towers and Wapping warehouse conversions is mostly about building rules: weekday drilling windows, concierge sign-in and knowing whether a wall is drywall or poured concrete. In Bow and Bethnal Green terraces, solid Victorian brick is more common.',
+        'Putting up a curtain pole or blind is usually {range:curtain-pole}, mounting a TV {range:tv-mount}, and changing a front or bedroom lock {range:lock-change}. Half a day of odd jobs is usually {range:half-day}.',
+      ],
+      tips: ['Ask building management which hours hammer-drilling is permitted', 'Add concierge phone numbers and visitor bay instructions to your access notes', 'In converted Wapping warehouses, flag exposed brickwork or ceiling sprinkler pipes'],
+      faqs: [
+        ['Can a handyman drill concrete walls in a Canary Wharf apartment?', 'Yes, with a hammer drill and masonry fixings, provided it is within your building\'s permitted weekday hours. Say if the wall is solid concrete when you book.'],
+        ['Do you assemble flat-pack furniture in Isle of Dogs blocks?', 'Yes. Flat-pack assembly is usually {range:flat-pack}. Check lift dimensions if you have ordered tall wardrobes.'],
+      ],
+    },
+    roath: {
+      heading: 'Handyman jobs in Roath terraces and Penylan homes',
+      text: [
+        'Roath mixes compact student and sharer terraces around Albany Road and City Road with larger Edwardian family houses near Roath Park. Older CF24 walls can be crumbly lime plaster over stone or brick, so shelves, curtain poles and TVs need proper masonry or stud fixings.',
+        'Half a day of odd jobs in Roath is usually {range:half-day}. Resealing a bath or shower tray is usually {range:reseal}, and swapping a sticking lock {range:lock-change}.',
+      ],
+      tips: ['Bundle handles, sealant, blinds and loose hinges into one list', 'Say if parking outside requires a CF24 resident visitor permit', 'For rental turnarounds in Plasnewydd, book handyman fixes before the cleaners arrive'],
+      faqs: [
+        ['Can a handyman fit locks and door closers for a Roath shared house?', 'Yes. Bedroom locks, latches, handles and minor carpentry adjustments are common pre-inspection jobs in Plasnewydd.'],
+        ['Will a handyman reseal a leaking shower tray in Roath?', 'Yes. Removing old mouldy silicone and resealing a bath or shower is usually {range:reseal}. Let the sealant cure before using the shower.'],
+      ],
+    },
+    cathays: {
+      heading: 'Handyman repairs for Cathays terraces and student lets',
+      text: [
+        'Cathays terraces around Woodville Road and Crwys Road see heavy day-to-day wear across shared student houses. Loose banisters, broken blinds, tired bathroom sealant and bedroom door latches are best tackled together before summer check-out inspections.',
+        'Minor repairs start around {range:minor-fix}, flat-pack furniture assembly is usually {range:flat-pack}, and a half-day list of odd jobs {range:half-day}.',
+      ],
+      tips: ['Label photos by room number or bedroom name in a shared house', 'Confirm who will meet the handyman if several contract-holders live there', 'Allow for permit-only street parking across CF24 during term time'],
+      faqs: [
+        ['Can landlords book a single visit for a Cathays turnover list?', 'Yes. Send photos of every room\'s small repairs together so the handyman can tackle locks, blinds, shelves and sealant in one half-day slot.'],
+        ['Do I need my landlord\'s permission before hanging shelves in Cathays?', 'If you rent under a Welsh occupation contract, check your agreement and ask your landlord in writing before drilling into walls.'],
+      ],
+    },
+    canton: {
+      heading: 'Handyman jobs in Canton terraces and Pontcanna flats',
+      text: [
+        'Period homes along Cathedral Road and around Victoria Park have tall sash bay windows, chimney-breast alcoves and original picture rails. Fitting heavy mirrors, bay curtain tracks or alcove shelves calls for clean masonry fixings into solid brick.',
+        'Hanging pictures and mirrors is usually {range:hang-pictures}, fitting a curtain pole or blind {range:curtain-pole}, and putting up shelves {range:shelves-few}.',
+      ],
+      tips: ['Avoid Cardiff City Stadium kick-off times on Cowbridge Road East if you want easier parking', 'Measure ceiling height if curtain poles sit above tall Pontcanna bays', 'Say if your home is in a conservation area before fitting anything outside'],
+      faqs: [
+        ['Can a handyman fit bay-window curtain tracks in Canton?', 'Yes. Send a photo of the whole bay and say whether the track is already bought and bent to fit.'],
+        ['Can you mount a TV above a Victorian fireplace in Pontcanna?', 'Usually, yes, into the brick chimney breast using masonry anchors — avoid mounting above an active open fire or stove because heat damages the screen.'],
+      ],
+    },
+    llandaff: {
+      heading: 'Handyman work in Llandaff, Danescourt and Fairwater',
+      text: [
+        'Walls change completely across CF5: historic cottages around Llandaff Village have thick random stone, whereas 1970s and 1980s family homes in Danescourt and Fairwater have cavity brickwork and lightweight internal plasterboard.',
+        'Mounting a TV is usually {range:tv-mount}, building flat-pack wardrobes or beds {range:flat-pack}, and a half day of odd jobs {range:half-day}.',
+      ],
+      tips: ['Say whether your home is an older stone property or a modern estate house', 'Mention if the job is in a loft, garage or garden shed', 'Check Cardiff Council conservation rules before fixing exterior brackets in Llandaff Village'],
+      faqs: [
+        ['Can a handyman fix heavy shelves to a stone cottage wall in Llandaff?', 'Yes, with long masonry anchors or resin fixings matched to old stone. Send a close photo of the wall and say what weight the shelf will carry.'],
+        ['Do you assemble garden sheds or flat-pack furniture in Danescourt?', 'Yes, flat-pack furniture and general odd jobs are covered; describe box sizes and where the item goes when requesting a price.'],
+      ],
+    },
+    whitchurch: {
+      heading: 'Handyman jobs in Whitchurch, Rhiwbina and Heath',
+      text: [
+        'North-Cardiff semis in Whitchurch, Rhiwbina and Birchgrove often build up a seasonal list of household fixes: easing swollen loft-hatch catches, fitting curtain poles in bay rooms, mounting bedroom TVs and resealing family bathrooms.',
+        'Putting up a few shelves is usually {range:shelves-few}, resealing a bath or shower {range:reseal}, and booking a half day to clear a full list {range:half-day}.',
+      ],
+      tips: ['Walk through upstairs, downstairs and the garage to list every small job at once', 'Note if you are near University Hospital of Wales where daytime street parking is controlled', 'Keep exterior fixes like-for-like in Rhiwbina Garden Village'],
+      faqs: [
+        ['Can a handyman fit child stairgates and anchor wardrobes in Whitchurch?', 'Yes. Send photos of the stair spindles or wall and say whether you have already bought the gates or brackets.'],
+        ['Is a half-day booking better for several odd jobs in Rhiwbina?', 'Yes. Grouping 4–6 small tasks into one half-day visit ({range:half-day}) is almost always better value than booking separate call-outs.'],
+      ],
+    },
+    'cardiff-bay': {
+      heading: 'Handyman jobs in Cardiff Bay apartments and Grangetown',
+      text: [
+        'Modern apartments along the waterfront and Atlantic Wharf use hollow plasterboard stud walls, which means TVs, heavy mirrors and floating shelves need proper cavity toggles or fixing directly into the metal or wooden studs. Neighbouring Grangetown terraces have solid Victorian walls.',
+        'Mounting a TV is usually {range:tv-mount} (or {range:tv-mount-hidden} with hidden cables), building flat-pack furniture {range:flat-pack}, and resealing a shower enclosure {range:reseal}.',
+      ],
+      tips: ['Check your block\'s weekday drilling hours with the concierge', 'Say if you have visitor parking at Century Wharf or Atlantic Wharf', 'Measure lift doors before ordering large flat-pack items'],
+      faqs: [
+        ['Can you wall-mount a TV on a Cardiff Bay apartment stud wall?', 'Yes, using rated hollow-wall anchors or fixing into the studs behind the plasterboard. The handyman checks the wall before drilling.'],
+        ['Can a handyman replace a silicone seal on a waterfront flat shower?', 'Yes. Cutting out failing silicone and resealing a shower tray or bath is usually {range:reseal}.'],
+      ],
+    },
     croydon: {
       heading: 'Handyman and home maintenance in Croydon',
       text: [
@@ -341,6 +449,114 @@ export const localGuides = {
       faqs: [
         ['Why does my Wandsworth loft bathroom have low pressure?', 'Water has further to climb, and older supply pipes can be narrow. A plumber can check valves and pipes; if the whole street is affected, ask Thames Water.'],
         ['Can a plumber fit a radiator in my Wandsworth extension?', 'Yes. Fitting a radiator is usually priced as one job. Fixmet doesn\'t do boiler or gas work, so anything on the boiler needs a Gas Safe engineer.'],
+      ],
+    },
+    islington: {
+      heading: 'Plumbing in Islington Georgian conversions and N7 flats',
+      text: [
+        'Lower-ground flats in Barnsbury and Canonbury frequently sit below the main street sewer and rely on macerator units or small pumps, while upper maisonettes in Highbury and Holloway often share soil stacks and incoming cold mains with neighbouring flats.',
+        'Fixing a visible leak in Islington is usually {range:fix-leak}, clearing a blocked sink or toilet {range:unblock-drain}, and replacing a kitchen or bathroom tap {range:replace-tap}. Hard Thames Water supply is a common cause of stiff isolation valves and running cisterns.',
+      ],
+      tips: ['Say straight away if your toilet or sink runs through a macerator pump', 'Find out whether your stopcock is inside the flat or in a shared hallway', 'Check Arsenal home matchdays if you live near Emirates Stadium in N5 or N7'],
+      faqs: [
+        ['Can a plumber fix a leak in a basement flat in Canonbury?', 'Yes, for accessible pipework, taps, traps and valves. Mention any macerator or sump pump in your photos so the plumber brings suitable parts.'],
+        ['Who deals with a shared drain backing up in an Islington conversion?', 'Inside the property boundary, shared drains serving multiple flats are usually the freeholder\'s responsibility; public sewers belong to Thames Water.'],
+      ],
+    },
+    hackney: {
+      heading: 'Plumbing in Hackney terraces and E8 new-build flats',
+      text: [
+        'Hackney pairs older Victorian pipework in Stoke Newington and Clapton — often extended into loft en-suites — with modern Dalston and Hackney Wick blocks using concealed cisterns and communal hot-water HIUs. Hard London water leaves scale in shower cartridges and fill valves across both.',
+        'Repairing a running or leaking toilet is usually {range:toilet-repair}, fixing a pipe or under-sink leak {range:fix-leak}, and replacing a stiff stopcock {range:stopcock}.',
+      ],
+      tips: ['In a new-build flat, photograph any access panel above a concealed toilet cistern', 'Say which floor the bathroom is on if water pressure is weak in a loft room', 'Note any Hackney low-traffic filter when giving directions to your street'],
+      faqs: [
+        ['Why does my Dalston flat have lukewarm water from a communal system?', 'Many E8 and E9 blocks use a heat interface unit (HIU) fed by a central plant room. If neighbours have the same issue, contact your managing agent; Fixmet plumbers handle standard domestic water pipes, taps and toilets, not gas boilers.'],
+        ['Can a plumber replace a seized stopcock in a Stoke Newington terrace?', 'Yes. Replacing a stuck stopcock is usually {range:stopcock}, plus parts. Photograph the pipe around it so the plumber can see the material and access.'],
+      ],
+    },
+    'tower-hamlets': {
+      heading: 'Plumbing in Canary Wharf apartments, Wapping and Bow',
+      text: [
+        'In E14 high-rises and Wapping riverside conversions, water pressure comes from building-wide booster pumps and toilets usually sit behind tiled concealed cisterns. In Bow and Bethnal Green terraces, conventional visible pipework and older Victorian drains are far more common.',
+        'Fixing a leak under a sink or pipe joint is usually {range:fix-leak}, repairing a running toilet {range:toilet-repair}, and unblocking a sink, bath or toilet {range:unblock-drain}.',
+      ],
+      tips: ['Ask your concierge where the flat\'s individual isolation valve is located', 'Photograph the flush plate and any removable access panel on a concealed cistern', 'Check whether the building requires a plumber\'s public liability details before signing in'],
+      faqs: [
+        ['Can a plumber repair a concealed toilet in a Canary Wharf flat?', 'Yes, provided there is a removable flush plate or access hatch to reach the fill and flush valves. Say if the box is fully tiled over.'],
+        ['All taps in my Isle of Dogs block have lost pressure — should I book a plumber?', 'No — check with your concierge or managing agent first. Whole-block pressure drops usually point to the building\'s booster pump or a Thames Water supply issue.'],
+      ],
+    },
+    roath: {
+      heading: 'Plumbing in Roath terraces and Penylan family homes',
+      text: [
+        'Victorian terraces around Albany Road, City Road and Plasnewydd almost always place the kitchen and bathroom in a rear offshoot, meaning supply pipes run the full length of the house from the front stopcock. Larger Penylan semis often have extra en-suites and downstairs toilets.',
+        'Fixing a visible leak in Roath is usually {range:fix-leak}, repairing a toilet {range:toilet-repair}, and clearing a blocked sink or drain {range:unblock-drain}. Soft Dŵr Cymru Welsh Water means tap drips are usually worn washers or cartridges rather than limescale.',
+      ],
+      tips: ['Check under the stairs or near the front door for the main stopcock', 'In a shared house, show every housemate where the stopcock and toilet isolation valves are', 'If several houses along a Roath terrace back up together, call Welsh Water about the shared sewer'],
+      faqs: [
+        ['Why does the toilet in my Roath terrace keep running?', 'Usually a worn fill valve washer or flush valve seal inside the cistern. Fixing a running toilet in Cardiff is typically {range:toilet-repair}, plus parts.'],
+        ['Can a plumber fit a new radiator in a Penylan house?', 'Yes. Fitting a radiator on existing water pipework is usually {range:fit-radiator} before parts. Fixmet does not work on gas boilers or gas pipes.'],
+      ],
+    },
+    cathays: {
+      heading: 'Plumbing in Cathays shared houses and CF24 terraces',
+      text: [
+        'Shared student terraces around Woodville Road and Crwys Road put heavy daily demand on showers, sinks and toilets. Hair-blocked shower traps, leaking under-sink waste pipes and constantly running cisterns are the most frequent call-outs in CF24.',
+        'Unblocking a sink, shower or toilet is usually {range:unblock-drain}, repairing a toilet {range:toilet-repair}, and fixing a visible pipe or tap leak {range:fix-leak}.',
+      ],
+      tips: ['If you rent in Cathays, report leaks to your landlord or letting agent before booking privately', 'Turn off the small slotted isolation valve behind a leaking toilet or tap to stop water damage', 'Photograph under the sink and inside the cistern lid when requesting a price'],
+      faqs: [
+        ['Who pays for plumbing repairs in a Cathays student house?', 'Under the Renting Homes (Wales) Act, landlords are normally responsible for keeping pipes, sinks and toilets in working order, unless damage was caused by tenants. Contact your landlord or agent first.'],
+        ['How much is an outside drain clearance in Cathays?', 'Clearing an external drain inside your boundary is usually {range:external-drain}. If neighbours\' drains are backing up too, contact Dŵr Cymru Welsh Water first.'],
+      ],
+    },
+    canton: {
+      heading: 'Plumbing in Canton terraces and Pontcanna townhouses',
+      text: [
+        'Three- and four-storey Victorian houses around Cathedral Road and Pontcanna are frequently split into flats with long vertical pipe runs and shared rainwater or soil pipes. Terraces near Victoria Park often have older rear outside drains running into back lanes.',
+        'Fixing a visible leak is usually {range:fix-leak}, replacing a kitchen or bathroom tap {range:replace-tap}, and clearing an outside drain {range:external-drain}.',
+      ],
+      tips: ['In a Pontcanna flat conversion, alert the flat upstairs straight away if damp appears on your ceiling', 'Photograph old pipe joints under the bath or kitchen sink before boxing is disturbed', 'Avoid booking around stadium kick-off times on Cowbridge Road East if the job is non-urgent'],
+      faqs: [
+        ['Why is water pressure weak on the top floor of a Pontcanna house?', 'Narrow older lead or copper supply pipes struggle to feed upper floors when downstairs taps run. A plumber can check your stopcock and internal valves; check Welsh Water if the whole street is low.'],
+        ['Can a plumber swap a leaking kitchen mixer tap in Canton?', 'Yes. Replacing a tap (labour) is usually {range:replace-tap} once you have your replacement tap ready.'],
+      ],
+    },
+    llandaff: {
+      heading: 'Plumbing in Llandaff Village, Danescourt and Fairwater',
+      text: [
+        'Plumbing across CF5 spans historic cottages near Llandaff Cathedral — where pipes can snake under old floors — and 1970s–90s estate homes in Danescourt and Fairwater that often still have loft cold-water storage tanks and ageing ballcocks.',
+        'Fixing a leak is usually {range:fix-leak}, fitting a new radiator {range:fit-radiator}, and installing an outside garden tap {range:outside-tap}.',
+      ],
+      tips: ['Say whether you have a combi boiler or a cold-water tank in the loft', 'Check the loft hatch is clear if the leak or overflow comes from upstairs', 'Photograph the outside wall and nearest cold pipe if you want an outside tap fitted'],
+      faqs: [
+        ['Why is the overflow pipe dripping outside my Danescourt house?', 'A dripping overflow usually means a worn ball valve in the loft cold-water tank or toilet cistern. A plumber can replace the valve and stop the constant drip.'],
+        ['Can a plumber replace a stuck stopcock in a Fairwater semi?', 'Yes. Replacing a seized stopcock is usually {range:stopcock} plus parts.'],
+      ],
+    },
+    whitchurch: {
+      heading: 'Plumbing in Whitchurch, Rhiwbina and Heath family homes',
+      text: [
+        'Interwar semis in Whitchurch, Rhiwbina and Heath often have extended kitchens, downstairs toilets and large back gardens — making tap swaps, outside garden taps, radiator upgrades and blocked garden gullies regular plumbing requests in CF14.',
+        'Replacing a tap is usually {range:replace-tap}, fitting an outside tap {range:outside-tap}, and fixing a visible leak {range:fix-leak}.',
+      ],
+      tips: ['Say if tree roots or leaves sit close to an outside gully that backs up', 'Measure existing radiator pipe centres before buying a replacement radiator', 'Check Dŵr Cymru Welsh Water\'s outage map if pressure drops across the street'],
+      faqs: [
+        ['Can a plumber fit an outside tap for my Whitchurch garden?', 'Yes. Fitting an outside tap with a double check valve is usually {range:outside-tap}, plus parts. Send a photo of the kitchen sink cold pipe and the outside wall behind it.'],
+        ['Do your plumbers service gas boilers in Rhiwbina?', 'No. Gas and boiler work must legally be done by a Gas Safe registered engineer, and Fixmet does not offer gas work. We cover water pipes, taps, toilets, drains and radiators.'],
+      ],
+    },
+    'cardiff-bay': {
+      heading: 'Plumbing in Cardiff Bay flats and Grangetown terraces',
+      text: [
+        'Waterfront apartments in CF10 rarely have gas, relying on electric hot-water cylinders in a hallway cupboard and concealed cisterns behind tiled bathroom panels. Neighbouring Grangetown terraces have traditional ground-floor kitchens and rear-extension bathrooms.',
+        'Fixing a visible leak in Cardiff Bay is usually {range:fix-leak}, repairing a running or leaking toilet {range:toilet-repair}, and clearing a blocked sink or bath {range:unblock-drain}.',
+      ],
+      tips: ['Check whether your flat\'s main shut-off valve is in the utility cupboard or a locked corridor riser', 'Send a photo of the toilet flush plate and any access hatch for concealed cisterns', 'Note visitor parking rules for Century Wharf, Celestia or Atlantic Wharf'],
+      faqs: [
+        ['Who fixes a leak coming from an apartment above mine in Cardiff Bay?', 'Tell your upstairs neighbour and the managing agent immediately so they can isolate the source. You can still book a plumber to check pipes inside your own flat.'],
+        ['Can a plumber replace an immersion-tank valve or tap in CF10?', 'Standard taps, traps, toilets and accessible water valves are covered. For unvented hot-water cylinders (which need G3 qualification), ask the plumber about their certificate before work starts.'],
       ],
     },
     croydon: {
@@ -466,6 +682,114 @@ export const localGuides = {
         ['Why does my kitchen extension keep tripping?', 'A faulty appliance is the most common cause, then a damp outdoor socket or an overloaded circuit. Unplug appliances one by one, and if it still trips, book an electrician.'],
       ],
     },
+    islington: {
+      heading: 'Electrical work in Islington conversions and EC1 lofts',
+      text: [
+        'Georgian townhouses in Barnsbury and Canonbury and Victorian terraces in Highbury have often been rewired piecemeal as flats were carved out. Meters commonly sit together in a basement vault while each flat has its own consumer unit.',
+        'Tracing a tripping circuit in Islington is usually {range:tripping-fuse}, replacing a socket or switch {range:socket-switch}, and an EICR for a 1-bed flat {range:eicr-flat}.',
+      ],
+      tips: ['Photograph your consumer unit clearly and say whether the electric meter is in a communal basement', 'Check whether the building is Grade II listed before planning chased-in new sockets', 'If neighbours have no power either, call 105 (UK Power Networks)'],
+      faqs: [
+        ['Does my Islington flat need a five-year EICR?', 'Yes if it is privately rented in England — landlords must have an EICR at least every five years and share a copy with tenants.'],
+        ['Can an electrician replace an old bathroom extractor fan in N1?', 'Yes. Installing or replacing an extractor fan is usually {range:fan-install}, or {range:fan-repair} for a repair.'],
+      ],
+    },
+    hackney: {
+      heading: 'Electrical work in Hackney flats, studios and terraces',
+      text: [
+        'Hackney\'s mix of Victorian terraces in Stoke Newington and Clapton alongside modern Dalston and Hackney Wick blocks means electrical jobs range from upgrading old fuse boxes to fixing bathroom extractor fans, induction-hob trips and electric-heating controls.',
+        'Finding a tripping fault is usually {range:tripping-fuse}, adding a new socket {range:new-socket}, and replacing a consumer unit {range:fuse-box}. An EICR for a 2–3 bed home is usually {range:eicr}.',
+      ],
+      tips: ['Unplug appliances on the tripping circuit one by one before booking to spot a faulty kettle or toaster', 'Tell us if your property is under Hackney selective or HMO licensing and needs an EICR certificate', 'Photograph the consumer unit with its circuit labels visible'],
+      faqs: [
+        ['Are Hackney landlords required to keep an EICR up to date?', 'Yes — all private rentals in England need an EICR at least every five years, and Hackney\'s selective and additional licensing wards check compliance closely.'],
+        ['Can an electrician replace spotlights and switches in an E8 flat?', 'Yes. Replacing a light fitting is usually {range:light-fitting} and a socket or switch {range:socket-switch}.'],
+      ],
+    },
+    'tower-hamlets': {
+      heading: 'Electrical work in Canary Wharf towers and E1/E3 homes',
+      text: [
+        'High-rise apartments in Canary Wharf and Limehouse are largely all-electric, with higher loads on immersion heaters, panel radiators, electric hobs and mechanical ventilation. Older Bow and Bethnal Green terraces are more likely to need extra sockets or consumer-unit upgrades.',
+        'Tracing a tripping circuit is usually {range:tripping-fuse}, replacing a faulty socket or cooker switch {range:socket-switch}, and an EICR for a studio or 1-bed flat {range:eicr-flat}.',
+      ],
+      tips: ['Check whether your flat\'s main meter and isolator sit in a locked corridor cupboard controlled by the concierge', 'Note the building\'s permitted weekday hours before booking noisy chasing or drilling', 'Call 105 if the whole block or street loses power'],
+      faqs: [
+        ['Why does the immersion or hob switch keep tripping in my E14 flat?', 'A failing heating element or worn isolator switch is a common cause in all-electric flats. Switch it off at the consumer unit and book an electrician to test the circuit.'],
+        ['Do I need a qualified electrician for a new consumer unit in Tower Hamlets?', 'Yes. Consumer unit replacements are notifiable under Part P of the Building Regulations — ask the electrician about their NICEIC or NAPIT registration before work starts.'],
+      ],
+    },
+    roath: {
+      heading: 'Electrical work in Roath terraces and Plasnewydd rentals',
+      text: [
+        'Victorian terraces around Albany Road and City Road often house multiple sharers running space heaters, kettles and desks on older ring circuits. Under Welsh law, every rented home in Roath must also keep a valid five-year EICR and interlinked mains smoke alarms on every floor.',
+        'Finding out why a fuse keeps tripping in Roath is usually {range:tripping-fuse}, an EICR for a 2–3 bed house {range:eicr}, and replacing a socket or switch {range:socket-switch}.',
+      ],
+      tips: ['Ask housemates what was switched on when the circuit tripped', 'For an EICR in a Plasnewydd HMO, tell us the number of bedrooms and consumer units', 'Call 105 (National Grid) if the whole street is out'],
+      faqs: [
+        ['What smoke alarms are required in a rented Roath house?', 'Under the Renting Homes (Wales) Act, rented homes in Wales must have mains-powered, interlinked smoke alarms on every storey.'],
+        ['How much is a consumer unit upgrade in Roath?', 'Replacing a fuse box in Cardiff is usually {range:fuse-box}. Always confirm Part P certification with the electrician before work starts.'],
+      ],
+    },
+    cathays: {
+      heading: 'Electrical work and EICRs in Cathays student houses',
+      text: [
+        'Cathays has one of the highest concentrations of licensed shared student houses in Wales. Between annual tenancy handovers in June and July, landlords regularly book EICRs, extra bedroom sockets, extractor-fan repairs and mains smoke-alarm upgrades.',
+        'An EICR for a 2–3 bed home is usually {range:eicr} (larger HMOs with extra circuits cost more), replacing a light fitting {range:light-fitting}, and tracing a tripping fuse {range:tripping-fuse}.',
+      ],
+      tips: ['Book landlord EICRs well before June so there is time to complete any C1 or C2 remedial work', 'Check all bedroom doors are accessible when the electrician arrives to test sockets', 'Report scorched sockets or burning smells to your landlord immediately and switch off the circuit'],
+      faqs: [
+        ['How often does a Cathays HMO need an electrical test?', 'At least every five years under the Renting Homes (Wales) Act — or sooner if the previous report or your Cardiff HMO licence specifies a shorter period.'],
+        ['Can a student tenant book an electrician in Cathays?', 'Report electrical faults to your landlord or letting agent first, as keeping the wiring safe is the landlord\'s legal duty in Wales.'],
+      ],
+    },
+    canton: {
+      heading: 'Electrical work in Canton terraces and Pontcanna flats',
+      text: [
+        'Tall Victorian townhouses off Cathedral Road and family terraces near Victoria Park often mix original high-ceiling lighting drops with later extensions and converted-flat sub-boards. Replacing heavy chandeliers, upgrading bathroom fans and fixing old switches are common jobs here.',
+        'Fitting a light is usually {range:light-fitting}, adding a new socket {range:new-socket}, and investigating a tripping circuit {range:tripping-fuse}.',
+      ],
+      tips: ['Mention ceiling height if a light fitting sits above a tall Pontcanna stairwell or bay room', 'Photograph the consumer unit and any older wooden-backed fuse boxes', 'If hall lights in a converted Cathedral Road house are out, inform the freeholder'],
+      faqs: [
+        ['Can an electrician fit a heavy chandelier on a high Pontcanna ceiling?', 'Yes — send a photo of the room and the light fitting\'s weight so the electrician brings the right ladder and ceiling-joist support.'],
+        ['Do I need an EICR before letting out a flat in Canton?', 'Yes. Landlords in Wales must hold a satisfactory EICR (at least every five years) and provide a copy to the contract-holder.'],
+      ],
+    },
+    llandaff: {
+      heading: 'Electrical work in Llandaff, Danescourt and Fairwater',
+      text: [
+        'Across CF5, older stone homes in Llandaff Village and 1970s–80s semis in Danescourt and Fairwater often still run older fuse boards without modern RCD protection, or detached garage circuits that trip after heavy Cardiff rain.',
+        'Replacing a fuse box is usually {range:fuse-box}, fixing a tripping circuit {range:tripping-fuse}, and installing an EV charger (including charger) {range:ev-charger}.',
+      ],
+      tips: ['Say whether the fault affects a detached garage, conservatory or outdoor light', 'Photograph the fuse board with the cover closed and note where the meter sits', 'For an EV charger, include a photo of your driveway and consumer unit'],
+      faqs: [
+        ['Should I replace an old 1980s fuse box in Fairwater or Danescourt?', 'Older boards without RCD protection do not meet current safety standards. An EICR ({range:eicr}) tells you whether a full consumer-unit upgrade is needed.'],
+        ['Can an electrician run power to a garage in Llandaff North?', 'Yes. Outdoor and garage circuits are notifiable under Part P — ask the electrician about NICEIC or NAPIT registration and certification before work starts.'],
+      ],
+    },
+    whitchurch: {
+      heading: 'Electrical work in Whitchurch, Rhiwbina and Heath',
+      text: [
+        'Suburban semis with driveways across Whitchurch, Rhiwbina and Coryton are well suited for EV chargers, garden-office circuits and kitchen socket upgrades. Rented homes near University Hospital of Wales in Heath also need regular five-year EICRs under Welsh rules.',
+        'Adding a new socket is usually {range:new-socket}, fitting a home EV charger {range:ev-charger}, and installing an extractor fan {range:fan-install}.',
+      ],
+      tips: ['Photograph your consumer unit, meter and driveway together when pricing an EV charger', 'Say if your home is in Rhiwbina Garden Village before adding visible exterior fittings', 'Note if the tripping happens only when outside lights or garden tools are used'],
+      faqs: [
+        ['Can I have a home EV charger installed on a Whitchurch driveway?', 'Usually, yes. The electrician checks your main fuse rating, earthing and cable route from the consumer unit to the drive before confirming.'],
+        ['How much is an EICR for a 3-bed semi in Heath?', 'An EICR for a 2–3 bed house in Cardiff is usually {range:eicr}. Any remedial work needed afterwards is priced separately.'],
+      ],
+    },
+    'cardiff-bay': {
+      heading: 'Electrical work in Cardiff Bay flats and Grangetown',
+      text: [
+        'Waterfront apartments in CF10 are almost entirely electric, meaning electric heaters, water-heater timers, induction hobs and bathroom extractor fans work hard all year. Grangetown terraces more commonly need extra sockets, light fittings and tripping-fault checks.',
+        'Repairing a bathroom extractor fan is usually {range:fan-repair} (or {range:fan-install} for a new one), replacing a socket or switch {range:socket-switch}, and an EICR for a 1-bed flat {range:eicr-flat}.',
+      ],
+      tips: ['Photograph the consumer unit inside your hallway cupboard and note which switch tripped', 'Tell your concierge when the electrician is arriving and if they need meter-cupboard access', 'Call 105 if the entire block or street has lost power'],
+      faqs: [
+        ['Why has my Cardiff Bay flat\'s electric heater or hot water stopped working?', 'A failed fused spur, timer switch or thermostat is often the culprit. Photograph the switch and consumer unit so an electrician can price the repair.'],
+        ['Do Cardiff Bay landlords need mains-linked smoke alarms?', 'Yes. Under the Renting Homes (Wales) Act, rented flats in Wales must have mains-powered, interlinked smoke alarms (and a valid five-year EICR).'],
+      ],
+    },
     croydon: {
       heading: 'Finding an electrical problem in Croydon',
       text: [
@@ -575,6 +899,114 @@ export const localGuides = {
       faqs: [
         ['How much is an end of tenancy clean for a Wandsworth house?', 'It depends on the number of bedrooms and bathrooms. Larger houses cost more, and the app shows a fixed price before you book.'],
         ['Do cleaners bring their own products?', 'Yes. Anything special is added to the price before you book.'],
+      ],
+    },
+    islington: {
+      heading: 'Cleaning in Islington flats and N1/N5 terraces',
+      text: [
+        'From compact rented flats off Upper Street and Holloway Road to tall Georgian maisonettes in Barnsbury and Clerkenwell lofts, Islington cleans often centre on tackling London limescale in bathrooms and grease in busy flat kitchens.',
+        'A regular clean is usually {range:regular-clean}, a deep clean of a 2-bed flat {range:deep-clean-2bed}, and an end-of-tenancy clean {range:eot-1bed} for a 1-bed or {range:eot-2bed} for a 2-bed.',
+      ],
+      tips: ['Defrost the freezer the night before an end-of-tenancy clean so it can be wiped through', 'Photograph the shower glass, taps and inside the oven so enough time is allowed', 'Note any key-safe, concierge or buzz-in details in N1 and EC1 blocks'],
+      faqs: [
+        ['Can a cleaner tackle heavy limescale in an Islington bathroom?', 'Yes — send close photos of the shower screen and taps. Mention natural stone tiles so the cleaner avoids harsh acidic descalers.'],
+        ['Should I book an end-of-tenancy clean before or after moving out of my Holloway flat?', 'Always after all furniture and personal items are gone, so every cupboard, skirting board and floor corner can be cleaned properly.'],
+      ],
+    },
+    hackney: {
+      heading: 'Cleaning in Hackney flat shares and family terraces',
+      text: [
+        'Hackney has high rental turnover across Dalston, Hoxton and Homerton alongside Victorian family terraces in Stoke Newington and Clapton. In shared flats, kitchen extractors, ovens and dark bathroom tiles are the areas that need the most work at check-out.',
+        'An end-of-tenancy clean is usually {range:eot-2bed} for a 2-bed or {range:eot-3bed} for a 3-bed, a single oven clean {range:oven-clean}, and a regular 3-hour clean {range:regular-clean}.',
+      ],
+      tips: ['In a flat share, empty shared fridges and cupboards completely before the cleaner arrives', 'Say if your E8 or E9 flat has a balcony door or internal floor-to-ceiling glazing to wipe', 'Include any carpet or sofa cleaning ({range:sofa-clean}) separately if needed'],
+      faqs: [
+        ['Can a Hackney landlord insist on a receipt from a professional cleaner?', 'No — under the Tenant Fees Act in England, a landlord cannot force you to hire a professional cleaner, but you must return the flat to the cleanliness shown on your check-in inventory.'],
+        ['Do cleaners bring their own kit to Hackney flats?', 'Yes, cleaners bring standard cleaning products and equipment. Flag any special surface care or allergy preferences in your booking notes.'],
+      ],
+    },
+    'tower-hamlets': {
+      heading: 'Cleaning in Canary Wharf apartments, Wapping and Bow',
+      text: [
+        'Apartments in E14 and along the river in Wapping and Limehouse feature integrated appliances, glass shower screens and wide internal windows that show streaks quickly. In Bow and Bethnal Green terraces, family kitchens and stairs are the main focus.',
+        'An end-of-tenancy clean is usually {range:eot-1bed} for a studio or 1-bed and {range:eot-2bed} for a 2-bed. A deep clean of a 2-bed flat is usually {range:deep-clean-2bed}, and a single oven clean {range:oven-clean}.',
+      ],
+      tips: ['Let your concierge know a cleaner is arriving and whether keys are being left at reception', 'List extras like inside the fridge, dishwasher filter or internal balcony doors', 'Book end-of-tenancy cleans with a day to spare before your check-out inspection'],
+      faqs: [
+        ['Can my Canary Wharf concierge hand keys to the cleaner?', 'Usually, yes, if you notify reception in advance and put the sign-in details in your booking notes.'],
+        ['Is internal window cleaning included in an E14 end-of-tenancy clean?', 'Reachable inside glass and sills are normally wiped during a move-out clean; outside glazing on high floors is handled by the building\'s own contract.'],
+      ],
+    },
+    roath: {
+      heading: 'Cleaning in Roath terraces and Penylan family homes',
+      text: [
+        'Roath spans busy student and sharer terraces around Albany Road and City Road alongside bigger Edwardian family houses near Roath Park. Soft Welsh water means bathrooms clear quickly, leaving ovens, kitchen cupboards and downstairs loos as the main priorities.',
+        'A regular clean in Roath is usually {range:regular-clean}, an end-of-tenancy clean {range:eot-2bed} for a 2-bed or {range:eot-3bed} for a 3-bed, and a single oven clean {range:oven-clean}.',
+      ],
+      tips: ['Book early in June and July if you are leaving a shared Plasnewydd house', 'Photograph the oven interior and fridge shelves with the doors open', 'Say how many bathrooms and floors the house has'],
+      faqs: [
+        ['How much is a move-out clean for a 3-bed terrace in Roath?', 'An end-of-tenancy clean for a 3-bed home in Cardiff is usually {range:eot-3bed}. Larger 4–5 bed shared houses are typically {range:eot-4bed}.'],
+        ['Can I book a fortnightly regular clean in Penylan?', 'Yes. Choose a regular clean ({range:regular-clean}) and tell us which rooms matter most each visit.'],
+      ],
+    },
+    cathays: {
+      heading: 'Student move-out and house cleaning in Cathays',
+      text: [
+        'Hundreds of Cathays student houses around Woodville Road, Senghennydd Road and Crwys Road change over within the same fortnight every summer. Shared kitchens with double fridges and heavily used ovens take the bulk of the cleaning time.',
+        'An end-of-tenancy clean for a 3-bed home is usually {range:eot-3bed}, and {range:eot-4bed} for a 4–5 bed shared house. A standalone single oven clean is usually {range:oven-clean}.',
+      ],
+      tips: ['Make sure every housemate has removed food, posters and bin bags before the cleaner starts', 'Include every fridge, freezer and bathroom in your photo set', 'Take dated photos of each room afterwards for your deposit scheme'],
+      faqs: [
+        ['When should we book a Cathays student house end-of-tenancy clean?', 'Book 2–3 weeks ahead for late June or early July, scheduled for the day after everyone has moved out and before key handover.'],
+        ['Do cleaners remove leftover student rubbish in Cathays?', 'No — cleaners do not haul away bin bags or furniture. Empty the house first and put recycling out for Cardiff Council collection.'],
+      ],
+    },
+    canton: {
+      heading: 'Cleaning in Canton terraces and Pontcanna flats',
+      text: [
+        'Period flats along Cathedral Road and family terraces around Victoria Park often combine tall sash windows, stripped floorboards, wood-burning stoves and large family kitchens. Mentioning original wood floors or fireplace soot helps the cleaner bring the right kit.',
+        'A regular clean is usually {range:regular-clean}, a deep clean of a 2-bed flat {range:deep-clean-2bed}, and a 3-seater sofa clean {range:sofa-clean}.',
+      ],
+      tips: ['Say if you have waxed or oiled wooden floors that need gentle products', 'Count extra storeys and bathrooms in taller Pontcanna townhouses', 'Schedule non-urgent cleans away from stadium event times on Cowbridge Road East'],
+      faqs: [
+        ['Can a cleaner do a one-off spring deep clean in Canton?', 'Yes. A deep clean covers skirting boards, doors, kitchen degreasing and bathrooms from top to bottom ({range:deep-clean-2bed} for a typical 2-bed home).'],
+        ['Do cleaners clean range cookers in Pontcanna kitchens?', 'Yes. A range cooker clean is priced separately, usually {range:range-cooker} in Cardiff.'],
+      ],
+    },
+    llandaff: {
+      heading: 'House cleaning in Llandaff, Danescourt and Fairwater',
+      text: [
+        'From character cottages around Llandaff Cathedral to three- and four-bed family semis in Danescourt and Fairwater, CF5 homes often include conservatories, utility rooms and multiple bathrooms that need more time than a standard flat.',
+        'A regular clean is usually {range:regular-clean}, an end-of-tenancy clean for a 3-bed home {range:eot-3bed}, and a double oven clean {range:oven-double}.',
+      ],
+      tips: ['Include downstairs toilets, utility rooms and conservatories in your room count', 'Flag delicate stone floors or slate hearths in older Llandaff Village cottages', 'Mention pets so enough time is allowed for upholstery and stair hair'],
+      faqs: [
+        ['Can I book just an oven clean in Danescourt or Fairwater?', 'Yes. A single oven is usually {range:oven-clean} and a double oven {range:oven-double} in Cardiff. Make sure the oven is completely cool first.'],
+        ['Do I need to supply a vacuum or cleaning sprays in Llandaff?', 'No — cleaners bring their own products and kit, though you can ask them to use your own if you prefer.'],
+      ],
+    },
+    whitchurch: {
+      heading: 'Home cleaning in Whitchurch, Rhiwbina and Heath',
+      text: [
+        'Busy family semis in Whitchurch, Rhiwbina and Birchgrove — and rented homes near University Hospital of Wales in Heath — are well suited to regular weekly or fortnightly cleans as well as deep cleans after decorating or kitchen work.',
+        'A regular clean is usually {range:regular-clean}, an after-builders clean {range:after-builders} per hour, and a 4–5 bed end-of-tenancy clean {range:eot-4bed}.',
+      ],
+      tips: ['Wait until all builders\' rubble is removed and dust has settled before booking an after-builders clean', 'List priority rooms for a regular clean (kitchen, bathrooms, hallways)', 'Mention if parking near Heath Hospital requires a resident visitor permit'],
+      faqs: [
+        ['What is the difference between a regular clean and a deep clean in Whitchurch?', 'A regular clean keeps kitchens, bathrooms, dusting and floors on top of things; a deep clean tackles build-up inside cupboards, skirting, tiles and neglected corners.'],
+        ['Can cleaners clean a mattress or sofa in Rhiwbina?', 'Yes. Mattress cleaning is usually {range:mattress-clean} and a 3-seater sofa {range:sofa-clean}.'],
+      ],
+    },
+    'cardiff-bay': {
+      heading: 'Apartment cleaning in Cardiff Bay and Grangetown',
+      text: [
+        'Cardiff Bay\'s high proportion of rented waterfront apartments around Century Wharf, Celestia and Atlantic Wharf creates year-round demand for inventory-ready end-of-tenancy cleans, focusing on integrated ovens, glass showers and balcony doors.',
+        'An end-of-tenancy clean in CF10 is usually {range:eot-1bed} for a 1-bed flat and {range:eot-2bed} for a 2-bed. A deep clean of a 2-bed flat is usually {range:deep-clean-2bed}.',
+      ],
+      tips: ['Arrange concierge key release and visitor parking ahead of the cleaner\'s arrival', 'Check your check-in inventory for extras like the washer-dryer filter, extractor and balcony glass', 'Empty every kitchen cupboard and defrost the freezer before a move-out clean'],
+      faqs: [
+        ['How long does a 2-bed Cardiff Bay end-of-tenancy clean take?', 'Typically 4 to 6 hours depending on the number of bathrooms and oven condition, with a fixed price confirmed before you book.'],
+        ['Will a cleaner wipe the inside of balcony doors in CF10?', 'Yes — reachable internal glass and patio-door tracks are easy to include; note them in your booking photos.'],
       ],
     },
     croydon: {
@@ -888,7 +1320,7 @@ export const areaGuides = {
       'Croydon has flats around the town centre and houses with gardens, garages and extensions further out, in places like Purley and Selsdon. Those extra spaces are easy to miss. If the problem is in a garage, an extension or the garden, say so and show how to reach it.',
       'For water or drain problems, ask a neighbour whether they have the same problem. Thames Water supplies most of the borough and SES Water supplies the south, but Thames Water deals with shared sewers. Croydon is part of Fixmet\'s London service, so London prices apply.',
     ],
-    jobs: [['gutter-cleaning', 'gutter-joint', 'gutter-repair'], ['gutter-cleaning', 'clean-semi'], ['roofer', 'roof-leak'], ['gardener', 'overgrown'], ['handyman', 'half-day'], ['removals', 'move-3bed']],
+    jobs: [['gutter-cleaning', 'gutter-joint', 'gutter-repair'], ['roofer', 'roof-leak', 'roof-leak-repair'], ['roofer', 'roof-inspection', 'flat-roof-repair', 'Flat or garage roof inspection'], ['cleaner', 'eot-2bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 2-bed'], ['handyman', 'half-day'], ['removals', 'move-3bed']],
     faqs: [
       ['Which parts of Croydon does Fixmet cover?', 'Fixmet covers Croydon as part of its London service, including South Croydon, Thornton Heath, Purley, Addiscombe, Selhurst and Selsdon. Enter your postcode in the app to check your address.'],
       ['Does Fixmet charge London prices in Croydon?', 'Yes. Croydon uses the same prices as the rest of our London service. Your own price still depends on the job, access and parts.'],
@@ -900,7 +1332,7 @@ export const areaGuides = {
       'What you need to show depends on your part of Cardiff. For terraces in Cathays, Roath, Canton and Splott, include any rear lane or shared gutter. For family homes around Whitchurch, show the side access, garden and height of the house. For Cardiff Bay apartments, add the parking, entry and lift details.',
       'If you rent, report repairs to your landlord or agent before booking. If you\'re a landlord, plan the order of work between tenants: repairs first, then painting, then cleaning. Cardiff has its own prices, so they aren\'t based on London rates.',
     ],
-    jobs: [['plumber', 'toilet-repair', 'toilet-repair'], ['electrician', 'tripping-fuse'], ['gutter-cleaning', 'clean-terrace'], ['window-cleaner', 'outside-terrace', null, 'Clean the outside windows of a terraced house or bungalow'], ['cleaner', 'eot-3bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 3-bed'], ['carpenter', 'ease-door', 'door-repair']],
+    jobs: [['plumber', 'toilet-repair', 'toilet-repair'], ['electrician', 'tripping-fuse', 'fuse-box-replacement', 'Tripping fuse or circuit fault'], ['gutter-cleaning', 'gutter-joint', 'gutter-repair'], ['roofer', 'roof-leak', 'roof-leak-repair'], ['cleaner', 'eot-3bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 3-bed'], ['carpenter', 'ease-door', 'door-repair']],
     faqs: [
       ['Which parts of Cardiff does Fixmet cover?', 'Areas include the city centre, Cathays, Roath, Canton, Pontcanna, Llandaff, Whitchurch, Splott and Cardiff Bay. Enter your postcode in the app to check your address.'],
       ['Are Cardiff prices different from London prices?', 'Yes. Fixmet sets prices for Cardiff separately. Many jobs cost less than in London, but not all of them. This page and each trade page show Cardiff prices.'],
@@ -912,7 +1344,7 @@ export const areaGuides = {
       'Birmingham\'s Victorian terraces often have cellars, shared entries between houses and gutters that run across several homes, so show how to reach the back and any cellar steps. For a city-centre or Jewellery Quarter flat, add the entry code, lift and loading details.',
       'If you rent, report repairs to your landlord or agent before you book. Birmingham has its own prices, set from what local firms charge, so they aren\'t based on London rates.',
     ],
-    jobs: [['plumber', 'fix-leak', null], ['plumber', 'unblock-drain', null], ['electrician', 'socket-switch', null], ['handyman', 'tv-mount', null], ['cleaner', 'eot-2bed', null, 'End of tenancy clean, 2-bed'], ['gardener', 'overgrown', null]],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['plumber', 'unblock-drain', 'blocked-drain'], ['electrician', 'socket-switch', 'socket-installation'], ['handyman', 'tv-mount', 'tv-mounting'], ['cleaner', 'eot-2bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 2-bed'], ['carpenter', 'ease-door', 'door-repair'], ['gutter-cleaning', 'gutter-joint', 'gutter-repair']],
     faqs: [
       ['Which parts of Birmingham does Fixmet cover?', 'Areas include the city centre, Edgbaston, Moseley, Harborne, Selly Oak and Kings Heath. Enter your postcode in the app to check your address.'],
       ['Are Birmingham prices different from London prices?', 'Yes. Fixmet sets Birmingham prices separately, from what local firms charge, and most jobs cost less than in London. Each trade page shows Birmingham prices.'],
@@ -924,10 +1356,184 @@ export const areaGuides = {
       'Fixmet is open for plumbing in Sheffield, with other trades to follow. Many homes here are Victorian terraces on steep streets with the stopcock in the cellar, so say how many steps there are and how to reach the cellar when you book.',
       'If you rent, report a leak to your landlord or agent first. Sheffield has its own plumbing prices, set from what local firms charge.',
     ],
-    jobs: [['plumber', 'fix-leak', null], ['plumber', 'unblock-drain', null], ['plumber', 'toilet-repair', null], ['plumber', 'replace-tap', null]],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['plumber', 'unblock-drain', 'blocked-drain'], ['plumber', 'toilet-repair', 'toilet-repair'], ['plumber', 'replace-tap', 'tap-replacement'], ['plumber', 'fit-radiator', 'radiator-fitting']],
     faqs: [
       ['Which trades can I book in Sheffield?', 'Plumbing for now. Other trades show expected prices and will open later. Enter your postcode in the app to check your address.'],
       ['Which parts of Sheffield does Fixmet cover?', 'Areas include the city centre, Ecclesall, Crookes, Nether Edge and Hillsborough. Enter your postcode in the app to check your address.'],
+    ],
+  },
+
+  // ---------- London boroughs ----------
+
+  camden: {
+    heading: 'Home repairs in Camden (NW1, NW3, NW5, NW6, WC1)',
+    text: [
+      'Camden homes are heavily weighted towards converted Victorian and Georgian townhouses in Kentish Town, Camden Town and Belsize Park, plus listed terraces in Bloomsbury and hillside villas in Hampstead. Before booking a leak, drain or lighting job in a conversion, check whether the fault sits inside your flat or in a shared stack or hallway.',
+      'Almost every residential street in Camden falls inside a controlled parking zone, and WC1 is inside the Congestion Charge zone. Mention visitor parking e-permits and any conservation-area restrictions when you send photos. Fixmet charges standard London rates across Camden.',
+    ],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['plumber', 'toilet-repair', 'toilet-repair'], ['electrician', 'eicr', 'eicr', 'Electrical safety report (EICR), 2–3 bed'], ['handyman', 'shelves-few'], ['cleaner', 'eot-2bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 2-bed']],
+    faqs: [
+      ['Do Camden jobs use London prices?', 'Yes. Every trade in Camden uses Fixmet\'s London price guide, with your exact fixed price confirmed from photos before you book.'],
+      ['What should I mention about parking in Camden?', 'Say whether you can provide a Camden visitor e-permit or if the van needs a paid bay, and note if your address in WC1 sits inside the Congestion Charge zone.'],
+    ],
+  },
+  islington: {
+    heading: 'Home repairs in Islington (N1, N4, N5, N7, N19, EC1)',
+    text: [
+      'Islington combines listed Georgian squares in Canonbury and Barnsbury with converted Victorian houses in Highbury and Holloway and loft apartments around Angel and Clerkenwell. Basement macerators, communal basement meter cupboards and matchday parking controls around Emirates Stadium are the local details that matter most.',
+      'Tell us if your address sits inside EC1\'s Congestion Charge zone or near N5/N7 Arsenal matchday zones so we can factor access cleanly into your upfront price.',
+    ],
+    jobs: [['plumber', 'unblock-drain', 'blocked-drain'], ['plumber', 'replace-tap', 'tap-replacement'], ['electrician', 'socket-switch', 'socket-installation'], ['handyman', 'flat-pack', 'flat-pack-assembly'], ['cleaner', 'eot-1bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 1-bed']],
+    faqs: [
+      ['Can I book trades on Arsenal matchdays in N5 and N7?', 'Yes, though parking around Emirates Stadium is tightly restricted on matchdays. Mention it in your booking notes or pick a morning slot.'],
+      ['Does Fixmet cover all trades in Islington?', 'Yes — plumbers, electricians, handymen and cleaners have dedicated Islington pages, and you can book all 12 trades at London prices through the app.'],
+    ],
+  },
+  hackney: {
+    heading: 'Home repairs in Hackney (E2, E5, E8, E9, N16)',
+    text: [
+      'Hackney runs from Victorian family terraces in Stoke Newington and Clapton to modern apartment blocks in Dalston, Hoxton and Hackney Wick. Low-traffic camera filters across residential streets mean clear approach directions help tradespeople arrive without detours.',
+      'Whether you need a landlord EICR in a licensed flat, a TV mounted on a metal-stud new-build wall, or an end-of-tenancy clean for a shared flat in E8, you see one fixed price from photos before booking.',
+    ],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['electrician', 'eicr-flat', 'eicr', 'Electrical safety report (EICR), 1-bed flat'], ['handyman', 'tv-mount', 'tv-mounting'], ['cleaner', 'eot-2bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 2-bed'], ['cleaner', 'oven-clean', 'oven-cleaning']],
+    faqs: [
+      ['Can I book a landlord EICR in Hackney?', 'Yes. Private landlords in England need an EICR at least every five years, and Hackney enforces selective and HMO licensing across several wards.'],
+      ['How do Hackney low-traffic neighbourhoods affect bookings?', 'Give your postcode and note which main road to approach from if your street has camera-enforced planters or school-street hours.'],
+    ],
+  },
+  'tower-hamlets': {
+    heading: 'Home repairs in Tower Hamlets (E1, E2, E3, E14)',
+    text: [
+      'Booking a tradesperson in Canary Wharf, Limehouse or Wapping is shaped by building rules: 24-hour concierges, service-lift bookings, weekday noise hours and concealed cisterns or all-electric heating. In Bow, Whitechapel and Bethnal Green, older Victorian terraces bring more traditional pipework and brickwork.',
+      'Add concierge sign-in steps, fob access and loading-bay rules in your booking notes so the tradesperson gets straight to your flat on the first attempt.',
+    ],
+    jobs: [['plumber', 'toilet-repair', 'toilet-repair'], ['electrician', 'tripping-fuse', 'fuse-box-replacement', 'Tripping fuse or circuit fault'], ['handyman', 'tv-mount', 'tv-mounting'], ['cleaner', 'eot-1bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 1-bed'], ['cleaner', 'deep-clean-2bed', 'deep-cleaning']],
+    faqs: [
+      ['Can tradespeople sign in at my Canary Wharf concierge?', 'Yes. Add your building\'s sign-in rules, concierge number and loading-bay details when booking, and check permitted weekday working hours.'],
+      ['Do Tower Hamlets flats pay London prices?', 'Yes. Fixmet applies standard London rates across E1, E2, E3 and E14, with your exact price shown before you confirm.'],
+    ],
+  },
+  southwark: {
+    heading: 'Home repairs in Southwark (SE1, SE5, SE15, SE16, SE22)',
+    text: [
+      'Southwark stretches from Bermondsey and Rotherhithe warehouse apartments to Victorian family houses in Peckham, Camberwell and East Dulwich. In riverside conversions, check access to shared service ducts; in SE22 and SE15 houses, garden trees near clay drains and outdoor circuits are frequent culprits.',
+      'Fixmet covers every Southwark postcode at London rates, with upfront fixed prices for plumbing, electrical work, handyman lists and cleaning.',
+    ],
+    jobs: [['plumber', 'unblock-drain', 'blocked-drain'], ['electrician', 'socket-switch', 'socket-installation'], ['handyman', 'half-day'], ['cleaner', 'eot-3bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 3-bed'], ['cleaner', 'deep-clean-2bed', 'deep-cleaning']],
+    faqs: [
+      ['Does Fixmet cover both SE1 flats and SE22 houses?', 'Yes — from Borough, Bermondsey and Rotherhithe down to Camberwell, Peckham and East Dulwich. Enter your postcode in the app to price your job.'],
+      ['Do I need Dulwich Estate approval for repairs?', 'Internal repairs do not, though external changes to roofs, windows or masonry in parts of Dulwich may fall under the Dulwich Estate Scheme of Management.'],
+    ],
+  },
+  lambeth: {
+    heading: 'Home repairs in Lambeth (SE11, SW2, SW4, SW8, SW9, SW16)',
+    text: [
+      'Lambeth mixes new riverside developments in Vauxhall with Victorian flat conversions across Brixton, Clapham and Stockwell and family houses in Streatham and Kennington. Flat shares and rented conversions drive heavy demand for fast plumbing fixes, EICRs, TV mounting and move-out cleans.',
+      'Check if a new-build Vauxhall flat still sits under developer snagging cover before paying privately, and note Lambeth\'s evening controlled parking zones in your booking details.',
+    ],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['electrician', 'eicr-flat', 'eicr', 'Electrical safety report (EICR), 1-bed flat'], ['handyman', 'tv-mount', 'tv-mounting'], ['handyman', 'flat-pack', 'flat-pack-assembly'], ['cleaner', 'eot-2bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 2-bed']],
+    faqs: [
+      ['Can I book a tradesperson in Clapham or Brixton at short notice?', 'Yes — choose Instant in the app to offer the job to available pros nearby straight away, or schedule any slot from 2 hours ahead.'],
+      ['Does Fixmet cover Streatham and Kennington too?', 'Yes. All Lambeth postcodes (SE11, SW2, SW4, SW8, SW9 and SW16) are covered as part of our London service.'],
+    ],
+  },
+  wandsworth: {
+    heading: 'Home repairs in Wandsworth (SW11, SW12, SW15, SW17, SW18)',
+    text: [
+      'Wandsworth\'s extended Victorian and Edwardian family houses in Battersea, Balham, Tooting and Earlsfield — alongside riverside apartments in Putney — often combine loft bathrooms, side-return kitchens and multi-room odd-job lists.',
+      'Many residential streets in Wandsworth only enforce controlled parking for one peak hour a day, so letting the tradesperson know your zone times can keep parking straightforward.',
+    ],
+    jobs: [['plumber', 'fit-radiator', 'radiator-fitting'], ['plumber', 'replace-tap', 'tap-replacement'], ['electrician', 'tripping-fuse', 'fuse-box-replacement', 'Tripping fuse or circuit fault'], ['handyman', 'flat-pack', 'flat-pack-assembly'], ['cleaner', 'eot-4bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 4–5 bed']],
+    faqs: [
+      ['Are Wandsworth prices the same as central London?', 'Yes, Wandsworth uses Fixmet\'s London rate card, and you see the exact price from photos before booking.'],
+      ['Can I bundle several family-home jobs in one visit?', 'Yes — for small non-specialist repairs (shelves, curtain poles, flat-pack, sealant), a handyman half-day booking lets you clear the whole list in one go.'],
+    ],
+  },
+  westminster: {
+    heading: 'Home repairs in Westminster (W1, W2, W9, NW8, SW1)',
+    text: [
+      'Across Marylebone, Maida Vale, Pimlico, Paddington and St John\'s Wood, most homes sit in portered mansion blocks or listed period terraces. Checking weekday contractor hours, porter sign-in rules and communal riser access before booking prevents delays on the day.',
+      'Nearly all of Westminster carries strict paid parking or Congestion Charge zones, so note visitor parking and delicate surfaces like marble or parquet when submitting photos.',
+    ],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['electrician', 'eicr-flat', 'eicr', 'Electrical safety report (EICR), 1-bed flat'], ['handyman', 'half-day'], ['cleaner', 'eot-2bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 2-bed'], ['cleaner', 'deep-clean-2bed', 'deep-cleaning']],
+    faqs: [
+      ['Do Westminster mansion blocks allow weekend repairs?', 'Many portered blocks only permit noisy work on weekdays (commonly 09:00–17:00). Check your building\'s house rules before picking a weekend slot.'],
+      ['Does Fixmet handle parking and Congestion Charge in W1 and SW1?', 'Tell us about parking when booking. Any central London parking or congestion costs are factored in upfront so you see the full price before confirming.'],
+    ],
+  },
+
+  // ---------- Cardiff districts ----------
+
+  roath: {
+    heading: 'Home repairs in Roath and Penylan (CF24, CF23)',
+    text: [
+      'Roath combines dense Victorian terraces and licensed shared houses around Albany Road and City Road with spacious Edwardian semis bordering Roath Park and Penylan. Under Welsh law, private landlords in Plasnewydd must maintain valid five-year EICRs and mains-linked smoke alarms on every floor.',
+      'All jobs in Roath are priced on Fixmet\'s Cardiff rate card — checked against local South Wales firms rather than London rates.',
+    ],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['plumber', 'toilet-repair', 'toilet-repair'], ['electrician', 'eicr', 'eicr', 'Electrical safety report (EICR), 2–3 bed'], ['handyman', 'half-day'], ['cleaner', 'eot-3bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 3-bed']],
+    faqs: [
+      ['Does Roath use Cardiff prices?', 'Yes. Every trade in Roath, Plasnewydd and Penylan uses Fixmet\'s Cardiff prices, with no London mark-up.'],
+      ['Can landlords book multiple trades for a Roath turnover?', 'Yes — book repairs (plumbing, electrical, handyman) first, then schedule the end-of-tenancy clean once dust and paint are finished.'],
+    ],
+  },
+  cathays: {
+    heading: 'Home repairs in Cathays (CF24, CF10, CF14)',
+    text: [
+      'Cathays is Cardiff\'s busiest student and rental neighbourhood, filled with Victorian terraced houses around Woodville Road, Crwys Road and Maindy. Fast leak and toilet repairs during term time — plus EICRs, odd jobs and end-of-tenancy cleans in June and July — make up most bookings here.',
+      'If you rent under a Welsh occupation contract, report repairs to your landlord or letting agent first before booking privately.',
+    ],
+    jobs: [['plumber', 'unblock-drain', 'blocked-drain'], ['plumber', 'toilet-repair', 'toilet-repair'], ['electrician', 'eicr', 'eicr', 'Electrical safety report (EICR), 2–3 bed'], ['handyman', 'half-day'], ['cleaner', 'eot-4bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 4–5 bed']],
+    faqs: [
+      ['When should I book a summer move-out clean in Cathays?', 'Late June and early July book up quickly across CF24. Schedule your clean 2–3 weeks ahead for the day after everyone has moved out.'],
+      ['Do Cathays shared houses need mains smoke alarms?', 'Yes. Under the Renting Homes (Wales) Act, rented homes in Wales must have interlinked, mains-powered smoke alarms on every floor and a valid five-year EICR.'],
+    ],
+  },
+  canton: {
+    heading: 'Home repairs in Canton and Pontcanna (CF5, CF11)',
+    text: [
+      'From grand Victorian townhouses and flat conversions along Cathedral Road to family terraces near Victoria Park and Cowbridge Road East, Canton and Pontcanna homes combine tall ceilings, original woodwork and older rear drains.',
+      'Remember that Pontcanna and Cathedral Road are conservation areas, and stadium events on Cowbridge Road East can tighten daytime traffic and parking.',
+    ],
+    jobs: [['plumber', 'fix-leak', 'leak-repair'], ['plumber', 'replace-tap', 'tap-replacement'], ['electrician', 'socket-switch', 'socket-installation'], ['handyman', 'curtain-pole'], ['cleaner', 'deep-clean-2bed', 'deep-cleaning']],
+    faqs: [
+      ['Does Fixmet cover both Canton and Pontcanna?', 'Yes — all of CF5 and CF11 across Canton, Pontcanna, Victoria Park and Leckwith at Cardiff prices.'],
+      ['Can I book trades other than plumber, electrician, handyman and cleaner in Canton?', 'Yes. All 12 Fixmet trades cover Canton and Pontcanna through the Cardiff service, including carpenters, roofers, gutter cleaners and painters.'],
+    ],
+  },
+  llandaff: {
+    heading: 'Home repairs in Llandaff, Danescourt and Fairwater (CF5)',
+    text: [
+      'CF5 spans historic stone cottages inside Llandaff Village\'s conservation area alongside Victorian terraces in Llandaff North and 1960s–90s semi-detached houses in Danescourt and Fairwater. Saying whether your home is period stone or a modern cavity-wall estate house helps pros bring the right kit.',
+      'Every job uses Fixmet\'s Cardiff pricing, shown upfront from your photos before you confirm.',
+    ],
+    jobs: [['plumber', 'fit-radiator', 'radiator-fitting'], ['electrician', 'fuse-box', 'fuse-box-replacement'], ['handyman', 'tv-mount', 'tv-mounting'], ['cleaner', 'oven-clean', 'oven-cleaning'], ['cleaner', 'eot-3bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 3-bed']],
+    faqs: [
+      ['Do repairs in Llandaff Village need conservation-area consent?', 'Internal repairs do not, but Llandaff Village has Article 4 rules on exterior alterations like windows, doors and masonry — check with Cardiff Council before changing the outside.'],
+      ['Are Danescourt and Fairwater covered at Cardiff rates?', 'Yes. Llandaff, Llandaff North, Danescourt and Fairwater all use Fixmet\'s Cardiff rate card.'],
+    ],
+  },
+  whitchurch: {
+    heading: 'Home repairs in Whitchurch, Rhiwbina and Heath (CF14)',
+    text: [
+      'Whitchurch, Rhiwbina, Heath and Birchgrove are largely 1920s to 1960s family semis with driveways and gardens, plus rented homes near University Hospital of Wales. Outside taps, EV chargers, bay-window curtain rails and regular family-home cleans are everyday requests across CF14.',
+      'Note Rhiwbina Garden Village\'s conservation rules for outside work, and mention permit zones if you live close to the hospital in Heath.',
+    ],
+    jobs: [['plumber', 'replace-tap', 'tap-replacement'], ['electrician', 'socket-switch', 'socket-installation'], ['handyman', 'half-day'], ['cleaner', 'regular-clean'], ['cleaner', 'oven-clean', 'oven-cleaning']],
+    faqs: [
+      ['Does Fixmet cover Heath, Birchgrove and Coryton as well as Whitchurch?', 'Yes — all of CF14 across Whitchurch, Rhiwbina, Heath, Birchgrove and Coryton is covered at Cardiff prices.'],
+      ['Can I book an electrician for an EV charger in Whitchurch?', 'Yes. Send photos of your consumer unit, meter and driveway in the app so the electrician can confirm supply capacity and cable route.'],
+    ],
+  },
+  'cardiff-bay': {
+    heading: 'Home repairs in Cardiff Bay and Grangetown (CF10, CF11)',
+    text: [
+      'Cardiff Bay pairs gated waterfront apartment blocks around Century Wharf, Celestia and Atlantic Wharf with Victorian brick terraces in Grangetown and Butetown. Most CF10 apartments are all-electric with concealed toilet cisterns and concierge sign-in.',
+      'Add concierge details, visitor parking instructions and utility-cupboard photos when requesting a price so the job runs smoothly first time.',
+    ],
+    jobs: [['plumber', 'toilet-repair', 'toilet-repair'], ['electrician', 'eicr-flat', 'eicr', 'Electrical safety report (EICR), 1-bed flat'], ['handyman', 'tv-mount', 'tv-mounting'], ['cleaner', 'eot-1bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 1-bed'], ['cleaner', 'eot-2bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 2-bed']],
+    faqs: [
+      ['Can pros park at gated Cardiff Bay developments?', 'Most waterfront blocks issue visitor permits at the concierge or have short-stay bays. Mention your block\'s parking and fob rules when booking.'],
+      ['Does Fixmet cover Grangetown and Butetown too?', 'Yes — all of CF10 and CF11 across Cardiff Bay, Atlantic Wharf, Butetown and Grangetown is covered at Cardiff rates.'],
     ],
   },
 };

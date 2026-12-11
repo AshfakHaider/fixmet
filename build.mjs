@@ -333,10 +333,11 @@ const areaGuide = (town) => {
     const { low, high } = jobRange(trade, job, town);
     const from = Math.min(Math.max(low, fromPrice(trade, town)), high);
     const range = from === high ? gbp(from) : `${gbp(from)}–${gbp(high)}`;
-    if (page && !jobPages.some((j) => j.slug === page && j.trade === tradeSlug && jobTowns(j).includes(town.slug))) {
-      throw new Error(`No job page ${page} (${tradeSlug}, ${town.slug})`);
+    const jobCity = town.parent ?? town.slug;
+    if (page && !jobPages.some((j) => j.slug === page && j.trade === tradeSlug && jobTowns(j).includes(jobCity))) {
+      throw new Error(`No job page ${page} (${tradeSlug}, ${jobCity})`);
     }
-    return { trade, name: label ?? job.name, range, path: `/${tradeSlug}/${town.slug}/${page ? `${page}/` : ''}` };
+    return { trade, name: label ?? job.name, range, path: page ? `/${tradeSlug}/${jobCity}/${page}/` : `/${tradeSlug}/${town.slug}/` };
   });
   return { ...guide, jobs };
 };
@@ -396,15 +397,20 @@ function write(path, html) {
   mkdirSync(dirname(file), { recursive: true });
   if (!path.endsWith('.html')) return writeFileSync(file, html);
   html = hideEmails(html);
-  // Fingerprint without the parts that change on every build.
+  // Fingerprint only the page's own title, description and main content (not
+  // global header, footer, CSS, Organization schema, shared final CTA, or
+  // blocks marked lastmod-ignore), so sitewide chrome updates never move
+  // unchanged pages' lastmod dates.
+  const titlePart = html.match(/<title>[\s\S]*?<\/title>/)?.[0] ?? '';
+  const descPart = html.match(/<meta name="description" content="[^"]*">/)?.[0] ?? '';
+  const mainPart = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? html;
   const fingerprint = createHash('sha256')
     .update(
-      html
+      `${titlePart}\n${descPart}\n${mainPart}`
+        .replace(/<section[^>]*id="get-app"[\s\S]*?<\/section>/g, '')
+        .replace(/<!-- lastmod-ignore-start -->[\s\S]*?<!-- lastmod-ignore-end -->/g, '')
         .replace(/\?v=[a-z0-9]+/g, '')
         .replace(/\bfm\d+\b/g, 'fm')
-        // Styling and image sizes are not content: a CSS or srcset change
-        // must not move every page's date.
-        .replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="/assets/fixmet-pages.css">')
         .replace(/<source srcset="[^"]*?([^ ,"]+\.webp) \d+w" sizes="[^"]*"/g, '<source srcset="$1"')
         .replace(/ srcset="[^"]*" sizes="[^"]*"/g, ''),
     )
@@ -512,8 +518,10 @@ function breadcrumbs(items) {
   const html = `<nav aria-label="Breadcrumb"><ol class="crumbs">${items
     .map((c, i) => (i === items.length - 1 ? `<li><span aria-current="page">${esc(c.name)}</span></li>` : `<li><a href="${c.path}">${esc(c.name)}</a></li>`))
     .join('')}</ol></nav>`;
+  const last = items[items.length - 1];
   const ld = {
     '@type': 'BreadcrumbList',
+    '@id': `${url(last.path)}#breadcrumb`,
     itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: url(c.path) })),
   };
   return { html, ld };
@@ -545,7 +553,7 @@ function webPageLd({ path, title, description, breadcrumb }) {
     inLanguage: 'en-GB',
     isPartOf: { '@id': website['@id'] },
     dateModified: DATE_TOKEN,
-    breadcrumb,
+    breadcrumb: breadcrumb?.['@id'] ? { '@id': breadcrumb['@id'] } : breadcrumb,
     primaryImageOfPage: { '@type': 'ImageObject', url: url('/assets/fixmet-og.png'), width: 1200, height: 630 },
   };
 }
@@ -1115,12 +1123,36 @@ function liveTownTitle(trade, town, from) {
   ].find((t) => t.length <= 60) ?? `${name} in ${town.name} | Fixmet`;
 }
 
+// Compact booking summary for London borough and Cardiff district pages so
+// they don't repeat the full How it works + Why Fixmet comparison boilerplate
+// already on the city page and /how-it-works/.
+function boroughBookingStrip(trade, town) {
+  const parent = townBySlug[town.parent];
+  const parentLink = trade
+    ? `<a href="/${trade.slug}/${parent.slug}/">${esc(trade.name)} in ${esc(parent.name)}</a>`
+    : `<a href="/areas/${parent.slug}/">all ${esc(parent.name)} services</a>`;
+  return `<section class="section section--tint" id="how-it-works" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="band"${reveal()}>
+      <span class="ico ico--lg">${icon('shield', 26)}</span>
+      <div>
+        <h2 id="how-h" style="font-size:1.4rem;margin-bottom:8px">How booking works in ${esc(town.name)}</h2>
+        <p>Send photos in the app for a ${priceWord(trade)} ${esc(parent.name)} price in about a minute, pick a time or Instant, and pay only when the job is done. Backed by the 7-day Fixmet guarantee. See <a href="/how-it-works/" style="color:inherit;text-decoration:underline">how Fixmet works</a> or ${parentLink.replace('<a ', '<a style="color:inherit;text-decoration:underline" ')}.</p>
+      </div>
+      ${mainButton('Get a price', 'btn btn--light', town, trade)}
+      <div class="band-mark">${markSvg({ size: 260, variant: 'white', title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</div>
+    </div>
+  </div>
+</section>`;
+}
+
 function tradeTownPage(trade, town) {
   const path = `/${trade.slug}/${town.slug}/`;
   const from = fromPrice(trade, town);
   const crumbs = breadcrumbs([
     { name: 'Home', path: '/' },
     { name: trade.name, path: `/${trade.slug}/` },
+    ...(town.parent ? [{ name: townBySlug[town.parent].name, path: `/${trade.slug}/${town.parent}/` }] : []),
     { name: town.name, path },
   ]);
   const local = localGuide(trade, town);
@@ -1197,8 +1229,7 @@ ${soon ? '' : trustBar(trade)}
       <li><a href="#prices">Prices</a></li>
       ${!soon && townLocal[town.slug] ? `<li><a href="#know-how">${esc(town.name)} know-how</a></li>` : ''}
       ${local ? '<li><a href="#local">Local advice</a></li>' : ''}
-      <li><a href="#how-it-works">How it works</a></li>
-      <li><a href="#why">Why Fixmet</a></li>
+      ${town.parent ? '' : '<li><a href="#how-it-works">How it works</a></li>\n      <li><a href="#why">Why Fixmet</a></li>'}
       <li><a href="#faqs">Questions</a></li>
       <li><a href="#areas">${soon ? 'Planned areas' : 'Areas covered'}</a></li>
     </ul>
@@ -1239,8 +1270,7 @@ ${local ? `<section class="section" id="local" aria-labelledby="local-h">
     </div>
   </div>
 </section>` : ''}
-${howItWorks(trade, town)}
-${whySection(trade, town)}
+${town.parent ? boroughBookingStrip(trade, town) : `${howItWorks(trade, town)}\n${whySection(trade, town)}`}
 ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`, townLocal[town.slug] ? `<p class="note">More about how booking, paying and contractor checks work: <a href="/${trade.slug}/#faqs">${esc(trade.name)} questions</a>.</p>` : '')}
 
 <section class="section" id="areas" aria-labelledby="areas-h">
@@ -1257,7 +1287,7 @@ ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`, townLocal[to
       </div>`}
       <div class="card"${reveal(1)}>
         <h3>${soon ? 'Other areas' : `${esc(cap(trade.plural))} nearby`}</h3>
-        <ul class="chips">${nearby.map((t) => `<li><a href="/${trade.slug}/${t.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(t.name)}${isSoon(t, trade) ? ' (soon)' : ''}</a></li>`).join('')}<li><a href="/${trade.slug}/">${esc(trade.name)}: all areas</a></li></ul>
+        <ul class="chips">${nearby.map((t) => `<li><a href="/${trade.slug}/${t.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(t.name)}${isSoon(t, trade) ? ' (soon)' : ''}</a></li>`).join('')}<li><a href="/areas/${town.slug}/">${icon('pin', 15)}All services in ${esc(town.name)}</a></li>${town.parent ? `<li><a href="/areas/${town.parent}/">All services in ${esc(townBySlug[town.parent].name)}</a></li>` : ''}<li><a href="/${trade.slug}/">${esc(trade.name)}: all areas</a></li></ul>
       </div>
     </div>
     ${subAreas.length ? `<h3 style="margin:40px 0 16px"${reveal()}>${esc(cap(trade.plural))} by ${esc(town.name)} ${partsWord(town)}</h3>
@@ -1279,8 +1309,8 @@ ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`, townLocal[to
       // A coming-soon town has no Service or Offer markup: we don't sell
       // there yet, and the prices are estimates.
       graph: soon
-        ? [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), faqLd(faqs)]
-        : [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), service, faqLd(faqs)],
+        ? [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, faqLd(faqs)]
+        : [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, service, faqLd(faqs)],
       mobileCta: `<span class="mobile-cta-price">${soon ? 'Expected from' : 'From'}<b>${gbp(from)}</b></span>`,
     }),
   );
@@ -1354,6 +1384,7 @@ ${faqSection(faqs, `${trade.name}: your questions`)}`;
       body,
       graph: [
         webPageLd({ path, title, description, breadcrumb: crumbs.ld }),
+        crumbs.ld,
         itemListLd(`${trade.name} by town`, towns.map((t) => ({ name: `${trade.name} in ${t.name}`, path: `/${trade.slug}/${t.slug}/` }))),
         faqLd(faqs),
       ],
@@ -1408,6 +1439,12 @@ ${soon ? '' : trustBar()}
     ${town.note ? `<p class="lead" style="margin-bottom:24px">${esc(town.note)}</p>` : ''}
     <div class="tiles">${tradesIn(town).map((t) => tradeTile(t, town)).join('')}</div>
     ${town.trades ? `<p class="note">Need another trade? See <a href="/areas/${esc(town.parent)}/">all services in ${esc(townBySlug[town.parent].name)}</a>, at the same ${esc(townBySlug[town.parent].name)} prices.</p>` : ''}
+    ${!soon && !town.parent ? (() => {
+      const cityJobs = jobPages.filter((j) => jobTowns(j).includes(town.slug));
+      const cityEm = emergencies.filter((e) => e.towns.includes(town.slug));
+      if (!cityJobs.length && !cityEm.length) return '';
+      return `<h3 style="margin:40px 0 16px">Popular jobs in ${esc(town.name)}</h3><ul class="chips">${cityEm.map((e) => `<li><a href="/${e.slug}/${town.slug}/">${icon('bolt', 15)}Emergency ${esc(who(trades.find((t) => t.slug === e.trade)))}</a></li>`).join('')}${cityJobs.map((j) => `<li><a href="/${j.trade}/${town.slug}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>`;
+    })() : ''}
     ${boroughsOf(town).length ? `<h3 style="margin:40px 0 16px">${esc(town.name)} ${partsWord(town)}s</h3><ul class="chips">${boroughsOf(town).map((b) => `<li><a href="/areas/${b.slug}/">${icon('pin', 15)}${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
     <div class="links-grid" style="margin-top:40px">
       ${homesCard(town) || `<div class="card"${reveal()}><h3>Neighbourhoods and postcodes</h3><ul class="chips">${town.areas.map((a) => `<li><span>${esc(a)}</span></li>`).join('')}${town.districts.map((d) => `<li><span>${esc(d)}</span></li>`).join('')}</ul></div>`}
@@ -1433,8 +1470,7 @@ ${guide ? `<section class="section section--tint" id="local" aria-labelledby="lo
   </div>
 </section>` : ''}
 ${soon ? '' : knowHowSection(town, null)}
-${howItWorks(null, town)}
-${whySection(null, town)}
+${town.parent ? boroughBookingStrip(null, town) : `${howItWorks(null, town)}\n${whySection(null, town)}`}
 ${guide ? faqSection(guide.faqs, `Home services in ${town.name}: your questions`) : ''}`;
   write(
     `areas/${town.slug}/index.html`,
@@ -1446,6 +1482,7 @@ ${guide ? faqSection(guide.faqs, `Home services in ${town.name}: your questions`
       body,
       graph: [
         webPageLd({ path, title, description, breadcrumb: crumbs.ld }),
+        crumbs.ld,
         itemListLd(`${soon ? 'Services coming to' : 'Services in'} ${town.name}`, tradesIn(town).map((t) => ({ name: `${t.name} in ${town.name}`, path: `/${t.slug}/${town.slug}/` }))),
         ...(guide ? [faqLd(guide.faqs)] : []),
       ],
@@ -1571,7 +1608,7 @@ ${faqSection(faqs, `Emergency ${person} in ${town.name}: your questions`)}
       description,
       path,
       body,
-      graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), service, faqLd(faqs)],
+      graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, service, faqLd(faqs)],
       mobileCta: `<span class="mobile-cta-price">Instant from<b>${gbp(instantFrom)}</b></span>`,
     }),
   );
@@ -1710,7 +1747,8 @@ ${faqSection(faqs, `${job.name} in ${town.name}: your questions`)}
 <section class="section" id="more" aria-labelledby="more-h">
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">More</span><h2 id="more-h">${siblings.length ? 'Other' : 'More'} ${esc(trade.service)}${siblings.length ? ' jobs' : ''} in ${esc(town.name)}</h2></div>
-    <ul class="chips">${siblings.map((j) => `<li><a href="/${trade.slug}/${town.slug}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}<li><a href="/${trade.slug}/${town.slug}/">All ${esc(trade.service)} prices in ${esc(town.name)}</a></li></ul>
+    <ul class="chips">${siblings.map((j) => `<li><a href="/${trade.slug}/${town.slug}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}<li><a href="/${trade.slug}/${town.slug}/">All ${esc(trade.service)} prices in ${esc(town.name)}</a></li><li><a href="/areas/${town.slug}/">All services in ${esc(town.name)}</a></li></ul>
+    ${jobTowns(job).filter((s) => s !== town.slug).length ? `<h3 style="margin:32px 0 16px">${esc(job.name)} in other cities</h3><ul class="chips">${jobTowns(job).filter((s) => s !== town.slug).map((s) => `<li><a href="/${trade.slug}/${s}/${job.slug}/">${icon('pin', 15)}${esc(job.name)} in ${esc(townBySlug[s].name)}</a></li>`).join('')}</ul>` : ''}
     ${areaChips.length ? `<h3 style="margin:32px 0 16px">${esc(cap(trade.plural))} by ${partsWord(town)}</h3><ul class="chips">${areaChips.map((b) => `<li><a href="/${trade.slug}/${b.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
   </div>
 </section>`;
@@ -1722,7 +1760,7 @@ ${faqSection(faqs, `${job.name} in ${town.name}: your questions`)}
       description,
       path,
       body,
-      graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), service, faqLd(faqs)],
+      graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, service, faqLd(faqs)],
       mobileCta: `<span class="mobile-cta-price">From<b>${gbp(from)}</b></span>`,
     }),
   );
@@ -1738,7 +1776,10 @@ function areasPage() {
   const title = 'Areas we cover | Local tradespeople and prices | Fixmet';
   const live = liveTowns();
   const soon = towns.filter(isSoon);
-  const description = `Fixmet tradespeople in ${live.map((t) => t.name).join(', ')}, and coming soon to ${soon.slice(0, 3).map((t) => t.name).join(', ')} and more. Find your town and see local prices.`;
+  const description = [
+    `Fixmet tradespeople in ${live.map((t) => t.name).join(', ')}, with more UK cities coming soon. Find your town and see local prices.`,
+    `Fixmet tradespeople in ${live.slice(0, 4).map((t) => t.name).join(', ')} and more UK cities. Find your town and see local prices.`,
+  ].find((d) => d.length <= 155) ?? 'Find Fixmet tradespeople across the UK and see local prices for every home repair service.';
   const body = `
 ${simpleHero({
   crumbs,
@@ -1751,6 +1792,10 @@ ${simpleHero({
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">Book now</span><h2 id="towns-h">Live now</h2></div>
     <div class="tiles">${live.map((t) => townTile(t)).join('')}</div>
+    <h3 style="margin:36px 0 14px">London boroughs</h3>
+    <ul class="chips">${boroughs.map((b) => `<li><a href="/areas/${b.slug}/">${icon('pin', 15)}${esc(b.name)}</a></li>`).join('')}</ul>
+    <h3 style="margin:28px 0 14px">Cardiff areas</h3>
+    <ul class="chips">${cardiffDistricts.map((b) => `<li><a href="/areas/${b.slug}/">${icon('pin', 15)}${esc(b.name)}</a></li>`).join('')}</ul>
     <div class="section-head" style="margin-top:48px"${reveal()}><span class="eyebrow">Coming soon</span><h2>Coming soon</h2><p class="lead">See what jobs are expected to cost before we open. <a href="/contact/">Tell us where you'd like Fixmet next</a>.</p></div>
     <div class="tiles">${soon.map((t) => townTile(t)).join('')}</div>
   </div>
@@ -1763,7 +1808,7 @@ ${howItWorks(null)}`;
       description,
       path,
       body,
-      graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), itemListLd('Areas', towns.map((t) => ({ name: t.name, path: `/areas/${t.slug}/` })))],
+      graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, itemListLd('Areas', towns.map((t) => ({ name: t.name, path: `/areas/${t.slug}/` })))],
     }),
   );
   return path;
@@ -1804,7 +1849,7 @@ ${whySection(null)}`;
       description,
       path,
       body,
-      graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), itemListLd('Services', trades.map((t) => ({ name: t.name, path: `/${t.slug}/` })))],
+      graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, itemListLd('Services', trades.map((t) => ({ name: t.name, path: `/${t.slug}/` })))],
     }),
   );
   return path;
@@ -2083,11 +2128,11 @@ function aboutPage() {
   const path = '/about/';
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About us', path }]);
   const title = 'About Fixmet | Clear prices for home jobs';
-  const description = 'Fixmet makes getting a job done at home simple: a price from a photo, a local tradesperson, and payment only when the work is done.';
+  const description = 'Fixmet Solutions Ltd runs Fixmet from Cardiff: upfront prices from photos, local UK tradespeople, and clear editorial and price-research standards.';
   const values = [
-    ['tag', 'Honest prices', 'Prices are worked out from a public rate card for each trade. Any change on the day needs your approval.'],
+    ['tag', 'Honest prices', 'Prices are worked out from a public rate card for each trade and checked against local UK firms. Any change on the day needs your approval.'],
     ['shield', 'Know who\'s coming', 'You see your contractor\'s rating and any reviews before they arrive, and can follow them on the map.'],
-    ['star', 'Fair for tradespeople', 'Contractors see the pay before they accept, choose when to go online and are paid after every job.'],
+    ['star', 'Fair for tradespeople', 'Contractors see the pay before they accept, choose when to go online and are paid directly after every job.'],
   ];
   const body = `
 ${pageHero({ crumbs, eyebrow: 'About us', h1: 'Getting things fixed at home <span class="accent">shouldn\'t be hard</span>', lead: 'Ringing round, waiting for quotes and wondering what the final bill will be: we built Fixmet to end all of that.' })}
@@ -2095,9 +2140,9 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'Getting things fixed at home <spa
   <div class="wrap prose-wrap">
     <h2 id="story-h"${reveal()}>Why we started Fixmet</h2>
     <div class="prose"${reveal()}>
-      <p>Most people don't know what a fair price is for a leaking tap or a broken socket, and good tradespeople spend hours quoting for jobs they never get. Fixmet fixes both sides of that.</p>
-      <p>You show us the job with a few photos. We work out a price from UK trade rates, and offer the job to local tradespeople who can see the pay before they accept. You see the price before you book and who is coming before they arrive. Roofing and building prices are guides, confirmed on site. Any change needs your approval, and you only pay when the work is done.</p>
-      <p>Fixmet is run by ${esc(site.company.legalName)}, a company registered in England &amp; Wales, based in Cardiff.</p>
+      <p>Most people don't know what a fair price is for a leaking tap or a broken socket, and good tradespeople spend hours driving out to quote for jobs they never get. Fixmet was built to solve both sides of that problem.</p>
+      <p>You show us the job with a few photos and a short description in the app. Our pricing system estimates the time and parts from typical UK trade rates, and offers the job to independent local tradespeople who can see the pay before they accept. You see the price before you book and who is coming before they arrive. Most jobs have a fixed price; roofing and building prices are guides confirmed on site. Any change on the day needs your approval in the app, and your card is only charged once the work is done.</p>
+      <p>Fixmet is run by ${esc(site.company.legalName)} (company number ${site.company.number}), registered in England &amp; Wales and based in Cardiff. We open city by city — currently live in ${esc(liveNames())} — checking local trade rates before launching each area rather than guessing from London averages.</p>
     </div>
   </div>
 </section>
@@ -2107,6 +2152,32 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'Getting things fixed at home <spa
     <div class="grid-3">${values.map(([i, h, p], n) => `<div class="card"${reveal(n)}><span class="ico ico--lg">${icon(i, 24)}</span><h3>${h}</h3><p>${esc(p)}</p></div>`).join('')}</div>
   </div>
 </section>
+<section class="section" aria-labelledby="standards-h">
+  <div class="wrap prose-wrap">
+    <h2 id="standards-h"${reveal()}>How we set prices and approve accounts</h2>
+    <div class="prose"${reveal()}>
+      <h3>Public rate cards and local price guides</h3>
+      <p>Every trade on Fixmet has a published <a href="/pricing/">rate card</a> — hourly rate, call-out fee and minimum time — paired with city-level price guides checked against what local firms charge (${esc(GUIDES_MONTH)}). Quotes sit inside those local ranges unless your photos show a clear reason for extra work, which the app explains upfront. There is no booking fee and no surprise VAT added at the end.</p>
+      <h3>Contractor accounts and safety boundaries</h3>
+      <p>Tradespeople using <a href="/contractors/">Fixmet Contractors</a> are independent professionals. We review proof of ID and proof of address and approve each account before anyone can take jobs, and customers see a contractor's rating and any reviews before they arrive. Approving an account does not confirm qualifications, public liability insurance or DBS status, so we always remind customers to ask about insurance and any required registration — such as NICEIC or NAPIT for notifiable Part P electrical work — before work begins.</p>
+      <p>Fixmet does not offer gas or boiler work: by UK law, gas appliances and pipework must only be worked on by a Gas Safe registered engineer. Every completed booking is covered by the 7-day Fixmet guarantee: if the work isn't right, tell us within 7 days and we'll send someone back to put it right or refund you.</p>
+    </div>
+  </div>
+</section>
+<section class="section section--tint" id="editorial" aria-labelledby="editorial-h">
+  <div class="wrap prose-wrap">
+    <div class="section-head"${reveal()}><span class="eyebrow">Editorial standards</span><h2 id="editorial-h">How we research and check our guides</h2></div>
+    <div class="prose"${reveal()}>
+      <p>All articles and price guides in the <a href="/blog/">Fixmet blog</a> and local area pages are written and maintained by the <strong>Fixmet Editorial Team</strong> at ${esc(site.company.legalName)} in Cardiff.</p>
+      <ul>
+        <li><strong>Price data:</strong> Every cost figure on the site pulls directly from the same structured price guides used by the Fixmet app, benchmarked against published UK local trade rates (last checked ${esc(GUIDES_MONTH)}) so blog figures never drift out of date.</li>
+        <li><strong>UK laws and safety rules:</strong> Advice on electrical safety, renting, waste and emergency steps is checked against official UK guidance, including Part P of the Building Regulations, BS 7671 / Electrical Safety Standards in the Private Rented Sector (England) Regulations 2020, the Renting Homes (Wales) Act 2016, Gas Safe Register legal boundaries, and Environment Agency / Natural Resources Wales waste-carrier registers.</li>
+        <li><strong>Plain, honest limits:</strong> Our guides explain what is safe to check yourself and when you must stop and call a qualified specialist (such as a Gas Safe engineer, a Part P registered electrician, or 105 / 0800 111 999 in a utility emergency). They are general guidance, not a substitute for an on-site inspection.</li>
+        <li><strong>Corrections and updates:</strong> Each guide shows its last updated date. Spot an outdated figure or local rule? Email <a href="mailto:${site.supportEmail}">${site.supportEmail}</a> or call <a href="tel:${site.phone.replace(/\s/g, '')}">${site.phoneDisplay}</a> and we'll review and update it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <section class="section" aria-labelledby="company-h">
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">Company details</span><h2 id="company-h">Who we are</h2></div>
@@ -2114,14 +2185,17 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'Getting things fixed at home <spa
       <dl class="kv">
         <div><dt>Company</dt><dd>${esc(site.company.legalName)}, trading as Fixmet</dd></div>
         <div><dt>Registered in</dt><dd>England &amp; Wales</dd></div>
-        <div><dt>Company number</dt><dd>${site.company.number}</dd></div>
+        <div><dt>Company number</dt><dd><a href="${site.company.companiesHouseUrl}" rel="noopener">${site.company.number} (Companies House)</a></dd></div>
         <div><dt>Registered office</dt><dd>${esc(site.company.address)}</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:${site.phone.replace(/\s/g, '')}">${site.phoneDisplay}</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:${site.supportEmail}">${site.supportEmail}</a></dd></div>
       </dl>
     </div>
   </div>
 </section>`;
-  write('about/index.html', layout({ title, description, path, body, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld] }));
+  write('about/index.html', layout({ title, description, path, body, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, {
+    '@type': 'AboutPage', url: url(path), mainEntity: { '@id': organization['@id'] },
+  }] }));
   return path;
 }
 
@@ -2564,15 +2638,30 @@ function blogPostPage(source) {
   const metaDescription = post.seoDescription ? withYear(post.seoDescription) : post.description;
   const trade = trades.find((t) => t.slug === post.trade);
   const others = posts.filter((x) => x.slug !== post.slug);
+  const postCitySlug = guideCity(post);
+  const postCity = postCitySlug ? townBySlug[postCitySlug] : null;
+  const tradeLiveCities = trade ? liveTowns().filter((t) => !isSoon(t, trade)) : [];
+  const cityJobLinks = trade && postCity ? jobPagesFor(trade, postCity) : [];
+  const postUpdated = post.updated || post.date;
+  const editorialCheck = isPriceGuide(post)
+    ? `Prices in this guide pull from Fixmet's live rate cards and price guides, checked against local UK firms in ${GUIDES_MONTH}. Figures are typical daytime labour rates with no hidden VAT on top; parts and out-of-hours surcharges are noted separately. See <a href="/pricing/">how Fixmet pricing works</a> and our <a href="/about/#editorial">editorial standards</a>.`
+    : `Written by the Fixmet Editorial Team in Cardiff using current UK guidance (including Part P Building Regulations, England &amp; Wales renting laws and Gas Safe legal boundaries where relevant). This guide is general information — always stop and call a qualified specialist for gas work, notifiable electrical work or emergencies. Read our <a href="/about/#editorial">editorial standards</a>.`;
   const body = `
-${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.title), lead: esc(post.description) })}
+${pageHero({ crumbs, eyebrow: `Updated ${postDate(postUpdated)}`, h1: esc(post.title), lead: esc(post.description) })}
 <section class="section section--legal">
   <div class="wrap prose-wrap">
+    <!-- lastmod-ignore-start -->
+    <div class="byline"><span>By <b>Fixmet Editorial Team</b></span><span>·</span><span>Updated <time datetime="${postUpdated}">${postDate(postUpdated)}</time></span><span>·</span><span>${readMins(post)} min read</span><span>·</span><a href="/about/#editorial">How we check our guides</a></div>
+    <!-- lastmod-ignore-end -->
     ${post.image ? `<picture class="blog-hero"><source srcset="${srcsetFor(`/assets/blog/${post.slug}.webp`, 1200)}" sizes="${SIZES.article}" type="image/webp"><img src="/assets/blog/${post.slug}.jpg" width="1200" height="630" alt="${esc(post.image.alt)}" fetchpriority="high"></picture>` : ''}
     <article class="prose blog">${post.body(blogHelpers)}${post.faqs?.length ? `<h2>Questions</h2>${post.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : ''}</article>
-    ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a ${priceWord(trade)} price from your photos in about a minute: <a href="/${trade.slug}/london/">${esc(trade.name)} in London</a> · <a href="/${trade.slug}/cardiff/">${esc(trade.name)} in Cardiff</a>.</span></p>` : ''}
+    <!-- lastmod-ignore-start -->
+    <aside class="editorial-note" aria-label="How this guide was checked"><h2>How this guide was checked</h2><p>${editorialCheck}</p></aside>
+    ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a ${priceWord(trade)} price from your photos in about a minute: ${tradeLiveCities.map((c) => `<a href="/${trade.slug}/${c.slug}/">${esc(trade.name)} in ${esc(c.name)}</a>`).join(' · ')}${postCity ? ` · <a href="/areas/${postCity.slug}/">All services in ${esc(postCity.name)}</a>` : ''}.</span></p>` : ''}
+    ${cityJobLinks.length ? `<h2 class="h3" style="margin:32px 0 14px">Book common ${esc(trade.service)} jobs in ${esc(postCity.name)}</h2><ul class="chips">${cityJobLinks.map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)} in ${esc(postCity.name)}</a></li>`).join('')}</ul>` : ''}
     <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
     <ul class="chips">${others.map((x) => `<li><a href="/blog/${x.slug}/">${esc(withYear(x.title))}</a></li>`).join('')}</ul>
+    <!-- lastmod-ignore-end -->
   </div>
 </section>`;
   const article = {
@@ -2581,9 +2670,15 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(post.date)}`, h1: esc(post.tit
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: postUpdated,
     mainEntityOfPage: url(path),
-    author: { '@id': organization['@id'] },
+    author: {
+      '@type': 'Organization',
+      '@id': `${site.baseUrl}/#editorial`,
+      name: 'Fixmet Editorial Team',
+      url: url('/about/#editorial'),
+      parentOrganization: { '@id': organization['@id'] },
+    },
     publisher: { '@id': organization['@id'] },
     image: url(post.image ? `/assets/blog/${post.slug}.jpg` : '/assets/fixmet-og.png'),
   };
@@ -2614,7 +2709,7 @@ function blogIndexPage() {
   const path = '/blog/';
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path }]);
   const title = 'Home repair guides and prices | Fixmet blog';
-  const description = `Plain guides to home repairs in ${site.areaLine}: what jobs cost, what to do in an emergency, and what landlords and tenants need to know.`;
+  const description = 'Plain guides to home repairs across London, Croydon, Cardiff, Birmingham and Sheffield: job prices, emergency advice and landlord checklists.';
   const sorted = guidesNewestFirst();
   const latest = sorted[0];
   const side = sorted.filter((p) => p !== latest && !isPriceGuide(p)).slice(0, 2);
