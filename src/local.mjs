@@ -46,6 +46,17 @@ export const localGuides = {
         ['When is the best time to clean gutters in Cardiff?', 'Late autumn, once most leaves have fallen. Homes near parks or big trees may need another clean in spring. Don\'t wait if water is already running down a wall.'],
       ],
     },
+    birmingham: {
+      heading: 'Gutters on Birmingham terraces and semis',
+      text: [
+        'On Birmingham\'s Victorian terraces the gutters run across several houses, so a blockage next door can overflow onto your wall, and back gutters are often only reachable through the entry or the yard. Many interwar semis in the suburbs have trees close by that fill gutters every autumn.',
+        'Clearing the gutters of a terrace in Birmingham is usually {range:clean-terrace}, and a semi {range:clean-semi}. Fixing a leaking gutter joint is usually {range:gutter-joint}.',
+      ],
+      tips: ['Photograph where the water overflows', 'Say how a ladder can get to the back', 'Ask the neighbours if they want theirs done too'],
+      faqs: [
+        ['My neighbour\'s gutter overflows onto my wall. What can I do?', 'Talk to them first: on a terrace the gutter is often shared, and clearing the whole run is usually quicker and cheaper than doing one house.'],
+      ],
+    },
   },
 
   'window-cleaner': {
@@ -85,6 +96,17 @@ export const localGuides = {
         ['Do you clean conservatory windows in Cardiff?', 'Yes. A conservatory clean is usually {range:conservatory}. Its roof isn\'t part of a normal window clean, so describe that separately.'],
       ],
     },
+    birmingham: {
+      heading: 'Window cleaning in Birmingham',
+      text: [
+        'Victorian terraces have tall sash windows at the front and smaller ones at the back, often only reachable through the entry between houses. Birmingham\'s soft water dries with fewer spots, but most window cleaners use purified water on poles for a streak-free finish.',
+        'Cleaning the outside windows of a terrace in Birmingham is usually {range:outside-terrace}, and a semi {range:outside-semi}. A conservatory is usually {range:conservatory}.',
+      ],
+      tips: ['Say how to reach the back of the house', 'Mention a conservatory or extension roof', 'Leave a side gate unlocked if you won\'t be in'],
+      faqs: [
+        ['Do I need to be in for a window clean?', 'Not for outside windows, as long as the cleaner can reach the back. For inside windows, someone needs to be home.'],
+      ],
+    },
   },
 
   roofer: {
@@ -122,6 +144,17 @@ export const localGuides = {
       faqs: [
         ['Can one slipped slate be replaced on a Cardiff terrace?', 'Often, yes, without replacing the whole roof. The roofer also checks the nearby slates, because several slipping together can mean their fixings are failing.'],
         ['Who pays if the leak is where two Cardiff terraces join?', 'It depends on where the damage is and what your deeds say. Talk to your neighbour and share photos before work starts. Any new price still needs your approval.'],
+      ],
+    },
+    birmingham: {
+      heading: 'Roof repairs in Birmingham',
+      text: [
+        'Victorian terraces in Birmingham often have slate roofs with long shared ridges and chimney stacks between houses, while interwar semis usually have clay or concrete tiles. A leak can come from a slipped slate, worn flashing round the chimney, or a blocked gutter.',
+        'Fixing a roof leak in Birmingham is usually {range:roof-leak}, and replacing slipped tiles {range:slipped-tiles}. A roof inspection is usually {range:roof-inspection}.',
+      ],
+      tips: ['Photograph the stain inside and the roof from outside', 'Say whether the roof is slate or tile', 'In a conservation area, keep repairs like-for-like'],
+      faqs: [
+        ['Do I need permission to repair my roof in Bournville or another conservation area?', 'Like-for-like repairs usually don\'t. Changing the roof material or adding roof windows may need permission, so check with Birmingham City Council first.'],
       ],
     },
   },
@@ -221,6 +254,18 @@ export const localGuides = {
       faqs: [
         ['Can a handyman help between student lets in Cardiff?', 'Yes. Send one list with photos of each job, and say when the home will be empty. Check whether each job is the landlord\'s or the tenant\'s responsibility first.'],
         ['Can you fix shelves to old plaster in Cardiff?', 'Often, yes. It depends on the wall behind the plaster and how much weight the shelf will hold. Send photos and say what will go on it. The handyman checks the wall before drilling.'],
+      ],
+    },
+    birmingham: {
+      heading: 'Odd jobs in Birmingham houses and flats',
+      text: [
+        'Victorian terraces in Birmingham often have lath and plaster or solid brick walls, while newer city-centre flats have plasterboard. Each needs different fixings for TVs, shelves and curtain poles, so add a photo of the wall and say what it sounds like when you tap it.',
+        'Mounting a TV in Birmingham is usually {range:tv-mount}, and building flat-pack furniture {range:flat-pack}. A half day of odd jobs is usually {range:half-day}, which suits a list of small repairs before a tenancy starts.',
+      ],
+      tips: ['Write a list of every job, with a photo of each', 'Say whether you have the fixings, or need them supplied', 'In a flat, check the building\'s rules on drilling hours'],
+      faqs: [
+        ['Can a handyman fix things before a tenancy check in Birmingham?', 'Yes. Small repairs such as loose handles, sticking doors, sealant and shelves suit a half-day booking. Anything involving gas, wiring or plumbing needs the right trade.'],
+        ['Can you mount a TV on a Victorian wall?', 'Usually, with the right fixings. Lath and plaster needs fixing into the timber studs or through to the brick behind, so photos of the wall help.'],
       ],
     },
   },
@@ -445,6 +490,18 @@ export const localGuides = {
         ['Who should tenants call if the power goes off in Cardiff?', 'Call 105 if the whole street is off. If it\'s only your home, tell your landlord or agent. If a switch keeps tripping, leave it off. Keep away from any burning smell or damaged cable, and call 999 if there is a fire.'],
       ],
     },
+    birmingham: {
+      heading: 'Electrical work in Birmingham homes',
+      text: [
+        'Birmingham\'s Victorian and Edwardian houses in Moseley, Kings Heath and Handsworth have often been rewired in stages, so a modern fuse box can sit in front of older cables, sometimes running down into the cellar. Shared houses around Selly Oak have more circuits and more appliances, which makes tripping more common.',
+        'Finding out why a circuit keeps tripping is usually {range:tripping-fuse}. Replacing a socket or switch is usually {range:socket-switch}, and a new light fitting {range:light-fitting}. An EICR for a 2–3 bed home is usually {range:eicr}.',
+      ],
+      tips: ['Photograph the fuse box and its labels, and say where it is (often the cellar or under the stairs)', 'Note which rooms lose power and what was switched on', 'In a rented home, tell your landlord first'],
+      faqs: [
+        ['How often does a Birmingham landlord need an EICR?', 'At least every 5 years for a private rented home in England, or sooner if the last report says so. Tenants should get a copy.'],
+        ['Who do I call in a Birmingham power cut?', 'Call 105, free. National Grid runs the power network in the West Midlands. If only your home is off, check the fuse box first.'],
+      ],
+    },
   },
 
   cleaner: {
@@ -544,6 +601,18 @@ export const localGuides = {
         ['Is an oven clean separate from a regular clean in Cardiff?', 'Yes. A regular clean covers the outside of kitchen appliances. Cleaning inside a single oven is usually {range:oven-clean}, so add it to your request if you need it.'],
       ],
     },
+    birmingham: {
+      heading: 'Cleaning Birmingham homes and rentals',
+      text: [
+        'Many Birmingham homes are rented, from city-centre apartments to shared student houses in Selly Oak and family terraces across the south of the city. End-of-tenancy cleans peak in the summer, when student houses change over, so book early if your move is in June or July.',
+        'An end-of-tenancy clean for a 2-bed home in Birmingham is usually {range:eot-2bed}, and a deep clean {range:deep-clean-2bed}. An oven clean on its own is usually {range:oven-clean}. Birmingham\'s soft water means less limescale on taps and screens than in harder-water cities.',
+      ],
+      tips: ['List every room, including any cellar or loft room', 'Say if the oven, fridge or windows need doing', 'For a flat, add the entry code and where to park'],
+      faqs: [
+        ['When should I book an end-of-tenancy clean in Birmingham?', 'After your things have gone and a few days before the check-out. In summer, when student houses change over, book a week or two ahead.'],
+        ['Do cleaners bring their own products?', 'Usually, yes. Say in your request if you want particular products used.'],
+      ],
+    },
   },
 
   'painter-decorator': {
@@ -581,6 +650,17 @@ export const localGuides = {
       faqs: [
         ['When is the best time to paint the outside of a Cardiff house?', 'Late spring and summer usually give you the best chance of dry, mild weather. Walls need to be dry before painting starts, so the date may need to move if it rains.'],
         ['Can a Cardiff rental be painted between tenants?', 'Yes. Do repairs first, then painting, then cleaning. Leave time for the paint to dry, and say whether you need touch-ups or whole walls, because new paint may not match the old colour.'],
+      ],
+    },
+    birmingham: {
+      heading: 'Decorating Birmingham homes',
+      text: [
+        'High ceilings, picture rails and original cornices in Moseley, Edgbaston and Harborne villas take longer to paint than a modern room. In conservation areas such as Moseley and Bournville, repainting is usually fine, but changing the colour or material of front doors and windows may need checking first.',
+        'Painting a room in Birmingham is usually {range:paint-room}, and a hall, stairs and landing {range:hall-stairs}. Painting the outside of a semi is usually {range:exterior-semi}.',
+      ],
+      tips: ['Give the room sizes and ceiling height', 'Say if there are cracks, damp marks or old wallpaper', 'Buy the paint or ask for it to be supplied'],
+      faqs: [
+        ['Do I need permission to paint my house in a Birmingham conservation area?', 'Repainting in the same colour is usually fine. In Bournville and some other areas, extra rules can cover outside changes, so check with Birmingham City Council before changing how the front looks.'],
       ],
     },
   },
@@ -622,6 +702,17 @@ export const localGuides = {
         ['Can old skirting be matched in a Cardiff terrace?', 'Sometimes a standard shape is close enough. Others need to be made to match, which costs more and takes longer. Keep a piece of the old skirting as a guide.'],
       ],
     },
+    birmingham: {
+      heading: 'Carpentry in Birmingham homes',
+      text: [
+        'Doors in older Birmingham houses often stick as the house moves with the seasons, and cellar doors and stairs can need repairs too. Shared houses around Selly Oak may need doors adjusted, locks fitted or frames repaired between tenancies.',
+        'Easing a sticking door in Birmingham is usually {range:ease-door}, and hanging a new internal softwood door {range:hang-door-softwood}. Fitting skirting to a room is usually {range:skirting-room}.',
+      ],
+      tips: ['Photograph the door, frame and hinges', 'Measure the door if it needs replacing', 'Say if it is a fire door in a shared house'],
+      faqs: [
+        ['Can a carpenter fit fire doors in a Birmingham shared house?', 'Yes, if you say so in your request. Fire doors need the right door, frame, hinges and closer, so describe the job and ask the carpenter how it will meet the standard.'],
+      ],
+    },
   },
 
   gardener: {
@@ -659,6 +750,17 @@ export const localGuides = {
       faqs: [
         ['Can garden cuttings go in my Cardiff green bin?', 'Yes, if they fit. Cardiff Council collects garden waste every two weeks, but you may need to register first. Check your collection days and what it accepts. Larger amounts may need to be taken away separately.'],
         ['Can I cut a hedge if birds are nesting in it?', 'No. It\'s against the law to intentionally damage or destroy a wild bird\'s nest while it\'s being built or used. Check the hedge carefully. If there is an active nest, wait until the birds have left.'],
+      ],
+    },
+    birmingham: {
+      heading: 'Gardening in Birmingham',
+      text: [
+        'Houses in Moseley, Kings Heath, Harborne and Hall Green often have long, narrow back gardens with access only through the house or a shared entry. Birmingham City Council only collects garden waste from homes that pay for its garden waste service, so say whether the gardener needs to take cuttings away.',
+        'Mowing a lawn in Birmingham is usually {range:mow-lawn}, and a garden tidy {range:garden-tidy}. Clearing an overgrown garden is usually {range:overgrown}.',
+      ],
+      tips: ['Say how the gardener gets to the back garden', 'Photograph the whole garden from the house', 'Say whether you have a garden waste bin'],
+      faqs: [
+        ['Will the gardener take the waste away?', 'If you ask. Anyone who takes waste away must be a registered waste carrier, which you can check on the Environment Agency\'s public register.'],
       ],
     },
   },
@@ -700,6 +802,17 @@ export const localGuides = {
         ['Where can a removal van park in Cardiff?', 'Check the signs at both addresses, and ask Cardiff Council if the street has permit bays or restrictions. Don\'t assume the van can use your resident permit. For an apartment, ask the managing agent about loading too.'],
       ],
     },
+    birmingham: {
+      heading: 'Moving home in Birmingham',
+      text: [
+        'Narrow terraced streets and permit-parking areas can make it hard to stop a van outside. For a city-centre flat, book the lift and loading bay, and check whether the route takes the van into the Clean Air Zone inside the Middleway.',
+        'A 1-bed move in Birmingham is usually {range:move-1bed}, and a 3-bed move {range:move-3bed}. Moving a few items is usually {range:few-items}.',
+      ],
+      tips: ['List the big items and anything that needs taking apart', 'Say how many floors and stairs at each end', 'Check parking and lift times at both addresses'],
+      faqs: [
+        ['When do Birmingham removals get busy?', 'Summer and the end of each month, when tenancies change over, including student houses around Selly Oak. Book early for those dates.'],
+      ],
+    },
   },
 
   builder: {
@@ -737,6 +850,17 @@ export const localGuides = {
       faqs: [
         ['Can a stone-fronted Cardiff house be repointed with cement?', 'Hard cement can damage older stone, and lime mortar is often a better match. Ask the builder to check the stone and the mortar already there before work starts.'],
         ['Do I need permission to change the front of a Cardiff house?', 'You might, especially if the home is listed or in a conservation area. Some Cardiff conservation areas have extra rules about covering brick or stone. Check with Cardiff Council before changing how it looks.'],
+      ],
+    },
+    birmingham: {
+      heading: 'Building work in Birmingham',
+      text: [
+        'Many Birmingham terraces are solid brick, with garden walls and chimneys that need repointing over time. Work on a shared wall can need a party wall notice to your neighbours, and in conservation areas like Moseley and Bournville outside changes may need permission.',
+        'Patching plaster in Birmingham is usually {range:patch-plaster}, and repairing a garden wall {range:garden-wall}. Repointing a chimney is usually {range:repoint-chimney}.',
+      ],
+      tips: ['Photograph the whole wall as well as the damage', 'Say if the wall is shared with a neighbour', 'Say how waste and materials can get in and out'],
+      faqs: [
+        ['Do I need a party wall notice in Birmingham?', 'For some work on or near a shared wall, yes, under the Party Wall etc. Act 1996. Small repairs like repointing usually don\'t need one, but ask the builder.'],
       ],
     },
   },
