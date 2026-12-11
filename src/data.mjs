@@ -17,6 +17,13 @@ export const site = {
   contractorAppStoreUrl: 'https://apps.apple.com/gb/app/fixmet-contractors/id6762412056',
   contractorPlayStoreUrl: 'https://play.google.com/store/apps/details?id=com.fixmet_contractors.app',
   supportEmail: 'info@fixmet.co.uk',
+  // Business phone, the same on every listing (Google, Bing, directories).
+  // tel is for links and schema; phoneDisplay is how pages show it.
+  phone: '+44 7901 107697',
+  phoneDisplay: '07901 107697',
+  // The one way pages, schema and llms.txt name where Fixmet works. Keep it
+  // the same as the description on Google, Bing and directory listings.
+  areaLine: 'London, Croydon and Cardiff',
   // Same as the admin "Instant job price" setting. London and Cardiff
   // prices come from each trade's price guide (cityPercent and job ranges).
   instantPercent: 125,
@@ -29,6 +36,7 @@ export const site = {
     street: '49 Gelligaer Street',
     city: 'Cardiff',
     postcode: 'CF24 4LD',
+    companiesHouseUrl: 'https://find-and-update.company-information.service.gov.uk/company/17008216',
   },
   // Google Search Console ownership check (kept from the old site).
   googleVerification: 'google1bf61f721282718c',
