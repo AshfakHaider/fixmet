@@ -322,6 +322,30 @@ export const localGuides = {
         ['Should a student or the landlord book the plumber in Cardiff?', 'If you\'re renting, report the problem to your landlord or agent first. They are usually responsible for the pipes. If water is leaking, turn it off at the stopcock if you can do so safely, then call them straight away.'],
       ],
     },
+    birmingham: {
+      heading: 'Plumbing in Birmingham terraces, villas and flats',
+      text: [
+        'In a Birmingham Victorian terrace the stopcock is often in the cellar or under the front-room floor, and the kitchen and bathroom are at the back, so a long run of old pipe sits between them. In a city-centre apartment, the main valve may be in a riser cupboard that only the managing agent can open.',
+        'Fixing a leak you can see in Birmingham is usually {range:fix-leak}, and clearing a blocked sink or toilet {range:unblock-drain}. Replacing a tap is usually {range:replace-tap}. Severn Trent supplies the city, so check with them first if the whole street has no water or the drains of several houses are backing up.',
+      ],
+      tips: ['Find your stopcock, and check whether it\'s in the cellar', 'In a terrace, ask the neighbours if their drains are slow too', 'In an apartment, find out who holds the key to the riser cupboard'],
+      faqs: [
+        ['Who do I call if my whole Birmingham street has no water?', 'Check for a problem with Severn Trent first. If your neighbours have water and you don\'t, check your stopcock and any valves under the sinks before booking a plumber.'],
+        ['Who fixes a blocked drain shared by several Birmingham houses?', 'Severn Trent usually deals with shared sewers and drains outside your property boundary. A pipe that only serves your home and sits inside your boundary is usually yours to fix.'],
+      ],
+    },
+    sheffield: {
+      heading: 'Plumbing in Sheffield terraces and student houses',
+      text: [
+        'Sheffield terraces often have the stopcock and incoming pipe in the cellar, and on the city\'s higher streets a cold cellar or outside wall is where pipes freeze first. In shared student houses around Broomhill and Crookes, make sure everyone knows where the stopcock is before anything goes wrong.',
+        'Fixing a leak you can see in Sheffield is usually {range:fix-leak}, and a toilet repair {range:toilet-repair}. Clearing a blocked sink or toilet is usually {range:unblock-drain}. Yorkshire Water supplies the city, so check with them first if the whole street has no water.',
+      ],
+      tips: ['Find the stopcock in the cellar before winter', 'Photograph the pipe or tap and the area around it', 'In a shared house, agree who will meet the plumber'],
+      faqs: [
+        ['Who do I call if my whole Sheffield street has no water?', 'Check for a problem with Yorkshire Water first. If your neighbours have water and you don\'t, check your stopcock before booking a plumber.'],
+        ['What should I do about a frozen pipe in Sheffield?', 'Turn off the water at the stopcock, open the cold tap the pipe feeds, and warm the pipe gently with a hairdryer or warm cloths, never a flame. If the pipe has split, keep the water off and book a plumber.'],
+      ],
+    },
   },
 
   electrician: {
@@ -756,6 +780,30 @@ export const areaGuides = {
     faqs: [
       ['Which parts of Cardiff does Fixmet cover?', 'Areas include the city centre, Cathays, Roath, Canton, Pontcanna, Llandaff, Whitchurch, Splott and Cardiff Bay. Enter your postcode in the app to check your address.'],
       ['Are Cardiff prices different from London prices?', 'Yes. Fixmet sets prices for Cardiff separately. Many jobs cost less than in London, but not all of them. This page and each trade page show Cardiff prices.'],
+    ],
+  },
+  birmingham: {
+    heading: 'Home repairs across Birmingham',
+    text: [
+      'Birmingham\'s Victorian terraces often have cellars, shared entries between houses and gutters that run across several homes, so show how to reach the back and any cellar steps. For a city-centre or Jewellery Quarter flat, add the entry code, lift and loading details.',
+      'If you rent, report repairs to your landlord or agent before you book. Birmingham has its own prices, set from what local firms charge, so they aren\'t based on London rates.',
+    ],
+    jobs: [['plumber', 'fix-leak', null], ['plumber', 'unblock-drain', null], ['electrician', 'socket-switch', null], ['handyman', 'tv-mount', null], ['cleaner', 'eot-2bed', null, 'End of tenancy clean, 2-bed'], ['gardener', 'overgrown', null]],
+    faqs: [
+      ['Which parts of Birmingham does Fixmet cover?', 'Areas include the city centre, Edgbaston, Moseley, Harborne, Selly Oak and Kings Heath. Enter your postcode in the app to check your address.'],
+      ['Are Birmingham prices different from London prices?', 'Yes. Fixmet sets Birmingham prices separately, from what local firms charge, and most jobs cost less than in London. Each trade page shows Birmingham prices.'],
+    ],
+  },
+  sheffield: {
+    heading: 'Plumbing across Sheffield',
+    text: [
+      'Fixmet is open for plumbing in Sheffield, with other trades to follow. Many homes here are Victorian terraces on steep streets with the stopcock in the cellar, so say how many steps there are and how to reach the cellar when you book.',
+      'If you rent, report a leak to your landlord or agent first. Sheffield has its own plumbing prices, set from what local firms charge.',
+    ],
+    jobs: [['plumber', 'fix-leak', null], ['plumber', 'unblock-drain', null], ['plumber', 'toilet-repair', null], ['plumber', 'replace-tap', null]],
+    faqs: [
+      ['Which trades can I book in Sheffield?', 'Plumbing for now. Other trades show expected prices and will open later. Enter your postcode in the app to check your address.'],
+      ['Which parts of Sheffield does Fixmet cover?', 'Areas include the city centre, Ecclesall, Crookes, Nether Edge and Hillsborough. Enter your postcode in the app to check your address.'],
     ],
   },
 };

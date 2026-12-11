@@ -1,4 +1,4 @@
-// What's different about getting work done in each ranked city: the kinds
+// What's different about getting work done in each live city: the kinds
 // of home in each part of town, and local rules and conditions that change
 // a job. Shown on the city's trade pages (/plumber/cardiff/) and area page
 // (/areas/cardiff/), so pages for different cities don't read alike.
@@ -199,6 +199,114 @@ export const townLocal = {
         trades: ['gardener'],
         title: 'Small yards and long gardens',
         text: 'Terraces in Splott, Grangetown and Cathays often have a small back yard, while houses in Whitchurch, Llandaff and Rhiwbina have long gardens. Say which you have and whether there\'s back-lane access, so the gardener brings the right tools.',
+      },
+    ],
+  },
+  birmingham: {
+    lead: 'Birmingham runs from city-centre flats and Jewellery Quarter conversions to Victorian terraces in Balsall Heath and Kings Heath, Edwardian villas in Moseley and Harborne, and the garden village of Bournville.',
+    homes: [
+      ['City Centre and the Jewellery Quarter', 'Apartment blocks and converted workshops. The Jewellery Quarter is a conservation area, and blocks usually have managing agents, fob entry and loading rules.'],
+      ['Balsall Heath, Sparkbrook, Small Heath and Handsworth', 'Long rows of Victorian terraces with small back yards and entries (shared passages) between pairs of houses.'],
+      ['Moseley, Kings Heath and Harborne', 'Victorian and Edwardian villas and terraces, many with cellars, bay windows and long gardens. Parts of Moseley are conservation areas.'],
+      ['Edgbaston and Selly Oak', 'Large villas on the Calthorpe Estate in Edgbaston, and student houses near the University of Birmingham in Selly Oak.'],
+      ['Bournville', 'Cottages and semis in the garden village built around the Cadbury works, much of it a conservation area with its own rules on outside changes.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'The Clean Air Zone and parking',
+        text: 'Birmingham\'s Clean Air Zone covers the roads inside the A4540 Middleway ring road, and older vehicles that don\'t meet its standards pay a daily charge. Say if your home is inside the ring road, and where a van can stop, because city-centre parking is mostly paid.',
+      },
+      {
+        trades: ['plumber', 'cleaner', 'window-cleaner'],
+        title: 'Soft Welsh water',
+        text: 'Most of Birmingham gets soft water piped from the Elan Valley reservoirs in Wales, supplied by Severn Trent. Limescale is a much smaller problem than in London, so a dripping tap is usually a worn washer or cartridge, and glass and shower screens dry with fewer marks.',
+      },
+      {
+        trades: ['plumber', 'handyman'],
+        title: 'Cellars and old pipework',
+        text: 'Many Victorian houses in Moseley, Kings Heath and Handsworth have a cellar, where the stopcock, gas meter and old lead or iron pipes often are. If the job is down there, say how to get in and whether there\'s a light, and check the steps are safe to carry tools down.',
+      },
+      {
+        trades: ['electrician'],
+        title: 'Rented homes and power cuts',
+        text: 'Birmingham has a lot of rented and shared housing. In England, private landlords must have the electrics tested at least every 5 years (EICR) and fix what the report finds. For a power cut in your street, call 105; National Grid runs the power network in the West Midlands.',
+      },
+      {
+        trades: ['builder', 'carpenter', 'painter-decorator', 'roofer', 'window-cleaner'],
+        title: 'Conservation areas and Bournville',
+        text: 'Birmingham has many conservation areas, including the Jewellery Quarter, Moseley, Edgbaston and Bournville Village. In Bournville extra planning rules cover even small outside changes, such as windows, doors and front walls. Check with Birmingham City Council before you change how the front looks.',
+      },
+      {
+        trades: ['handyman', 'carpenter', 'cleaner'],
+        title: 'Shared houses and the HMO rules',
+        text: 'Since 2020, turning a family house into a small shared house in Birmingham needs planning permission, under a city-wide Article 4 direction. Existing shared houses, many around Selly Oak, often need locks, doors and small repairs sorted between tenancies.',
+      },
+      {
+        trades: ['gardener', 'builder', 'removals', 'handyman'],
+        title: 'Garden and bulky waste',
+        text: 'Birmingham City Council only collects garden waste from homes that pay for its garden waste service, and charges to collect bulky items. Anyone who takes waste away for you must be a registered waste carrier, which you can check on the Environment Agency\'s public register.',
+      },
+      {
+        trades: ['gutter-cleaning', 'roofer'],
+        title: 'Terraces with shared gutters',
+        text: 'On Victorian terraces the gutters run across several houses, so a blockage next door can overflow onto your wall. Back gutters are often only reachable through the entry between houses or from the yard, so say how a ladder can get round.',
+      },
+      {
+        trades: ['removals'],
+        title: 'Moving in Birmingham',
+        text: 'Narrow terraced streets and permit-parking areas can make it hard to park a van outside. For a city-centre flat, book the lift and loading bay with the building manager, and check whether the van has to enter the Clean Air Zone.',
+      },
+      {
+        trades: ['cleaner'],
+        title: 'End of tenancy in Birmingham',
+        text: 'Your deposit should be in a government-backed deposit scheme, which can settle arguments about cleaning for free. Student houses near the university often change over in summer, so book early and take dated photos of each room once the clean is done.',
+      },
+      {
+        trades: ['gardener'],
+        title: 'Long suburban gardens',
+        text: 'Houses in Moseley, Kings Heath, Harborne and Hall Green often have long, narrow back gardens with access only through the house or a shared entry. Say how far the cuttings have to be carried and whether there\'s a side gate.',
+      },
+    ],
+  },
+  sheffield: {
+    lead: 'Sheffield is built on steep hills, with stone and brick Victorian terraces in Crookes, Walkley and Hillsborough, big villas in Nether Edge and Broomhall, and new flats around Kelham Island.',
+    homes: [
+      ['Crookes, Walkley and Hillsborough', 'Rows of Victorian terraces on steep streets, many with cellars and long flights of steps up to the front door.'],
+      ['Nether Edge, Broomhall and Ecclesall', 'Large Victorian villas, many now flats. Nether Edge and Broomhall are conservation areas.'],
+      ['Broomhill, Crookesmoor and the universities', 'Shared student houses and flats, with tenancies that often change over in summer.'],
+      ['City Centre and Kelham Island', 'New-build apartments and converted works buildings, with managing agents and fob entry.'],
+    ],
+    facts: [
+      {
+        trades: null,
+        title: 'Hills, steps and parking',
+        text: 'Many Sheffield streets are steep, and plenty of houses have steps up from the road or sit above it. Say how many steps there are and where a van can park, because carrying tools and parts up a hill takes time.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Soft moorland water',
+        text: 'Yorkshire Water supplies Sheffield with soft water from the Pennine moors, so limescale is rarely the cause of a problem. A dripping tap usually needs a new washer or cartridge, and a weak shower is more often a valve or pipe issue than scale.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Cellar stopcocks and frozen pipes',
+        text: 'In many Victorian terraces the stopcock and the incoming pipe are in the cellar, and Sheffield\'s higher, colder streets see hard frosts. Find your stopcock before winter, and lag any pipes in a cold cellar or outside wall.',
+      },
+      {
+        trades: ['plumber'],
+        title: 'Renting in Sheffield',
+        text: 'Sheffield has many student and shared houses. If you rent, report a leak or blockage to your landlord or agent first, because they are usually responsible for the pipes. Turn the water off at the stopcock if you can do so safely.',
+      },
+      {
+        trades: null,
+        title: 'The Clean Air Zone',
+        text: 'Sheffield\'s Clean Air Zone covers the inner ring road and city centre. It charges older, more polluting vans, lorries, taxis and buses, but not private cars. City-centre parking is mostly paid, so say where a van can stop.',
+      },
+      {
+        trades: null,
+        title: 'Getting rid of waste',
+        text: 'Sheffield\'s garden waste collection is a paid subscription. Anyone who takes waste away for you must be a registered waste carrier, which you can check on the Environment Agency\'s public register.',
       },
     ],
   },

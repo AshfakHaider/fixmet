@@ -912,6 +912,22 @@ function outOfHoursNote(g) {
   return `Evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${more(t.plannedNight)}. The app shows the price for the time you pick before you book.`;
 }
 
+// The guide's rates text has a sentence per researched city ("London: ...",
+// "Cardiff: ..."). A city page keeps its own sentence and the general ones,
+// so a Birmingham page never quotes London or Cardiff rates.
+function ratesFor(g, town, trade) {
+  const city = PRICE_CITIES[cityOf(town)];
+  if (!city) return g.rates;
+  const named = Object.values(PRICE_CITIES);
+  // Without its own sentence, a city gets its figures from the rate card.
+  const own = named.some((n) => n === city && g.rates.startsWith(`${n}:`) || g.rates.includes(`. ${city}:`))
+    ? []
+    : [`${city}: Fixmet's rate is ${gbp(round(trade.rate * area(town, trade)))} an hour${calloutFor(trade, town) ? ` plus a ${gbp(calloutFor(trade, town))} call-out` : ''}, and a full ${DAY_HOURS}-hour day is ${gbp(dayPrice(trade, town))}.`];
+  return [...own, ...g.rates
+    .split(/(?<=\.)\s+(?=[A-Z])/)
+    .filter((x) => { const who = named.find((n) => x.startsWith(`${n}:`) || x.startsWith(`${n} `)); return !who || who === city; })].join(' ');
+}
+
 function guideDetails(trade, town) {
   const g = trade.guideData;
   const soon = isSoon(town, trade);
@@ -926,7 +942,7 @@ function guideDetails(trade, town) {
     </div>`;
   return `${cards}
     ${soon ? `<p class="note">These are estimates from our UK price guides. We haven't checked them against what firms in ${esc(town.name)} charge. Prices may also depend on the day and time.</p>` : `<p class="note">${esc(outOfHoursNote(g))}</p>
-    <p class="note">${esc(g.rates)} Ranges are checked against what local firms charge, and there's no VAT on top (checked ${GUIDES_MONTH}). Your price in the app always sits inside the range for your area, unless your photos show something that changes the job; then you're told why. If the contractor finds more work on the day, they can suggest a new price, and you only pay it if you approve it in the app.</p>`}`;
+    <p class="note">${esc(ratesFor(g, town, trade))} Ranges are checked against what local firms charge, and there's no VAT on top (checked ${GUIDES_MONTH}). Your price in the app always sits inside the range for your area, unless your photos show something that changes the job; then you're told why. If the contractor finds more work on the day, they can suggest a new price, and you only pay it if you approve it in the app.</p>`}`;
 }
 
 // Questions for a coming-soon town: nothing here can be booked yet, so there
