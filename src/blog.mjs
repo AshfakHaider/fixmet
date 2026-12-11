@@ -100,6 +100,7 @@ ${h.prices('plumber', 'sheffield', ['fix-leak', 'burst-pipe', 'unblock-drain', '
   {
     slug: 'electrician-cost-birmingham',
     cardPhoto: 'electrician-socket',
+    seoTitle: 'Electrician cost in Birmingham ({YEAR} prices) | Fixmet',
     seoDescription: 'Electrician prices in Birmingham job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus the hourly and day rate.',
     title: 'How much does an electrician cost in Birmingham? ({YEAR} prices)',
     description: 'Electrician prices in Birmingham job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus the hourly and day rate and what makes a job cost more.',
@@ -673,7 +674,7 @@ ${h.cityCompare('handyman')}
   {
     slug: 'cleaner-cost-cardiff',
     cardPhoto: 'ai-tenancy-clean',
-    seoTitle: 'Cleaner cost in Cardiff ({YEAR} prices, hourly and end of tenancy)',
+    seoTitle: 'Cleaner cost in Cardiff ({YEAR} prices) | Fixmet',
     seoDescription: 'Cleaning prices in Cardiff: regular cleans, end of tenancy cleans by size, ovens and sofas, plus hourly rates and what a student house move-out costs.',
     title: 'How much does a cleaner cost in Cardiff? ({YEAR} prices)',
     description: 'Cleaning prices in Cardiff: regular cleans, end of tenancy cleans by size, ovens, range cookers and sofas, plus hourly rates and how to plan a student house move-out clean.',
