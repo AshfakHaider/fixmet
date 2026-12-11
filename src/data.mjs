@@ -452,7 +452,7 @@ export const emergencies = [
   {
     slug: 'emergency-plumber',
     trade: 'plumber',
-    towns: ['london', 'croydon', 'cardiff'],
+    towns: ['london', 'croydon', 'cardiff', 'birmingham', 'sheffield'],
     problems: 'a burst pipe, a leak through the ceiling, a blocked or overflowing toilet, or no water to a tap',
     jobKeys: ['burst-pipe', 'fix-leak', 'unblock-drain', 'toilet-repair', 'leak-detection', 'stopcock'],
     steps: [
@@ -466,7 +466,7 @@ export const emergencies = [
   {
     slug: 'emergency-electrician',
     trade: 'electrician',
-    towns: ['london', 'croydon', 'cardiff'],
+    towns: ['london', 'croydon', 'cardiff', 'birmingham'],
     problems: 'a fuse or trip switch that keeps tripping, no power to part of your home, or a sparking, scorched or buzzing socket',
     jobKeys: ['tripping-fuse', 'socket-switch', 'light-fitting', 'fuse-box', 'new-socket'],
     steps: [
@@ -548,7 +548,23 @@ export const cardiffDistricts = [
  */
 export const jobPages = [
   {
-    slug: 'blocked-drain', trade: 'plumber', guides: ['toilet-running-leaking-or-blocked'], jobKeys: ['unblock-drain', 'external-drain'],
+    slug: 'blocked-drain', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['toilet-running-leaking-or-blocked'], jobKeys: ['unblock-drain', 'external-drain'],
+    local: {
+      birmingham: {
+        heading: 'Blocked drains in Birmingham terraces',
+        text: [
+          'Many Birmingham terraces share a drain run along the backs of the houses, so a blockage further down can back up into several homes. If your neighbours\' drains are slow too, call Severn Trent: shared sewers are usually theirs to clear.',
+          'Clearing a blocked sink, bath or toilet in Birmingham is usually {range:unblock-drain}, and an outside drain {range:external-drain}.',
+        ],
+      },
+      sheffield: {
+        heading: 'Blocked drains in Sheffield homes',
+        text: [
+          'On steep Sheffield streets the drain from a terrace can run a long way downhill to the sewer, often under the yard or a shared path. If several houses back up at once, call Yorkshire Water before you book, because a shared sewer may be blocked.',
+          'Clearing a blocked sink, bath or toilet in Sheffield is usually {range:unblock-drain}, and an outside drain {range:external-drain}.',
+        ],
+      },
+    },
     name: 'Blocked drain or toilet',
     what: 'A sink, bath, shower or toilet that drains slowly or not at all, or an outside drain that is backing up.',
     included: ['Clearing the blockage with plungers, augers or drain rods', 'Checking the water runs away freely afterwards', 'Advice if the problem is further down the pipe'],
@@ -558,7 +574,7 @@ export const jobPages = [
     faqs: [['Who pays for a blocked shared drain?', 'Inside your boundary the pipe is usually yours to fix. Shared sewers and drains outside your property are usually the water company\'s. If several homes back up at once, call your water company first.']],
   },
   {
-    slug: 'leak-repair', trade: 'plumber', guides: ['burst-pipe-what-to-do', 'frozen-pipes-prevent-and-thaw'], jobKeys: ['fix-leak', 'burst-pipe', 'leak-detection'],
+    slug: 'leak-repair', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['burst-pipe-what-to-do', 'frozen-pipes-prevent-and-thaw'], jobKeys: ['fix-leak', 'burst-pipe', 'leak-detection'],
     local: {
       cardiff: {
         heading: 'Leaks in Cardiff terraces and flats',
@@ -567,6 +583,22 @@ export const jobPages = [
           'Fixing a leak you can see in Cardiff is usually {range:fix-leak}. If the whole street has no water or low pressure, check with Dŵr Cymru Welsh Water before you book, because the problem may not be in your home.',
         ],
         faqs: [['Who do I call if my Cardiff street has no water?', 'Check with Dŵr Cymru Welsh Water first. If your neighbours have water and you don\'t, check your stopcock, then book a plumber.']],
+      },
+      birmingham: {
+        heading: 'Leaks in Birmingham terraces and flats',
+        text: [
+          'In Victorian terraces in Moseley, Kings Heath and Handsworth the water often comes in through the cellar, where old lead or iron pipe can still be in use. A leak there may go unnoticed until the cellar floor is wet, so check it if your bill or water pressure changes.',
+          'Fixing a leak you can see in Birmingham is usually {range:fix-leak}. If the whole street has no water or low pressure, check with Severn Trent first.',
+        ],
+        faqs: [['Is old lead pipe a problem in a Birmingham house?', 'Lead supply pipes are still found in some older homes, often in the cellar or under the front path. A plumber can tell you if yours is lead; the part inside your boundary is usually yours to replace, and Severn Trent can advise on the rest.']],
+      },
+      sheffield: {
+        heading: 'Leaks and frozen pipes in Sheffield',
+        text: [
+          'On Sheffield\'s higher, colder streets, pipes in a cellar, loft or outside wall are the first to freeze, and a split pipe often only starts leaking once it thaws. Find your stopcock, usually in the cellar of a terrace, before the first hard frost.',
+          'Fixing a leak you can see in Sheffield is usually {range:fix-leak}, and a burst pipe {range:burst-pipe}. If the whole street has no water, check with Yorkshire Water first.',
+        ],
+        faqs: [['What should I do when a frozen pipe thaws and leaks?', 'Turn the water off at the stopcock straight away, switch off electrics near the leak if it is safe to reach the fuse box, and catch the water. Then book a plumber to replace the split section.']],
       },
     },
     name: 'Leak repair',
@@ -578,7 +610,7 @@ export const jobPages = [
     faqs: [['Is a leak from the flat upstairs my job to fix?', 'Usually not. Tell your neighbour or the building\'s managing agent straight away. You can still book a plumber to stop damage on your side.']],
   },
   {
-    slug: 'toilet-repair', trade: 'plumber', guides: ['toilet-running-leaking-or-blocked'], jobKeys: ['toilet-repair', 'toilet-fit'],
+    slug: 'toilet-repair', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['toilet-running-leaking-or-blocked'], jobKeys: ['toilet-repair', 'toilet-fit'],
     local: {
       cardiff: {
         heading: 'Toilet repairs in Cardiff homes and student lets',
@@ -598,7 +630,7 @@ export const jobPages = [
     faqs: [['Can you fix a concealed cistern?', 'Yes, if there is an access panel. Without one, the panel or boxing may need to be opened, which takes longer and is shown in your price.']],
   },
   {
-    slug: 'tap-replacement', trade: 'plumber', jobKeys: ['replace-tap', 'outside-tap'],
+    slug: 'tap-replacement', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], jobKeys: ['replace-tap', 'outside-tap'],
     name: 'Tap replacement',
     what: 'Swapping a kitchen or bathroom tap, or fitting a new outside tap.',
     included: ['Removing the old tap', 'Fitting your new tap and connecting it', 'Checking for leaks'],
@@ -608,7 +640,7 @@ export const jobPages = [
     faqs: [['Do I supply the tap?', 'Yes, the price is for labour. The plumber brings small fittings, added at trade prices.']],
   },
   {
-    slug: 'radiator-fitting', trade: 'plumber', jobKeys: ['fit-radiator', 'power-flush'],
+    slug: 'radiator-fitting', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], jobKeys: ['fit-radiator', 'power-flush'],
     name: 'Radiator fitting',
     what: 'Replacing an old radiator, moving one, or fitting a new one on existing pipes.',
     included: ['Draining the system as needed', 'Fitting the radiator and valves', 'Refilling, bleeding and checking for leaks'],
@@ -660,7 +692,7 @@ export const jobPages = [
     faqs: [['Is a consumer unit the same as a fuse box?', 'Yes. Consumer unit is the electricians\' name for a fuse box. Modern ones have circuit breakers and RCD protection instead of rewireable fuses.'], ['Is my old fuse box dangerous?', 'Not always, but boxes without RCD protection don\'t meet today\'s standards. An EICR will show whether it needs replacing.']],
   },
   {
-    slug: 'end-of-tenancy-cleaning', trade: 'cleaner', guides: ['end-of-tenancy-cleaning-checklist', 'landlord-checklist-between-tenants'], towns: ['london', 'croydon', 'cardiff'], jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
+    slug: 'end-of-tenancy-cleaning', trade: 'cleaner', guides: ['end-of-tenancy-cleaning-checklist', 'landlord-checklist-between-tenants'], towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
     name: 'End of tenancy cleaning',
     what: 'A full clean when you move out, to the standard letting agents check against the inventory.',
     included: ['Kitchen, including inside cupboards, the fridge and the hob', 'Bathrooms descaled', 'Skirting, doors, switches and inside windows', 'Floors vacuumed and mopped'],
@@ -730,7 +762,7 @@ export const jobPages = [
     faqs: [['Do you supply the door?', 'For a new softwood door the price includes it; for other doors you supply it and the carpenter fits it.']],
   },
   {
-    slug: 'gutter-repair', trade: 'gutter-cleaning', guides: ['gutter-leaking-at-the-joint', 'blocked-gutters-signs-and-risks'], towns: ['london', 'croydon', 'cardiff'], jobKeys: ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'],
+    slug: 'gutter-repair', trade: 'gutter-cleaning', guides: ['gutter-leaking-at-the-joint', 'blocked-gutters-signs-and-risks'], towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'],
     name: 'Gutter repair',
     what: 'A gutter that drips at a join, sags or has come loose, or a cracked downpipe.',
     included: ['Labour for the repair in your booking', 'Work on the joint, gutter or downpipe you describe', 'Advice if more of the gutter needs replacing'],
@@ -743,7 +775,7 @@ export const jobPages = [
     ],
   },
   {
-    slug: 'roof-leak-repair', trade: 'roofer', towns: ['london', 'croydon', 'cardiff'], jobKeys: ['roof-leak', 'slipped-tiles', 'make-safe', 'roof-inspection'],
+    slug: 'roof-leak-repair', trade: 'roofer', towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['roof-leak', 'slipped-tiles', 'make-safe', 'roof-inspection'],
     name: 'Roof leak repair',
     what: 'Water coming through a ceiling or into the loft, slipped or broken tiles, or a leak you need made safe before a full repair.',
     included: ['Finding where the water gets in, from the loft and the roof', 'Replacing slipped or broken tiles, or repairing the flashing or valley at fault', 'A temporary make-safe if a full repair has to wait'],
@@ -754,7 +786,7 @@ export const jobPages = [
     faqs: [['Is the price fixed for a roof repair?', 'Roofing prices are guides. Your photos give a guide price, and the roofer confirms it when they can see the roof, before any work starts.']],
   },
   {
-    slug: 'flat-roof-repair', trade: 'roofer', towns: ['london', 'croydon', 'cardiff'], jobKeys: ['roof-leak', 'flat-roof-m2', 'lead-flashing-m', 'roof-inspection'],
+    slug: 'flat-roof-repair', trade: 'roofer', towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['roof-leak', 'flat-roof-m2', 'lead-flashing-m', 'roof-inspection'],
     name: 'Flat and garage roof repair',
     short: 'Flat roof repair',
     what: 'A leaking garage roof, extension or dormer: split or blistered felt, a failed patch, or flashing that has come away from the wall.',

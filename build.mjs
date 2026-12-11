@@ -227,7 +227,7 @@ const boroughTowns = [
 ].map((b) => ({ ...b, live: true, trades: boroughTrades }));
 // Job pages (/plumber/london/blocked-drain/) are built for these cities.
 // A job can name its own towns (job.towns) when people search for it elsewhere.
-const JOB_TOWNS = ['london', 'cardiff'];
+const JOB_TOWNS = ['london', 'cardiff', 'birmingham'];
 const jobTowns = (job) => job.towns ?? JOB_TOWNS;
 // Advice posts (not the per-city cost guides) for a trade, so service pages
 // link to the how-to articles as well as the price guides.
@@ -240,8 +240,8 @@ const GUIDE_TRADES = {
   carpenter: 'Carpentry', handyman: 'Handyman', cleaner: 'Cleaning', 'window-cleaner': 'Windows',
   removals: 'Removals', 'painter-decorator': 'Painting', gardener: 'Gardening', builder: 'Building',
 };
-const GUIDE_CITIES = { london: 'London', croydon: 'Croydon', cardiff: 'Cardiff' };
-const guideCity = (p) => p.slug.match(/-(london|croydon|cardiff)$/)?.[1] ?? '';
+const GUIDE_CITIES = { london: 'London', croydon: 'Croydon', cardiff: 'Cardiff', birmingham: 'Birmingham', sheffield: 'Sheffield' };
+const guideCity = (p) => p.slug.match(new RegExp(`-(${Object.keys(GUIDE_CITIES).join('|')})$`))?.[1] ?? '';
 const isPriceGuide = (p) => /-cost-/.test(p.slug);
 const isLandlordGuide = (p) => /landlord|tenancy|eicr/.test(p.slug);
 const guidesNewestFirst = () => [...posts].sort((a, b) => b.date.localeCompare(a.date));
@@ -350,10 +350,10 @@ const townFacts = (town, trade, max = 3) => {
   const general = local.facts.filter((f) => !f.trades);
   return [...own, ...general].slice(0, max);
 };
-function knowHowSection(town, trade) {
+function knowHowSection(town, trade, tint = Boolean(trade)) {
   const facts = townFacts(town, trade, trade ? 4 : 6);
   if (!facts.length) return '';
-  return `<section class="section${trade ? ' section--tint' : ''}" id="know-how" aria-labelledby="know-h">
+  return `<section class="section${tint ? ' section--tint' : ''}" id="know-how" aria-labelledby="know-h">
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">${esc(town.name)} know-how</span><h2 id="know-h">${trade ? `Before you book ${esc(an(who(trade)))} in ${esc(town.name)}` : `Getting work done in ${esc(town.name)}`}</h2></div>
     <div class="${facts.length % 3 && !(facts.length % 2) ? 'links-grid' : 'grid-3'}">${facts.map((f, i) => `<div class="card"${reveal(i % 3)}><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('')}</div>
@@ -1550,6 +1550,7 @@ ${trustBar(trade)}
   </div>
 </section>
 
+${knowHowSection(town, trade, false)}
 ${howItWorks(trade)}
 ${faqSection(faqs, `Emergency ${person} in ${town.name}: your questions`)}
 
@@ -1702,6 +1703,7 @@ ${jobLocal ? `<section class="section" id="local" aria-labelledby="local-h">
     ${costGuide ? `<p class="callout">${icon('tag', 20)}<span>Price guide: <a href="/blog/${costGuide.slug}/">${esc(withYear(costGuide.title))}</a>.</span></p>` : ''}
   </div>
 </section>` : ''}
+${knowHowSection(town, trade, false)}
 ${howItWorks(trade)}
 ${faqSection(faqs, `${job.name} in ${town.name}: your questions`)}
 
@@ -2511,7 +2513,7 @@ const blogHelpers = {
   day: (tradeSlug, townSlug) => gbp(dayPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
   rate: (tradeSlug, townSlug) => { const t = trades.find((x) => x.slug === tradeSlug); return gbp(round(t.rate * area(townBySlug[townSlug], t))); },
   // Instant percent for a trade's guide in a city: h.instantIn('plumbing', 'london').
-  instantIn: (guide, city) => instantPctFor({ guide }, city === 'london' ? LONDON : city === 'cardiff' ? CARDIFF : null),
+  instantIn: (guide, city) => instantPctFor({ guide }, city === 'london' ? LONDON : townBySlug[city] ?? null),
   t: priceGuides.timePricing,
   prices: (tradeSlug, townSlug, keys) => {
     const trade = trades.find((t) => t.slug === tradeSlug);

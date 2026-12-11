@@ -18,6 +18,119 @@
  */
 export const posts = [
   {
+    slug: 'plumber-cost-birmingham',
+    cardPhoto: 'plumber-wrench',
+    seoTitle: 'Plumber cost in Birmingham ({YEAR} prices, job by job)',
+    seoDescription: 'Plumber prices in Birmingham job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus the hourly and day rate.',
+    title: 'How much does a plumber cost in Birmingham? ({YEAR} prices)',
+    description: 'Plumber prices in Birmingham job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus the hourly and day rate and what makes a job cost more in Birmingham homes.',
+    date: '2026-12-11',
+    trade: 'plumber',
+    image: { eyebrow: 'Prices · Birmingham', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in Birmingham' },
+    body: (h) => `
+<p>Fixing a leak you can see in Birmingham typically costs about {job:plumber/fix-leak/birmingham}, and clearing a blocked sink or toilet about {job:plumber/unblock-drain/birmingham}. With Fixmet, the minimum price for a booked plumbing job in Birmingham is ${h.from('plumber', 'birmingham')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price sits inside the range for the job in the table below.</p>
+<h2>Plumber prices in Birmingham, job by job</h2>
+${h.prices('plumber', 'birmingham', ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'outside-tap', 'external-drain', 'fit-radiator', 'drain-cctv', 'power-flush'])}
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available plumbers nearby straight away, costs ${h.instantIn('plumbing', 'birmingham') - 100}% more. These don't stack: out of hours you pay whichever is higher.</p>
+<h2>How much is a plumber per hour and per day in Birmingham?</h2>
+<p>Fixmet's Birmingham rate is ${h.rate('plumber', 'birmingham')} an hour, and a full 8-hour day works out at ${h.day('plumber', 'birmingham')}. You don't pay by the hour, though: you pay one fixed price for the job, and most small repairs take an hour or two.</p>
+<h2>What makes a plumbing job cost more in Birmingham?</h2>
+<ul>
+<li><strong>Cellars and old pipework.</strong> Many Victorian houses in Moseley, Kings Heath and Handsworth have the stopcock and supply pipe in the cellar, sometimes still in lead or iron. Older pipe can need more than a quick joint repair.</li>
+<li><strong>Shared drains.</strong> Terraces often share a drain run along the backs of the houses. If the blockage is in a shared sewer, Severn Trent usually clears it, not you.</li>
+<li><strong>City-centre flats.</strong> In apartment blocks the main valve can be in a locked riser cupboard, and parking inside the Middleway is mostly paid. Sort out access before the plumber arrives.</li>
+<li><strong>Parts.</strong> Valves, fittings and pipe are extra, added at trade prices. With Fixmet, anything extra needs your approval first.</li>
+</ul>
+<h2>Before you book a plumber</h2>
+<ol>
+<li>If the whole street has no water, check with Severn Trent first. It may not be your pipes.</li>
+<li>If you rent, tell your landlord or agent. They are usually responsible for the pipes.</li>
+<li>Find your stopcock, often in the cellar of a terrace, so you can turn the water off if a leak gets worse.</li>
+<li>Take photos of the problem, including under the sink or inside the cistern.</li>
+</ol>
+<p>Book a <a href="/plumber/birmingham/">plumber in Birmingham</a>, or for a leak right now, an <a href="/emergency-plumber/birmingham/">emergency plumber in Birmingham</a>.</p>
+<p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
+    faqs: [
+      ['How much does it cost to fix a leak in Birmingham?', 'Fixing a leak you can see, on a pipe, tap or under the sink, is typically about {job:plumber/fix-leak/birmingham}. A hidden leak behind a wall or floor costs more because it has to be found first.'],
+      ['How much does it cost to unblock a toilet or sink in Birmingham?', 'Typically about {job:plumber/unblock-drain/birmingham}. An outside drain is usually about {job:plumber/external-drain/birmingham}.'],
+      ['Who supplies water in Birmingham?', 'Severn Trent. If your whole street has no water or several houses have blocked drains, contact them first.'],
+      ['Do I pay for parts separately?', 'Yes. Valves, fittings and pipe are added at trade prices and shown before the work goes ahead.'],
+    ],
+  },
+  {
+    slug: 'plumber-cost-sheffield',
+    cardPhoto: 'plumber-wrench',
+    seoTitle: 'Plumber cost in Sheffield ({YEAR} prices, job by job)',
+    seoDescription: 'Plumber prices in Sheffield job by job: leaks, burst pipes, blocked sinks and toilets, taps and radiators, plus the hourly and day rate.',
+    title: 'How much does a plumber cost in Sheffield? ({YEAR} prices)',
+    description: 'Plumber prices in Sheffield job by job: leaks, burst pipes, blocked sinks and toilets, taps and radiators, plus the hourly and day rate and what makes a job cost more in Sheffield homes.',
+    date: '2026-12-11',
+    trade: 'plumber',
+    image: { eyebrow: 'Prices · Sheffield', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in Sheffield' },
+    body: (h) => `
+<p>Fixing a leak you can see in Sheffield typically costs about {job:plumber/fix-leak/sheffield}, and a burst pipe repair about {job:plumber/burst-pipe/sheffield}. With Fixmet, the minimum price for a booked plumbing job in Sheffield is ${h.from('plumber', 'sheffield')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price sits inside the range for the job in the table below.</p>
+<h2>Plumber prices in Sheffield, job by job</h2>
+${h.prices('plumber', 'sheffield', ['fix-leak', 'burst-pipe', 'unblock-drain', 'toilet-repair', 'replace-tap', 'outside-tap', 'external-drain', 'fit-radiator', 'stopcock'])}
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available plumbers nearby straight away, costs ${h.instantIn('plumbing', 'sheffield') - 100}% more. These don't stack: out of hours you pay whichever is higher.</p>
+<h2>How much is a plumber per hour and per day in Sheffield?</h2>
+<p>Fixmet's Sheffield rate is ${h.rate('plumber', 'sheffield')} an hour, and a full 8-hour day works out at ${h.day('plumber', 'sheffield')}. You pay one fixed price for the job rather than by the hour, and most small repairs take an hour or two.</p>
+<h2>What makes a plumbing job cost more in Sheffield?</h2>
+<ul>
+<li><strong>Frozen and split pipes.</strong> On the city's higher streets, pipes in cellars, lofts and outside walls freeze in hard frosts. A split pipe needs a section replaced, not just a joint tightened.</li>
+<li><strong>Cellars and steps.</strong> In terraces in Crookes, Walkley and Hillsborough the stopcock is often in the cellar, and steep steps up to the house add time when tools and parts have to be carried.</li>
+<li><strong>Long drain runs.</strong> Drains from hillside terraces can run a long way under yards and shared paths. If several houses back up, Yorkshire Water usually deals with the shared sewer.</li>
+<li><strong>Parts.</strong> Valves, fittings and pipe are extra, added at trade prices. With Fixmet, anything extra needs your approval first.</li>
+</ul>
+<h2>Before you book a plumber</h2>
+<ol>
+<li>If the whole street has no water, check with Yorkshire Water first.</li>
+<li>If you rent, including a student house, tell your landlord or agent. They are usually responsible for the pipes.</li>
+<li>Find your stopcock before winter, and lag pipes in a cold cellar or outside wall.</li>
+<li>Take photos of the problem and the pipes around it.</li>
+</ol>
+<p>Book a <a href="/plumber/sheffield/">plumber in Sheffield</a>, or for a leak right now, an <a href="/emergency-plumber/sheffield/">emergency plumber in Sheffield</a>.</p>
+<p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
+    faqs: [
+      ['How much does it cost to fix a burst pipe in Sheffield?', 'Typically about {job:plumber/burst-pipe/sheffield} for the repair, plus parts. Turn the water off at the stopcock first.'],
+      ['How much does it cost to unblock a toilet or sink in Sheffield?', 'Typically about {job:plumber/unblock-drain/sheffield}. An outside drain is usually about {job:plumber/external-drain/sheffield}.'],
+      ['Can I book other trades in Sheffield?', 'Not yet. Fixmet is open for plumbing in Sheffield, and other trades show expected prices until they open.'],
+      ['Do I pay for parts separately?', 'Yes. Valves, fittings and pipe are added at trade prices and shown before the work goes ahead.'],
+    ],
+  },
+  {
+    slug: 'electrician-cost-birmingham',
+    cardPhoto: 'electrician-socket',
+    seoDescription: 'Electrician prices in Birmingham job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus the hourly and day rate.',
+    title: 'How much does an electrician cost in Birmingham? ({YEAR} prices)',
+    description: 'Electrician prices in Birmingham job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus the hourly and day rate and what makes a job cost more.',
+    date: '2026-12-11',
+    trade: 'electrician',
+    image: { eyebrow: 'Prices · Birmingham', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in Birmingham' },
+    body: (h) => `
+<p>Replacing a socket or light switch in Birmingham typically costs about {job:electrician/socket-switch/birmingham}, and an electrical safety report (EICR) for a 2–3 bed home about {job:electrician/eicr/birmingham}. With Fixmet, the minimum price for a booked electrical job in Birmingham is ${h.from('electrician', 'birmingham')} (the visit and first hour), and every job is one fixed price shown in the app before you book.</p>
+<h2>Electrician prices in Birmingham, job by job</h2>
+${h.prices('electrician', 'birmingham', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instantIn('electrician', 'birmingham') - 100}% more. These don't stack: out of hours you pay whichever is higher.</p>
+<h2>How much is an electrician per hour and per day in Birmingham?</h2>
+<p>Fixmet's Birmingham rate is ${h.rate('electrician', 'birmingham')} an hour, and a full 8-hour day works out at ${h.day('electrician', 'birmingham')}. You pay one fixed price for the job, and small jobs like a socket or light swap often fit inside the first hour.</p>
+<h2>What makes an electrical job cost more?</h2>
+<ul>
+<li><strong>Finding the fault.</strong> A tripping circuit can take minutes or hours to trace, depending on how much is on it.</li>
+<li><strong>Older wiring.</strong> Victorian and Edwardian houses in Moseley, Kings Heath and Harborne may have older circuits, so small fixes can turn up along the way. With Fixmet, anything extra needs your approval first.</li>
+<li><strong>Certificates.</strong> A new circuit or fuse box is notifiable under Part P of the Building Regulations and must be certified.</li>
+<li><strong>Shared houses.</strong> Larger HMOs around Selly Oak have more circuits and rooms, so an EICR takes longer.</li>
+</ul>
+<h2>Landlords: EICRs in Birmingham</h2>
+<p>In England, private landlords must have the electrics inspected and tested at least every 5 years and give tenants a copy of the report. If the report finds faults that must be fixed, the repairs are priced separately. See <a href="/electrician/birmingham/eicr/">EICR in Birmingham</a>.</p>
+<p>Book an <a href="/electrician/birmingham/">electrician in Birmingham</a>, or for something urgent, an <a href="/emergency-electrician/birmingham/">emergency electrician in Birmingham</a>. Ask whether the electrician is registered with a scheme such as NICEIC or NAPIT for notifiable work, and about insurance.</p>`,
+    faqs: [
+      ['How much is an EICR in Birmingham?', 'Typically about {job:electrician/eicr-flat/birmingham} for a studio or 1-bed flat and {job:electrician/eicr/birmingham} for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['How much does it cost to replace a fuse box in Birmingham?', 'Typically about {job:electrician/fuse-box/birmingham}, including certification. The exact price depends on the number of circuits and any faults found.'],
+      ['What should I do in a power cut?', 'Check whether your neighbours have power. If the whole street is dark, call 105, free; National Grid runs the network in the West Midlands. If only your home is off, check the fuse box for a tripped switch.'],
+      ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
+    ],
+  },
+  {
     slug: 'plumber-cost-london',
     cardPhoto: 'ai-plumber-sink',
     image: { eyebrow: 'Prices · London', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in London' },
