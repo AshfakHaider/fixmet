@@ -1811,7 +1811,8 @@ const generalFaqs = [
 
 function homePage() {
   const path = '/';
-  const title = `Plumbers & Electricians in ${site.areaLine.replace(' and ', ' & ')} | Fixmet`;
+  // All five live cities don't fit in a title, so it names the two biggest.
+  const title = 'Plumbers & Electricians in London, Cardiff & More | Fixmet';
   const description = 'Send a photo, get a price in about a minute and book a local tradesperson: plumbers, electricians, cleaners and more. Pay when it\'s done.';
   const plumber = trades.find((t) => t.slug === 'plumber') ?? trades[0];
   const examples = [

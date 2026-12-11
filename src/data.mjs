@@ -23,7 +23,7 @@ export const site = {
   phoneDisplay: '07901 107697',
   // The one way pages, schema and llms.txt name where Fixmet works. Keep it
   // the same as the description on Google, Bing and directory listings.
-  areaLine: 'London, Croydon and Cardiff',
+  areaLine: 'London, Croydon, Cardiff, Birmingham and Sheffield',
   // Same as the admin "Instant job price" setting. London and Cardiff
   // prices come from each trade's price guide (cityPercent and job ranges).
   instantPercent: 125,
