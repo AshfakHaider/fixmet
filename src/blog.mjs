@@ -309,10 +309,11 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
 </ul>
 <h2>Do I need a qualified electrician?</h2>
 <p>For anything beyond swapping a like-for-like fitting, yes. Ask whether they are registered with a scheme such as NICEIC or NAPIT, which lets them self-certify notifiable work. Check the registration on the scheme's website, and ask to see proof of insurance. If you book with Fixmet, you can see the contractor's rating and any reviews before they arrive, but still ask about registration and insurance for the work you need.</p>
-<p>Book an <a href="/electrician/cardiff/">electrician in Cardiff</a>, an <a href="/electrician/cardiff/eicr/">EICR in Cardiff</a>, or for something urgent, an <a href="/emergency-electrician/cardiff/">emergency electrician in Cardiff</a>.</p>`,
+<p>Book an <a href="/electrician/cardiff/">electrician in Cardiff</a>, an <a href="/electrician/cardiff/eicr/">EICR certificate in Cardiff</a>, a <a href="/electrician/cardiff/fuse-box-replacement/">consumer unit replacement in Cardiff</a>, or for something urgent, an <a href="/emergency-electrician/cardiff/">emergency electrician in Cardiff</a>.</p>`,
     faqs: [
       ['What is the minimum charge for an electrician in Cardiff?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
-      ['How much is an EICR in Cardiff?', 'Typically about {job:electrician/eicr-flat/cardiff} for a studio or 1-bed flat and {job:electrician/eicr/cardiff} for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['How much does an EICR certificate cost in Cardiff?', 'Typically about {job:electrician/eicr-flat/cardiff} for a studio or 1-bed flat and {job:electrician/eicr/cardiff} for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
+      ['How much is a consumer unit replacement in Cardiff?', 'Usually about {job:electrician/fuse-box/cardiff} in Cardiff for fitting a modern RCD/RCBO consumer unit, testing circuits and Part P certification, before any extra circuit repairs.'],
       ['Is an emergency electrician more expensive?', 'An instant job in Cardiff costs 15% more than booking a time. At night the night rate applies instead; the two do not add together.'],
       ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
     ],
@@ -379,8 +380,8 @@ ${h.cityCompare('electrician')}
 <h2>Carpenter prices in London, job by job</h2>
 ${h.prices('carpenter', 'london', ['ease-door', 'hang-door-softwood', 'skirting-room'])}
 <p>Carpentry is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
-<h2>How much is a carpenter per hour and per day in London?</h2>
-<p>London carpenters typically charge about <strong>£38 to £56 an hour</strong> and <strong>£235 to £420 a day</strong>. In Cardiff it is about £25 to £42 an hour and £160 to £260 a day.</p>
+<h2>How much do carpenters and joiners charge per hour and per day?</h2>
+<p>London carpenters and joiners typically charge about <strong>£38 to £56 an hour</strong> and <strong>£235 to £420 a day</strong>. Outside London (such as Cardiff), typical UK joiner and carpenter rates are about £25 to £42 an hour and £160 to £260 a day.</p>
 <p>With Fixmet the London rate is ${h.rate('carpenter', 'london')} an hour, and a full 8-hour day works out at ${h.day('carpenter', 'london')} before materials. Most small jobs, like a door that sticks or a new handle, take an hour or two, so you pay a fixed price for the job, not a day rate.</p>
 <h2>How do London prices compare with Cardiff?</h2>
 ${h.cityCompare('carpenter')}
@@ -401,7 +402,8 @@ ${h.cityCompare('carpenter')}
 <p>With Fixmet you add photos of the job and get a fixed price in about a minute, and you can see the carpenter's rating and any reviews before they arrive.</p>
 <p>Book a <a href="/carpenter/london/">carpenter in London</a> or a <a href="/carpenter/london/door-repair/">door repair in London</a>.</p>`,
     faqs: [
-      ['How much does a carpenter cost per day in London?', 'Usually about £235 to £420 a day at London firms. With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
+      ['How much does a carpenter or joiner charge per hour?', 'In London, carpenters and joiners usually charge about £38 to £56 an hour (and £25 to £42 an hour in Cardiff and much of the UK). With Fixmet you see one fixed price for the job before you book.'],
+      ['How much does a carpenter cost per day in London?', 'Usually about £235 to £420 a day at London firms (and £160 to £260 a day in Cardiff). With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
       ['How much does it cost to hang a door in London?', 'About {job:carpenter/hang-door-softwood/london} for an internal door including a basic softwood door, or more for hardwood or a non-standard size.'],
       ['How much does it cost to fix a sticking door?', 'About {job:carpenter/ease-door/london} in London. The carpenter planes the door or adjusts the hinges so it closes cleanly.'],
       ['Do I pay for materials separately?', 'Some prices include materials, such as a softwood door. Otherwise timber, hinges and handles are added at trade prices and shown before the work goes ahead.'],
@@ -704,6 +706,39 @@ ${h.cityCompare('cleaner')}
       ['How much is an end of tenancy clean in Cardiff?', 'Typically about {job:cleaner/eot-2bed/cardiff} for a 2-bed home and {job:cleaner/eot-3bed/cardiff} for a 3-bed. A large shared house costs more, depending on bedrooms, bathrooms and kitchens.'],
       ['How much is oven cleaning in Cardiff?', 'About {job:cleaner/oven-clean/cardiff} for a single oven and {job:cleaner/range-cooker/cardiff} for a range cooker.'],
       ['Do cleaners bring their own products?', 'Yes. With Fixmet the cleaner brings their own products. Anything special is added to the price before you book.'],
+    ],
+  },
+  {
+    slug: 'cleaner-cost-london',
+    cardPhoto: 'ai-tenancy-clean',
+    seoTitle: 'Cleaner cost in London ({YEAR} prices) | Fixmet',
+    seoDescription: 'Cleaning prices in London: regular cleans, end of tenancy cleans by flat size, deep cleans and ovens, plus hourly rates and deposit tips.',
+    title: 'How much does a cleaner cost in London? ({YEAR} prices)',
+    description: 'Cleaning prices in London: regular cleans, end of tenancy cleans by flat and house size, deep cleans, ovens and sofas, plus hourly rates and what affects the price.',
+    date: '2026-12-13',
+    trade: 'cleaner',
+    body: (h) => `
+<p>A regular cleaner in London typically costs about <strong>£18 to £28 an hour</strong>, and an end of tenancy clean about <strong>{job:cleaner/eot-1bed/london} for a 1-bed flat</strong> or <strong>{job:cleaner/eot-2bed/london} for a 2-bed</strong>. With Fixmet, the minimum price for a booked clean in London is ${h.from('cleaner', 'london')} (two hours), cleaners bring their own products, and you see one fixed price in the app before you book.</p>
+<h2>Cleaning prices in London, job by job</h2>
+${h.prices('cleaner', 'london', ['regular-clean', 'deep-clean-2bed', 'eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean', 'range-cooker', 'sofa-clean'])}
+<p>Cleaning is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
+<h2>How much is a cleaner per hour in London?</h2>
+<p>Independent London cleaners usually charge <strong>£18 to £26 an hour</strong> for regular domestic cleaning and <strong>£24 to £34 an hour</strong> for deep cleans or after-builders work, typically with a two- or three-hour minimum. With Fixmet you pay one fixed price for the job rather than watching the clock.</p>
+<h2>How do London cleaning prices compare with Cardiff?</h2>
+${h.cityCompare('cleaner')}
+<h2>What makes a London clean cost more?</h2>
+<ul>
+<li><strong>Hard water limescale.</strong> Thames Water supplies hard water across London, so heavy limescale on shower glass, chrome taps and dark tiles takes longer to clear.</li>
+<li><strong>Oven and fridge interiors.</strong> A built-up oven or un-defrosted fridge is the single most common reason for end-of-tenancy deposit deductions — add an oven clean ({job:cleaner/oven-clean/london}) if it needs deep degreasing.</li>
+<li><strong>Extra bathrooms and balconies.</strong> Count en-suites, downstairs WCs, utility rooms and internal balcony doors in your photos.</li>
+<li><strong>Access and parking.</strong> Say whether there is a concierge, key safe, lift or visitor parking bay.</li>
+</ul>
+<p>Book a <a href="/cleaner/london/">cleaner in London</a>, an <a href="/cleaner/london/end-of-tenancy-cleaning/">end of tenancy clean in London</a>, a <a href="/cleaner/london/deep-cleaning/">deep clean in London</a> or <a href="/cleaner/london/oven-cleaning/">oven cleaning in London</a>. Moving out? See our <a href="/blog/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a>.</p>`,
+    faqs: [
+      ['How much is an end of tenancy clean in London?', 'Typically about {job:cleaner/eot-1bed/london} for a studio or 1-bed flat, {job:cleaner/eot-2bed/london} for a 2-bed, and {job:cleaner/eot-3bed/london} for a 3-bed home.'],
+      ['How much is a cleaner per hour in London?', 'Usually about £18 to £26 an hour for regular cleaning, and £24 to £34 an hour for deep cleans, with a 2-hour minimum.'],
+      ['Can a London landlord force me to pay for a professional clean?', 'No. Under the Tenant Fees Act in England, landlords cannot require you to hire a professional cleaner, but you must return the property to the cleanliness recorded on your check-in inventory.'],
+      ['Do cleaners bring their own products in London?', 'Yes. Fixmet cleaners bring standard cleaning products and kit; anything specialist is agreed upfront in your fixed price.'],
     ],
   },
   {
@@ -1362,7 +1397,7 @@ ${h.photo('flat-roof-torch-on', 'New torch-on felt being rolled out across a fla
 <h2>Typical prices</h2>
 <p>Roofing jobs are hard to price exactly from photos, so these are guide prices that the roofer confirms when they see the roof. In London and Croydon:</p>
 ${h.prices('roofer', 'london', ['roof-leak', 'flat-roof-m2', 'lead-flashing-m', 'roof-inspection'])}
-<p>To book, see <a href="/roofer/croydon/">roofers in Croydon</a>, <a href="/roofer/london/">in London</a> or <a href="/roofer/cardiff/">in Cardiff</a>. If water is coming from the gutter, see <a href="/gutter-cleaning/croydon/gutter-repair/">gutter repair in Croydon</a>. Not sure who to use? Read <a href="/blog/how-to-choose-a-tradesperson/">how to choose a trustworthy tradesperson</a>.</p>`,
+<p>To book, see <a href="/roofer/croydon/flat-roof-repair/">flat and garage roof repair in Croydon</a>, <a href="/roofer/london/flat-roof-repair/">in London</a> or <a href="/roofer/cardiff/flat-roof-repair/">in Cardiff</a> (or all <a href="/roofer/croydon/">roofers in Croydon</a>). If water is coming from the gutter, see <a href="/gutter-cleaning/croydon/gutter-repair/">gutter repair in Croydon</a>. Not sure who to use? Read <a href="/blog/how-to-choose-a-tradesperson/">how to choose a trustworthy tradesperson</a>.</p>`,
     faqs: [
       ['Why is my garage roof leaking?', 'Usually split or blistered felt, a failed seam, lifted flashing where the roof meets a wall, or water ponding on a sagging deck. Check it is not condensation first.'],
       ['Is it a leak or condensation in my garage?', 'Condensation drips on cold, dry mornings, often all over the ceiling. A leak drips during or after rain, from the same places each time.'],
