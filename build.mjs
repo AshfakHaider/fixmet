@@ -488,9 +488,8 @@ const organization = {
     postalCode: site.company.postcode,
     addressCountry: 'GB',
   },
-  // Profiles that are about Fixmet itself. Add Google, Bing and social
-  // profiles here once they are verified and public.
-  sameAs: [site.appStoreUrl, site.playStoreUrl, site.company.companiesHouseUrl],
+  // Profiles that are about Fixmet itself (App Store, Google Play, Companies House, official social profiles).
+  sameAs: [site.appStoreUrl, site.playStoreUrl, site.company.companiesHouseUrl, ...site.socials.map((s) => s.url)],
 };
 const website = {
   '@type': 'WebSite',
@@ -611,6 +610,7 @@ function footer(town) {
         ${lockup({ size: 32, variant: 'white' })}
         <p>${isSoon(town) ? `Book home repairs in ${liveNames()}. More UK cities are coming soon.` : "See a price for your home job in about a minute. Local tradespeople, and you're only charged when the job is done."}</p>
         ${isSoon(town) ? '' : `<div class="cta-row">${storeButtons({ light: true })}</div>`}
+        <p style="margin-top:14px;font-size:.86rem">${site.socials.map((s) => `<a href="${s.url}" rel="noopener" style="color:inherit;margin-right:14px">${esc(s.name)}</a>`).join('')}</p>
       </div>
       <div>
         <h2>Services</h2>
@@ -1114,7 +1114,7 @@ function soonCta(trade, town) {
 // London", "gutter cleaning Croydon"), then the price and why to click, and
 // fall back to shorter forms to stay within about 60 characters.
 function liveTownTitle(trade, town, from) {
-  const name = trade.slug === 'gutter-cleaning' ? 'Gutter cleaning' : trade.name;
+  const name = trade.slug === 'gutter-cleaning' ? 'Gutter cleaners' : trade.name;
   const kind = trade.guidePrice ? 'Guide Price' : 'Fixed Price';
   return [
     `${name} in ${town.name} from ${gbp(from)} | ${kind}, Pay After | Fixmet`,
@@ -1583,7 +1583,7 @@ ${trustBar(trade)}
         <tbody>${jobs.map((job) => { const booked = Math.max(jobRange(trade, job, town).typical, from); return `<tr><td>${esc(job.name)}</td><td>${gbp(booked)}</td><td>${gbp(instantPrice(trade, job, town, booked))}</td></tr>`; }).join('')}</tbody>
       </table>
     </div>
-    <p class="note">Typical prices on weekdays and Saturdays, 08:00 to 18:00, plus parts. Evenings cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}% and nights and bank holidays ${t.night - 100}%. See every <a href="/${trade.slug}/${town.slug}/">${esc(trade.service)} price in ${esc(town.name)}</a>.</p>
+    <p class="note">Typical prices on weekdays and Saturdays, 08:00 to 18:00, plus parts. Evenings cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}% and nights and bank holidays ${t.night - 100}%. See every <a href="/${trade.slug}/${town.slug}/">${esc(trade.service)} price in ${esc(town.name)}</a>${e.trade === 'plumber' ? ', or read our <a href="/blog/emergency-plumber-vs-booking-ahead/">emergency plumber vs booking ahead price guide</a>' : ''}.</p>
   </div>
 </section>
 
@@ -1729,6 +1729,7 @@ ${trustBar(trade)}
       <div class="card"${reveal(1)}><h3>What changes the price</h3>${list(job.factors)}</div>
       <div class="card"${reveal(2)}><h3>Before you book</h3>${list(job.tryFirst)}</div>
     </div>
+    ${job.slug === 'gutter-repair' ? `<p class="callout">${icon('tag', 20)}<span>Just need leaves and moss cleared? See fixed-price <a href="/gutter-cleaning/${town.slug}/">gutter cleaners in ${esc(town.name)}</a>.</span></p>` : ''}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Urgent? See <a href="/${emergency.slug}/${town.slug}/">emergency ${esc(who(trade))}s in ${esc(town.name)}</a>.</span></p>` : ''}
     ${jobGuides.length ? `<p class="callout">${icon('tag', 20)}<span>Read first: ${jobGuides.map((g) => `<a href="/blog/${g.slug}/">${esc(withYear(g.title))}</a>`).join(' · ')}</span></p>` : ''}
   </div>

@@ -38,6 +38,12 @@ export const site = {
     postcode: 'CF24 4LD',
     companiesHouseUrl: 'https://find-and-update.company-information.service.gov.uk/company/17008216',
   },
+  // Verified official social profiles (used in Organization.sameAs and footer).
+  socials: [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/fixmet-solution/' },
+    { name: 'Instagram', url: 'https://www.instagram.com/fixmetuk/' },
+    { name: 'Facebook', url: 'https://www.facebook.com/fixmetuk/' },
+  ],
   // Google Search Console ownership check (kept from the old site).
   googleVerification: 'google1bf61f721282718c',
 };
@@ -652,13 +658,24 @@ export const jobPages = [
   {
     slug: 'eicr', trade: 'electrician', guides: ['eicr-landlords-guide'], jobKeys: ['eicr-flat', 'eicr'],
     local: {
-      cardiff: {
-        heading: 'EICRs for Cardiff landlords',
+      london: {
+        heading: 'EICR certificate cost and rules for London landlords',
         text: [
-          'In Wales, the Renting Homes (Wales) Act requires landlords to have the electrics tested at least every five years and to give the contract-holder a copy of the report. Landlords also need to be registered with Rent Smart Wales.',
-          'An EICR in Cardiff is usually {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Large shared student houses in Cathays and Roath have more circuits and take longer, so give the number of bedrooms and consumer units when you book.',
+          'Private landlords across London must hold a satisfactory Electrical Installation Condition Report (EICR) at least every five years under the Electrical Safety Standards in the Private Rented Sector (England) Regulations 2020, and give new tenants a copy before they move in.',
+          'An EICR certificate cost in London is typically {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Any C1 or C2 faults found must be repaired within 28 days, priced separately with your approval.',
         ],
-        faqs: [['How often does a Cardiff rental need an EICR?', 'At least every five years under the Renting Homes (Wales) Act, or sooner if the last report says so. Give the contract-holder a copy of the report.']],
+        faqs: [['How much does an EICR certificate cost in London?', 'Typically {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed house or flat, with your exact fixed price shown in the app before booking.']],
+      },
+      cardiff: {
+        heading: 'EICR certificate cost and rules for Cardiff landlords',
+        text: [
+          'In Wales, the Renting Homes (Wales) Act requires landlords to have the electrics tested at least every five years and to give the contract-holder a copy of the report within 14 days. Landlords also need to be registered with Rent Smart Wales.',
+          'An EICR certificate cost in Cardiff is usually {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Large shared student houses in Cathays and Roath have more circuits and take longer, so give the number of bedrooms and consumer units when you book.',
+        ],
+        faqs: [
+          ['How much does an EICR certificate cost in Cardiff?', 'Typically {range:eicr-flat} for a 1-bed flat and {range:eicr} for a 2–3 bed house in Cardiff. Larger HMOs in Cathays and Roath cost more depending on circuits.'],
+          ['How often does a Cardiff rental need an EICR?', 'At least every five years under the Renting Homes (Wales) Act, or sooner if the last report says so. Give the contract-holder a copy of the report.'],
+        ],
       },
     },
     name: 'EICR electrical safety certificate',
@@ -672,6 +689,23 @@ export const jobPages = [
   },
   {
     slug: 'socket-installation', trade: 'electrician', jobKeys: ['new-socket', 'socket-switch'],
+    local: {
+      london: {
+        heading: 'Electrical socket installation cost in London',
+        text: [
+          'Replacing a broken, loose or scorched socket or switch in London is usually {range:socket-switch}, while adding a brand-new double socket spurred off an existing ring circuit is usually {range:new-socket}. Chasing cable into Victorian brick or lath-and-plaster walls takes longer than surface trunking or hollow plasterboard.',
+          'Send a photo of the wall and the nearest existing socket, plus a closed-cover photo of your consumer unit, to see a fixed London price in about a minute.',
+        ],
+        faqs: [['How much does electrical socket installation cost in London?', 'Swapping an existing socket or switch is typically {range:socket-switch}, and installing a new socket on an existing circuit is usually {range:new-socket} before parts.']],
+      },
+      cardiff: {
+        heading: 'Socket installation in Cardiff terraces and flats',
+        text: [
+          'Older terraces in Roath, Cathays and Canton often have only one single socket per bedroom, leading to overloaded extension leads. Adding a new double socket in Cardiff is usually {range:new-socket}, and replacing an existing socket or switch {range:socket-switch}.',
+          'Say whether the wall is solid stone/brick or plasterboard, and photograph your consumer unit so the electrician can see whether the circuit has RCD protection.',
+        ],
+      },
+    },
     name: 'Socket installation',
     what: 'Adding a new socket, or replacing a broken, loose or scorched socket or switch.',
     included: ['Fitting the socket or switch', 'Running cable from the nearest circuit for a new socket', 'Testing the circuit afterwards'],
@@ -682,6 +716,23 @@ export const jobPages = [
   },
   {
     slug: 'fuse-box-replacement', trade: 'electrician', guides: ['electricity-keeps-tripping'], jobKeys: ['fuse-box', 'tripping-fuse'],
+    local: {
+      cardiff: {
+        heading: 'Consumer unit replacement in Cardiff',
+        text: [
+          'Upgrading an old fuse box to a modern 18th Edition consumer unit with RCD or RCBO protection in Cardiff is usually {range:fuse-box}. Older Victorian terraces in Roath, Cathays and Canton, and 1970s–80s homes in Danescourt and Fairwater, often upgrade their consumer unit after an EICR highlights missing RCD protection.',
+          'Consumer unit replacement is notifiable under Part P of the Building Regulations in Wales. Ask your electrician to confirm NICEIC or NAPIT registration and certification before work begins.',
+        ],
+        faqs: [['How much does a consumer unit replacement cost in Cardiff?', 'Typically {range:fuse-box} in Cardiff, including fitting the new board, testing every circuit and certification, before any extra remedial repairs found on old circuits.']],
+      },
+      london: {
+        heading: 'Consumer unit replacement in London',
+        text: [
+          'Replacing a fuse box with a modern consumer unit in London is usually {range:fuse-box}. In converted Victorian flats across Camden, Islington, Lambeth and Southwark, the main switch and meter are sometimes in a shared hallway — include photos of both your consumer unit and meter cupboard when booking.',
+          'Full replacements are notifiable under Part P of the Building Regulations; confirm your electrician\'s NICEIC or NAPIT registration before work starts.',
+        ],
+      },
+    },
     name: 'Fuse box replacement',
     titleName: 'Fuse box & consumer unit replacement',
     what: 'Replacing an old fuse box with a modern consumer unit with RCD protection, or finding why the electrics keep tripping.',
@@ -806,5 +857,59 @@ export const jobPages = [
       },
     },
     faqs: [['Is the price fixed for a flat roof repair?', 'Roofing prices are guides. Your photos give a guide price, and the roofer confirms it on site before any work starts.']],
+  },
+  {
+    slug: 'man-and-van', trade: 'removals', towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['few-items', 'move-1bed', 'move-2bed'],
+    name: 'Man and van',
+    what: 'A van and removal help for moving a few items, a studio or flat move, furniture collection or a student move.',
+    included: ['Loading, transport and unloading for the items you list', 'Blankets and straps to protect furniture in transit', 'One or two people depending on the size of your move'],
+    time: 'Minimum 2 hours for small moves; a 1-bed or 2-bed flat usually takes 3 to 6 hours.',
+    factors: ['Number of heavy items, flights of stairs and lift access', 'Distance and travel time between addresses', 'Extra stops or dismantling large furniture'],
+    tryFirst: ['Pack boxes and tape them shut before the van arrives', 'Check parking and lift bookings at both addresses', 'Photograph large furniture and tight staircases for an accurate price'],
+    faqs: [
+      ['Is a man and van cheaper than a full removal team?', 'For a few items, a student move or a 1-bed flat, yes — a 2-hour man and van booking is much cheaper than a full house move.'],
+      ['Do you help carry items up stairs?', 'Yes. Tell us how many floors there are and whether there is a lift so the right team size is sent.'],
+    ],
+  },
+  {
+    slug: 'light-fitting', trade: 'electrician', towns: ['london', 'cardiff', 'birmingham'], jobKeys: ['light-fitting', 'fan-install'],
+    name: 'Light fitting installation',
+    short: 'Light fitting',
+    what: 'Swapping a ceiling pendant, fitting a new chandelier or wall light, or replacing a bathroom extractor fan.',
+    included: ['Safely isolating the circuit and removing the old fitting', 'Connecting and securing your new light fitting or extractor fan', 'Testing the switch and circuit afterwards'],
+    time: 'Usually 45 minutes to 1.5 hours per fitting.',
+    factors: ['Heavy chandeliers needing extra ceiling-joist support', 'High ceilings or stairwell access', 'Bathroom zones requiring IP-rated fittings'],
+    tryFirst: ['Have your new light fitting unboxed and check all brackets and bulbs are included', 'Photograph the existing light and the ceiling height'],
+    faqs: [
+      ['Do I need to buy the light fitting first?', 'Yes, the price covers labour and small fixings. Check the fitting is suitable for the room (especially IP-rated lights for bathrooms).'],
+      ['Can an electrician fit a heavy chandelier?', 'Yes — send a photo of the room and the chandelier\'s weight so they bring the right ladder and ceiling fixings.'],
+    ],
+  },
+  {
+    slug: 'outside-tap', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], jobKeys: ['outside-tap', 'replace-tap'],
+    name: 'Outside tap installation',
+    short: 'Outside tap',
+    what: 'Fitting a new garden tap with an internal isolation valve and double check valve, or replacing a leaking outdoor tap.',
+    included: ['Drilling cleanly through the outside wall from the nearest cold pipe', 'Fitting a double check valve (non-return valve) and internal shut-off valve', 'Connecting, sealing and testing for leaks'],
+    time: 'Usually 1 to 2 hours.',
+    factors: ['Distance from the nearest cold water pipe (usually under the kitchen sink)', 'Thick stone or rendered walls', 'Replacing an existing tap versus a brand-new installation'],
+    tryFirst: ['Photograph under the kitchen sink and the outside wall directly behind it', 'Clear the cupboard under the sink before the plumber arrives'],
+    faqs: [
+      ['Does an outside tap need a check valve?', 'Yes. Under UK Water Supply (Water Fittings) Regulations, an outdoor tap must have a double check valve to stop garden hose water syphoning back into drinking water.'],
+      ['How do I stop an outside tap freezing in winter?', 'Turn off the internal isolation valve inside, open the outside tap to drain it, and fit an insulated tap cover during hard frosts.'],
+    ],
+  },
+  {
+    slug: 'garden-clearance', trade: 'gardener', towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['overgrown', 'garden-tidy', 'mow-lawn'],
+    name: 'Garden clearance',
+    what: 'Cutting back an overgrown garden, clearing brambles and weeds, strimming long grass and tidying beds before a tenancy check or sale.',
+    included: ['Strimming, cutting back overgrowth, weeding and edging', 'Bagging up green waste ready for your council bin or agreed removal', 'Leaving paths and patios swept clean'],
+    time: 'Usually 2 to 6 hours depending on garden size and how overgrown it is.',
+    factors: ['Size of the garden and height of brambles or hedges', 'Whether green waste is taken away or left in your council garden bin', 'Access: side gate, rear lane or through the house'],
+    tryFirst: ['Send wide photos from the back door and the far end of the garden', 'Say whether you have a council garden waste bin and how to reach the garden'],
+    faqs: [
+      ['Will the gardener take the green waste away?', 'Say in your request if you need green waste removed — waste removal is priced in, and anyone carrying waste away must be a registered waste carrier.'],
+      ['Can I book a one-off tidy before moving out of a rental?', 'Yes. A one-off garden tidy or clearance is a common end-of-tenancy job to help avoid deposit deductions.'],
+    ],
   },
 ];
