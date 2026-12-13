@@ -18,6 +18,60 @@
  */
 export const posts = [
   {
+    slug: 'uk-home-repair-price-index-2026',
+    cardPhoto: 'handyman-toolbox',
+    seoTitle: 'UK Home Repair Price Index {YEAR}: 12 Trades Compared',
+    seoDescription: 'Compare {YEAR} prices for 14 common home repairs and hourly rates for 12 trades in London, Cardiff, Birmingham and Sheffield.',
+    title: 'UK Home Repair Price Index {YEAR}: 12 Trades Across 4 Cities',
+    description: 'What common home repairs cost in London, Cardiff, Birmingham and Sheffield in {YEAR}: 14 jobs, hourly rates for 12 trades, and what evenings and urgent jobs add.',
+    date: '2026-12-13',
+    priceCheck: true,
+    image: { eyebrow: 'UK Price Index', icons: ['tag', 'plumber', 'pin'], alt: 'Fixmet UK Home Repair Price Index across 12 trades and 4 cities' },
+    body: (h) => `
+<p>This index compares Fixmet's typical prices for 14 common jobs, and the hourly rates for 12 trades, in London, Cardiff, Birmingham and Sheffield. The app uses the same price guides when it prices a job. Croydon uses London prices.</p>
+<p>The figures are for a <strong>booked weekday, 08:00 to 18:00</strong>. They cover labour and any call-out fee. Parts are added at trade prices unless the job says they're included.</p>
+<h2>14 home repair prices in 4 UK cities</h2>
+${h.ukJobIndex([
+  ['plumber', 'fix-leak'],
+  ['plumber', 'unblock-drain'],
+  ['plumber', 'replace-tap'],
+  ['electrician', 'socket-switch'],
+  ['electrician', 'eicr'],
+  ['electrician', 'fuse-box'],
+  ['cleaner', 'deep-clean-2bed'],
+  ['cleaner', 'eot-2bed'],
+  ['handyman', 'tv-mount'],
+  ['carpenter', 'hang-door-softwood'],
+  ['gutter-cleaning', 'clean-semi'],
+  ['roofer', 'slipped-tiles'],
+  ['window-cleaner', 'outside-semi'],
+  ['removals', 'move-2bed'],
+])}
+<h2>Hourly rates for 12 trades</h2>
+<p>Use these for work that isn't a standard job. The London column also shows a full 8-hour day.</p>
+${h.ukRateIndex()}
+<h2>What evenings, weekends and urgent jobs add</h2>
+<p>Plumbing, electrical and roofing cost more out of hours: ${h.t.evening - 100}% more in the evening (18:00 to 22:00), ${h.t.sunday - 100}% more on Sundays and ${h.t.night - 100}% more at night and on bank holidays. These three trades also cost a little more for an instant job. The extras don't stack: you pay whichever is higher.</p>
+${h.uplifts()}
+<p>Planned work such as carpentry, painting, cleaning and gardening costs the same in the evening and at weekends. Nights and bank holidays cost ${h.t.plannedNight - 100}% more. Removals cost ${h.t.removalsWeekend - 100}% more at weekends.</p>
+<h2>How the cities compare</h2>
+<ul>
+<li><strong>London and Croydon:</strong> hourly rates are above our base rate in most trades: ${h.cityPremium('carpenter', 'london')} for carpentry, ${h.cityPremium('builder', 'london')} for building, ${h.cityPremium('handyman', 'london')} for handyman work and ${h.cityPremium('plumber', 'london')} for plumbing. See <a href="/areas/london/">London</a> and <a href="/areas/croydon/">Croydon</a>.</li>
+<li><strong>Cardiff:</strong> compare job by job. A 2-bed end of tenancy clean is about {job:cleaner/eot-2bed/cardiff}, against {job:cleaner/eot-2bed/london} in London. A visible leak is about {job:plumber/fix-leak/cardiff}, against {job:plumber/fix-leak/london}. See <a href="/areas/cardiff/">Cardiff</a>.</li>
+<li><strong>Birmingham:</strong> a visible leak is about {job:plumber/fix-leak/birmingham} and a new fuse box about {job:electrician/fuse-box/birmingham}. Fixmet opened here in December 2026. See <a href="/areas/birmingham/">Birmingham</a>.</li>
+<li><strong>Sheffield:</strong> the lowest, or joint lowest, for most jobs in the table. A visible leak is about {job:plumber/fix-leak/sheffield}. Only plumbing is open to book in Sheffield so far, so the other prices there are planned prices. See <a href="/plumber/sheffield/">plumbers in Sheffield</a>.</li>
+</ul>
+<h2>How we worked these out</h2>
+<p>We compare our prices with published prices and cost guides for each trade and city, then set a low, typical and high price for each job. The table shows the typical one. These are Fixmet's own prices, not an average of every firm in the city, so other quotes will be higher or lower. Read more about <a href="/pricing/">how Fixmet pricing works</a>.</p>
+<p>You're welcome to use these figures. Please credit the Fixmet UK Home Repair Price Index ({YEAR}) and link to this page.</p>`,
+    faqs: [
+      ['Which city in the index is cheapest for home repairs?', 'Sheffield, for most of the jobs we compared. For example, a visible leak is about {job:plumber/fix-leak/sheffield} in Sheffield and {job:plumber/fix-leak/london} in London.'],
+      ['Do prices go up in the evening or for urgent jobs?', 'For plumbing, electrical and roofing work, yes. The extras don’t stack, so an instant job at night costs the same as a booked night slot. Most planned work costs the same in the evening and at weekends.'],
+      ['Are parts included?', 'Usually not. Parts are added at trade prices and shown in your price. Some jobs include them, such as hanging an internal door, and the table says so.'],
+      ['Why does an end of tenancy clean cost more than a deep clean?', 'It covers everything on a check-out list, including inside cupboards and appliances. A 2-bed is typically about {job:cleaner/eot-2bed/cardiff} in Cardiff and {job:cleaner/eot-2bed/london} in London.'],
+    ],
+  },
+  {
     slug: 'plumber-cost-birmingham',
     cardPhoto: 'plumber-wrench',
     seoTitle: 'Plumber cost in Birmingham ({YEAR} prices, job by job)',
@@ -288,10 +342,12 @@ ${h.prices('electrician', 'cardiff', ['eicr-flat', 'eicr', 'fuse-box'])}
   {
     slug: 'electrician-cost-cardiff',
     cardPhoto: 'electrician-socket',
-    seoDescription: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, and how Cardiff compares with London.',
+    seoTitle: 'Electrician cost in Cardiff ({YEAR} prices, job by job)',
+    seoDescription: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus hourly rates and how Cardiff compares with London.',
     title: 'How much does an electrician cost in Cardiff? ({YEAR} prices)',
-    description: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus how Cardiff compares with London and what makes a job cost more.',
+    description: 'Electrician prices in Cardiff job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus hourly rates, how Cardiff compares with London and what makes a job cost more.',
     date: '2026-12-01',
+    updated: '2026-12-13',
     trade: 'electrician',
     image: { eyebrow: 'Prices · Cardiff', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in Cardiff' },
     body: (h) => `
@@ -300,6 +356,8 @@ ${h.cityCompare('electrician')}
 <h2>Electrician prices in Cardiff, job by job</h2>
 ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
 <p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instantIn('electrician', 'cardiff') - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
+<h2>How much is an electrician per hour and per day in Cardiff?</h2>
+<p>Cardiff electricians typically charge about <strong>£35 to £85 an hour</strong> and <strong>£240 to £390 a day</strong> before materials. With Fixmet, the Cardiff electrical rate is ${h.rate('electrician', 'cardiff')} an hour and a full 8-hour day works out at ${h.day('electrician', 'cardiff')}, but most jobs, like an EICR ({job:electrician/eicr/cardiff}) or a new fuse box ({job:electrician/fuse-box/cardiff}), have one fixed price.</p>
 <h2>What makes an electrical job cost more?</h2>
 <ul>
 <li><strong>Finding the fault.</strong> A tripping circuit can take minutes or hours to trace, depending on how many appliances and cables are on it.</li>
@@ -373,6 +431,7 @@ ${h.cityCompare('electrician')}
     title: 'How much does a carpenter cost in London? ({YEAR} prices)',
     description: 'Carpenter prices in London job by job: easing a sticking door, hanging a new door and fitting skirting, plus hourly and day rates, how London compares with Cardiff, and how to find a good carpenter.',
     date: '2026-12-06',
+    updated: '2026-12-13',
     trade: 'carpenter',
     image: { eyebrow: 'Prices · London', icons: ['carpenter', 'tag', 'pin'], alt: 'Fixmet guide: carpenter prices in London' },
     body: (h) => `
@@ -381,8 +440,8 @@ ${h.cityCompare('electrician')}
 ${h.prices('carpenter', 'london', ['ease-door', 'hang-door-softwood', 'skirting-room'])}
 <p>Carpentry is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
 <h2>How much do carpenters and joiners charge per hour and per day?</h2>
-<p>London carpenters and joiners typically charge about <strong>£38 to £56 an hour</strong> and <strong>£235 to £420 a day</strong>. Outside London (such as Cardiff), typical UK joiner and carpenter rates are about £25 to £42 an hour and £160 to £260 a day.</p>
-<p>With Fixmet the London rate is ${h.rate('carpenter', 'london')} an hour, and a full 8-hour day works out at ${h.day('carpenter', 'london')} before materials. Most small jobs, like a door that sticks or a new handle, take an hour or two, so you pay a fixed price for the job, not a day rate.</p>
+<p>In London, a carpenter or joiner typically charges about <strong>£38 to £56 an hour</strong>, or <strong>£235 to £420 a day</strong>. In Cardiff it's about £25 to £42 an hour, or £160 to £260 a day.</p>
+<p>With Fixmet the London rate is ${h.rate('carpenter', 'london')} an hour (${h.rate('carpenter', 'cardiff')} an hour in Cardiff), and a full 8-hour London day works out at ${h.day('carpenter', 'london')} before materials. Most small jobs, like a door that sticks or a new handle, take an hour or two, so you pay a fixed price for the job, not a day rate.</p>
 <h2>How do London prices compare with Cardiff?</h2>
 ${h.cityCompare('carpenter')}
 <h2>What makes a carpentry job cost more?</h2>
@@ -402,7 +461,7 @@ ${h.cityCompare('carpenter')}
 <p>With Fixmet you add photos of the job and get a fixed price in about a minute, and you can see the carpenter's rating and any reviews before they arrive.</p>
 <p>Book a <a href="/carpenter/london/">carpenter in London</a> or a <a href="/carpenter/london/door-repair/">door repair in London</a>.</p>`,
     faqs: [
-      ['How much does a carpenter or joiner charge per hour?', 'In London, carpenters and joiners usually charge about £38 to £56 an hour (and £25 to £42 an hour in Cardiff and much of the UK). With Fixmet you see one fixed price for the job before you book.'],
+      ['How much does a carpenter or joiner charge per hour?', 'Usually about £38 to £56 an hour in London and £25 to £42 an hour in Cardiff. With Fixmet you see one fixed price for the job before you book.'],
       ['How much does a carpenter cost per day in London?', 'Usually about £235 to £420 a day at London firms (and £160 to £260 a day in Cardiff). With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
       ['How much does it cost to hang a door in London?', 'About {job:carpenter/hang-door-softwood/london} for an internal door including a basic softwood door, or more for hardwood or a non-standard size.'],
       ['How much does it cost to fix a sticking door?', 'About {job:carpenter/ease-door/london} in London. The carpenter planes the door or adjusts the hinges so it closes cleanly.'],
@@ -783,6 +842,7 @@ ${h.prices('window-cleaner', 'cardiff', ['outside-terrace', 'outside-semi', 'out
     title: 'How much does gutter cleaning cost in Cardiff? ({YEAR} prices)',
     description: 'Gutter cleaning prices in Cardiff by house type: terraced, semi-detached, detached and three-storey homes, plus the best time to clean and who pays for a shared terrace gutter.',
     date: '2026-12-06',
+    updated: '2026-12-13',
     trade: 'gutter-cleaning',
     image: { eyebrow: 'Prices · Cardiff', icons: ['gutter-cleaning', 'tag', 'pin'], alt: 'Fixmet guide: gutter cleaning prices in Cardiff' },
     body: (h) => `
@@ -801,7 +861,7 @@ ${h.prices('gutter-cleaning', 'cardiff', ['clean-terrace', 'clean-semi', 'clean-
 <p>In terraces in Roath, Cathays, Canton and Splott, one gutter often runs past several houses. A blockage next door can make water spill over on your side. Each owner usually looks after their own length, but check your deeds, and speak to your neighbour first: the contractor needs their permission to work on their side. Clearing a few houses at once can fix the cause instead of moving it along.</p>
 <h2>When is the best time to clean gutters in Cardiff?</h2>
 <p>Late autumn, once most leaves have fallen, and again in spring if you have trees nearby. Signs your gutters need clearing are covered in <a href="/blog/blocked-gutters-signs-and-risks/">blocked gutters: the signs and risks</a>.</p>
-<p>Book <a href="/gutter-cleaning/cardiff/">gutter cleaning in Cardiff</a>, or a <a href="/window-cleaner/cardiff/">window cleaner in Cardiff</a> at the same time.</p>`,
+<p>Book <a href="/gutter-cleaning/cardiff/">gutter cleaners in Cardiff</a> and see the price before you book, or add a <a href="/window-cleaner/cardiff/">window cleaner in Cardiff</a> at the same time.</p>`,
     faqs: [
       ['How much does gutter cleaning cost in Cardiff?', 'About {job:gutter-cleaning/clean-terrace/cardiff} for a small terraced house, {job:gutter-cleaning/clean-semi/cardiff} for a semi and {job:gutter-cleaning/clean-detached/cardiff} for a detached 4-bed. A three-storey house is about {job:gutter-cleaning/clean-three-storey/cardiff}.'],
       ['Who pays to clean a shared gutter on a Cardiff terrace?', 'Each owner usually looks after their own length, but your deeds may say something different. Speak to your neighbour first if the blockage is on their side.'],
