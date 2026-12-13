@@ -532,7 +532,7 @@
         "cleaning"
       ],
       "name": "Cleaning",
-      "summary": "Regular cleaning costs about £21 an hour in London and £17 in Cardiff. An end-of-tenancy clean costs about £205–£500 in London and £195–£410 in Cardiff, depending on size.",
+      "summary": "Regular cleaning costs about £21 an hour in London and £17 in Cardiff. An end-of-tenancy clean costs about £205–£400 in London and £195–£410 in Cardiff, depending on size.",
       "rates": "London: regular cleaning about £17–£26 an hour (typical £21), deep cleans £24–£42. Cardiff: regular cleaning about £14–£23 an hour (typical £17), deep cleans £19–£28. Most cleaners have a 2-hour minimum.",
       "dayRate": {
         "low": 150,
@@ -620,7 +620,7 @@
           "cities": {
             "london": {
               "low": 285,
-              "typical": 365,
+              "typical": 335,
               "high": 550
             },
             "cardiff": {
@@ -639,7 +639,7 @@
           "cities": {
             "london": {
               "low": 380,
-              "typical": 500,
+              "typical": 400,
               "high": 560
             }
           }
@@ -672,7 +672,7 @@
           "cities": {
             "london": {
               "low": 115,
-              "typical": 125,
+              "typical": 120,
               "high": 175
             },
             "cardiff": {
@@ -995,7 +995,14 @@
           "name": "Paint a door, both sides",
           "low": 80,
           "typical": 90,
-          "high": 100
+          "high": 100,
+          "cities": {
+            "london": {
+              "low": 96,
+              "typical": 98,
+              "high": 120
+            }
+          }
         },
         {
           "key": "paint-woodwork-room",
@@ -1011,6 +1018,11 @@
           "typical": 430,
           "high": 675,
           "cities": {
+            "london": {
+              "low": 294,
+              "typical": 465,
+              "high": 810
+            },
             "cardiff": {
               "low": 235,
               "typical": 410,
@@ -1086,6 +1098,11 @@
           "typical": 265,
           "high": 480,
           "cities": {
+            "london": {
+              "low": 174,
+              "typical": 230,
+              "high": 576
+            },
             "cardiff": {
               "low": 140,
               "typical": 250,
@@ -2016,7 +2033,7 @@
           "cities": {
             "london": {
               "low": 38,
-              "typical": 51,
+              "typical": 45,
               "high": 71
             },
             "cardiff": {
@@ -2609,7 +2626,7 @@
           "cities": {
             "london": {
               "low": 78,
-              "typical": 165,
+              "typical": 145,
               "high": 195
             },
             "cardiff": {
