@@ -693,8 +693,8 @@
             },
             "birmingham": {
               "low": 112,
-              "typical": 210,
-              "high": 241
+              "typical": 140,
+              "high": 220
             }
           }
         },
