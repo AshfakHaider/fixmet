@@ -7,7 +7,7 @@
 //   sitemap.xml, robots.txt and llms.txt
 // No dependencies: `node build.mjs`.
 
-import { mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -2057,6 +2057,13 @@ ${faqSection([
   return path;
 }
 
+// Sharing picture for a contractor page (scripts/contractor-images.mjs).
+const contractorImage = (name, alt) => {
+  const path = `/assets/contractors/${name}.jpg`;
+  if (!existsSync(join(root, path))) throw new Error(`No sharing picture ${path}: run node scripts/contractor-images.mjs`);
+  return { path, alt };
+};
+
 function contractorsPage() {
   const path = '/contractors/';
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'For contractors', path }]);
@@ -2132,7 +2139,7 @@ ${faqSection(faqs, 'Questions from tradespeople')}`;
   </div></div>
 </section>`;
   write('contractors/index.html', layout({ title, description, path, body, cta, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld, faqLd(faqs)],
-    mobileCta: '' }).replace(appButton('Get a price'), `<a class="btn btn--primary" href="${site.contractorAppStoreUrl}" rel="noopener">Join as a contractor</a>`));
+    mobileCta: '', image: contractorImage('contractors', 'Fixmet Contractors: local jobs for tradespeople') }).replace(appButton('Get a price'), `<a class="btn btn--primary" href="${site.contractorAppStoreUrl}" rel="noopener">Join as a contractor</a>`));
   return path;
 }
 
@@ -2237,6 +2244,7 @@ ${faqSection(resolvedFaqs, `Questions from ${esc(lower(trade.name))}s in ${esc(t
     cta,
     graph: [webPageLd({ path, title: role.title, description: role.description, breadcrumb: crumbs.ld }), crumbs.ld, faqLd(resolvedFaqs)],
     mobileCta: '',
+    image: contractorImage(role.slug, `Fixmet Contractors: ${role.h1.replace(/<[^>]+>/g, '')}`),
   }).replace(appButton('Get a price'), `<a class="btn btn--primary" href="${site.contractorAppStoreUrl}" rel="noopener">Join as a contractor</a>`));
   return path;
 }
@@ -2979,6 +2987,7 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 writeFileSync(join(out, 'assets/fixmet-pages.css'), CSS);
 copyFileSync(join(root, 'assets/fixmet-og.png'), join(out, 'assets/fixmet-og.png'));
 copyFileSync(join(root, 'assets/fixmet-logo.png'), join(out, 'assets/fixmet-logo.png'));
+cpSync(join(root, 'assets/contractors'), join(out, 'assets/contractors'), { recursive: true });
 // Fonts are served from our own domain (faster first paint, and no visitor
 // IP addresses sent to Google). Inter and Sora: SIL Open Font License 1.1.
 mkdirSync(join(out, 'assets/fonts'), { recursive: true });
