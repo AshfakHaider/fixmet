@@ -62,9 +62,6 @@
           "low": 80,
           "typical": 135,
           "high": 195,
-          "instantMax": {
-            "london": 110
-          },
           "cities": {
             "london": {
               "low": 76,
@@ -75,7 +72,15 @@
               "low": 76,
               "typical": 130,
               "high": 185
+            },
+            "birmingham": {
+              "low": 76,
+              "typical": 115,
+              "high": 180
             }
+          },
+          "instantMax": {
+            "london": 110
           }
         },
         {
@@ -85,7 +90,8 @@
           "typical": 115,
           "high": 175,
           "instantMax": {
-            "london": 90
+            "london": 90,
+            "sheffield": 80
           },
           "cities": {
             "london": {
@@ -97,6 +103,11 @@
               "low": 81,
               "typical": 110,
               "high": 165
+            },
+            "sheffield": {
+              "low": 65,
+              "typical": 77,
+              "high": 92
             }
           }
         },
@@ -200,6 +211,9 @@
           "low": 70,
           "typical": 140,
           "high": 275,
+          "instantMax": {
+            "sheffield": 80
+          },
           "cities": {
             "london": {
               "low": 76,
@@ -210,6 +224,11 @@
               "low": 67,
               "typical": 135,
               "high": 260
+            },
+            "sheffield": {
+              "low": 53,
+              "typical": 77,
+              "high": 116
             }
           }
         },
@@ -219,11 +238,24 @@
           "low": 130,
           "typical": 380,
           "high": 495,
+          "instantMax": {
+            "sheffield": 185
+          },
           "cities": {
             "cardiff": {
               "low": 125,
               "typical": 360,
               "high": 470
+            },
+            "birmingham": {
+              "low": 124,
+              "typical": 265,
+              "high": 385
+            },
+            "sheffield": {
+              "low": 99,
+              "typical": 175,
+              "high": 365
             }
           }
         },
@@ -252,15 +284,25 @@
           "low": 86,
           "typical": 210,
           "high": 365,
-          "instantMax": {
-            "london": 210
-          },
           "cities": {
             "london": {
               "low": 95,
               "typical": 205,
               "high": 405
+            },
+            "cardiff": {
+              "low": 82,
+              "typical": 185,
+              "high": 335
+            },
+            "birmingham": {
+              "low": 82,
+              "typical": 175,
+              "high": 315
             }
+          },
+          "instantMax": {
+            "london": 210
           }
         },
         {
@@ -269,9 +311,6 @@
           "low": 140,
           "typical": 195,
           "high": 295,
-          "instantMax": {
-            "london": 140
-          },
           "cities": {
             "london": {
               "low": 130,
@@ -279,10 +318,23 @@
               "high": 280
             },
             "cardiff": {
-              "low": 135,
-              "typical": 185,
-              "high": 280
+              "low": 126,
+              "typical": 140,
+              "high": 235
+            },
+            "birmingham": {
+              "low": 122,
+              "typical": 135,
+              "high": 225
+            },
+            "sheffield": {
+              "low": 99,
+              "typical": 110,
+              "high": 224
             }
+          },
+          "instantMax": {
+            "london": 140
           }
         },
         {
@@ -323,7 +375,7 @@
         "electrician"
       ],
       "name": "Electrician",
-      "summary": "Small electrical jobs cost about £85–£130 in London. An EICR safety certificate costs about £140 for a 1-bed flat and £230 for a 2–3 bed home in London, or £120 and £175 in Cardiff.",
+      "summary": "Small electrical jobs cost about £85–£130 in London. An EICR safety certificate costs about £100 for a 1-bed flat and £120–£140 for a 2–3 bed home, in London and Cardiff alike.",
       "rates": "London: about £45–£95 an hour (typical £65) and £330–£465 a day; the first hour often costs £85–£140. Cardiff: about £35–£85 an hour (typical £51) and £240–£390 a day. Emergency work costs about £75–£110 an hour.",
       "dayRate": {
         "low": 255,
@@ -420,15 +472,31 @@
           "low": 120,
           "typical": 185,
           "high": 295,
+          "instantMax": {
+            "london": 119,
+            "cardiff": 119,
+            "birmingham": 119,
+            "sheffield": 119
+          },
           "cities": {
             "london": {
-              "low": 110,
-              "typical": 235,
-              "high": 300
+              "low": 107,
+              "typical": 115,
+              "high": 136
             },
             "cardiff": {
-              "low": 115,
+              "low": 108,
               "typical": 117,
+              "high": 136
+            },
+            "birmingham": {
+              "low": 107,
+              "typical": 115,
+              "high": 136
+            },
+            "sheffield": {
+              "low": 107,
+              "typical": 115,
               "high": 136
             }
           }
@@ -458,16 +526,32 @@
           "low": 85,
           "typical": 125,
           "high": 175,
+          "instantMax": {
+            "london": 99,
+            "cardiff": 99,
+            "birmingham": 99,
+            "sheffield": 99
+          },
           "cities": {
             "london": {
-              "low": 65,
-              "typical": 122,
-              "high": 185
+              "low": 90,
+              "typical": 96,
+              "high": 97
             },
             "cardiff": {
-              "low": 81,
+              "low": 90,
               "typical": 97,
-              "high": 165
+              "high": 97
+            },
+            "birmingham": {
+              "low": 90,
+              "typical": 96,
+              "high": 97
+            },
+            "sheffield": {
+              "low": 90,
+              "typical": 96,
+              "high": 97
             }
           }
         },
@@ -641,6 +725,11 @@
               "low": 380,
               "typical": 400,
               "high": 560
+            },
+            "birmingham": {
+              "low": 284,
+              "typical": 355,
+              "high": 405
             }
           }
         },
@@ -732,6 +821,16 @@
               "low": 85,
               "typical": 91,
               "high": 140
+            },
+            "cardiff": {
+              "low": 59,
+              "typical": 70,
+              "high": 73
+            },
+            "birmingham": {
+              "low": 60,
+              "typical": 67,
+              "high": 97
             }
           }
         },
@@ -746,6 +845,11 @@
               "low": 33,
               "typical": 35,
               "high": 60
+            },
+            "birmingham": {
+              "low": 25,
+              "typical": 29,
+              "high": 45
             }
           }
         }
@@ -821,6 +925,11 @@
               "low": 62,
               "typical": 65,
               "high": 74
+            },
+            "sheffield": {
+              "low": 34,
+              "typical": 38,
+              "high": 48
             }
           }
         },
@@ -918,6 +1027,11 @@
               "low": 48,
               "typical": 56,
               "high": 60
+            },
+            "birmingham": {
+              "low": 39,
+              "typical": 43,
+              "high": 51
             }
           }
         }
@@ -1179,8 +1293,8 @@
             },
             "cardiff": {
               "low": 38,
-              "typical": 48,
-              "high": 60
+              "typical": 43,
+              "high": 58
             }
           }
         },
@@ -1228,6 +1342,11 @@
               "low": 52,
               "typical": 79,
               "high": 105
+            },
+            "birmingham": {
+              "low": 41,
+              "typical": 59,
+              "high": 86
             }
           }
         },
@@ -1261,6 +1380,11 @@
               "low": 38,
               "typical": 88,
               "high": 140
+            },
+            "cardiff": {
+              "low": 28,
+              "typical": 58,
+              "high": 77
             }
           }
         },
@@ -1269,7 +1393,14 @@
           "name": "Put up 8 shelves in a living room",
           "low": 150,
           "typical": 200,
-          "high": 250
+          "high": 250,
+          "cities": {
+            "cardiff": {
+              "low": 140,
+              "typical": 155,
+              "high": 205
+            }
+          }
         },
         {
           "key": "half-day",
@@ -1287,6 +1418,11 @@
               "low": 105,
               "typical": 150,
               "high": 195
+            },
+            "sheffield": {
+              "low": 82,
+              "typical": 97,
+              "high": 120
             }
           }
         },
@@ -1474,7 +1610,7 @@
         "builder"
       ],
       "name": "Builder",
-      "summary": "Builders usually price by the day: about £235–£465 in London and £140–£260 in Cardiff. Patching plaster costs about £205 in London and £185 in Cardiff.",
+      "summary": "Builders usually price by the day: about £235–£465 in London and £140–£260 in Cardiff. Patching plaster costs about £205 in London and £140 in Cardiff.",
       "rates": "London: a builder or bricklayer costs £235–£465 a day and a labourer £115–£235. Cardiff: £140–£260 a day.",
       "dayRate": {
         "low": 145,
@@ -1500,9 +1636,19 @@
               "high": 300
             },
             "cardiff": {
-              "low": 145,
-              "typical": 185,
+              "low": 126,
+              "typical": 140,
               "high": 235
+            },
+            "birmingham": {
+              "low": 122,
+              "typical": 135,
+              "high": 225
+            },
+            "sheffield": {
+              "low": 130,
+              "typical": 145,
+              "high": 216
             }
           }
         },
@@ -1600,8 +1746,18 @@
             },
             "cardiff": {
               "low": 230,
-              "typical": 540,
-              "high": 915
+              "typical": 450,
+              "high": 620
+            },
+            "birmingham": {
+              "low": 228,
+              "typical": 430,
+              "high": 585
+            },
+            "sheffield": {
+              "low": 211,
+              "typical": 455,
+              "high": 620
             }
           }
         }
@@ -1633,7 +1789,7 @@
         "roofer"
       ],
       "name": "Roofer",
-      "summary": "Replacing a few slipped tiles costs about £235 in London, and finding and fixing a leak about £325. Larger repairs are priced per m² or per metre, and access equipment is extra.",
+      "summary": "Replacing a few slipped tiles costs about £165 in London, and finding and fixing a leak about £325. Larger repairs are priced per m² or per metre, and access equipment is extra.",
       "rates": "Cardiff: about £33–£60 an hour and £140–£280 a day. London costs about 20% more. Scaffolding is extra.",
       "dayRate": {
         "low": 145,
@@ -1657,6 +1813,11 @@
               "low": 122,
               "typical": 166,
               "high": 465
+            },
+            "cardiff": {
+              "low": 114,
+              "typical": 160,
+              "high": 370
             }
           }
         },
@@ -2019,7 +2180,7 @@
             },
             "cardiff": {
               "low": 14,
-              "typical": 31,
+              "typical": 29,
               "high": 65
             }
           }
@@ -2059,6 +2220,11 @@
               "low": 29,
               "typical": 47,
               "high": 74
+            },
+            "birmingham": {
+              "low": 28,
+              "typical": 43,
+              "high": 72
             }
           }
         },
@@ -2109,7 +2275,7 @@
         "patio-cleaner"
       ],
       "name": "Patio care",
-      "summary": "Pressure-washing a patio costs about £4–£5 per m², so a typical 20 m² patio is about £110 once a minimum charge applies. Cleaning and sealing costs about three times as much.",
+      "summary": "Pressure-washing a patio costs about £4–£5 per m², so a typical 20 m² patio is about £80 in London and £110 in Cardiff once a minimum charge applies. Cleaning and sealing costs about three times as much.",
       "rates": "About £3–£7 per m² to clean in London and Cardiff; sealing adds about £5–£10 per m². Most firms have a minimum of about £80–£140.",
       "dayRate": {
         "low": 250,
@@ -2158,6 +2324,16 @@
               "low": 4,
               "typical": 4.5,
               "high": 6.5
+            },
+            "birmingham": {
+              "low": 3,
+              "typical": 3.5,
+              "high": 4.5
+            },
+            "sheffield": {
+              "low": 3,
+              "typical": 3.5,
+              "high": 4.5
             }
           },
           "unit": "per m²"
@@ -2226,8 +2402,8 @@
           "cities": {
             "cardiff": {
               "low": 19,
-              "typical": 23.5,
-              "high": 32.5
+              "typical": 22,
+              "high": 24.5
             }
           },
           "unit": "per m²"
@@ -2307,7 +2483,7 @@
         "gardener-landscaper"
       ],
       "name": "Gardening",
-      "summary": "Gardeners charge about £42 an hour in London and £33 in Cardiff. Mowing a small lawn costs about £65 in London and £45 in Cardiff.",
+      "summary": "Gardeners charge about £42 an hour in London and £33 in Cardiff. Mowing a small lawn costs about £65 in London and £40 in Cardiff.",
       "rates": "London: about £28–£60 an hour (typical £42) and £235–£355 a day. Cardiff: about £15–£56 an hour (typical £33) and £115–£235 a day.",
       "dayRate": {
         "low": 120,
@@ -2332,15 +2508,20 @@
               "typical": 65,
               "high": 93
             },
-            "sheffield": {
-              "low": 20,
-              "typical": 27,
-              "high": 37
-            },
             "cardiff": {
               "low": 29,
               "typical": 40,
               "high": 60
+            },
+            "birmingham": {
+              "low": 26,
+              "typical": 32,
+              "high": 54
+            },
+            "sheffield": {
+              "low": 20,
+              "typical": 23,
+              "high": 29
             }
           }
         },
@@ -2360,6 +2541,11 @@
               "low": 57,
               "typical": 66,
               "high": 76.5
+            },
+            "sheffield": {
+              "low": 42,
+              "typical": 46.5,
+              "high": 55
             }
           },
           "unit": "per hour"
@@ -2455,7 +2641,7 @@
         "removals"
       ],
       "name": "Movers and removals",
-      "summary": "Two movers and a van cost about £65 an hour in London and £54 in Cardiff. A full move in Cardiff costs about £355 for 1 bedroom up to £1,115 for 4 bedrooms, before packing.",
+      "summary": "Two movers and a van cost about £65 an hour in London and £54 in Cardiff. A full move in Cardiff costs about £255 for 1 bedroom up to £970 for 4 bedrooms, before packing.",
       "rates": "Two movers and a van: London about £57–£102 an hour (typical £65), Cardiff about £46–£70 (typical £54). Most have a 2-hour minimum; London adds the Congestion Charge and ULEZ at cost.",
       "dayRate": {
         "low": 350,
@@ -2496,8 +2682,8 @@
           "cities": {
             "cardiff": {
               "low": 190,
-              "typical": 355,
-              "high": 520
+              "typical": 255,
+              "high": 340
             },
             "sheffield": {
               "low": 140,
@@ -2515,8 +2701,8 @@
           "cities": {
             "cardiff": {
               "low": 335,
-              "typical": 465,
-              "high": 650
+              "typical": 435,
+              "high": 530
             }
           }
         },
@@ -2529,8 +2715,8 @@
           "cities": {
             "cardiff": {
               "low": 475,
-              "typical": 830,
-              "high": 930
+              "typical": 630,
+              "high": 775
             }
           }
         },
@@ -2543,8 +2729,8 @@
           "cities": {
             "cardiff": {
               "low": 760,
-              "typical": 1115,
-              "high": 1675
+              "typical": 970,
+              "high": 1165
             }
           }
         },
@@ -2590,7 +2776,7 @@
         "fire"
       ],
       "name": "Fire safety",
-      "summary": "Fitting a battery smoke alarm costs about £55, and mains-wired alarms about £150–£170 each. A fire risk assessment costs about £160 for a flat and £230–£265 for an HMO, much the same in London and Cardiff.",
+      "summary": "Fitting a battery smoke alarm costs about £50–£55, and mains-wired alarms about £150–£170 each. A fire risk assessment costs about £160 for a flat and £190–£195 for a small HMO, much the same in London and Cardiff.",
       "rates": "Mains-wired work is priced at electrician rates. Fire risk assessments are priced much the same across the UK.",
       "dayRate": {
         "low": 400,
@@ -2614,6 +2800,16 @@
               "low": 38,
               "typical": 56,
               "high": 84
+            },
+            "cardiff": {
+              "low": 38,
+              "typical": 48,
+              "high": 73
+            },
+            "birmingham": {
+              "low": 36,
+              "typical": 48,
+              "high": 73
             }
           }
         },
@@ -2641,7 +2837,14 @@
           "name": "Fit an app-connected alarm",
           "low": 175,
           "typical": 250,
-          "high": 300
+          "high": 300,
+          "cities": {
+            "cardiff": {
+              "low": 175,
+              "typical": 230,
+              "high": 290
+            }
+          }
         },
         {
           "key": "call-point",
@@ -2718,8 +2921,18 @@
             },
             "cardiff": {
               "low": 170,
-              "typical": 265,
+              "typical": 190,
               "high": 365
+            },
+            "birmingham": {
+              "low": 162,
+              "typical": 190,
+              "high": 347
+            },
+            "sheffield": {
+              "low": 153,
+              "typical": 190,
+              "high": 328
             }
           }
         },
