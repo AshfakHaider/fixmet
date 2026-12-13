@@ -616,6 +616,8 @@ body.menu-open { overflow: hidden; }
   .prices--job th, .prices--job td { padding-left: 8px; padding-right: 8px; font-size: .85rem; white-space: normal; }
   .prices--job th { font-size: .62rem; letter-spacing: 0; }
 }
+/* A table wider than a phone scrolls sideways instead of being cut off. */
+.panel--scroll { overflow-x: auto; }
 /* Local advice cards on live city pages. */
 .ticks--list { display: grid; gap: 12px; margin: 12px 0 0; }
 .ticks--list li { align-items: flex-start; }

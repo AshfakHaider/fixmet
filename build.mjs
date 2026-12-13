@@ -2114,7 +2114,7 @@ function contractorsPage() {
 </section>
 <section class="section" aria-labelledby="roles-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">By trade &amp; city</span><h2 id="roles-h">Local contractor opportunities</h2><p class="lead">Check live job prices, local demand and onboarding requirements for your trade and area.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">By trade &amp; city</span><h2 id="roles-h">Local contractor opportunities</h2><p class="lead">See what jobs pay, what you keep and what you need to join, by trade and city.</p></div>
     <ul class="chips">${contractorRoles.map((r) => {
       const tr = trades.find((t) => t.slug === r.trade);
       const tw = townBySlug[r.town];
@@ -2170,39 +2170,39 @@ function contractorRolePage(role) {
         <h1>${role.h1}</h1>
         <p class="lead">${esc(fillJobPrices(role.heroLead))}</p>
         <div class="cta-row" data-hero-cta>${contractorStoreButtons()}</div>
-        <ul class="ticks"><li>${icon('check', 18)}£0 lead fees</li><li>${icon('check', 18)}Keep 80% standard (up to 90% on offers)</li><li>${icon('check', 18)}Paid via Stripe Connect</li></ul>
+        <ul class="ticks"><li>${icon('check', 18)}£0 lead fees</li><li>${icon('check', 18)}Keep 80–90% of each job</li><li>${icon('check', 18)}Paid to your bank</li></ul>
       </div>
       <div class="mock" aria-hidden="true">
         <div class="mock-card">
-          <div class="mock-head">${markSvg({ size: 36, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}<span><b>${esc(trade.name)} offer</b><small>${esc(town.name)} · Pre-authorised card</small></span><span class="badge">40s</span></div>
+          <div class="mock-head">${markSvg({ size: 36, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}<span><b>${esc(trade.name)} offer</b><small>${esc(town.name)} · Example</small></span><span class="badge">40s</span></div>
           <div class="mock-photos"><span>${icon('camera', 22)}</span><span>${icon(trade.slug, 22)}</span><span>${icon('pin', 22)}</span></div>
           <div class="mock-price"><div><span>${esc(first.job.name)}</span><strong>${gbp(Math.round(first.range.typical * 0.8))}–${gbp(Math.round(first.range.typical * 0.9))}</strong></div></div>
-          <div class="mock-meta"><div><span>Customer pays</span><b>${gbp(first.range.typical)}</b></div><div><span>Hourly ref</span><b>${gbp(hourly)}/h</b></div><div><span>8h day ref</span><b>${gbp(daily)}</b></div></div>
+          <div class="mock-meta"><div><span>Customer pays</span><b>${gbp(first.range.typical)}</b></div><div><span>You keep</span><b>80–90%</b></div><div><span>Paid</span><b>After the job</b></div></div>
         </div>
-        <div class="mock-toast"><span class="ico">${icon('card', 18)}</span><span><b>${esc(town.name)} payout</b><small>24h auto-release</small></span></div>
+        <div class="mock-toast"><span class="ico">${icon('card', 18)}</span><span><b>Payout sent</b><small>Straight to your bank</small></span></div>
       </div>
     </div>
   </div>
 </section>
 <section class="section" aria-labelledby="pay-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Live ${esc(town.name)} rates</span><h2 id="pay-h">What ${esc(lower(trade.name))} jobs pay in ${esc(town.name)}</h2><p class="lead">Based on Fixmet's live ${esc(town.name)} ${esc(trade.service)} guide (${gbp(hourly)}/hr reference rate; ${gbp(daily)} 8-hour benchmark). Under Fixmet's contractor terms, the standard service fee is 20% and may drop to 10%–20% on lowered-rate offers or agreed partner terms.</p></div>
-    <div class="panel"><table class="prices"><caption class="sr-only">Take-home pay per ${esc(trade.service)} job in ${esc(town.name)}</caption><thead><tr><th scope="col">Job</th><th scope="col">Typical customer price</th><th scope="col">You keep (20% std fee)</th><th scope="col">You keep (10% offer)</th></tr></thead><tbody>${jobs
+    <div class="section-head"${reveal()}><span class="eyebrow">${esc(town.name)} prices</span><h2 id="pay-h">What ${esc(lower(trade.name))} jobs pay in ${esc(town.name)}</h2><p class="lead">Fixmet's current prices for ${esc(town.name)}. The standard fee is 20%, and it can be as low as 10% on some jobs. For work that isn't in the table, the rate is ${gbp(hourly)} an hour, or about ${gbp(daily)} for a full 8-hour day, before the fee.</p></div>
+    <div class="panel panel--scroll"><table class="prices prices--job"><caption class="sr-only">What you keep per ${esc(trade.service)} job in ${esc(town.name)}</caption><thead><tr><th scope="col">Job</th><th scope="col">Typical customer price</th><th scope="col">You keep at 20% fee</th><th scope="col">You keep at 10% fee</th></tr></thead><tbody>${jobs
       .map(({ job, range }) => `<tr><td>${esc(job.name)}</td><td class="range">${gbp(range.typical)} <span class="unit">(${gbp(range.low)}–${gbp(range.high)})</span></td><td class="range">${gbp(Math.round(range.typical * 0.8))}</td><td class="range"><strong>${gbp(Math.round(range.typical * 0.9))}</strong></td></tr>`)
       .join('')}</tbody></table></div>
-    <p class="note">Labour figures shown; approved materials and trade parts are added cleanly via in-app variations. Tips always go 100% to you.</p>
+    <p class="note">Typical prices for a booked weekday, with the usual range in brackets. What you earn depends on the job, and the app shows the exact amount before you accept. These figures are before your own costs and tax. Fixmet is still new, so we can't promise how many jobs you will be offered. Tips go 100% to you.</p>
   </div>
 </section>
 <section class="section section--tint" aria-labelledby="demand-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Local workload</span><h2 id="demand-h">${role.demandHeading}</h2></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">The work</span><h2 id="demand-h">${role.demandHeading}</h2></div>
     <div class="prose">${role.demandParagraphs.map((p) => `<p>${p}</p>`).join('')}</div>
     <div class="grid-4" style="margin-top:28px">${resolvedWhy.map(([h, p], i) => `<article class="card"${reveal(i)}><h3>${h}</h3><p>${esc(p)}</p></article>`).join('')}</div>
   </div>
 </section>
 <section class="section" aria-labelledby="docs-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Verification</span><h2 id="docs-h">${role.docsHeading}</h2><p class="lead">Sign up free in the Fixmet Contractors app and upload your paperwork once. Review our <a href="/contractor-terms/">contractor terms</a> and <a href="/contractors/">full contractor overview</a>.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Before you join</span><h2 id="docs-h">${role.docsHeading}</h2><p class="lead">Sign up free in the Fixmet Contractors app. We must approve your account before you can take jobs, and we may ask for more documents later. Read the <a href="/contractor-terms/">contractor terms</a> and <a href="/contractors/">how Fixmet works for contractors</a>.</p></div>
     <ul class="ticks" style="display:grid;gap:12px;max-width:72ch">${role.docs.map((d) => `<li>${icon('check', 18)}${d}</li>`).join('')}</ul>
   </div>
 </section>
@@ -2225,7 +2225,7 @@ ${faqSection(resolvedFaqs, `Questions from ${esc(lower(trade.name))}s in ${esc(t
   <div class="wrap"><div class="band cta-final"${reveal()}>
     <span class="mark-badge">${markSvg({ size: 44, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</span>
     <h2 id="cta-h">Ready to take ${esc(lower(trade.name))} jobs in ${esc(town.name)}?</h2>
-    <p>Download Fixmet Contractors, upload your documents and turn online when you want work.</p>
+    <p>Download Fixmet Contractors, upload your documents and go online when you want work.</p>
     <div class="cta-row" style="justify-content:center">${contractorStoreButtons({ light: true })}</div>
   </div></div>
 </section>`;
@@ -2709,7 +2709,7 @@ const blogHelpers = {
   cityPremium: (tradeSlug, citySlug) => {
     const trade = trades.find((t) => t.slug === tradeSlug);
     const pct = (trade?.guideData.cityPercent[citySlug] ?? 100) - 100;
-    return pct === 0 ? 'UK baseline' : `${pct > 0 ? '+' : '−'}${Math.abs(pct)}%`;
+    return pct === 0 ? 'the same' : `${pct > 0 ? '+' : '−'}${Math.abs(pct)}%`;
   },
   ukJobIndex: (rows) => {
     const cities = ['london', 'cardiff', 'birmingham', 'sheffield'];
@@ -2721,7 +2721,7 @@ const blogHelpers = {
         .map((c) => `<td class="range">${gbp(jobRange(trade, job, townBySlug[c]).typical)}</td>`)
         .join('')}</tr>`;
     }).join('');
-    return `<div class="panel"><table class="prices"><caption class="sr-only">UK Home Repair Price Index: typical job prices across London, Cardiff, Birmingham and Sheffield</caption><thead><tr><th scope="col">Job (Trade)</th><th scope="col">London</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield</th></tr></thead><tbody>${body}</tbody></table></div><p class="note">Typical booked weekday daytime labour prices (08:00–18:00) from Fixmet's live rate cards in ${GUIDES_MONTH}. Materials and trade parts are separate unless stated.</p>`;
+    return `<div class="panel"><table class="prices prices--job"><caption class="sr-only">Typical job prices across London, Cardiff, Birmingham and Sheffield</caption><thead><tr><th scope="col">Job (Trade)</th><th scope="col">London</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield</th></tr></thead><tbody>${body}</tbody></table></div><p class="note">Fixmet's typical prices for a booked weekday, 08:00 to 18:00, checked against local firms in ${GUIDES_MONTH}. Parts are extra unless the job says they're included.</p>`;
   },
   ukRateIndex: (tradeSlugs = trades.map((t) => t.slug)) => {
     const body = tradeSlugs.map((slug) => {
@@ -2732,9 +2732,9 @@ const blogHelpers = {
       const bhmHr = round(t.rate * area(townBySlug.birmingham, t));
       const shfHr = round(t.rate * area(townBySlug.sheffield, t));
       const gap = Math.round(((lonHr - cdfHr) / cdfHr) * 100);
-      return `<tr><td><a href="/${t.slug}/">${esc(t.name)}</a></td><td class="range">${gbp(lonHr)}/h <span class="unit">(${gbp(dayPrice(t, townBySlug.london))} day)</span></td><td class="range">${gbp(cdfHr)}/h</td><td class="range">${gbp(bhmHr)}/h</td><td class="range">${gbp(shfHr)}/h (${gap >= 0 ? `+${gap}%` : `${gap}%`} London vs Cardiff)</td></tr>`;
+      return `<tr><td><a href="/${t.slug}/">${esc(t.name)}</a></td><td class="range">${gbp(lonHr)}/h <span class="unit">(${gbp(dayPrice(t, townBySlug.london))} day)</span></td><td class="range">${gbp(cdfHr)}/h</td><td class="range">${gbp(bhmHr)}/h</td><td class="range">${gbp(shfHr)}/h</td><td class="range">${gap === 0 ? 'Same' : `${gap > 0 ? '+' : '−'}${Math.abs(gap)}%`}</td></tr>`;
     }).join('');
-    return `<div class="panel"><table class="prices"><caption class="sr-only">Hourly and 8-hour day rates across 12 UK trades</caption><thead><tr><th scope="col">Trade</th><th scope="col">London</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield &amp; gap</th></tr></thead><tbody>${body}</tbody></table></div><p class="note">Reference hourly labour rates and 8-hour full-day equivalents including call-out from Fixmet's live rate data (${GUIDES_MONTH}).</p>`;
+    return `<div class="panel"><table class="prices prices--job"><caption class="sr-only">Hourly and 8-hour day rates across 12 UK trades</caption><thead><tr><th scope="col">Trade</th><th scope="col">London</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield</th><th scope="col">London vs Cardiff</th></tr></thead><tbody>${body}</tbody></table></div><p class="note">Fixmet's hourly rates. The London day price is 8 hours, including any call-out fee.</p>`;
   },
   prices: (tradeSlug, townSlug, keys) => {
     const trade = trades.find((t) => t.slug === tradeSlug);
@@ -2773,7 +2773,7 @@ function blogPostPage(source) {
     ...source,
     title: withYear(source.title),
     description: withYear(source.description),
-    body: (h) => fillJobPrices(source.body(h)),
+    body: (h) => withYear(fillJobPrices(source.body(h))),
     faqs: source.faqs?.map((qa) => qa.map(fillJobPrices)),
   };
   const path = `/blog/${post.slug}/`;

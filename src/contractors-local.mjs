@@ -1,356 +1,358 @@
-// 10 local trade x city contractor recruitment pages served at /contractors/<slug>/.
-// Each page carries distinct local housing, demand, onboarding doc and FAQ copy,
-// plus a live take-home table pulled directly from src/price-guides.json via build.mjs.
-
+/**
+ * Local pages for tradespeople, served at /contractors/<slug>/.
+ *
+ * The pay table comes from src/price-guides.json (build.mjs). The text below
+ * must stay true to how the app works and to /contractor-terms/:
+ *  - never promise or imply how much work there is ("steady", "regular
+ *    bookings", "high demand"): Fixmet is new and can't back it up;
+ *  - never say documents or qualifications are checked or enforced for every
+ *    contractor: say what the terms ask for;
+ *  - contractors request the areas they cover; there is no borough filter;
+ *  - photos come from the customer and aren't always there;
+ *  - don't name competitors or quote their fees without a source.
+ *
+ * {job:trade/key/town} is replaced with the current typical price. Headings
+ * are HTML; localWhy text, heroLead and faqs are plain text.
+ */
 export const contractorRoles = [
   {
     slug: 'plumber-cardiff',
     trade: 'plumber',
     town: 'cardiff',
     title: 'Plumber jobs in Cardiff | Keep 80–90% per job | Fixmet',
-    description: 'Get Cardiff plumbing jobs sent to your phone with photos and fixed pay upfront. Zero lead fees for plumbers covering CF postcodes. Payouts via Stripe.',
+    description: 'Self-employed plumber in Cardiff? Join Fixmet free, see the job and your pay before you accept, and keep 80–90% of each price. No lead fees.',
     h1: 'Plumber jobs in <span class="accent">Cardiff</span>',
-    eyebrow: 'Cardiff · CF10–CF24',
-    heroLead: 'Take local plumbing repairs across Cardiff with customer photos attached and your payout shown before you accept. Keep 80% as standard, or up to 90% on lowered-fee offers — zero lead charges.',
+    eyebrow: 'Cardiff · Plumbing',
+    heroLead: 'Get offered leaks, taps, toilets and drains in Cardiff, already priced. You see what you will earn before you accept, and you never pay for a lead.',
     jobKeys: ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'outside-tap', 'fit-radiator'],
-    demandHeading: 'Where Cardiff plumbing work comes from',
+    demandHeading: 'The plumbing work Fixmet covers in Cardiff',
     demandParagraphs: [
-      'Cardiff jobs lean heavily toward Victorian and Edwardian red-brick terraces in Roath, Cathays, Canton and Riverside, where ageing stopcocks, trap leaks under galley sinks and tight upstairs bathroom pipework create steady weekday demand. Student lets along Crwys Road and Albany Road keep toilet cistern repairs, dripping taps and slow waste traps moving all year.',
-      'Closer to the waterfront, Cardiff Bay and Penarth Marina apartments generate predictable indoor maintenance — dual-flush valve swaps, mixer-tap cartridges and radiator bleed/valve replacements where parking permits and concierge access are noted upfront in the job card. No gas or boiler work is dispatched through Fixmet, keeping requests focused on wet plumbing.'
+      'Cardiff has a lot of Victorian and Edwardian terraces, in areas like Roath, Cathays, Canton and Riverside. Expect old stopcocks, tight pipe runs and bathrooms added upstairs long after the house was built. Cardiff Bay is mostly newer flats, where access, parking and finding the isolation valve matter more.',
+      'Jobs are small repairs and replacements: leaks, taps, toilets, blockages, radiators and outside taps. Fixmet does not take gas or boiler work.',
     ],
     localWhy: [
-      ['Paid per repair, not per lead', 'See photos of the leak, tap or cistern alongside your exact net payout before tapping Accept. Passing on an offer costs nothing.'],
-      ['Compact CF postcode runs', 'Filter availability around central Cardiff, Llanishen, Whitchurch or Penarth Road so you avoid crossing the M4 in rush hour.'],
-      ['No gas registration needed', 'Work covers wet plumbing, drainage clears, radiators and sanitaryware. Fixmet never dispatches Gas Safe or boiler installations.'],
-      ['Prompt Stripe Connect settlements', 'Funds clear automatically once the homeowner signs off, or 24 hours after job completion if they have not queried it.']
+      ['Pay shown first', 'Each offer shows the customer’s price and what you will earn. Let it pass if it doesn’t suit you.'],
+      ['Request your areas', 'Ask for the areas you want to cover in the app. Contractors who are online nearby get offers first.'],
+      ['No gas work', 'You don’t need to be Gas Safe registered, because Fixmet never sends gas jobs.'],
+      ['No invoices to chase', 'The customer’s card is held when they book and charged when you finish.'],
     ],
-    docsHeading: 'Documents to onboard in Cardiff',
+    docsHeading: 'What to have ready in Cardiff',
     docs: [
-      'Valid UK driving licence or passport plus proof of right to work in the UK',
-      'Recent UK proof of address (utility bill or bank statement under 3 months old)',
-      'Public liability insurance certificate covering £1m+ for domestic plumbing repairs',
-      'Asbestos awareness certificate and G3 unvented ticket (G3 required only if taking unvented cylinder work)'
+      'Photo ID and proof of your right to work in the UK',
+      'A recent proof of address',
+      'Public liability insurance of at least £1 million',
+      'An asbestos awareness certificate, and a G3 certificate if you work on unvented hot water cylinders',
     ],
     faqs: [
-      ['How much can a self-employed plumber earn per job in Cardiff?', 'On Fixmet, a booked Cardiff tap swap sits around {job:plumber/replace-tap/cardiff} customer price, while an external drain clear averages {job:plumber/external-drain/cardiff}. You keep 80% at the 20% standard fee, or 90% on 10% lowered-rate slots, plus trade parts approved by the customer.'],
-      ['Do Cardiff plumbers cover student lets and Cardiff Bay flats?', 'Yes. Landlord-authorised toilet repairs, trap leaks and radiator swaps across Cathays, Roath and Cardiff Bay are regular bookings, with parking notes shown upfront.'],
-      ['Is boiler servicing or Gas Safe work included on Fixmet?', 'No. All Cardiff plumbing jobs dispatched through the contractor app are cold/hot water pipework, taps, toilets, sinks, radiators and domestic drainage only.'],
-      ['What happens if hidden pipework makes a Roath terrace repair bigger?', 'Send an updated variation price directly inside the contractor app with photos and a brief reason before proceeding. The customer must approve any extra before you do the work.']
-    ]
+      ['How much can I earn per plumbing job in Cardiff?', 'Customers typically pay about {job:plumber/replace-tap/cardiff} to have a tap replaced and about {job:plumber/external-drain/cardiff} to unblock an outside drain. You keep 80% at the standard 20% fee, or up to 90% when the fee is lower. The app shows your exact pay before you accept.'],
+      ['Do I need to be Gas Safe registered?', 'No. Fixmet does not take gas work, so you will only be offered water, waste and heating-side jobs such as leaks, taps, toilets and radiators. Never work on gas through Fixmet.'],
+      ['What if the job turns out to be bigger?', 'Send the customer a new price with a reason in the app before you do the extra work. It only applies if they approve it. If they decline, you can do the job at the agreed price or cancel without a fee.'],
+    ],
   },
   {
     slug: 'electrician-cardiff',
     trade: 'electrician',
     town: 'cardiff',
-    title: 'Electrician jobs Cardiff | Paid per job | Fixmet',
-    description: 'Join Fixmet Contractors as a Cardiff electrician. Accept local EICRs, fault-finding and consumer unit work across South Wales with clear net payouts.',
+    title: 'Electrician jobs in Cardiff | Paid per job | Fixmet',
+    description: 'Electrician in Cardiff? See prices for EICRs, fault finding and fuse boxes, what you keep after the fee, and how to join Fixmet Contractors free.',
     h1: 'Electrician jobs in <span class="accent">Cardiff</span>',
-    eyebrow: 'Cardiff · Part P &amp; EICR work',
-    heroLead: 'Fill gaps between rewires across Cardiff and the Vale with pre-priced fault finding, socket swaps, landlord EICRs and consumer unit upgrades. Zero lead credits to buy.',
+    eyebrow: 'Cardiff · Electrical',
+    heroLead: 'Fill the gaps between bigger jobs with priced fault finding, sockets, lights, EICRs and fuse boxes in Cardiff. Joining is free and there are no leads to buy.',
     jobKeys: ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr', 'fuse-box'],
-    demandHeading: 'Consistent electrical demand across South Wales',
+    demandHeading: 'Electrical work in Cardiff homes',
     demandParagraphs: [
-      'Wales’s Renting Homes (Wales) Act requires five-year EICRs across private rentals, driving continuous inspection and remedial work through Cathays, Pontcanna, Adamsdown and Grangetown. Homeowners in Llanishen, Cyncoed and Lisvane regularly book outdoor weatherproof sockets, pendant replacements and EV charger circuits.',
-      'Older bay-fronted terraces often run dated consumer units or mixed ring mains that trigger nuisance RCD trips, giving qualified sparks profitable diagnostic visits without driving out to write free evening estimates.'
+      'Landlords in Wales need an electrical safety report (EICR) at least every five years, and Cathays, Roath and Adamsdown have many rented houses. Older terraces can have dated fuse boxes and wiring that has been added to over the years, so allow time to trace faults.',
+      'Notifiable work, such as a new circuit or a fuse box change, must meet Part P of the Building Regulations. Only accept it if you are registered to certify it or will arrange building control.',
     ],
     localWhy: [
-      ['Pre-scoped electrical photos', 'Inspect pictures of the consumer unit, scorched faceplate or room layout before committing a van slot anywhere in CF postcodes.'],
-      ['Weekend &amp; emergency uplifts', 'Choose instant emergency callouts or planned daytime slots; any extra fee applies automatically with no haggling at the door.'],
-      ['Part P work kept compliant', 'EICRs, new circuits and consumer unit swaps match your registered competent person scheme credentials straight in the app.'],
-      ['Fast parts variation workflow', 'Need an extra RCBO or deep backbox? Submit the trade-price variation inside the app for instant customer sign-off.']
+      ['The job before the journey', 'Offers come with the customer’s description, plus any photos they added of the fuse box or fitting.'],
+      ['Out-of-hours prices built in', 'Evening, Sunday, night and instant jobs cost the customer more. The higher price is set by the app, so you don’t have to ask for it.'],
+      ['You choose the work', 'Take the fault finding and leave the rewires, or the other way round. You can let any offer pass.'],
+      ['Extra parts agreed in writing', 'If the job needs more than expected, send a new price in the app and wait for the customer to approve it.'],
     ],
-    docsHeading: 'Credentials required for Cardiff sparks',
+    docsHeading: 'What Cardiff electricians should have ready',
     docs: [
-      'UK passport or driving licence plus right-to-work verification',
-      'NICEIC, NAPIT or ELECSA registration details for self-certifying Part P work',
-      '18th Edition Wiring Regulations (BS 7671) and asbestos awareness certificate',
-      'Public liability insurance (£1m+ cover) and test-equipment calibration readiness'
+      'Photo ID, proof of your right to work in the UK and proof of address',
+      'Your registration with a scheme such as NICEIC or NAPIT',
+      'An 18th Edition (BS 7671) certificate and asbestos awareness training',
+      'Public liability insurance of at least £1 million',
     ],
     faqs: [
-      ['What does a typical Cardiff EICR or fuse box job pay an electrician?', 'Customer prices in Cardiff sit near {job:electrician/eicr/cardiff} for a 2–3 bed EICR and around {job:electrician/fuse-box/cardiff} for a consumer unit swap. You keep 80% under the standard 20% fee, rising to 90% on lowered 10% rate windows.'],
-      ['Can I restrict my Cardiff jobs to fault finding and small installations?', 'Yes. You inspect each incoming job brief — socket, light, tripping MCB or EICR — and decide individually whether to accept.'],
-      ['How quickly are Renting Homes Wales EICRs settled?', 'Once you finish the inspection and close out the job in the app, Stripe Connect releases your payout upon customer confirmation or within 24 hours.'],
-      ['Are there monthly fees or quote fees in CF postcodes?', 'Never. Creating an account is free, turning online costs nothing, and declined offers carry zero penalty.']
-    ]
+      ['What does an EICR or fuse box job pay in Cardiff?', 'Customers typically pay about {job:electrician/eicr/cardiff} for an EICR on a 2–3 bed home and about {job:electrician/fuse-box/cardiff} for a new fuse box. At the standard 20% fee you keep 80% of the price, and up to 90% when the fee is lower.'],
+      ['Can I take only small electrical jobs?', 'Yes. Each offer says what the job is, and you decide whether to accept it. There is no charge for letting one pass.'],
+      ['When am I paid?', 'After the customer confirms the job is done, or automatically, normally 24 hours after you finish, if they don’t respond. The money goes to your bank through Stripe. If the customer reports a problem, the payout waits until it is sorted out.'],
+    ],
   },
   {
     slug: 'gutter-cleaner-cardiff',
     trade: 'gutter-cleaning',
     town: 'cardiff',
     title: 'Gutter cleaning jobs in Cardiff | Fixmet Contractors',
-    description: 'Pick up residential gutter clearing, downpipe unblockings and uPVC joint repairs across Cardiff without doorknocking or paid lead sites.',
-    h1: 'Gutter cleaner jobs in <span class="accent">Cardiff</span>',
-    eyebrow: 'Cardiff &amp; Vale · Seasonal &amp; repair work',
-    heroLead: 'Turn rainy South Wales weather into booked gutter clears, moss removals and leaking union repairs across Cardiff terraces, semis and three-storey townhouses.',
+    description: 'Clean or repair gutters in Cardiff? See Fixmet prices by house type, what you keep after the fee, and what you need to join. Free to sign up.',
+    h1: 'Gutter cleaning jobs in <span class="accent">Cardiff</span>',
+    eyebrow: 'Cardiff · Gutters',
+    heroLead: 'Gutter clearing, leaking joints and downpipe repairs in Cardiff, priced by house type before you set off.',
     jobKeys: ['clean-terrace', 'clean-semi', 'clean-detached', 'clean-three-storey', 'gutter-joint', 'downpipe-m'],
-    demandHeading: 'Why Cardiff keeps gutter specialists busy all year',
+    demandHeading: 'Gutters on Cardiff homes',
     demandParagraphs: [
-      'Cardiff’s coastal Atlantic rainfall combined with leafy avenues around Roath Park, Bute Park, Pontcanna and Rhiwbina packs roof valleys and box gutters with moss and autumn sycamore leaves. Continuous shared guttering across Victorian terraces causes regular overflows onto pebble-dash and brick walls.',
-      'Many homeowners only notice an issue when water stains the upstairs lintel — meaning requests frequently bundle a full perimeter vac clean with sealing a perished rubber union bracket or unblocking a swan-neck downpipe.'
+      'Streets near Roath Park, Bute Park and Pontcanna have large trees, so leaves and moss are the usual cause of a blockage. On terraces one gutter often runs past several houses, and the problem can start next door. Customers need their neighbour’s permission before you work on the other side.',
+      'Cleaning and repair are separate jobs with separate prices. If you find a leaking joint or a cracked downpipe while clearing, you can offer the repair as a new price in the app.',
     ],
     localWhy: [
-      ['House type verified upfront', 'Every offer tells you whether the property is a terrace, semi, detached or three-storey home so you bring the right vac poles or ladders.'],
-      ['Clear repair upsell path', 'Spot a cracked downpipe shoe or rotten fascia bracket on site? Price the repair cleanly in-app and wait for tap-to-approve.'],
-      ['Clustered local rounds', 'Accept afternoon fills near Whitchurch, Birchgrove or St Mellons right alongside your existing exterior maintenance route.'],
-      ['Zero wasted quoting journeys', 'Front-and-back elevation photos mean you do not spend evenings driving past properties just to count storeys.']
+      ['Priced by house type', 'Terraced, semi-detached, detached and three-storey homes each have their own price, so taller houses pay more.'],
+      ['No visits just to quote', 'The customer gets a price from the app, so you don’t drive round in the evening to count storeys.'],
+      ['Fits around your round', 'Go online when you have a gap and offline when you don’t. You can keep all your own customers.'],
+      ['Repairs priced separately', 'Found more to fix? Send a new price with a reason. The customer has to approve it first.'],
     ],
-    docsHeading: 'Onboarding kit &amp; paperwork',
+    docsHeading: 'Documents and kit for gutter work',
     docs: [
-      'Photo ID, UK right to work and current UK address document',
-      'Public liability insurance (minimum £1m cover for working at height)',
-      'Your own gutter vacuum, standoff ladders and inspection pole/camera setup',
-      'Lower-tier or upper-tier waste carrier licence if you bag and remove green waste off-site'
+      'Photo ID, proof of your right to work in the UK and proof of address',
+      'Public liability insurance of at least £1 million that covers the heights you work at',
+      'Asbestos awareness training, as some older gutters and soffits contain it',
+      'A waste carrier registration if you take waste away, and your own ladders or gutter vacuum',
     ],
     faqs: [
-      ['What are typical customer job prices for Cardiff gutter clears?', 'Cardiff terraced clears run around {job:gutter-cleaning/clean-terrace/cardiff}, semis about {job:gutter-cleaning/clean-semi/cardiff} and three-storey homes near {job:gutter-cleaning/clean-three-storey/cardiff}. Contractors earn 80%–90% depending on active fee tier.'],
-      ['Do I need scaffolding to work on Fixmet Cardiff gutter jobs?', 'Standard two- and three-storey residential gutter jobs are cleared using ground-based gutter vacuums or safe ladder work. Jobs needing scaffolding are priced or declined transparently before starting.'],
-      ['What if a neighbour shares the cast-iron guttering on a terrace?', 'Fixmet advises homeowners to get permission beforehand, and if access stops at the boundary, note it with photos in the job log.'],
-      ['Does Fixmet send exterior cleaning leads outside autumn?', 'Yes — winter storm overflows, spring blossom debris and dripping uPVC joints keep bookings steady across 12 months.']
-    ]
+      ['What do customers pay for gutter cleaning in Cardiff?', 'Typically about {job:gutter-cleaning/clean-terrace/cardiff} for a small terraced house, {job:gutter-cleaning/clean-semi/cardiff} for a semi and {job:gutter-cleaning/clean-three-storey/cardiff} for a three-storey house. You keep between 80% and 90%, depending on the fee for that job.'],
+      ['What if I can’t reach the gutter safely?', 'Don’t do it. Tell the customer in the app. If the job needs different access, send a new price with a reason, or cancel if it can’t be done safely.'],
+      ['Is there gutter work all year?', 'Leaves make autumn the natural busy season, and leaks show up whenever it rains. Fixmet is still new, so we can’t promise how many jobs you will be offered.'],
+    ],
   },
   {
     slug: 'handyman-cardiff',
     trade: 'handyman',
     town: 'cardiff',
-    title: 'Handyman jobs in Cardiff | Direct work | Fixmet',
-    description: 'Steady TV mounting, flat-pack assembly, curtain poles, lock changes and odd-job repairs in Cardiff. Pre-priced jobs straight to Fixmet Contractors.',
+    title: 'Handyman jobs in Cardiff | Priced upfront | Fixmet',
+    description: 'Handyman in Cardiff? Get offered TV mounting, flat-pack, shelves and small repairs with the pay shown first. Free to join, with no lead fees.',
     h1: 'Handyman jobs in <span class="accent">Cardiff</span>',
-    eyebrow: 'Cardiff · Multi-trade repairs',
-    heroLead: 'Take pre-priced odd jobs — TV brackets, flat-pack furniture, blind rails, bathroom resealing and lock swaps — across Cardiff homes without spending Sundays quoting small tasks.',
+    eyebrow: 'Cardiff · Odd jobs',
+    heroLead: 'TV brackets, flat-pack, shelves, locks and resealing in Cardiff. Every job is priced before you get the offer, so there are no quotes to write.',
     jobKeys: ['minor-fix', 'tv-mount', 'flat-pack', 'shelves-few', 'lock-change', 'reseal'],
-    demandHeading: 'Everyday multi-trade jobs across Cardiff postcodes',
+    demandHeading: 'What handyman jobs in Cardiff look like',
     demandParagraphs: [
-      'Busy professionals in Pontcanna, Heath and Cardiff Bay constantly need two-hour jobs knocked out cleanly: heavy mirror hanging into plasterboard, bath-to-tile silicone resealing, Pax wardrobe builds or Euro-cylinder lock changes after moving in.',
-      'Traditional quoting kills the margin on £65–£130 handyman visits. With Fixmet, homeowners upload pictures of the wall, wardrobe box or worn seal, confirm the upfront fixed price, and hand the job straight to an available multi-trader nearby.'
+      'These are short visits that rarely justify a separate trip to quote. Walls are the main thing to check: solid brick in the older terraces of Canton, Splott and Roath, and plasterboard on studs in many newer flats around Cardiff Bay.',
+      'Electrical, gas and bigger plumbing jobs go to other trades. Stick to work you are competent and insured to do.',
     ],
     localWhy: [
-      ['No half-hour quote visits', 'Photos show masonry vs stud walls and flat-pack box counts before you set off from your previous job.'],
-      ['Stack short jobs in one postcode', 'Combine morning TV mounting in Canton with afternoon shelving in Llandaff for full productive days.'],
-      ['Scheduled around your week', 'Toggle online when your calendar has gaps — keep regular private clients while using Fixmet for infills.'],
-      ['Materials stay separate', 'Customer-approved anchors, heavy-duty wall plugs or new silicone cartridges add smoothly at trade cost.']
+      ['No quoting visits', 'The customer describes the job and gets a price in the app. You see the same details before you decide.'],
+      ['Small jobs, fair minimum', 'Prices include a minimum time, so a ten-minute fix isn’t priced as ten minutes.'],
+      ['Work when you like', 'You are self-employed. Go online when you want work and keep your own customers.'],
+      ['Tips are yours', 'If a customer tips you in the app, you get 100% of it.'],
     ],
-    docsHeading: 'What Cardiff handymen need to join',
+    docsHeading: 'What a Cardiff handyman needs to join',
     docs: [
-      'Passport or UK driving licence and proof of right to work in the UK',
-      'Proof of home address matching your Stripe payout registration',
-      'Public liability insurance certificate (£1m+ cover)',
-      'Your own cordless drills, stud finder, spirit levels, multi-tool and hand tool kit'
+      'Passport or photo driving licence, and proof of your right to work in the UK',
+      'A recent proof of address',
+      'Public liability insurance of at least £1 million, and an asbestos awareness certificate',
+      'Your own tools and fixings for the jobs you accept',
     ],
     faqs: [
-      ['What do typical Cardiff handyman tasks pay on Fixmet?', 'Customer prices sit around {job:handyman/tv-mount/cardiff} for TV wall mounting, {job:handyman/flat-pack/cardiff} for flat-pack assembly and {job:handyman/reseal/cardiff} for bath resealing. Your share is 80% standard (or 90% on 10% lowered-fee windows).'],
-      ['What if a stud wall cannot hold a heavy swivel TV bracket without extra timber?', 'Photograph the wall inside the app and send a fair variation before drilling; the homeowner approves or declines in-app.'],
-      ['Can I decline painting or heavy outdoor tasks and stick to indoor fixes?', 'Yes. Each offer card lists the exact scope and photos — only tap Accept on jobs matching your tools and van stock.'],
-      ['How fast do Stripe Connect payouts arrive in my bank?', 'Payout triggers immediately on customer approval or automatically 24 hours after marking the visit finished.']
-    ]
+      ['What do handyman jobs pay in Cardiff?', 'Customers typically pay about {job:handyman/tv-mount/cardiff} to have a TV mounted and about {job:handyman/reseal/cardiff} to have a bath resealed. Your share is 80% at the standard fee and up to 90% when the fee is lower.'],
+      ['What if the wall won’t hold the bracket?', 'Stop before you drill. Explain the problem and send a new price for the extra work in the app. The customer can approve it or decline it.'],
+      ['Can I turn down jobs I don’t want?', 'Yes. Let the offer pass and it goes to someone else. It costs you nothing.'],
+    ],
   },
   {
     slug: 'cleaner-cardiff',
     trade: 'cleaner',
     town: 'cardiff',
-    title: 'Cleaner jobs in Cardiff | Keep 80–90% | Fixmet',
-    description: 'Flexible domestic deep cleans, oven cleans and end-of-tenancy cleaning jobs across Cardiff. Bring your supplies, pick your slots and earn direct payouts.',
+    title: 'Self-employed cleaner jobs in Cardiff | Fixmet',
+    description: 'Self-employed cleaner in Cardiff? See prices for deep cleans, end of tenancy and ovens, what you keep after the fee, and how to join free.',
     h1: 'Cleaner jobs in <span class="accent">Cardiff</span>',
-    eyebrow: 'Cardiff · Domestic &amp; EOT',
-    heroLead: 'Accept high-value end-of-tenancy cleans, two-bed deep cleans and oven degreases across Cardiff & the Bay on days that suit your schedule — never pay agency intro fees.',
+    eyebrow: 'Cardiff · Cleaning',
+    heroLead: 'Deep cleans, end of tenancy cleans and oven cleans in Cardiff, with the price and your pay shown before you say yes.',
     jobKeys: ['regular-clean', 'deep-clean-2bed', 'eot-2bed', 'eot-3bed', 'oven-clean', 'after-builders'],
-    demandHeading: 'Peak cleaning turnovers across Cardiff',
+    demandHeading: 'Cleaning work in Cardiff',
     demandParagraphs: [
-      'Cardiff’s massive student and young-renter turnover creates intense demand for deep cleans and inventory-ready end-of-tenancy packages in Cathays, Roath and Cardiff Bay apartments. Between changeover peaks, working families in Whitchurch, Cyncoed and Penarth book one-off spring deep cleans and double-oven degreases.',
-      'Unlike hourly domestic agencies that clip recurring margins indefinitely, Fixmet matches you to pre-paid deep cleans, after-builders dusts and move-out cleans with property room counts confirmed in advance.'
+      'Cardiff is a university city, and student lets in Cathays and Roath mostly change hands in summer. End of tenancy cleans follow a checklist, so they take longer than a regular clean and are priced higher.',
+      'You can also take regular cleans, one-off deep cleans, ovens and cleans after building work. Each has its own price.',
     ],
     localWhy: [
-      ['High-value deep &amp; move-out tickets', 'Move beyond minimum-wage hourly cleans with {job:cleaner/eot-2bed/cardiff} 2-bed and {job:cleaner/eot-3bed/cardiff} 3-bed end-of-tenancy jobs.'],
-      ['Supplies baked into pricing', 'Bring your preferred vacuum, steam mop and eco degreasers without hiding receipts — supply effort is built into job rates.'],
-      ['Work solo or as your own firm', 'Accept morning slots between school runs or fill whole days across central Cardiff flats.'],
-      ['No invoice chasing from landlords', 'Tenants and homeowners pre-authorise their card before you step through the front door.']
+      ['Bigger cleans, bigger prices', 'Customers typically pay about {job:cleaner/eot-2bed/cardiff} for a 2-bed end of tenancy clean and {job:cleaner/eot-3bed/cardiff} for a 3-bed.'],
+      ['Work alone or as a team', 'You are self-employed, so it’s up to you how you do the work, as long as it’s done well.'],
+      ['Your products, your way', 'Bring your own products and equipment. The cost of everyday products is part of the price.'],
+      ['Paid through the app', 'The customer’s card is held when they book, so you don’t have to ask for cash at the door.'],
     ],
-    docsHeading: 'Requirements for Cardiff cleaners',
+    docsHeading: 'What Cardiff cleaners need',
     docs: [
-      'Valid photo ID (passport or BRP/driving licence) and UK right-to-work share code if applicable',
-      'Proof of UK address under 3 months old',
-      'Your own domestic cleaning kit, vacuum cleaner and sprays (Fixmet does not supply consumables)',
-      'Optional DBS check and public liability insurance — helpful to upload for homeowner confidence'
+      'Photo ID and proof of your right to work in the UK',
+      'A recent proof of address',
+      'Your own cleaning products, cloths and vacuum cleaner',
+      'Public liability insurance and a DBS check if you have them (optional for cleaners)',
     ],
     faqs: [
-      ['How much do Fixmet cleaning jobs charge customers in Cardiff?', 'Typical Cardiff deep cleans run near {job:cleaner/deep-clean-2bed/cardiff}, 2-bed end-of-tenancy cleans near {job:cleaner/eot-2bed/cardiff} and single oven cleans around {job:cleaner/oven-clean/cardiff}. You keep 80% standard or 90% during 10%-fee promotions.'],
-      ['Do I need public liability insurance to join as a cleaner in Cardiff?', 'Public liability cover is not mandatory to apply as a cleaner, though uploading active cover (and any basic DBS certificate) helps win customer trust faster.'],
-      ['What if a student house in Cathays is twice as dirty as described?', 'Take clear photos before starting and raise an extra-hours variation through the app so you never scrub unpaid overtime.'],
-      ['Can I pick only daytime Monday–Friday bookings?', 'Yes. Go online purely during hours you want to work and pass on weekends or evenings freely.']
-    ]
+      ['What do customers pay for cleaning in Cardiff?', 'Typically about {job:cleaner/deep-clean-2bed/cardiff} for a deep clean of a 2-bed flat and about {job:cleaner/oven-clean/cardiff} for a single oven. You keep 80% at the standard fee, or up to 90% when the fee is lower.'],
+      ['Do I need insurance to join as a cleaner?', 'Not to join. Public liability insurance is optional for cleaners, but it protects you if something gets broken, so we recommend it.'],
+      ['What if the place is much dirtier than described?', 'Take photos and send the customer a new price in the app before you start the extra work. They need to approve it.'],
+    ],
   },
   {
     slug: 'plumber-london',
     trade: 'plumber',
     town: 'london',
-    title: 'Plumber jobs in London | Local fixed-price work | Fixmet',
-    description: 'Join Fixmet Contractors across Greater London boroughs. Accept local tap, toilet, leak and drainage jobs with photos upfront — zero lead fees.',
+    title: 'Plumber jobs in London | No lead fees | Fixmet',
+    description: 'Self-employed plumber in London? See what leaks, taps, toilets and burst pipes pay on Fixmet, with the price shown before you accept. Free to join.',
     h1: 'Plumber jobs in <span class="accent">London</span>',
-    eyebrow: 'Greater London · Zones 1–6',
-    heroLead: 'Cut dead mileage between jobs. Get fixed-price London plumbing offers matched tightly to your chosen boroughs — from Camden and Hackney to Wandsworth and Greenwich.',
+    eyebrow: 'London · Plumbing',
+    heroLead: 'Get offered plumbing jobs near you in London. The price is already agreed with the customer, and you see your share before you accept.',
     jobKeys: ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'burst-pipe', 'power-flush'],
-    demandHeading: 'Targeted borough runs instead of London-wide traffic',
+    demandHeading: 'Plumbing in London homes',
     demandParagraphs: [
-      'Victorian conversions in Camden, Islington and Hackney throw up constant trap leaks, concealed-cistern failures and seized isolating valves, while high-pressure flats across Tower Hamlets, Lambeth and Southwark demand fast monobloc mixer swaps and burst flexi-hose rescues.',
-      'Traditional lead platforms charge £25–£40 per shared enquiry across half of London before you even know if the customer has a realistic budget. Fixmet locks the customer’s payment method first and limits offers to tradespeople within tight local travel distance.'
+      'London plumbing is often about access. Converted Victorian houses in Camden, Islington and Hackney can have shared stopcocks and pipes boxed in between flats. In blocks, you may need the concierge or the managing agent before you can turn the water off.',
+      'London’s water is hard, so scale on taps, valves and cisterns is a common cause of faults. Fixmet sends water and waste jobs only, never gas or boilers.',
     ],
     localWhy: [
-      ['Borough-controlled job filtering', 'Accept work close to your patch — whether North London terraces, East London conversions or South West family homes.'],
-      ['Clear upfront London rates', 'London pricing reflects travel, parking realities and local firm rates rather than undercut national averages.'],
-      ['Photos show access before driving', 'Spot boxed-in macerators, high-floor flats or tight under-sink cabinets from photos before committing your afternoon.'],
-      ['100% of tips + zero subscriptions', 'Keep every pound of customer tips plus 80%–90% of the labour value, with no monthly directory fees.']
+      ['Offers near where you are', 'The app looks for online contractors close to the job first, then further out.'],
+      ['London prices', 'London has its own prices, checked against what local firms charge.'],
+      ['No subscription', 'You don’t pay to join, to be listed or to receive an offer. Fixmet takes a fee only from jobs you do.'],
+      ['Instant or booked', 'Take instant jobs that need you to set off now, or scheduled ones for later. You choose each time.'],
     ],
-    docsHeading: 'Documentation for London plumbers',
+    docsHeading: 'Documents for London plumbers',
     docs: [
-      'UK driving licence or passport and right-to-work verification',
-      'UK proof of address and active bank account for Stripe Connect payouts',
-      'Public liability insurance certificate (£1m+ minimum cover)',
-      'Asbestos awareness certificate plus G3 unvented qualification only if accepting unvented cylinder tasks'
+      'Passport or photo driving licence, and proof of your right to work in the UK',
+      'Proof of address, and a bank account for your payouts',
+      'Public liability insurance of at least £1 million',
+      'Asbestos awareness training, and a G3 certificate for unvented cylinders if you work on them',
     ],
     faqs: [
-      ['What are customer plumbing prices in London on Fixmet?', 'Simple London leaks run around {job:plumber/fix-leak/london}, blocked sinks or toilets near {job:plumber/unblock-drain/london} and burst pipes about {job:plumber/burst-pipe/london}. Contractors take home 80% standard (or 90% on 10%-fee offers).'],
-      ['How are congestion charges or visitor parking handled in Zone 1–3?', 'Parking arrangements are noted cleanly, and unforeseen congestion or permit expenses that apply directly to the job can be agreed before starting via variation.'],
-      ['Does Fixmet send boiler breakdowns or gas work in London?', 'No. Requests stay strictly within wet plumbing, cisterns, taps, radiators, power flushes and domestic drainage.'],
-      ['Can an experienced London plumber join without leaving private clients?', 'Yes — Fixmet acts as flexible overflow when an afternoon job finishes early or a morning slot cancels.']
-    ]
+      ['What do customers pay for plumbing in London?', 'Typically about {job:plumber/fix-leak/london} to fix a leak, {job:plumber/unblock-drain/london} to unblock a sink or toilet and {job:plumber/burst-pipe/london} to repair a burst pipe. You keep 80% at the standard fee and up to 90% when it is lower.'],
+      ['Who pays for parking and the Congestion Charge?', 'Travel within the area is part of the price, so check where the job is before you accept. If you face a cost you couldn’t have known about, talk to the customer. Any new price needs their approval in the app.'],
+      ['Can I keep my own customers?', 'Yes. You are self-employed and can work for anyone else, including other platforms. Jobs you get through Fixmet must be paid through Fixmet.'],
+    ],
   },
   {
     slug: 'electrician-london',
     trade: 'electrician',
     town: 'london',
-    title: 'Electrician jobs London | Direct work | Fixmet',
-    description: 'Part P fault finding, EICRs, EV chargers and consumer units across Greater London. Get pre-priced electrical work with zero lead costs on Fixmet.',
+    title: 'Electrician jobs in London | Pay shown first | Fixmet',
+    description: 'Self-employed electrician in London? See what EICRs, sockets, fault finding and EV chargers pay on Fixmet, and what you need to join free.',
     h1: 'Electrician jobs in <span class="accent">London</span>',
-    eyebrow: 'Greater London · Faults, EICRs &amp; EVs',
-    heroLead: 'Win high-intent London electrical work — tripping RCBO diagnostics, 5-year landlord EICRs, fuse-board swaps and home EV chargers — with customer cards verified first.',
+    eyebrow: 'London · Electrical',
+    heroLead: 'EICRs, fault finding, new sockets and EV chargers in London, priced before you see the offer. Pick the jobs that fit your day.',
     jobKeys: ['socket-switch', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'ev-charger'],
-    demandHeading: 'Where London electrical demand concentrates',
+    demandHeading: 'Electrical jobs across London',
     demandParagraphs: [
-      'Greater London’s dense private rented sector keeps flat EICRs, C2 remedial swaps and emergency tripping-circuit calls active across every borough — especially Victorian mansion blocks in Hammersmith &amp; Fulham, HMOs in Newham and Brent, and converted flats in Clapham and Walthamstow.',
-      'Outer boroughs like Barnet, Bromley and Richmond also see high demand for Type 2 home EV chargers, garden power circuits and full 18th Edition SPD/RCBO board upgrades where homeowners prefer transparent fixed pricing over day-rate guesswork.'
+      'Private landlords in England need an electrical safety report at least every five years, and London has more private renters than anywhere else in the UK. Flats are quicker to test than houses, so a studio or 1-bed EICR has its own lower price.',
+      'Home EV chargers mostly suit houses with off-street parking, which are more common in outer boroughs such as Barnet, Bromley and Richmond. Chargers, new circuits and fuse box changes are notifiable, so only take them if you can certify the work.',
     ],
     localWhy: [
-      ['Card-held emergency callouts', 'Instant fault-finding calls in London trigger a higher daytime rate automatically with the customer’s card already authorised.'],
-      ['Inspection of board photos first', 'View existing consumer unit labels and accessories in photos before travelling through London traffic.'],
-      ['Built for Part P compliance', 'Only qualified scheme members take notifiable consumer unit, new-circuit and EV charger bookings.'],
-      ['No race-to-the-bottom bidding', 'Fixed platform rate ranges stop rogue uncertified handymen underquoting qualified London sparks.']
+      ['Instant jobs pay more', 'A customer who wants someone straight away pays extra in London, and your share goes up with it.'],
+      ['Look before you travel', 'Read the description and check any photos the customer added before you cross the city.'],
+      ['No bidding', 'You don’t compete on price with other electricians. The app sets the price and the first to accept gets the job.'],
+      ['Remedial work', 'If an EICR finds faults, you can send the customer a new price to put them right.'],
     ],
-    docsHeading: 'Onboarding documents for London sparks',
+    docsHeading: 'Documents for London electricians',
     docs: [
-      'Photo ID, UK right-to-work verification and current address check',
-      'NICEIC, NAPIT or ELECSA registration for domestic Part P self-certification',
-      '18th Edition Wiring Regulations (BS 7671) and asbestos awareness training',
-      'Public liability insurance certificate with at least £1m indemnity cover'
+      'Photo ID, proof of your right to work in the UK and proof of address',
+      'Registration with a scheme such as NICEIC or NAPIT, so you can certify your own work',
+      '18th Edition (BS 7671) and asbestos awareness certificates',
+      'A public liability policy with at least £1 million of cover',
     ],
     faqs: [
-      ['What do London EICRs and EV charger jobs cost customers on Fixmet?', 'A London studio/1-bed flat EICR sits near {job:electrician/eicr-flat/london}, a 2–3 bed EICR around {job:electrician/eicr/london} and an EV charger install around {job:electrician/ev-charger/london}. You retain 80%–90% depending on the active service fee tier.'],
-      ['Do landlords use Fixmet in London for C2 remedial follow-up works?', 'Yes. When an EICR reveals faulty sockets or missing bonding, submit a variation with photos so the landlord can approve the fix straight away.'],
-      ['Do I pay anything for alerts sent when I am offline?', 'No. Alerts only ring when you switch Online, and passing on an alert carries zero charge.'],
-      ['When does my payout reach my business or sole-trader account?', 'Stripe Connect settles within 24 hours of job completion, or sooner as soon as the client confirms satisfaction in the app.']
-    ]
+      ['What do customers pay for an EICR in London?', 'Typically about {job:electrician/eicr-flat/london} for a studio or 1-bed flat and {job:electrician/eicr/london} for a 2–3 bed home. An EV charger is about {job:electrician/ev-charger/london}, including the charger. You keep between 80% and 90% of the job price.'],
+      ['Will I get alerts when I am offline?', 'Possibly. Online contractors come first, but the app can also alert people who are offline nearby. You can ignore any alert, and it costs you nothing.'],
+      ['Is there a fee if I let an offer pass?', 'No. You only pay Fixmet’s fee on jobs you complete, and it is taken from the job price.'],
+    ],
   },
   {
     slug: 'cleaner-london',
     trade: 'cleaner',
     town: 'london',
-    title: 'Cleaner jobs in London | Keep 80–90% | Fixmet',
-    description: 'Direct London end-of-tenancy, deep clean, oven and after-builders jobs with upfront pay and zero franchise cuts. Set your own hours across London boroughs.',
+    title: 'Self-employed cleaner jobs in London | Fixmet',
+    description: 'Cleaning jobs in London with your pay shown first: end of tenancy, deep cleans, ovens and after builders. Free to join, and you choose when you work.',
     h1: 'Cleaner jobs in <span class="accent">London</span>',
-    eyebrow: 'Greater London · Deep &amp; EOT',
-    heroLead: 'Take high-paying London end-of-tenancy cleans, after-builders scrubs and deep flat refreshes in boroughs near you — pre-paid, photo-scoped and settled directly to your bank.',
+    eyebrow: 'London · Cleaning',
+    heroLead: 'Choose from end of tenancy cleans, deep cleans, ovens and after-builders cleans in London. Know what you will earn before you travel.',
     jobKeys: ['regular-clean', 'deep-clean-2bed', 'eot-1bed', 'eot-2bed', 'oven-double', 'after-builders'],
-    demandHeading: 'Fast-moving London tenancy &amp; deep clean market',
+    demandHeading: 'Cleaning homes in London',
     demandParagraphs: [
-      'At the end of every month across Canary Wharf, Stratford, Battersea, Kensington and Camden, renters rush to clear deposit checkouts while landlords turn flats around between tenancies. Pre-priced 1-bed and 2-bed end-of-tenancy bookings — often paired with double-oven degreasing — create strong full-day earnings.',
-      'Refurbishments across Victorian terraces and new-build developments also trigger heavy after-builders dust cleans, letting experienced cleaners with their own HEPA vacuums earn proper London rates without losing half their week to agency commissions.'
+      'Many London homes are rented flats. Before a tenant moves out, the kitchen, bathroom and oven usually need the most time, because they are what the check-out report looks at first.',
+      'Think about how you will get there with your kit. Parking is limited in much of inner London, and a vacuum cleaner on the Tube is hard work, so check the distance on each offer.',
     ],
     localWhy: [
-      ['Pre-checked London flat sizes', 'See bedroom/bathroom count and kitchen oven type before accepting so two-person teams or solo pros gauge hours accurately.'],
-      ['Stick to Zones near home', 'Pick offers within your short bus or Tube commute instead of hauling equipment across town.'],
-      ['Higher-ticket deep cleans', 'Move-out packages like {job:cleaner/eot-2bed/london} customer value pay far better than basic two-hour regular cleans.'],
-      ['Tips stay 100% yours', 'Grateful tenants and hosts can tip straight inside the app after checkout inspection, with zero platform fee taken off tips.']
+      ['Size known in advance', 'Deep and end of tenancy cleans are priced by the number of bedrooms, so you know roughly what to expect.'],
+      ['London prices', 'A 2-bed end of tenancy clean is typically about {job:cleaner/eot-2bed/london} for the customer.'],
+      ['No agency contract', 'There are no shifts and no minimum hours. You decide when to go online.'],
+      ['Keep your tips', 'Customers can tip in the app after the job. Fixmet takes nothing from tips.'],
     ],
-    docsHeading: 'Sign-up checklist for London cleaners',
+    docsHeading: 'What London cleaners need',
     docs: [
-      'Valid passport, driving licence or UK right-to-work share code',
-      'Proof of London or UK residential address under 3 months old',
-      'Your own domestic cleaning equipment, cloths, degreasers and vacuum',
-      'Optional public liability insurance and DBS certificate (recommended to boost client trust)'
+      'Passport, photo driving licence or a right to work share code',
+      'Proof of your UK address',
+      'Cleaning products, cloths and a vacuum cleaner',
+      'Optional: public liability insurance and a DBS check',
     ],
     faqs: [
-      ['How much are London end-of-tenancy and deep clean jobs priced at?', 'Customer totals sit around {job:cleaner/eot-1bed/london} for a 1-bed checkout clean, {job:cleaner/eot-2bed/london} for a 2-bed and {job:cleaner/after-builders/london} for an after-builders clean. Cleaners receive 80% standard or 90% during 10%-fee promotions.'],
-      ['Who provides bin bags, oven gel and vacuum cleaners?', 'Contractors bring their own cleaning products and kit — factor consumables into the jobs you accept.'],
-      ['What if a London flat is far heavier soiled than the photos showed?', 'Send clear before-work photos through the app’s variation tool before starting so extra time is approved and locked onto the card.'],
-      ['Is insurance mandatory to get approved as a cleaner in London?', 'It is optional for cleaning applicants, alongside a DBS check — though ID, right to work and bank payout setup are mandatory for every account.']
-    ]
+      ['What do customers pay for an end of tenancy clean in London?', 'Typically about {job:cleaner/eot-1bed/london} for a 1-bed flat and {job:cleaner/eot-2bed/london} for a 2-bed. A clean after building work is about {job:cleaner/after-builders/london}. You keep 80% at the standard fee, or up to 90% when it is lower.'],
+      ['Who brings the cleaning products?', 'You do. Fixmet doesn’t supply products or equipment, so allow for them when you decide which jobs to accept.'],
+      ['Am I employed by Fixmet?', 'No. You are self-employed and responsible for your own tax and National Insurance. Fixmet finds the job, takes the payment and pays you.'],
+    ],
   },
   {
     slug: 'plumber-birmingham',
     trade: 'plumber',
     town: 'birmingham',
-    title: 'Plumber jobs Birmingham | Launch trade | Fixmet',
-    description: 'Be among the first Birmingham plumbers on Fixmet. Pre-priced wet plumbing, tap, toilet and drain jobs across B postcodes with zero lead fees.',
+    title: 'Plumber jobs in Birmingham | New on Fixmet',
+    description: 'Fixmet is new in Birmingham and looking for plumbers. See job prices, what you keep after the fee, and what you need to join. No lead fees.',
     h1: 'Plumber jobs in <span class="accent">Birmingham</span>',
-    eyebrow: 'Birmingham · Early partner rollout',
-    heroLead: 'Plumbing is Fixmet’s live launch trade in Birmingham. Secure early partner priority across B postcodes — fixed-price wet plumbing, radiator swaps and drainage without paid lead credits.',
+    eyebrow: 'Birmingham · New city',
+    heroLead: 'Fixmet opened in Birmingham in December 2026 and is looking for its first plumbers there. Joining is free, and you only pay a fee on jobs you do.',
     jobKeys: ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'outside-tap', 'stopcock'],
-    demandHeading: 'Birmingham plumbing launch areas &amp; housing mix',
+    demandHeading: 'Plumbing in Birmingham',
     demandParagraphs: [
-      'Fixmet opened Birmingham exclusively with plumbing first, giving early local tradespeople clean coverage across high-density suburbs like Selly Oak, Edgbaston, Harborne, Moseley, Kings Heath, Erdington and Sutton Coldfield.',
-      'Shared student HMOs near the universities drive frequent toilet-fill valve swaps, blocked kitchen wastes and radiator leaks, while family semis in Hall Green, Solihull borders and Four Oaks regularly book outside garden taps, stopcock replacements and outside drain rodding.'
+      'Birmingham’s housing is mixed: shared student houses in Selly Oak, Victorian terraces in Moseley and Kings Heath, and semis and detached homes in areas like Erdington, Hall Green and Sutton Coldfield.',
+      'We are just starting here, so there may not be many jobs at first. Plumbing is one of the trades open in the city. Fixmet does not take gas or boiler work.',
     ],
     localWhy: [
-      ['First-mover local demand', 'Fewer contractors live in Birmingham right now means early approved plumbers see a high share of nearby offers first.'],
-      ['Agreed personal rates possible', 'Under Fixmet contractor terms, early rollout partners may agree lowered service fee tiers (10%–20%) in writing for eligible jobs.'],
-      ['Clean non-gas job scope', 'Taps, toilets, concealed cisterns, pipe leaks, drain unblocks and stopcocks — zero Gas Safe boiler tickets required.'],
-      ['Card security before every trip', 'Homeowners across B postcodes pre-authorise payment in the Fixmet app prior to dispatch.']
+      ['Join early', 'There are few contractors on Fixmet in Birmingham so far, so fewer people share the offers that come in.'],
+      ['Birmingham prices', 'The city has its own prices, set from what plumbers charge locally.'],
+      ['Nothing to lose', 'No joining fee, subscription or charge for offers. Keep your other work and go online when you’re free.'],
+      ['Payment arranged first', 'The customer’s card is held when they book, before you set off.'],
     ],
-    docsHeading: 'Onboarding docs for Birmingham plumbers',
+    docsHeading: 'What Birmingham plumbers need to join',
     docs: [
-      'Photo ID (UK passport or driving licence) and UK right-to-work verification',
-      'UK residential address proof and Stripe Connect payout bank details',
-      'Public liability insurance covering £1m+ for domestic plumbing work',
-      'Asbestos awareness certificate and G3 ticket only if handling unvented hot-water cylinders'
+      'Photo ID and proof of your right to work in the UK',
+      'Proof of address, and bank details for your payouts (these go straight to Stripe)',
+      'Public liability insurance with at least £1 million of cover',
+      'Asbestos awareness training, plus G3 if you work on unvented cylinders',
     ],
     faqs: [
-      ['Why is Fixmet launching Birmingham with plumbers first?', 'Plumbing is the highest-demand urgent home repair category. Launching plumbing in Birmingham ahead of other trades builds local reliability while giving early Birmingham plumbers priority access.'],
-      ['What do Birmingham customers typically pay for plumbing jobs?', 'Visible leak repairs sit near {job:plumber/fix-leak/birmingham}, tap swaps around {job:plumber/replace-tap/birmingham} and outside taps near {job:plumber/outside-tap/birmingham}. You keep 80% standard or up to 90% on lowered-rate terms.'],
-      ['Do I cover Sutton Coldfield or Solihull or stay central?', 'You manage your active working radius inside the app and decline jobs outside the postcodes you want on a given day.'],
-      ['When are payouts cleared to my UK account?', 'After the homeowner marks the job complete, or automatically 24 hours after finish via Stripe Connect.']
-    ]
+      ['How many jobs will I get in Birmingham?', 'We can’t say yet. Fixmet is new in the city, so use it alongside your other work.'],
+      ['What do customers pay for plumbing in Birmingham?', 'Typically about {job:plumber/fix-leak/birmingham} to fix a leak, {job:plumber/replace-tap/birmingham} to replace a tap and {job:plumber/outside-tap/birmingham} to fit an outside tap. You keep 80% at the standard fee, or up to 90% when it is lower.'],
+      ['Do I have to cover the whole city?', 'No. You request the areas you want to cover in the app, and you can let any offer pass.'],
+    ],
   },
   {
     slug: 'plumber-croydon',
     trade: 'plumber',
     town: 'croydon',
-    title: 'Plumber jobs in Croydon | South London | Fixmet',
-    description: 'Local plumbing jobs across Croydon, Purley, Coulsdon and Thornton Heath on Fixmet Contractors. See photos and fixed payout upfront with zero lead fees.',
+    title: 'Plumber jobs in Croydon | London prices | Fixmet',
+    description: 'Plumber in Croydon or nearby? Fixmet uses its London prices here. See what each job pays, what you keep and how to join. Free, with no lead fees.',
     h1: 'Plumber jobs in <span class="accent">Croydon</span>',
-    eyebrow: 'Croydon · CR0–CR8 &amp; South London',
-    heroLead: 'Avoid driving up into Central London every morning. Pick up pre-priced plumbing repairs closer to home across East & South Croydon, Purley, Coulsdon, Addiscombe and Sanderstead.',
+    eyebrow: 'Croydon · Plumbing',
+    heroLead: 'Plumbing jobs in and around Croydon at Fixmet’s London prices. See the job, the distance and your pay, then decide.',
     jobKeys: ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'outside-tap', 'toilet-fit'],
-    demandHeading: 'Strong suburban &amp; commuter-belt plumbing work',
+    demandHeading: 'Plumbing around Croydon',
     demandParagraphs: [
-      'Croydon blends modern high-rise apartments around East Croydon station with 1930s semis and detached homes through Purley, Coulsdon, Shirley and South Norwood. Hard London-fringe water scales up ballcocks, cartridge taps and toilet flush seals constantly.',
-      'Taking local CR0–CR8 offers keeps van fuel low and avoids central Congestion Charge headaches while still tapping Fixmet’s London rate card — delivering proper suburban margins on half-day multi-job runs.'
+      'Around East Croydon station there are high-rise flats, where you may need access from building management. Further south, Purley, Coulsdon and Sanderstead have more 1930s semis and detached houses, with lofts, outside taps and longer pipe runs.',
+      'As in the rest of London, hard water wears out taps, valves and toilet fittings. Croydon is outside the central Congestion Charge zone.',
     ],
     localWhy: [
-      ['London rate card close to home', 'Croydon uses Fixmet’s London plumbing prices without forcing you across the Thames for every leaky tap.'],
-      ['Zero shared lead auctions', 'No racing four rival firms on Bark or Checkatrade to call a homeowner first — accepted offers lock exclusively to you.'],
-      ['Photos &amp; distance before you roll', 'Check whether the leak is in Thornton Heath, Addiscombe or Coulsdon alongside exact net earnings before leaving home.'],
-      ['Protected extras via app variation', 'If an old bath waste crumbles on removal, price the replacement cleanly in-app for tap approval first.']
+      ['Same prices as London', 'Croydon jobs use the London prices, with no reduction for being further out.'],
+      ['One job, one plumber', 'When you accept an offer, the job is yours. You aren’t racing other firms to call the customer.'],
+      ['Distance on the offer', 'You can see how far away the job is before you accept. You get the exact address afterwards.'],
+      ['Extra work agreed first', 'If an old fitting breaks and needs replacing, send a new price and wait for approval.'],
     ],
-    docsHeading: 'Ready to join in Croydon?',
+    docsHeading: 'Joining as a Croydon plumber',
     docs: [
-      'Passport or UK driving licence and proof of right to work in the UK',
-      'Recent address proof and bank verification for Stripe Connect',
-      'Public liability insurance certificate (minimum £1m cover)',
-      'Asbestos awareness certificate and G3 unvented qualification only if working on unvented cylinders'
+      'Your passport or photo driving licence, plus proof of your right to work in the UK',
+      'Something recent that shows your address',
+      'At least £1 million of public liability cover',
+      'An asbestos awareness certificate, and G3 if you take on unvented cylinders',
     ],
     faqs: [
-      ['Do Croydon plumbing jobs pay London prices?', 'Yes — Croydon shares Fixmet’s London plumbing pricing, such as around {job:plumber/fix-leak/croydon} for a visible leak repair or {job:plumber/toilet-repair/croydon} for toilet repairs, with 80%–90% going to you depending on active fee rate.'],
-      ['Can I cover neighbouring Sutton, Bromley or Mitcham borders too?', 'Yes — alerts reach nearby available plumbers across adjacent South London areas when you toggle online.'],
-      ['What if I only want scheduled weekday slots and no late nights?', 'Simply toggle offline outside your preferred hours; daytime booked requests never trigger overnight surprises.'],
-      ['Does Fixmet take commission on tips or approved parts?', 'Homeowners can leave 100% tips tax-free of platform fee, and necessary trade parts are clearly itemised in approved variations.']
-    ]
-  }
+      ['Do Croydon jobs pay London prices?', 'Yes. For example, customers typically pay about {job:plumber/fix-leak/croydon} to fix a leak and {job:plumber/toilet-repair/croydon} to repair a toilet. You keep between 80% and 90%.'],
+      ['Can I work in nearby areas too?', 'Yes. Request the areas you want to cover in the app. Fixmet also covers the rest of London.'],
+      ['Does Fixmet take a share of tips?', 'No. Tips go 100% to you.'],
+    ],
+  },
 ];
