@@ -471,7 +471,29 @@
           "name": "Install a new ceiling fan (labour)",
           "low": 230,
           "typical": 340,
-          "high": 510
+          "high": 510,
+          "cities": {
+            "sheffield": {
+              "low": 132,
+              "typical": 195,
+              "high": 293
+            },
+            "birmingham": {
+              "low": 132,
+              "typical": 195,
+              "high": 293
+            },
+            "cardiff": {
+              "low": 119,
+              "typical": 176,
+              "high": 264
+            },
+            "london": {
+              "low": 145,
+              "typical": 214,
+              "high": 321
+            }
+          }
         },
         {
           "key": "eicr",
@@ -834,6 +856,11 @@
           "typical": 24.5,
           "high": 29.5,
           "cities": {
+            "birmingham": {
+              "low": 15.5,
+              "typical": 19,
+              "high": 23
+            },
             "london": {
               "low": 24,
               "typical": 27,
@@ -878,6 +905,11 @@
           "typical": 39,
           "high": 50,
           "cities": {
+            "cardiff": {
+              "low": 21,
+              "typical": 29,
+              "high": 37
+            },
             "london": {
               "low": 33,
               "typical": 35,
@@ -982,6 +1014,11 @@
           "typical": 14,
           "high": 18.5,
           "cities": {
+            "birmingham": {
+              "low": 6.5,
+              "typical": 9.5,
+              "high": 12.5
+            },
             "london": {
               "low": 11.5,
               "typical": 13,
@@ -1144,7 +1181,14 @@
           "low": 10,
           "typical": 15,
           "high": 20,
-          "unit": "per m²"
+          "unit": "per m²",
+          "cities": {
+            "cardiff": {
+              "low": 8.5,
+              "typical": 12.5,
+              "high": 16.5
+            }
+          }
         },
         {
           "key": "paint-door",
@@ -1193,6 +1237,11 @@
           "typical": 770,
           "high": 1155,
           "cities": {
+            "london": {
+              "low": 317,
+              "typical": 618,
+              "high": 927
+            },
             "cardiff": {
               "low": 375,
               "typical": 730,
@@ -1212,6 +1261,11 @@
           "typical": 1420,
           "high": 2495,
           "cities": {
+            "birmingham": {
+              "low": 616,
+              "typical": 1093,
+              "high": 1920
+            },
             "cardiff": {
               "low": 760,
               "typical": 1350,
@@ -1615,14 +1669,48 @@
           "name": "Repair a section of decking",
           "low": 150,
           "typical": 230,
-          "high": 350
+          "high": 350,
+          "cities": {
+            "birmingham": {
+              "low": 124,
+              "typical": 190,
+              "high": 289
+            },
+            "london": {
+              "low": 170,
+              "typical": 261,
+              "high": 397
+            }
+          }
         },
         {
           "key": "external-door",
           "name": "Fit an external door",
           "low": 350,
           "typical": 420,
-          "high": 500
+          "high": 500,
+          "cities": {
+            "sheffield": {
+              "low": 194,
+              "typical": 233,
+              "high": 277
+            },
+            "birmingham": {
+              "low": 186,
+              "typical": 223,
+              "high": 265
+            },
+            "cardiff": {
+              "low": 194,
+              "typical": 233,
+              "high": 277
+            },
+            "london": {
+              "low": 246,
+              "typical": 295,
+              "high": 351
+            }
+          }
         }
       ],
       "included": "Labour, fixings, hinges and handles reused, clearing offcuts.",
@@ -1968,6 +2056,16 @@
           "typical": 310,
           "high": 465,
           "cities": {
+            "birmingham": {
+              "low": 123,
+              "typical": 190,
+              "high": 285
+            },
+            "cardiff": {
+              "low": 123,
+              "typical": 190,
+              "high": 285
+            },
             "london": {
               "low": 240,
               "typical": 370,
@@ -2117,7 +2215,19 @@
           "low": 60,
           "typical": 65,
           "high": 70,
-          "unit": "per metre"
+          "unit": "per metre",
+          "cities": {
+            "sheffield": {
+              "low": 50.5,
+              "typical": 54.5,
+              "high": 58.5
+            },
+            "birmingham": {
+              "low": 50.5,
+              "typical": 54.5,
+              "high": 58.5
+            }
+          }
         },
         {
           "key": "gutter-joint",
@@ -2425,6 +2535,11 @@
           "typical": 15.5,
           "high": 19.5,
           "cities": {
+            "birmingham": {
+              "low": 9.5,
+              "typical": 12,
+              "high": 15
+            },
             "london": {
               "low": 9.5,
               "typical": 14,
@@ -2616,7 +2731,14 @@
           "low": 100,
           "typical": 120,
           "high": 140,
-          "unit": "per hour"
+          "unit": "per hour",
+          "cities": {
+            "london": {
+              "low": 66,
+              "typical": 79,
+              "high": 92
+            }
+          }
         },
         {
           "key": "garden-tidy",
@@ -2670,6 +2792,11 @@
           "typical": 170,
           "high": 275,
           "cities": {
+            "cardiff": {
+              "low": 88,
+              "typical": 143,
+              "high": 231
+            },
             "london": {
               "low": 145,
               "typical": 235,
@@ -2783,6 +2910,11 @@
           "typical": 875,
           "high": 980,
           "cities": {
+            "london": {
+              "low": 349,
+              "typical": 611,
+              "high": 684
+            },
             "cardiff": {
               "low": 475,
               "typical": 630,
@@ -2797,6 +2929,21 @@
           "typical": 1175,
           "high": 1760,
           "cities": {
+            "sheffield": {
+              "low": 420,
+              "typical": 617,
+              "high": 924
+            },
+            "birmingham": {
+              "low": 621,
+              "typical": 912,
+              "high": 1366
+            },
+            "london": {
+              "low": 511,
+              "typical": 750,
+              "high": 1123
+            },
             "cardiff": {
               "low": 760,
               "typical": 970,
@@ -2909,6 +3056,11 @@
           "typical": 250,
           "high": 300,
           "cities": {
+            "london": {
+              "low": 158,
+              "typical": 226,
+              "high": 271
+            },
             "cardiff": {
               "low": 175,
               "typical": 230,
@@ -3023,6 +3175,16 @@
           "typical": 510,
           "high": 740,
           "cities": {
+            "sheffield": {
+              "low": 315,
+              "typical": 428,
+              "high": 621
+            },
+            "birmingham": {
+              "low": 297,
+              "typical": 404,
+              "high": 586
+            },
             "london": {
               "low": 375,
               "typical": 510,
@@ -3037,6 +3199,11 @@
           "typical": 98,
           "high": 130,
           "cities": {
+            "birmingham": {
+              "low": 62,
+              "typical": 86,
+              "high": 114
+            },
             "london": {
               "low": 71,
               "typical": 98,
