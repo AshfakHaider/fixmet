@@ -91,7 +91,8 @@
           "high": 175,
           "instantMax": {
             "london": 90,
-            "sheffield": 80
+            "sheffield": 80,
+            "cardiff": 132
           },
           "cities": {
             "london": {
@@ -101,7 +102,7 @@
             },
             "cardiff": {
               "low": 81,
-              "typical": 110,
+              "typical": 125,
               "high": 165
             },
             "sheffield": {
@@ -442,13 +443,19 @@
           "typical": 115,
           "high": 160,
           "instantMax": {
-            "london": 154
+            "london": 154,
+            "cardiff": 136
           },
           "cities": {
             "london": {
               "low": 76,
               "typical": 130,
               "high": 185
+            },
+            "cardiff": {
+              "low": 63,
+              "typical": 130,
+              "high": 152
             }
           }
         },
@@ -645,6 +652,16 @@
               "low": 43,
               "typical": 50,
               "high": 70
+            },
+            "birmingham": {
+              "low": 40,
+              "typical": 51,
+              "high": 66
+            },
+            "sheffield": {
+              "low": 36,
+              "typical": 51,
+              "high": 59
             }
           }
         },
@@ -673,6 +690,11 @@
               "low": 137,
               "typical": 205,
               "high": 260
+            },
+            "birmingham": {
+              "low": 112,
+              "typical": 210,
+              "high": 241
             }
           }
         },
@@ -692,6 +714,11 @@
               "low": 155,
               "typical": 195,
               "high": 235
+            },
+            "birmingham": {
+              "low": 148,
+              "typical": 245,
+              "high": 282
             }
           }
         },
@@ -711,6 +738,11 @@
               "low": 185,
               "typical": 275,
               "high": 410
+            },
+            "birmingham": {
+              "low": 176,
+              "typical": 305,
+              "high": 387
             }
           }
         },
@@ -787,6 +819,11 @@
               "low": 38,
               "typical": 70,
               "high": 100
+            },
+            "birmingham": {
+              "low": 36,
+              "typical": 76,
+              "high": 99
             }
           }
         },
@@ -906,6 +943,11 @@
               "low": 29,
               "typical": 33,
               "high": 37
+            },
+            "birmingham": {
+              "low": 25,
+              "typical": 38,
+              "high": 44
             }
           }
         },
@@ -2153,6 +2195,9 @@
           "low": 12,
           "typical": 24,
           "high": 34,
+          "instantMax": {
+            "cardiff": 30
+          },
           "cities": {
             "london": {
               "low": 19,
@@ -2161,7 +2206,7 @@
             },
             "cardiff": {
               "low": 11,
-              "typical": 23,
+              "typical": 28,
               "high": 33
             }
           }
@@ -2297,12 +2342,12 @@
           "cities": {
             "london": {
               "low": 3,
-              "typical": 3.5,
+              "typical": 3.8,
               "high": 7.5
             },
             "cardiff": {
               "low": 3,
-              "typical": 3.5,
+              "typical": 3.8,
               "high": 5.5
             }
           },
@@ -2322,7 +2367,7 @@
             },
             "cardiff": {
               "low": 4,
-              "typical": 4.5,
+              "typical": 5.2,
               "high": 6.5
             },
             "birmingham": {
@@ -2434,6 +2479,11 @@
           "typical": 73,
           "high": 98,
           "cities": {
+            "london": {
+              "low": 48,
+              "typical": 79,
+              "high": 93
+            },
             "cardiff": {
               "low": 48,
               "typical": 70,
@@ -2448,6 +2498,11 @@
           "typical": 135,
           "high": 175,
           "cities": {
+            "london": {
+              "low": 95,
+              "typical": 152,
+              "high": 175
+            },
             "cardiff": {
               "low": 95,
               "typical": 130,
@@ -2542,6 +2597,11 @@
               "typical": 66,
               "high": 76.5
             },
+            "birmingham": {
+              "low": 51,
+              "typical": 62.5,
+              "high": 72
+            },
             "sheffield": {
               "low": 42,
               "typical": 46.5,
@@ -2574,6 +2634,11 @@
               "low": 95,
               "typical": 120,
               "high": 145
+            },
+            "birmingham": {
+              "low": 85,
+              "typical": 125,
+              "high": 144
             }
           }
         },
@@ -2670,6 +2735,11 @@
               "low": 76,
               "typical": 105,
               "high": 140
+            },
+            "birmingham": {
+              "low": 68,
+              "typical": 114,
+              "high": 131
             }
           }
         },
@@ -2876,6 +2946,16 @@
               "low": 94,
               "typical": 165,
               "high": 280
+            },
+            "birmingham": {
+              "low": 89,
+              "typical": 185,
+              "high": 266
+            },
+            "sheffield": {
+              "low": 85,
+              "typical": 185,
+              "high": 252
             }
           }
         },
