@@ -44,6 +44,10 @@ export const site = {
     { name: 'Instagram', url: 'https://www.instagram.com/fixmetuk/' },
     { name: 'Facebook', url: 'https://www.facebook.com/fixmetuk/' },
   ],
+  // Verified directory and review profiles (used in Organization.sameAs only).
+  profiles: [
+    'https://www.yell.com/biz/fixmet-cardiff-11074403/',
+  ],
   // Google Search Console ownership check (kept from the old site).
   googleVerification: 'google1bf61f721282718c',
 };
