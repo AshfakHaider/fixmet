@@ -490,7 +490,7 @@ const organization = {
     addressCountry: 'GB',
   },
   // Profiles that are about Fixmet itself (App Store, Google Play, Companies House, official social profiles).
-  sameAs: [site.appStoreUrl, site.playStoreUrl, site.company.companiesHouseUrl, ...site.socials.map((s) => s.url)],
+  sameAs: [site.appStoreUrl, site.playStoreUrl, site.company.companiesHouseUrl, ...site.socials.map((s) => s.url), ...(site.profiles ?? [])],
 };
 const website = {
   '@type': 'WebSite',
