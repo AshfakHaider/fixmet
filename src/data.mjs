@@ -580,7 +580,7 @@ export const jobPages = [
     faqs: [['Who pays for a blocked shared drain?', 'Inside your boundary the pipe is usually yours to fix. Shared sewers and drains outside your property are usually the water company\'s. If several homes back up at once, call your water company first.']],
   },
   {
-    slug: 'leak-repair', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['burst-pipe-what-to-do', 'frozen-pipes-prevent-and-thaw'], jobKeys: ['fix-leak', 'burst-pipe', 'leak-detection'],
+    slug: 'leak-repair', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['hidden-water-leak', 'burst-pipe-what-to-do', 'frozen-pipes-prevent-and-thaw'], jobKeys: ['fix-leak', 'burst-pipe', 'leak-detection'],
     local: {
       cardiff: {
         heading: 'Leaks in Cardiff terraces and flats',
@@ -636,7 +636,7 @@ export const jobPages = [
     faqs: [['Can you fix a concealed cistern?', 'Yes, if there is an access panel. Without one, the panel or boxing may need to be opened, which takes longer and is shown in your price.']],
   },
   {
-    slug: 'tap-replacement', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], jobKeys: ['replace-tap', 'outside-tap'],
+    slug: 'tap-replacement', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['dripping-tap-fix-or-replace'], jobKeys: ['replace-tap', 'outside-tap'],
     name: 'Tap replacement',
     what: 'Swapping a kitchen or bathroom tap, or fitting a new outside tap.',
     included: ['Removing the old tap', 'Fitting your new tap and connecting it', 'Checking for leaks'],
@@ -833,7 +833,7 @@ export const jobPages = [
     time: 'Small tile repairs usually take 1 to 3 hours. Finding a hidden leak can take longer.',
     factors: ['Height and access: scaffold or a tower adds cost', 'Tiles, slate or a flat roof', 'Whether the leak is at a chimney, valley or flashing'],
     tryFirst: ['Put a bucket under the drip and move anything valuable', 'Check the loft with a torch for wet patches, and photograph them', 'Don\'t go on the roof yourself'],
-    guides: ['leaking-garage-roof'],
+    guides: ['roof-leaking-in-rain', 'leaking-garage-roof'],
     faqs: [['Is the price fixed for a roof repair?', 'Roofing prices are guides. Your photos give a guide price, and the roofer confirms it when they can see the roof, before any work starts.']],
   },
   {

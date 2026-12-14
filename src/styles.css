@@ -574,6 +574,8 @@ body.menu-open { overflow: hidden; }
 /* Price guides: ranges, what's included, what can raise the price */
 .prices td.range { white-space: nowrap; }
 .prices td:nth-child(2), .prices th:nth-child(2) { text-align: right; }
+/* Word tables in guides (what you see / what it means): left-aligned, wrapping. */
+.prices--text td:nth-child(2), .prices--text th:nth-child(2) { width: 42%; text-align: left; white-space: normal; }
 .prices .unit { color: var(--ink-3); font-size: .8rem; font-weight: 400; }
 .guide-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
 .guide-grid h3 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin-bottom: 8px; }

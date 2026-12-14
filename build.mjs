@@ -2688,6 +2688,79 @@ function garageRoofVisual() {
 </figure>`;
 }
 
+// A pitched roof cut away: the weak points, and how water runs along the
+// timbers before it drips, so the stain is rarely under the hole.
+function roofLeakVisual() {
+  return `<figure class="visual visual--plain"><figcaption>Why the stain is rarely under the hole</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 320" role="img" aria-label="A house roof cut away. Rain gets in at a slipped tile halfway up the slope, runs down the inside of the roof along the timber, then drips onto the ceiling lower down, where the stain appears. Other weak points are the ridge, the flashing around the chimney and the gutter at the edge.">
+    <rect x="80" y="216" width="480" height="90" class="gf-wall"/>
+    <rect x="424" y="46" width="42" height="84" class="gf-wall"/>
+    <path d="M60 206 L320 46 L580 206" class="gf-roof"/>
+    <path d="M80 214 h480" class="dg-deck"/>
+    <path d="M416 108 l10 -10 M464 138 l10 -8" class="dg-flash"/>
+    <path d="M216 96 l26 -16" class="dg-flash"/>
+    <path d="M226 106 L156 150 V210" class="gf-spill"/>
+    <ellipse cx="156" cy="218" rx="34" ry="6" class="dg-stain"/>
+    <rect x="574" y="202" width="26" height="12" rx="4" class="gf-gutter"/>
+    <text x="320" y="26" class="fb-label" text-anchor="middle">Ridge tiles</text>
+    <text x="24" y="60" class="fb-label fb-warn">Rain gets in here</text><path d="M146 64 L212 84" class="fb-arrow"/>
+    <text x="196" y="160" class="fb-label">It runs along the timber</text><path d="M194 154 L176 144" class="fb-arrow"/>
+    <text x="486" y="70" class="fb-label">Chimney flashing</text><path d="M484 74 L474 122" class="fb-arrow"/>
+    <text x="540" y="180" class="fb-label">Gutter</text><path d="M572 186 L584 200" class="fb-arrow"/>
+    <text x="104" y="258" class="fb-label fb-warn">The stain shows here</text><path d="M156 242 L156 228" class="fb-arrow"/>
+    <text x="104" y="284" class="fb-small">Ceiling below the loft</text>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}Look from the ground or from inside the loft. Never go up on a wet roof.</p>
+</figure>`;
+}
+
+// The water meter test: meter, supply pipe and inside stop tap.
+function meterTestVisual() {
+  return `<figure class="visual visual--plain"><figcaption>What the water meter test tells you</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 320" role="img" aria-label="Water runs from the meter in the pavement, through the supply pipe under the front garden, to the inside stop tap, then to the taps, toilet and appliances. With the stop tap closed, a meter that still moves points to the supply pipe. A meter that stops points to a leak inside the home.">
+    <path d="M20 176 h280" class="dg-line"/>
+    <rect x="300" y="36" width="320" height="140" rx="4" class="gf-wall"/>
+    <path d="M74 212 H340 V120 H560" class="dg-pipe"/>
+    <path d="M430 120 V92 M500 120 V92 M560 125 V92" class="dg-pipe"/>
+    <rect x="46" y="186" width="64" height="48" rx="8" class="fb-unit fb-rcd"/><circle cx="78" cy="210" r="14" class="fb-test"/><text x="78" y="214" class="fb-tiny" text-anchor="middle">m³</text>
+    <rect x="324" y="136" width="32" height="24" rx="5" class="dg-seal"/>
+    <text x="78" y="166" class="fb-label" text-anchor="middle">1. Water meter</text>
+    <text x="196" y="198" class="fb-label" text-anchor="middle">Supply pipe</text>
+    <text x="366" y="154" class="fb-label">2. Inside stop tap</text>
+    <text x="495" y="66" class="fb-label" text-anchor="middle">Taps, toilet, appliances</text>
+    <text x="20" y="268" class="fb-label fb-warn">Stop tap closed, meter still moves:</text><text x="20" y="288" class="fb-label">the leak is likely on the supply pipe</text>
+    <text x="340" y="268" class="fb-label fb-warn">Stop tap closed, meter stops:</text><text x="340" y="288" class="fb-label">the leak is likely inside your home</text>
+  </svg></div>
+  <p class="visual-note">${icon('camera', 16)}Photograph the meter at the start and end, so you can compare every digit.</p>
+</figure>`;
+}
+
+// The two kinds of tap: a rubber washer on a seat, and a ceramic cartridge.
+function tapTypesVisual() {
+  return `<figure class="visual visual--plain"><figcaption>Washer tap or ceramic cartridge?</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 320" role="img" aria-label="Two taps cut away. The washer tap on the left has a spindle that presses a rubber washer onto a metal seat, and takes several turns to close. The cartridge tap on the right has a ceramic cartridge under a lever, and closes in a quarter turn or one lift.">
+    <path d="M180 188 H82 V226" class="dg-pipe"/>
+    <path d="M180 290 V206" class="dg-pipe"/>
+    <rect x="156" y="112" width="48" height="92" rx="8" class="fb-box"/>
+    <rect x="173" y="74" width="14" height="90" class="dg-part"/>
+    <rect x="132" y="56" width="96" height="18" rx="9" class="dg-bracket"/>
+    <rect x="162" y="164" width="36" height="11" rx="3" class="dg-seal"/>
+    <path d="M82 236 v22" class="gf-spill"/>
+    <text x="180" y="30" class="fb-label" text-anchor="middle">Washer tap: several turns</text>
+    <text x="222" y="152" class="fb-label fb-warn">Rubber washer</text><text x="222" y="170" class="fb-small">on a metal seat</text><path d="M220 158 L202 168" class="fb-arrow"/>
+    <path d="M490 188 H392 V226" class="dg-pipe"/>
+    <path d="M490 290 V206" class="dg-pipe"/>
+    <rect x="462" y="104" width="56" height="100" rx="8" class="fb-box"/>
+    <rect x="472" y="112" width="36" height="62" rx="5" class="dg-float"/>
+    <path d="M480 94 h20 l72 -22 v14 l-66 22 h-26 z" class="dg-bracket"/>
+    <path d="M392 236 v22" class="gf-spill"/>
+    <text x="490" y="30" class="fb-label" text-anchor="middle">Cartridge tap: quarter turn or lever</text>
+    <text x="532" y="142" class="fb-label fb-warn">Ceramic</text><text x="532" y="160" class="fb-label fb-warn">cartridge</text><path d="M530 144 L510 144" class="fb-arrow"/>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}Turn the water off and open the tap to check it has stopped before you take anything apart.</p>
+</figure>`;
+}
+
 // ---------- blog ----------
 
 const postDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -2707,6 +2780,9 @@ const blogHelpers = {
   cistern: cisternVisual,
   gutterJoint: gutterJointVisual,
   garageRoof: garageRoofVisual,
+  roofLeak: roofLeakVisual,
+  meterTest: meterTestVisual,
+  tapTypes: tapTypesVisual,
   eicrCodes: eicrCodesVisual,
   from: (tradeSlug, townSlug) => gbp(fromPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),
   day: (tradeSlug, townSlug) => gbp(dayPrice(trades.find((t) => t.slug === tradeSlug), townBySlug[townSlug])),

@@ -149,4 +149,19 @@ export const photos = {
     url: 'https://www.pexels.com/photo/a-man-using-power-tool-4981794/',
     licence: 'Pexels License (free to use, no credit required)',
   },
+  // Leak, tap and roof guides (Pexels, added 15 Dec 2026).
+  'chrome-tap-dripping': {
+    w: 1400, h: 933,
+    author: 'Zulfugar Karimov',
+    source: 'Pexels',
+    url: 'https://www.pexels.com/photo/close-up-of-water-faucet-dripping-in-bathroom-34295406/',
+    licence: 'Pexels License (free to use, no credit required)',
+  },
+  'rain-on-roof-tiles': {
+    w: 1400, h: 933,
+    author: 'Adrien Olichon',
+    source: 'Pexels',
+    url: 'https://www.pexels.com/photo/photo-of-roof-while-raining-2663254/',
+    licence: 'Pexels License (free to use, no credit required)',
+  },
 };

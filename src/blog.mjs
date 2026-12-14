@@ -1466,4 +1466,234 @@ ${h.prices('roofer', 'london', ['roof-leak', 'flat-roof-m2', 'lead-flashing-m', 
       ['Who repairs the roof on a garage block?', 'If you rent the garage from a council or housing association, usually them. If you own it on a lease, check the lease: the freeholder may be responsible. Freehold owners repair their own roof.'],
     ],
   },
+  {
+    slug: 'hidden-water-leak',
+    cardPhoto: 'plumber-wrench',
+    seoTitle: 'Hidden water leak? How to check your home, step by step',
+    seoDescription: 'The signs of a hidden water leak, the water meter test, what to check if you have no meter, who fixes the supply pipe, and when to call a plumber.',
+    title: 'Hidden water leak? How to check your home and when to call a plumber',
+    description: 'The signs of a hidden water leak, how to do the water meter test, what to check if you have no meter, who fixes the supply pipe, and what a plumber does to find it.',
+    date: '2026-12-15',
+    trade: 'plumber',
+    image: { eyebrow: 'Guide · Plumbing', icons: ['plumber', 'search', 'check'], alt: 'Fixmet guide: how to check for a hidden water leak' },
+    body: (h) => `
+<p>If your water bill has jumped, a damp patch is growing or the pressure has dropped, you may have a leak you can't see. <strong>The quickest check is your water meter: turn off everything that uses water, and see if the meter still moves.</strong> If it does, water is escaping somewhere. No meter? You can still narrow it down room by room. Here's how to do both, and when it's time to stop looking and call a plumber.</p>
+<h2>Signs of a hidden leak</h2>
+<ul>
+<li><strong>A higher water bill</strong> when you haven't used more (if you're on a meter).</li>
+<li><strong>A damp patch, stain or bubbling paint</strong> that doesn't dry out, or keeps coming back.</li>
+<li><strong>The sound of running water</strong> when every tap is off. It's easiest to hear at night.</li>
+<li><strong>Lower water pressure</strong> than usual, when your neighbours' is fine.</li>
+<li><strong>A warm spot on the floor</strong>, which can mean a leaking hot water or heating pipe.</li>
+<li><strong>A musty smell</strong>, lifting floor tiles or swollen skirting boards.</li>
+<li><strong>A patch of garden or path that stays wet</strong> in dry weather, between the street and your home.</li>
+</ul>
+<p>If water is near lights, sockets or the fuse box, or a ceiling is sagging, skip the tests. Turn off the stop tap, keep out from under the ceiling, and see <a href="/blog/burst-pipe-what-to-do/">what to do in the first 10 minutes</a>.</p>
+<h2>The water meter test</h2>
+${h.meterTest()}
+${h.steps('How to check for a leak with your water meter', [
+  ['close', 'Stop using water', 'Turn off taps, the washing machine and the dishwasher. Wait about 30 minutes so cisterns and tanks can fill.'],
+  ['camera', 'Read the meter', 'It may be in the pavement under a small cover, under the sink or in a hall cupboard. Photograph every digit, including the red ones.'],
+  ['clock', 'Wait, then read it again', 'Leave it for at least 30 minutes without using any water. A slow leak may need a few hours to show. If the number has gone up, water is escaping.'],
+  ['plumber', 'Close the inside stop tap', 'Usually under the kitchen sink. Turn it clockwise, then open a cold tap to check the water has stopped. Read the meter again after another 30 minutes.'],
+  ['check', 'Compare', 'If the meter still moves, the leak is likely on the supply pipe outside. If it stops, the leak is likely inside your home.'],
+])}
+<p>Don't force a stiff stop tap: old ones can snap or start leaking. If it won't turn, leave it for a plumber. In a block of flats, check that the meter you're reading is yours, because it may be in a shared cupboard.</p>
+<h2>No water meter? Check these instead</h2>
+<p>Many homes don't have a meter, including plenty of older London flats. Start with the most common places, using a torch and some dry tissue:</p>
+<ul>
+<li><strong>Toilets.</strong> Put a few drops of food colouring in the cistern and don't flush for 30 minutes. Colour in the pan means it's leaking. See <a href="/blog/toilet-running-leaking-or-blocked/">how to fix a running toilet</a>.</li>
+<li><strong>Under sinks and basins.</strong> Wipe each joint and valve with dry tissue, then run the water and wipe again.</li>
+<li><strong>Baths and showers.</strong> Look at the ceiling below. If a stain only grows after someone showers, the cause is often the sealant, grout or waste pipe, not a supply pipe.</li>
+<li><strong>Washing machine and dishwasher.</strong> Pull them out carefully and check the hoses and the floor behind.</li>
+<li><strong>Radiators and valves.</strong> Feel under each valve, and look for rust marks or green crust on copper pipe.</li>
+<li><strong>The hot water cylinder</strong>, if you have one: check around its base and its pipes.</li>
+</ul>
+<p>If your boiler keeps losing pressure, the heating side may be leaking. Check the radiators and valves first. If they're dry, the boiler itself needs a Gas Safe registered engineer: Fixmet doesn't do gas or boiler work.</p>
+<h2>Is it a leak, rain or condensation?</h2>
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">How to tell a leaking pipe from rain and condensation</caption><thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th></tr></thead><tbody>
+<tr><td>Wet all the time, whatever the weather</td><td>A leaking supply or heating pipe</td></tr>
+<tr><td>Wet after a bath, shower or wash</td><td>A waste pipe, seal or grout</td></tr>
+<tr><td>Worse during or after rain</td><td>The roof, a gutter or an outside wall</td></tr>
+<tr><td>Beads of water and mould in cold corners and around windows</td><td>Condensation</td></tr>
+</tbody></table></div>
+<p>A trick that helps: draw round the edge of the damp patch in pencil and write the date. A patch that grows past the line is still being fed. If it follows the rain, read <a href="/blog/roof-leaking-in-rain/">what to do when a roof leaks</a> or check for <a href="/blog/blocked-gutters-signs-and-risks/">blocked gutters</a>.</p>
+<h2>Who fixes it: you, your landlord or the water company?</h2>
+<ul>
+<li><strong>Inside your home:</strong> the owner.</li>
+<li><strong>The supply pipe</strong>, from the edge of your property to your stop tap: usually the owner too. Call your water company before you pay for anything, because some offer help with supply pipe leaks.</li>
+<li><strong>The water main and the pipe in the street:</strong> the water company.</li>
+<li><strong>Rented homes:</strong> report it to your landlord or agent in writing, with photos. Repairs to the water pipes are usually theirs to arrange.</li>
+<li><strong>Flats:</strong> if the water is coming from above, tell your neighbour and the managing agent straight away. Shared pipes are usually the freeholder's responsibility, so check your lease.</li>
+</ul>
+<p>If you're on a meter, ask your water company about a leak allowance once it's fixed. Many will take some of the wasted water off the bill, but there are conditions and time limits.</p>
+<h2>Stop and call a plumber if</h2>
+<ul>
+<li>the meter test shows a leak indoors and you can't find it</li>
+<li>a ceiling, wall or floor is getting wetter</li>
+<li>the stop tap is stuck, leaking or won't shut the water off</li>
+<li>you'd need to lift floors, remove tiles or cut into a wall to see the pipe</li>
+<li>a joint keeps dripping after you've wiped it dry</li>
+</ul>
+${h.photo('plumber-wrench', 'Gloved hands fitting pipework with a wrench', 'A leak you can reach is usually a quick repair. Finding a hidden one is what takes the time.')}
+<h2>What a plumber does to find a hidden leak</h2>
+<p>They'll usually start by repeating the checks above and shutting off one section of pipe at a time. If that doesn't find it, leak detection equipment can help: listening devices that pick up escaping water, thermal cameras for hot pipes, and tracer gas or pressure tests for pipes under floors. The aim is to open up one small area, not the whole floor.</p>
+<p>Check your home insurance before the work starts. Some policies include "trace and access", which covers finding a leak and making good afterwards. Take photos as you go and keep the invoice.</p>
+<h2>Typical prices</h2>
+<p>Fixing a leak you can see costs far less than tracing one you can't. In London and Croydon, typical prices are:</p>
+${h.prices('plumber', 'london', ['fix-leak', 'leak-detection', 'stopcock'])}
+<p>In Cardiff, fixing a leak you can see is typically about {job:plumber/fix-leak/cardiff}. To book, see <a href="/plumber/london/leak-repair/">leak repair in London</a>, <a href="/plumber/cardiff/leak-repair/">in Cardiff</a> or <a href="/plumber/croydon/">plumbers in Croydon</a>. If water is pouring out and won't stop, see <a href="/emergency-plumber/london/">emergency plumbers in London</a>.</p>`,
+    faqs: [
+      ['How can I tell if I have a hidden water leak?', 'Turn off everything that uses water and read your water meter, then read it again after at least 30 minutes. If the number has gone up, water is escaping. Other signs are a damp patch that never dries, the sound of running water and lower pressure.'],
+      ['How do I check for a leak without a water meter?', 'Check the most common places with a torch and dry tissue: toilets (use food colouring in the cistern), under sinks, behind the washing machine and dishwasher, and around radiator valves. If you find nothing and the damp is growing, call a plumber.'],
+      ['Who is responsible for a leak on the supply pipe?', 'Usually the property owner, from the edge of the property to the inside stop tap. The water company looks after the main and the pipe in the street. Call your water company first, because some offer help.'],
+      ['Does home insurance cover finding a water leak?', 'Some policies include trace and access, which covers finding the leak and repairing the damage done to reach it. Check your policy, or ask your insurer, before the work starts.'],
+      ['How much does it cost to find a hidden leak in London?', 'Leak detection is typically about {job:plumber/leak-detection/london} in London. Fixing a leak you can already see is typically about {job:plumber/fix-leak/london}.'],
+    ],
+  },
+  {
+    slug: 'dripping-tap-fix-or-replace',
+    cardPhoto: 'chrome-tap-dripping',
+    seoTitle: 'Dripping tap: fix it yourself or replace it?',
+    seoDescription: 'Why taps drip, how to tell a washer tap from a ceramic cartridge, how to fix it safely, and when a new tap or a plumber makes more sense.',
+    title: 'Dripping tap: fix it yourself, or replace it?',
+    description: 'Why taps drip, how to tell a washer tap from a ceramic cartridge, what you can safely do yourself, and when a new tap or a plumber makes more sense.',
+    date: '2026-12-15',
+    trade: 'plumber',
+    image: { eyebrow: 'Guide · Plumbing', icons: ['plumber', 'check', 'handyman'], alt: 'Fixmet guide: fix or replace a dripping tap' },
+    body: (h) => `
+<p><strong>Most dripping taps need one small part: a rubber washer or a ceramic cartridge.</strong> If you can turn the water off and the tap is otherwise in good condition, it's often a job you can do yourself. Replace the tap if the body is cracked or corroded, parts aren't available, or it starts dripping again soon after a repair. Here's how to tell which tap you have and which way to go.</p>
+${h.photo('chrome-tap-dripping', 'Water dripping from the end of a curved chrome tap', 'A steady drip from the spout usually means a worn washer or cartridge inside the tap.')}
+<h2>Where is it dripping from?</h2>
+<ul>
+<li><strong>The end of the spout:</strong> the washer or cartridge isn't closing fully. This is the most common one.</li>
+<li><strong>Around the handle</strong>, when the tap is on: a worn seal (O-ring or gland) around the spindle.</li>
+<li><strong>The base of a swivel spout:</strong> the O-rings where the spout turns.</li>
+<li><strong>Under the sink:</strong> a loose connection or a failing flexible hose. Turn off the water and deal with this one first, because a hose can burst.</li>
+</ul>
+<h2>Which type of tap do you have?</h2>
+${h.tapTypes()}
+<ul>
+<li><strong>Washer tap:</strong> you turn it several times, and it feels like you're screwing it down. Common on older pillar taps.</li>
+<li><strong>Ceramic cartridge tap:</strong> it goes from off to full in a quarter turn, or has a single lever. Most modern mixers are like this.</li>
+</ul>
+<h2>What you can safely do yourself</h2>
+${h.steps('How to fix a dripping tap', [
+  ['close', 'Turn the water off', 'Use the isolation valve under the sink: a quarter turn with a flat screwdriver. If there isn’t one, close the main stop tap. Open the tap to check the water has stopped.'],
+  ['shield', 'Put the plug in', 'Lay a towel in the sink too. Small screws vanish down the plughole, and dropped tools chip basins.'],
+  ['handyman', 'Take the handle off', 'The screw is often under the hot or cold cap, or a small plug on a lever. Photograph each step so you can put it back.'],
+  ['search', 'Take out the old part', 'Unscrew the valve with a spanner, holding the tap body steady. Take the old washer or cartridge to the shop: cartridges have to match exactly.'],
+  ['check', 'Refit and test', 'Wipe off any limescale, fit the new part and tighten it gently. Turn the water back on slowly and check for drips, including under the sink.'],
+])}
+<p>For a hot tap, check the isolation valve really has stopped the flow. Hot water from a storage cylinder may have its own valve, so the main stop tap won't always stop it straight away. If hot water keeps coming, put the tap back together and call a plumber.</p>
+<p><strong>Don't just turn the tap off harder.</strong> It crushes the washer, can damage the metal seat underneath, and the drip comes back worse.</p>
+<h2>London's hard water makes taps drip sooner</h2>
+<p>London and Croydon have hard water. Limescale builds up on washers, seats and cartridges and stops them closing properly. If a new washer drips within weeks, the metal seat it presses on may be rough or pitted. A plumber can often smooth it with a reseating tool. Cardiff's water is much softer, so there it's more likely to be plain wear.</p>
+<h2>Repair or replace? A quick guide</h2>
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">When to repair a dripping tap and when to replace it</caption><thead><tr><th scope="col">What you find</th><th scope="col">Best choice</th></tr></thead><tbody>
+<tr><td>First drip, tap in good condition</td><td>Repair: new washer or cartridge</td></tr>
+<tr><td>Drips again weeks after a new washer</td><td>Repair: have the seat checked</td></tr>
+<tr><td>You can't find a matching cartridge</td><td>Replace</td></tr>
+<tr><td>Cracked, badly corroded or leaking in more than one place</td><td>Replace</td></tr>
+<tr><td>You're redoing the kitchen or bathroom soon</td><td>Repair now, replace with the rest</td></tr>
+</tbody></table></div>
+<p>If you replace it, check three things before you buy: how many holes your sink or basin has, the size of the tap's connections, and whether it suits your water pressure. Some mixers need higher pressure than a tank-fed system gives.</p>
+<h2>Stop and call a plumber if</h2>
+<ul>
+<li>the isolation valve or stop tap won't turn, or leaks when you touch it</li>
+<li>a nut is seized and the whole tap starts to twist</li>
+<li>it still drips after a new washer or cartridge</li>
+<li>water is coming from under the sink, or from a hose or pipe</li>
+<li>it's a boiling water tap, or a shower or bath valve set into the wall</li>
+</ul>
+<h2>Can it wait?</h2>
+<p>A slow drip isn't an emergency, but it's worth fixing soon. It can waste thousands of litres a year, which you pay for if you're on a meter, and it leaves limescale stains on the basin. It's a good job to book ahead, at a normal daytime price. See <a href="/blog/emergency-plumber-vs-booking-ahead/">when you need an emergency plumber and when you can book ahead</a>.</p>
+<h2>Renting? Who fixes a dripping tap</h2>
+<p>Usually the landlord, who is normally responsible for keeping basins, sinks, baths and the water pipes in repair. Report it in writing with a photo or short video. Landlords: check every tap as part of your <a href="/blog/landlord-checklist-between-tenants/">between-tenants checklist</a>, when the home is empty and several small jobs can be done in one visit.</p>
+<h2>Typical prices</h2>
+<p>In London and Croydon, typical prices for tap jobs are:</p>
+${h.prices('plumber', 'london', ['fix-leak', 'replace-tap', 'outside-tap'])}
+<p>You buy the new tap, and the price is for the labour. In Cardiff, replacing a tap is typically about {job:plumber/replace-tap/cardiff}. To book, see <a href="/plumber/london/tap-replacement/">tap replacement in London</a>, <a href="/plumber/cardiff/tap-replacement/">in Cardiff</a> or <a href="/plumber/croydon/">plumbers in Croydon</a>. Got a toilet that won't stop running as well? Read <a href="/blog/toilet-running-leaking-or-blocked/">what you can fix yourself</a>.</p>`,
+    faqs: [
+      ['Why is my tap dripping when it is turned off?', 'Usually a worn rubber washer (on taps that take several turns) or a worn ceramic cartridge (on quarter-turn and lever taps). Limescale can also stop either one closing properly.'],
+      ['Can I fix a dripping tap myself?', 'Often, yes, if you can turn the water off and get the matching part. Stop and call a plumber if a valve or nut is seized, or if it still drips after the new part goes in.'],
+      ['Is it better to repair or replace a dripping tap?', 'Repair it if the tap is in good condition and the part is available. Replace it if it is cracked or corroded, leaks in more than one place, or you cannot get a matching cartridge.'],
+      ['How much does it cost to replace a tap in London?', 'Typically about {job:plumber/replace-tap/london} for the labour. You buy the tap yourself.'],
+      ['Should a landlord fix a dripping tap?', 'Usually, yes. Landlords are normally responsible for keeping sinks, basins, baths and water pipes in repair. Report it in writing with a photo.'],
+    ],
+  },
+  {
+    slug: 'roof-leaking-in-rain',
+    cardPhoto: 'rain-on-roof-tiles',
+    seoTitle: 'Roof leaking in the rain? What to do first',
+    seoDescription: 'What to do in the first 10 minutes when your roof leaks, how to tell a roof leak from a pipe leak, how to find where rain gets in, and who to call in a flat.',
+    title: 'Roof leaking in the rain? What to do first, and how to tell where it’s coming in',
+    description: 'What to do in the first 10 minutes when your roof leaks, how to tell a roof leak from a pipe leak, how to find where the rain gets in, and who to call if you live in a flat.',
+    date: '2026-12-15',
+    trade: 'roofer',
+    image: { eyebrow: 'Guide · Roofing', icons: ['roofer', 'shield', 'check'], alt: 'Fixmet guide: what to do when your roof leaks in the rain' },
+    body: (h) => `
+<p><strong>Catch the water, keep away from wet electrics, and stay off the roof.</strong> A roofer usually can't make a lasting repair in heavy rain, so your first job is to limit the damage inside and work out where the water is coming from. It may not be the roof at all: a leaking pipe can look exactly the same from the room below. Here's what to do now, and how to tell the two apart.</p>
+<h2>The first 10 minutes</h2>
+${h.steps('What to do when water comes through the ceiling', [
+  ['electrician', 'Think about electrics first', 'If water is near a light or socket, don’t touch it or its switch. Turn the power off at the fuse box, only if you can reach it safely and it’s dry.'],
+  ['close', 'Keep clear of a bulging ceiling', 'A sagging ceiling can be holding a lot of water and may come down. Keep everyone, including pets, out of the room below it.'],
+  ['shield', 'Catch the drips', 'Use a bucket with an old towel in the bottom to stop splashes. Move furniture and rugs, and cover what you can’t move.'],
+  ['camera', 'Take photos and video', 'The drip, the stain and anything you can see from the ground outside. They help the roofer, and your insurer.'],
+  ['phone', 'Call for help', 'If water is pouring in or the ceiling is bulging, don’t wait for the rain to stop before you call.'],
+])}
+<h2>Is it the roof or a pipe?</h2>
+<p>Getting this right saves you paying the wrong person to come out.</p>
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">How to tell a roof leak from a leaking pipe</caption><thead><tr><th scope="col">What you notice</th><th scope="col">Points to</th></tr></thead><tbody>
+<tr><td>Starts during or soon after rain, then stops</td><td>The roof or gutter</td></tr>
+<tr><td>Only happens when the wind blows from one side</td><td>Flashing, or slipped tiles</td></tr>
+<tr><td>Carries on in dry weather</td><td>A pipe or tank</td></tr>
+<tr><td>Appears after someone has a bath or shower</td><td>A waste pipe, seal or grout</td></tr>
+<tr><td>There's a bathroom, tank or pipes above it</td><td>Check the plumbing first</td></tr>
+<tr><td>Widespread drips in the loft on cold, dry mornings</td><td>Condensation</td></tr>
+</tbody></table></div>
+<p>If it looks like a pipe, turn off the stop tap. If the drip slows, you need a plumber: see <a href="/plumber/london/leak-repair/">leak repair in London</a>, or <a href="/blog/hidden-water-leak/">how to check for a hidden leak</a>.</p>
+<h2>How to find where the rain gets in</h2>
+${h.roofLeak()}
+<p>Water can travel a long way along felt and timber before it drips. Look higher up the slope than the stain.</p>
+<ul>
+<li><strong>From the loft</strong>, if it's safe: take a torch and stand only on the joists or proper boards, never on the plasterboard between them. Look for wet timber, dark trails and daylight. Follow the trail uphill. Don't go up if water is near the wiring.</li>
+<li><strong>From the ground:</strong> look for slipped or missing tiles, lifted lead around the chimney, and gutters overflowing. Binoculars or a phone camera on zoom help.</li>
+<li><strong>Mark it:</strong> note how far the wet spot is from an outside wall and the chimney, so the roofer can find the same place from outside.</li>
+</ul>
+<h2>The usual causes</h2>
+<ul>
+<li><strong>Slipped, cracked or missing tiles or slates</strong>, often after high winds.</li>
+<li><strong>Flashing</strong> that has lifted or split, around chimneys, skylights and where an extension meets the house.</li>
+<li><strong>Loose ridge tiles</strong> or cracked mortar along the top of the roof.</li>
+<li><strong>Blocked valleys and gutters</strong>, which push water back under the tiles. See <a href="/blog/blocked-gutters-signs-and-risks/">the signs of blocked gutters</a>.</li>
+<li><strong>Split felt or failed seams</strong> on a flat roof. If it's over the garage, see <a href="/blog/leaking-garage-roof/">leaking garage roofs</a>.</li>
+</ul>
+${h.photo('rain-on-roof-tiles', 'Rain running down a tiled roof and over the edge', 'Heavy, wind-driven rain finds gaps that a light shower never reaches, so some roofs only leak in storms.')}
+<h2>What not to do</h2>
+<ul>
+<li><strong>Don't go on the roof</strong>, or up a ladder in wind or rain.</li>
+<li><strong>Don't seal it from the inside.</strong> It traps the water, which then finds another way through.</li>
+<li><strong>Don't switch the lights back on</strong> in that room until an electrician has checked any fitting that got wet.</li>
+<li><strong>Don't ignore it once it dries.</strong> Wet insulation and timber stay wet long after the ceiling looks dry.</li>
+</ul>
+<h2>Live in a flat? Tell the right person first</h2>
+<p>If you own a flat, the roof usually belongs to the freeholder or a residents' company, even if you're on the top floor. Report the leak to the managing agent in writing, with photos, and say if it's urgent. Check your lease before you book anyone yourself: you may not get the money back. If the water comes from the flat above, tell your neighbour as well.</p>
+<p>If you rent, tell your landlord or agent straight away. Repairs to the roof are normally the landlord's responsibility.</p>
+<h2>What a roofer will do</h2>
+<p>In bad weather the first visit is often to make it safe, for example with a sheet over the damaged area. The lasting repair usually waits for a dry spell, because many materials won't stick or set on a wet roof and it isn't safe to work up there. Then they'll trace the entry point, replace tiles or flashing, and check the felt and timber underneath. Scaffolding, if it's needed, adds to the cost.</p>
+<h2>Will insurance pay?</h2>
+<p>Buildings insurance often covers sudden storm damage, but not usually wear and tear or poor upkeep. Call your insurer early, ask before you agree to permanent repairs, and keep your photos and receipts. Reasonable emergency work to stop more damage is usually fine, but check with them.</p>
+<h2>Typical prices</h2>
+<p>Roofing jobs are hard to price exactly from photos, so these are guide prices, not fixed ones. The roofer confirms the price when they see the roof. In London and Croydon:</p>
+${h.prices('roofer', 'london', ['roof-leak', 'slipped-tiles', 'make-safe', 'roof-inspection'])}
+<p>See <a href="/roofer/london/roof-leak-repair/">roof leak repair in London</a>, <a href="/roofer/croydon/roof-leak-repair/">in Croydon</a> or <a href="/roofer/cardiff/roof-leak-repair/">in Cardiff</a> for local guide prices and to book.</p>`,
+    faqs: [
+      ['What should I do first if my roof is leaking?', 'Keep away from wet electrics and any bulging ceiling, catch the water, move what you can and take photos. Do not go on the roof. If water is pouring in or the ceiling is sagging, call for help straight away.'],
+      ['How do I know if it is the roof or a pipe?', 'A roof leak follows the rain. A leak that carries on in dry weather, or appears after someone uses the bath or shower, is more likely to be plumbing. Turning off the stop tap helps you check.'],
+      ['Can a roofer fix a leak while it is raining?', 'They can often make it safe with a temporary cover if the weather allows. The lasting repair usually waits for a dry spell, because many materials will not stick to a wet roof.'],
+      ['Who pays for a roof leak in a flat?', 'Usually the freeholder or residents\' company arranges it and shares the cost through the service charge. Check your lease and report it to the managing agent in writing.'],
+      ['Does home insurance cover a leaking roof?', 'Often if a storm caused sudden damage, but not usually for wear and tear or poor upkeep. Call your insurer early and keep photos and receipts.'],
+    ],
+  },
 ];
