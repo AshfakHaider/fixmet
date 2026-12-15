@@ -220,6 +220,7 @@ export const trades = [
   {
     slug: 'builder',
     guide: 'builder',
+    soon: true,
     name: 'Builder',
     plural: 'builders',
     service: 'building work',
