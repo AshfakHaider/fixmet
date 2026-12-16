@@ -1673,6 +1673,12 @@ function jobPage(job, trade, town) {
   // Local advice for this job in this city (job.local[city]), with {range:key}
   // filled from the price guide, plus a link to the city's price guide post.
   const fillRange = (text) => text.replace(/\{range:([a-z0-9-]+)\}/g, (_, key) => rangeText(trade, key, town));
+  // Fixed-price add-ons for this page's jobs (e.g. appliances with an end of
+  // tenancy clean), at the app's price for the city (London's elsewhere).
+  const addOns = (trade.guideData.addOns ?? [])
+    .filter((a) => a.forJobs.some((k) => job.jobKeys.includes(k)))
+    .map((a) => ({ ...a, cost: a.price[cityOf(town) ?? 'london'] }));
+  const addOnWhat = (a) => a.name.replace(/^[^:]*:\s*/, '');
   const jobLocal = job.local?.[town.slug] && { heading: job.local[town.slug].heading, text: job.local[town.slug].text.map(fillRange), faqs: (job.local[town.slug].faqs ?? []).map((qa) => qa.map(fillRange)) };
   const costGuide = posts.find((p) => p.slug === `${trade.slug}-cost-${town.slug}`) ?? (cityOf(town) ? posts.find((p) => p.slug === `${trade.slug}-cost-${cityOf(town)}`) : undefined);
   const jobGuides = (job.guides ?? []).map((slug) => {
@@ -1707,6 +1713,10 @@ function jobPage(job, trade, town) {
       'Can someone come today?',
       `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}. ${instantSentence(trade, town).replace(/^i/, 'I')}. Or book a time from 2 hours ahead.`,
     ],
+    ...addOns.map((a) => [
+      'Can you clean inside the oven, fridge and washing machine?',
+      `Yes. Add ${addOnWhat(a)} for ${gbp(a.cost)} on top of the clean. Ask for it when you send your photos and it's included in your fixed price.`,
+    ]),
     ...job.faqs,
     ...(jobLocal?.faqs ?? []),
   ];
@@ -1767,6 +1777,7 @@ ${trustBar(trade)}
       <div class="card"${reveal(1)}><h3>What changes the price</h3>${list(job.factors)}</div>
       <div class="card"${reveal(2)}><h3>Before you book</h3>${list(job.tryFirst)}</div>
     </div>
+    ${addOns.map((a) => `<p class="callout">${icon('tag', 20)}<span>Add-on: ${esc(addOnWhat(a))}, <strong>+${gbp(a.cost)}</strong>. Ask for it when you book.</span></p>`).join('')}
     ${job.slug === 'gutter-repair' ? `<p class="callout">${icon('tag', 20)}<span>Just need leaves and moss cleared? See fixed-price <a href="/gutter-cleaning/${town.slug}/">gutter cleaners in ${esc(town.name)}</a>.</span></p>` : ''}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Urgent? See <a href="/${emergency.slug}/${town.slug}/">emergency ${esc(who(trade))}s in ${esc(town.name)}</a>.</span></p>` : ''}
     ${jobGuides.length ? `<p class="callout">${icon('tag', 20)}<span>Read first: ${jobGuides.map((g) => `<a href="/blog/${g.slug}/">${esc(withYear(g.title))}</a>`).join(' · ')}</span></p>` : ''}

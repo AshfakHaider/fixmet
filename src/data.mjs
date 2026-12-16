@@ -752,7 +752,7 @@ export const jobPages = [
     slug: 'end-of-tenancy-cleaning', trade: 'cleaner', guides: ['end-of-tenancy-cleaning-checklist', 'landlord-checklist-between-tenants'], towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
     name: 'End of tenancy cleaning',
     what: 'A full clean when you move out, to the standard letting agents check against the inventory.',
-    included: ['Kitchen, including inside cupboards, the fridge and the hob', 'Bathrooms descaled', 'Skirting, doors, switches and inside windows', 'Floors vacuumed and mopped'],
+    included: ['Kitchen, including inside cupboards, the hob and the outside of appliances', 'Bathrooms descaled', 'Skirting, doors, switches and inside windows', 'Floors vacuumed and mopped'],
     time: 'Usually 4 to 8 hours, with one or two cleaners.',
     factors: ['Number of bedrooms and bathrooms', 'Oven clean, carpets or windows outside', 'How much needs doing (heavy grease, limescale or mould)'],
     tryFirst: ['Book for after you have moved out, with the home empty', 'Have your inventory to hand to show what the agent will check'],
