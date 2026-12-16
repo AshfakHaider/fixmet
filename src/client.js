@@ -341,6 +341,16 @@
     a.href += '&referrer=' + encodeURIComponent(ref);
   });
 
+  /* App Store campaign link: App Store Connect then shows which part of the
+     website installs came from (Analytics > Acquisition > Campaigns). pt is
+     Fixmet's provider token, ct the campaign (max 40 characters). Like the Play
+     referrer, it is a link parameter, not a cookie. */
+  $$('a[href*="apps.apple.com/"]').forEach((a) => {
+    if (/[?&]ct=/.test(a.href)) return;
+    const ct = ('web-' + section).slice(0, 40);
+    a.href += (a.href.includes('?') ? '&' : '?') + 'pt=128762261&ct=' + encodeURIComponent(ct) + '&mt=8';
+  });
+
   /* Key clicks, sent only when Analytics is on. */
   document.addEventListener('click', (e) => {
     if (!gaLoaded) return;
