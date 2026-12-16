@@ -939,7 +939,25 @@
           "label": "Extra rooms, inside fridges and cupboards, or balconies"
         }
       ],
-      "timePricingGroup": "planned"
+      "timePricingGroup": "planned",
+      "addOns": [
+        {
+          "key": "appliances",
+          "name": "Appliance add-on: inside the oven, fridge-freezer and washing machine",
+          "forJobs": [
+            "eot-1bed",
+            "eot-2bed",
+            "eot-3bed",
+            "eot-4bed"
+          ],
+          "price": {
+            "london": 45,
+            "cardiff": 33,
+            "birmingham": 38,
+            "sheffield": 33
+          }
+        }
+      ]
     },
     {
       "categoryIds": [
