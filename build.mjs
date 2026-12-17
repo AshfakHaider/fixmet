@@ -103,7 +103,17 @@ const isSoon = (town, trade) =>
   (Boolean(town) && (!town.live || Boolean(trade && town.liveTrades && !town.liveTrades.includes(trade.slug))));
 const soonBadge = '<span class="badge badge--amber">Coming soon</span>';
 const liveTowns = () => towns.filter((t) => t.live);
-const liveNames = () => liveTowns().map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+const joinNames = (list) => list.map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+const liveNames = () => joinNames(liveTowns());
+// Towns open for every trade (Sheffield is plumbing only, so it's left out).
+const fullNames = (except) => joinNames(liveTowns().filter((t) => t !== except && !t.liveTrades));
+// "London, Croydon, Cardiff and Birmingham, plus plumbing in Sheffield":
+// towns open for only some trades are named with those trades.
+const liveAreasText = () => {
+  const partial = liveTowns().filter((t) => t.liveTrades);
+  const extra = partial.map((t) => `${t.liveTrades.map((s) => trades.find((x) => x.slug === s)?.service).filter(Boolean).join(' and ')} in ${t.name}`);
+  return fullNames() + (extra.length ? `, plus ${extra.join(' and ')}` : '');
+};
 // Paths of pages written with noindex, so the sitemap can leave them out.
 const noindexPaths = new Set();
 // A city may set the call-out apart from the hourly level (Cardiff plumbers
@@ -176,9 +186,20 @@ const jobRange = (trade, job, town) => {
   const own = job.cities?.[cityOf(town)];
   const f = own ? 1 : area(town, trade);
   const from = own ?? job;
-  return { low: money(from.low * f), typical: money(from.typical * f), high: money(from.high * f) };
+  const low = money(from.low * f);
+  const high = money(from.high * f);
+  const raw = money(from.typical * f);
+  // A whole job's typical price is what Fixmet charges, so it's never below
+  // Fixmet's minimum for the trade and town, and never above the range's high.
+  // Low stays the market low ("Local firms charge").
+  const typical = job.unit ? raw : Math.min(Math.max(raw, fromPrice(trade, town)), high);
+  return { low, typical, high };
 };
 const jobPrice = (trade, job, town) => jobRange(trade, job, town).typical;
+// Floor a job's low end at Fixmet's minimum for the trade and town (never above
+// high). Per-unit jobs (per m², per metre, per hour) aren't whole-job prices.
+const rangeLow = (trade, job, town, r = jobRange(trade, job, town)) =>
+  job.unit ? r.low : Math.min(Math.max(r.low, fromPrice(trade, town)), r.high);
 // What a booked job costs with Fixmet: the typical price, but never below the
 // minimum charge ("From" in titles), unless the whole range is below it.
 const bookedPrice = (trade, job, town) => {
@@ -220,6 +241,8 @@ const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const who = (trade) => trade.person ?? lower(trade.name);
 const an = (word) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
+const serviceJobs = (trade) => (/jobs$/.test(trade.service) ? trade.service : `${trade.service} jobs`);
+const serviceWork = (trade) => (/work$/.test(trade.service) ? trade.service : `${trade.service} work`);
 // London boroughs and Cardiff districts as towns: their city's prices, live,
 // part of that city's service, with pages only for boroughTrades and no place
 // in the site menus. Called "boroughs" in London and "areas" in Cardiff.
@@ -312,8 +335,9 @@ const jobPagesFor = (trade, town) => {
 const rangeText = (trade, key, town) => {
   const job = trade.guideData.jobs.find((j) => j.key === key);
   if (!job) throw new Error(`No price-guide job ${key} (${trade.slug}, ${town.slug})`);
-  const { low, high } = jobRange(trade, job, town);
-  return low === high ? gbp(low) : `${gbp(low)}–${gbp(high)}`;
+  const r = jobRange(trade, job, town);
+  const low = rangeLow(trade, job, town, r);
+  return low === r.high ? gbp(low) : `${gbp(low)}–${gbp(r.high)}`;
 };
 const localGuide = (trade, town) => {
   const guide = localGuides[trade.slug]?.[town.slug];
@@ -612,7 +636,7 @@ function footer(town) {
     <div class="footer-grid">
       <div class="footer-about">
         ${lockup({ size: 32, variant: 'white' })}
-        <p>${isSoon(town) ? `Book home repairs in ${liveNames()}. More UK cities are coming soon.` : "See a price for your home job in about a minute. Local tradespeople, and you're only charged when the job is done."}</p>
+        <p>${isSoon(town) ? `Book home repairs in ${liveAreasText()}. More UK cities are coming soon.` : "See a price for your home job in about a minute. Local tradespeople, and you're only charged when the job is done."}</p>
         ${isSoon(town) ? '' : `<div class="cta-row">${storeButtons({ light: true })}</div>`}
         <p style="margin-top:14px;font-size:.86rem">${site.socials.map((s) => `<a href="${s.url}" rel="noopener" style="color:inherit;margin-right:14px">${esc(s.name)}</a>`).join('')}</p>
       </div>
@@ -778,11 +802,97 @@ function howItWorks(trade, town) {
     <div class="section-head section-head--center"${reveal()}>
       <span class="eyebrow">How it works</span>
       <h2 id="how-h">${soon ? "How Fixmet works where we're live" : `A ${priceWord(trade)} price before anyone comes round`}</h2>
-      <p class="lead">${soon ? (trade?.soon ? `We're not taking ${esc(trade.service)} bookings yet. You can book other trades in ${liveNames()}.` : `You can book in ${liveNames()}. Fixmet isn't open in ${esc(town.name)} yet.`) : 'Three steps, all in the app. Most people have a price in about a minute.'}</p>
+      <p class="lead">${soon ? (trade?.soon ? `We're not taking ${esc(trade.service)} bookings yet. You can book other trades in ${liveNames()}.` : (town?.liveTrades ? `Fixmet isn't open for ${esc(trade ? trade.service.replace(/ bookings$/, '') : 'these jobs')} in ${esc(town.name)} yet. You can book ${esc(town.liveTrades.map((s) => trades.find((x) => x.slug === s)?.service).filter(Boolean).join(' and '))} there, or any trade in ${fullNames(town)}.` : `You can book in ${liveAreasText()}. Fixmet isn't open in ${esc(town.name)} yet.`)) : 'Three steps, all in the app. Most people have a price in about a minute.'}</p>
     </div>
     <ol class="grid-3 steps" style="list-style:none;padding:0">${steps
       .map(([i, h, p], n) => `<li class="card step"${reveal(n)}><div class="step-n">${n + 1}</div><h3>${h}</h3><p>${esc(p)}</p></li>`)
       .join('')}</ol>
+  </div>
+</section>`;
+}
+
+function requestForm(trade, town) {
+  if (isSoon(town, trade)) return '';
+  const liveTrades = trade ? [] : trades.filter((t) => !isSoon(town, t));
+  if (!trade && !liveTrades.length) return '';
+  const source = trade && town ? `/${trade.slug}/${town.slug}/` : trade ? `/${trade.slug}/` : `/areas/${town.slug}/`;
+  const hiddenInputs = [
+    trade ? `<input type="hidden" name="trade" value="${esc(trade.slug)}">` : '',
+    town ? `<input type="hidden" name="town" value="${esc(town.name)}">` : '',
+    `<input type="hidden" name="source" value="${esc(source)}">`,
+    '<input type="hidden" name="t" value="">',
+  ].filter(Boolean).join('\n      ');
+  const tradeField = trade
+    ? ''
+    : `<div class="request-field request-field--full">
+          <label for="req-trade">Service</label>
+          <select id="req-trade" name="trade" required>
+            <option value="">Choose a service</option>
+            ${liveTrades.map((t) => `<option value="${esc(t.slug)}">${esc(t.name)}</option>`).join('')}
+          </select>
+        </div>`;
+  const townField = town
+    ? ''
+    : `<div class="request-field">
+          <label for="req-town">Town or city <span class="request-opt">(optional)</span></label>
+          <input id="req-town" name="town" type="text" maxlength="80" autocomplete="address-level2">
+        </div>`;
+  return `<section class="section" id="request" aria-labelledby="request-h">
+  <div class="wrap">
+    <div class="section-head"${reveal()}>
+      <span class="eyebrow">No app? No problem</span>
+      <h2 id="request-h">Send us the job</h2>
+      <p class="lead">Tell us what needs doing and we'll get back to you with a price, usually the same day. Nothing to pay now.</p>
+    </div>
+    <form method="post" action="https://api.fixmet.co.uk/api/v1/public/web-requests" class="request-form" data-request-form${reveal()}>
+      <p class="request-error" role="alert" hidden></p>
+      ${hiddenInputs}
+      <div class="hp" aria-hidden="true">
+        <label for="req-website">Leave this empty</label>
+        <input id="req-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="request-grid">
+        ${tradeField}
+        <div class="request-field request-field--full">
+          <label for="req-description">What needs doing?</label>
+          <textarea id="req-description" name="description" required minlength="5" maxlength="1500" rows="4" placeholder="e.g. Kitchen tap dripping, needs a new washer or cartridge"></textarea>
+        </div>
+        <div class="request-field">
+          <label for="req-postcode">Postcode</label>
+          <input id="req-postcode" name="postcode" type="text" required maxlength="8" autocomplete="postal-code">
+        </div>
+        ${townField}
+        <div class="request-field${town ? '' : ' request-field--full'}">
+          <label for="req-name">Your name</label>
+          <input id="req-name" name="name" type="text" required maxlength="80" autocomplete="name">
+        </div>
+        <div class="request-field">
+          <label for="req-phone">Phone</label>
+          <input id="req-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="request-field">
+          <label for="req-email">Email</label>
+          <input id="req-email" name="email" type="email" autocomplete="email">
+        </div>
+        <p class="request-hint request-field--full">Give a phone number or an email, or both.</p>
+        <div class="request-field request-field--full">
+          <label for="req-timing">When do you need it?</label>
+          <select id="req-timing" name="timing">
+            <option value="asap">As soon as possible</option>
+            <option value="this-week">This week</option>
+            <option value="flexible">I'm flexible</option>
+          </select>
+        </div>
+        <div class="request-consent request-field--full">
+          <input id="req-consent" type="checkbox" name="consent" value="yes" required>
+          <label for="req-consent">I agree that Fixmet can use these details to reply about this job. See our <a href="/privacy/#web-requests">Privacy policy</a>.</label>
+        </div>
+      </div>
+      <div class="request-actions">
+        <button class="btn btn--primary" type="submit">Send request</button>
+        <p class="request-alt">Prefer the app? You'll see a price in about a minute. <a href="${site.appStoreUrl}" data-app-link rel="noopener">Get the app</a></p>
+      </div>
+    </form>
   </div>
 </section>`;
 }
@@ -854,7 +964,7 @@ function finalCta(trade, town) {
     <div class="band cta-final"${reveal()}>
       <span class="mark-badge">${markSvg({ size: 44, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</span>
       <h2 id="cta-h">${tradeSoon ? `${esc(cap(trade.service))} is coming soon` : soon ? `Fixmet isn't in ${esc(town.name)} yet` : `Get a ${priceWord(trade)} price in about a minute`}</h2>
-      <p>${tradeSoon ? `We're not taking ${esc(trade.service)} bookings yet. See our live services or ask us when ${esc(trade.service)} opens.` : soon ? `We're not taking bookings here yet. You can book in ${liveNames()}, or ask us to open in ${esc(town.name)}.` : 'Download Fixmet, take a few photos of the job and see your price straight away. No call-backs and no obligation.'}</p>
+      <p>${tradeSoon ? `We're not taking ${esc(trade.service)} bookings yet. See our live services or ask us when ${esc(trade.service)} opens.` : soon ? `We're not taking bookings here yet. You can book in ${liveAreasText()}, or ask us to open in ${esc(town.name)}.` : 'Download Fixmet, take a few photos of the job and see your price straight away. No call-backs and no obligation.'}</p>
       <div class="cta-row" style="justify-content:center">${tradeSoon ? '<a class="btn btn--light" href="/services/">See live services</a>' : soon ? '<a class="btn btn--light" href="/contact/">Ask us to open here</a>' : storeButtons({ light: true })}</div>
       <div class="band-mark">${markSvg({ size: 320, variant: 'white', title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</div>
     </div>
@@ -865,7 +975,7 @@ function finalCta(trade, town) {
 function priceTable(trade, town, id) {
   return `<div class="panel"${reveal()}>
         <div class="panel-head">
-          <h3>Common ${esc(trade.service)} jobs</h3>
+          <h3>Common ${esc(serviceJobs(trade))}</h3>
           ${isSoon(town, trade) || !instantExtraFor(trade, town) ? '' : `<div class="toggle" data-price-toggle data-instant="${instantPctFor(trade, town)}" data-target="${id}" role="group" aria-label="Booking type" hidden>
             <span class="thumb"></span>
             <button type="button" data-mode="scheduled" aria-pressed="true">Book a time</button>
@@ -877,7 +987,9 @@ function priceTable(trade, town, id) {
           <thead><tr><th scope="col">Job</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead>
           <tbody aria-live="polite">${trade.guideData.jobs
             .map((job) => {
-              const { low: lo, high: hi, typical: typ } = jobRange(trade, job, town);
+              const r = jobRange(trade, job, town);
+              const lo = rangeLow(trade, job, town, r);
+              const { high: hi, typical: typ } = r;
               const unit = job.unit ? ` <small class="unit">${esc(job.unit)}</small>` : '';
               const range = lo === hi
                 ? `<span class="price-val" data-base="${lo}">${gbp(lo)}</span>`
@@ -947,7 +1059,7 @@ function guideDetails(trade, town) {
   // London, Croydon and Cardiff pages link to the trade's main page for what
   // a price includes (the same for every city) and keep the city's own notes.
   const cards = !soon && townLocal[town?.slug]
-    ? `<p class="note">What a ${esc(who(trade))}'s price includes, what it doesn't and what can raise it are the same everywhere: see <a href="/${trade.slug}/#prices">${esc(trade.name.toLowerCase())} prices</a>.</p>`
+    ? `<p class="note">What ${esc(an(who(trade)))}'s price includes, what it doesn't and what can raise it are the same everywhere: see <a href="/${trade.slug}/#prices">${esc(trade.name.toLowerCase())} prices</a>.</p>`
     : `<div class="guide-grid">
       <div class="card"${reveal()}><h3>${icon('check', 20)} What's included</h3><p>${esc(g.included)}</p></div>
       <div class="card"${reveal(1)}><h3>Not included</h3><p>${esc(g.notIncluded)}</p></div>
@@ -970,11 +1082,11 @@ function soonFaqs(trade, town) {
       ],
       [
         `How much is ${an(who(trade))} expected to cost${place}?`,
-        `We expect ${trade.service} jobs${place} to start from ${gbp(fromPrice(trade, town))}, plus materials. ${cap(trade.service)} prices are guides that a contractor confirms on site, and you must approve any change before work starts.`,
+        `We expect ${serviceJobs(trade)}${place} to start from ${gbp(fromPrice(trade, town))}, plus materials. ${cap(trade.service)} prices are guides that a contractor confirms on site, and you must approve any change before work starts.`,
       ],
       [
         `When will Fixmet open ${trade.service} bookings${place}?`,
-        `We're onboarding local contractors in ${liveNames()}. You can book other home services across ${liveNames()} now, or message us on our contact page if you need ${trade.service}.`,
+        `We're onboarding local contractors in ${liveNames()}. You can book other home services across ${liveAreasText()} now, or message us on our contact page if you need ${trade.service}.`,
       ],
       ...trade.faqs.filter(([q]) => !/\btoday\b/i.test(q)),
     ];
@@ -982,7 +1094,7 @@ function soonFaqs(trade, town) {
   return [
     [
       `Can I book ${an(who(trade))} in ${town.name} with Fixmet?`,
-      `Not yet. We aren't taking bookings in ${town.name}. Fixmet is live in ${liveNames()} and is coming to ${town.name} soon. The prices on this page are what we expect jobs to cost here.`,
+      `Not yet. We aren't taking bookings in ${town.name}. Fixmet is live in ${liveAreasText()} and is coming to ${town.name} soon. The prices on this page are what we expect jobs to cost here.`,
     ],
     [
       `How much is ${an(who(trade))} expected to cost in ${town.name}?`,
@@ -1284,7 +1396,7 @@ ${soon ? '' : trustBar(trade)}
     ${guideDetails(trade, town)}
     <p class="note">${soon ? 'Parts and materials are extra.' : 'Parts and materials are added at UK trade prices.'}${cityNote(trade, town)}${soon ? '' : " There's no booking fee."}</p>
     ${trade.guidePrice && !soon ? `<p class="callout">${icon('clock', 20)}<span>${esc(trade.name)} jobs are hard to price from photos, so these are guide prices. The contractor confirms the price when they see the job, and any change needs your approval.</span></p>` : ''}
-    ${!soon && jobPagesFor(trade, town).length ? `<h3 style="margin:32px 0 16px">Popular ${esc(trade.service)} jobs in ${esc(emergencyTown.name)}</h3><ul class="chips">${jobPagesFor(trade, town).map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>` : ''}
+    ${!soon && jobPagesFor(trade, town).length ? `<h3 style="margin:32px 0 16px">Popular ${esc(serviceJobs(trade))} in ${esc(emergencyTown.name)}</h3><ul class="chips">${jobPagesFor(trade, town).map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>` : ''}
     ${!soon && costGuide ? `<p class="callout">${icon('tag', 20)}<span>Price guide: <a href="/blog/${costGuide.slug}/">${esc(withYear(costGuide.title))}</a>, job by job, and what makes a job cost more.</span></p>` : ''}
     ${!soon && howToGuides(trade.slug).length ? `<h3 style="margin:32px 0 16px">${esc(cap(trade.service))} advice</h3><ul class="chips">${howToGuides(trade.slug).map((g) => `<li><a href="/blog/${g.slug}/">${esc(withYear(g.title))}</a></li>`).join('')}</ul>` : ''}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Emergency? See <a href="/${emergency.slug}/${emergencyTown.slug}/">emergency ${esc(who(trade))}s in ${esc(emergencyTown.name)}</a>: what to do right now, and how to ask for ${esc(an(who(trade)))} straight away.</span></p>` : ''}
@@ -1301,7 +1413,7 @@ ${local ? `<section class="section" id="local" aria-labelledby="local-h">
     </div>
   </div>
 </section>` : ''}
-${town.parent ? boroughBookingStrip(trade, town) : `${howItWorks(trade, town)}\n${whySection(trade, town)}`}
+${town.parent ? `${boroughBookingStrip(trade, town)}\n${requestForm(trade, town)}` : `${howItWorks(trade, town)}\n${requestForm(trade, town)}\n${whySection(trade, town)}`}
 ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`, townLocal[town.slug] ? `<p class="note">More about how booking, paying and contractor checks work: <a href="/${trade.slug}/#faqs">${esc(trade.name)} questions</a>.</p>` : '')}
 
 <section class="section" id="areas" aria-labelledby="areas-h">
@@ -1410,6 +1522,7 @@ ${soon ? '' : trustBar(trade)}
   </div>
 </section>
 ${howItWorks(trade)}
+${requestForm(trade, null)}
 ${whySection(trade)}
 ${faqSection(faqs, `${trade.name}: your questions`)}`;
   write(
@@ -1508,7 +1621,7 @@ ${guide ? `<section class="section section--tint" id="local" aria-labelledby="lo
   </div>
 </section>` : ''}
 ${soon ? '' : knowHowSection(town, null)}
-${town.parent ? boroughBookingStrip(null, town) : `${howItWorks(null, town)}\n${whySection(null, town)}`}
+${town.parent ? `${boroughBookingStrip(null, town)}\n${requestForm(null, town)}` : `${howItWorks(null, town)}\n${requestForm(null, town)}\n${whySection(null, town)}`}
 ${guide ? faqSection(guide.faqs, `Home services in ${town.name}: your questions`) : ''}`;
   write(
     `areas/${town.slug}/index.html`,
@@ -1673,6 +1786,12 @@ function jobPage(job, trade, town) {
   // Local advice for this job in this city (job.local[city]), with {range:key}
   // filled from the price guide, plus a link to the city's price guide post.
   const fillRange = (text) => text.replace(/\{range:([a-z0-9-]+)\}/g, (_, key) => rangeText(trade, key, town));
+  // Fixed-price add-ons for this page's jobs (e.g. appliances with an end of
+  // tenancy clean), at the app's price for the city (London's elsewhere).
+  const addOns = (trade.guideData.addOns ?? [])
+    .filter((a) => a.forJobs.some((k) => job.jobKeys.includes(k)))
+    .map((a) => ({ ...a, cost: a.price[cityOf(town) ?? 'london'] }));
+  const addOnWhat = (a) => a.name.replace(/^[^:]*:\s*/, '');
   const jobLocal = job.local?.[town.slug] && { heading: job.local[town.slug].heading, text: job.local[town.slug].text.map(fillRange), faqs: (job.local[town.slug].faqs ?? []).map((qa) => qa.map(fillRange)) };
   const costGuide = posts.find((p) => p.slug === `${trade.slug}-cost-${town.slug}`) ?? (cityOf(town) ? posts.find((p) => p.slug === `${trade.slug}-cost-${cityOf(town)}`) : undefined);
   const jobGuides = (job.guides ?? []).map((slug) => {
@@ -1707,6 +1826,10 @@ function jobPage(job, trade, town) {
       'Can someone come today?',
       `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}. ${instantSentence(trade, town).replace(/^i/, 'I')}. Or book a time from 2 hours ahead.`,
     ],
+    ...addOns.map((a) => [
+      'Can you clean inside the oven, fridge and washing machine?',
+      `Yes. Add ${addOnWhat(a)} for ${gbp(a.cost)} on top of the clean. Ask for it when you send your photos and it's included in your fixed price.`,
+    ]),
     ...job.faqs,
     ...(jobLocal?.faqs ?? []),
   ];
@@ -1750,8 +1873,9 @@ ${trustBar(trade)}
         <caption class="sr-only">${esc(job.name)} prices in ${esc(town.name)}</caption>
         <thead><tr><th scope="col">Job</th><th scope="col">Price range</th><th scope="col">Typical</th><th scope="col">Instant</th></tr></thead>
         <tbody>${ranges.map(({ job: j, r }) => {
+          const lo = rangeLow(trade, j, town, r);
           const unit = j.unit ? ` <small class="unit">${esc(j.unit)}</small>` : '';
-          return `<tr><td>${esc(j.name)}${unit}</td><td>${r.low === r.high ? gbp(r.low) : `${gbp(r.low)}–${gbp(r.high)}`}</td><td>${gbp(r.typical)}</td><td>${gbp(instant(r.typical, j))}</td></tr>`;
+          return `<tr><td>${esc(j.name)}${unit}</td><td>${lo === r.high ? gbp(lo) : `${gbp(lo)}–${gbp(r.high)}`}</td><td>${gbp(r.typical)}</td><td>${gbp(instant(r.typical, j))}</td></tr>`;
         }).join('')}</tbody>
       </table>
     </div>
@@ -1767,6 +1891,7 @@ ${trustBar(trade)}
       <div class="card"${reveal(1)}><h3>What changes the price</h3>${list(job.factors)}</div>
       <div class="card"${reveal(2)}><h3>Before you book</h3>${list(job.tryFirst)}</div>
     </div>
+    ${addOns.map((a) => `<p class="callout">${icon('tag', 20)}<span>Add-on: ${esc(addOnWhat(a))}, <strong>+${gbp(a.cost)}</strong>. Ask for it when you book.</span></p>`).join('')}
     ${job.slug === 'gutter-repair' ? `<p class="callout">${icon('tag', 20)}<span>Just need leaves and moss cleared? See fixed-price <a href="/gutter-cleaning/${town.slug}/">gutter cleaners in ${esc(town.name)}</a>.</span></p>` : ''}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Urgent? See <a href="/${emergency.slug}/${town.slug}/">emergency ${esc(who(trade))}s in ${esc(town.name)}</a>.</span></p>` : ''}
     ${jobGuides.length ? `<p class="callout">${icon('tag', 20)}<span>Read first: ${jobGuides.map((g) => `<a href="/blog/${g.slug}/">${esc(withYear(g.title))}</a>`).join(' · ')}</span></p>` : ''}
@@ -1785,7 +1910,7 @@ ${faqSection(faqs, `${job.name} in ${town.name}: your questions`)}
 
 <section class="section" id="more" aria-labelledby="more-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">More</span><h2 id="more-h">${siblings.length ? 'Other' : 'More'} ${esc(trade.service)}${siblings.length ? ' jobs' : ''} in ${esc(town.name)}</h2></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">More</span><h2 id="more-h">${siblings.length ? `Other ${esc(serviceJobs(trade))}` : `More ${esc(trade.service)}`} in ${esc(town.name)}</h2></div>
     <ul class="chips">${siblings.map((j) => `<li><a href="/${trade.slug}/${town.slug}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}<li><a href="/${trade.slug}/${town.slug}/">All ${esc(trade.service)} prices in ${esc(town.name)}</a></li><li><a href="/areas/${town.slug}/">All services in ${esc(town.name)}</a></li></ul>
     ${jobTowns(job).filter((s) => s !== town.slug).length ? `<h3 style="margin:32px 0 16px">${esc(job.name)} in other cities</h3><ul class="chips">${jobTowns(job).filter((s) => s !== town.slug).map((s) => `<li><a href="/${trade.slug}/${s}/${job.slug}/">${icon('pin', 15)}${esc(job.name)} in ${esc(townBySlug[s].name)}</a></li>`).join('')}</ul>` : ''}
     ${areaChips.length ? `<h3 style="margin:32px 0 16px">${esc(cap(trade.plural))} by ${partsWord(town)}</h3><ul class="chips">${areaChips.map((b) => `<li><a href="/${trade.slug}/${b.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
@@ -1903,7 +2028,7 @@ function contractorStoreButtons({ light = false } = {}) {
 }
 
 const generalFaqs = [
-  ['How does Fixmet work out the price?', `Each trade has a rate card: an hourly rate, a call-out fee and a minimum time. When you send photos and a description, our system estimates the hours and parts, and the rate card turns that into a price. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Each price is then checked against a price guide of typical UK prices for the job, so it's never below or above the usual range unless your photos show a clear reason, which you're told. ${instantNote} London and Cardiff prices follow what local firms charge for each trade.`],
+  ['How does Fixmet work out the price?', `Each trade has a rate card: an hourly rate, a call-out fee and a minimum time. When you send photos and a description, our system estimates the hours and parts, and the rate card turns that into a price. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Each price is then checked against a price guide of typical UK prices for the job, so it's never below or above the usual range unless your photos show a clear reason, which you're told. ${instantNote} Prices in each city follow what local firms there charge for each trade.`],
   ['When am I charged?', 'Your card is held when you book and only charged the final price after the job is finished. If the contractor needs to change the price on the day, you have to approve it first.'],
   ['Are the tradespeople checked?', 'We approve each contractor\'s account before they can take jobs, but that doesn\'t confirm their qualifications, insurance or DBS status. The app shows their rating and any reviews. Before work starts, ask about insurance, and any registration or certificates the job needs.'],
   ['Can someone come today?', 'Choose "As soon as possible" and we offer your job to available tradespeople near you straight away. Someone can come today if one of them is free and accepts. You can also pick a time that suits you.'],
@@ -1928,7 +2053,7 @@ function homePage() {
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="dot">${icon('check', 14)}</span>Local tradespeople in ${liveTowns().map((t) => esc(t.name)).join(', ').replace(/, ([^,]*)$/, ' and $1')}</span>
+        <span class="pill"><span class="dot">${icon('check', 14)}</span>Local tradespeople in ${esc(liveAreasText())}</span>
         <h1>Home jobs done, at a <span class="accent">clear price</span></h1>
         <p class="lead">Snap a photo of the job and get a price in about a minute. Most prices are fixed; roofing and building prices are guides. Book a local tradesperson for a time that suits you, or today if one is free nearby, and pay when it's done.</p>
         <div data-hero-cta>${finder({ heading: 'Find a tradesperson' })}</div>
@@ -1967,10 +2092,10 @@ ${whySection(null)}
     </div>
     <div class="tiles">${liveTowns().map((t) => townTile(t)).join('')}</div>
     <p class="note">Coming soon to ${towns.filter(isSoon).slice(0, 3).map((t) => esc(t.name)).join(', ')} and more. <a href="/areas/">See all areas</a>.</p>
-    <div class="grid-3" style="margin-top:40px">${liveTowns().map((t, i) => `<div class="card"${reveal(i)}><h3>Services in ${esc(t.name)}</h3><ul class="chips">${Object.keys(localGuides).map((slug) => trades.find((x) => x.slug === slug)).map((x) => `<li><a href="/${x.slug}/${t.slug}/">${esc(x.name)} in ${esc(t.name)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="grid-3" style="margin-top:40px">${liveTowns().map((t, i) => `<div class="card"${reveal(i)}><h3>Services in ${esc(t.name)}</h3><ul class="chips">${Object.keys(localGuides).map((slug) => trades.find((x) => x.slug === slug)).filter((x) => x && !isSoon(t, x)).map((x) => `<li><a href="/${x.slug}/${t.slug}/">${esc(x.name)} in ${esc(t.name)}</a></li>`).join('')}</ul></div>`).join('')}</div>
     <div class="links-grid" style="margin-top:40px">
-      <div class="card"${reveal()}><h3>Popular jobs in London</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('london')).map((j) => `<li><a href="/${j.trade}/london/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
-      <div class="card"${reveal(1)}><h3>Popular jobs in Cardiff</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('cardiff')).map((j) => `<li><a href="/${j.trade}/cardiff/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
+      <div class="card"${reveal()}><h3>Popular jobs in London</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('london') && !isSoon(townBySlug.london, trades.find((t) => t.slug === j.trade))).map((j) => `<li><a href="/${j.trade}/london/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
+      <div class="card"${reveal(1)}><h3>Popular jobs in Cardiff</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('cardiff') && !isSoon(townBySlug.cardiff, trades.find((t) => t.slug === j.trade))).map((j) => `<li><a href="/${j.trade}/cardiff/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
     </div>
   </div>
 </section>
@@ -2048,6 +2173,7 @@ function pricingPage() {
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Pricing', path }]);
   const title = 'Fixmet pricing: rates, call-out fees and how prices work';
   const description = 'See how Fixmet prices home jobs: hourly rates, call-out fees and minimum times for every trade, plus instant and London prices. No booking fees.';
+  const tp = priceGuides.timePricing;
   const body = `
 ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent">worked out the same way</span> every time', lead: 'Our system estimates the work from your photos. A rate card for each trade turns that into your price. It also depends on where you live and when you book.' })}
 <section class="section" aria-labelledby="rates-h">
@@ -2071,16 +2197,26 @@ ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent"
       <div class="card"${reveal(2)}><span class="ico ico--lg">${icon('bolt', 24)}</span><h3>Instant and London</h3><p>${instantNote} London and Cardiff have their own prices for each trade, checked against local firms.</p></div>
     </div>
     <p class="formula" style="margin-top:20px"${reveal()}>${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const london = towns.find((x) => x.slug === 'london'); const base = fromPrice(t, null); return `Example: a leak fixed outside London, booked for a time: ${gbp(t.callout)} call-out + ${hours(t.minHours)} × ${gbp(t.rate)} = <strong>${gbp(base)}</strong>. As an instant job: <strong>${gbp(round((base * instantPctFor(t, null)) / 100))}</strong>. In London, instant: <strong>${gbp(round((fromPrice(t, london) * instantPctFor(t, london)) / 100))}</strong>.`; })()}</p>
-    <div class="card" style="margin-top:20px"${reveal()}><h3>${icon('shield', 20)} Checked against a price guide</h3><p>Every price is then checked against a price guide of what UK customers typically pay for that job (for example, fixing a leak: ${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const j = t.guideData.jobs.find((x) => x.key === 'fix-leak'); const r = jobRange(t, j, null); return `${gbp(r.low)}–${gbp(r.high)}`; })()} outside London and Cardiff). Your price never goes below the range, and only goes above it when your photos show a clear reason, such as hidden pipework or an emergency call-out, which the app tells you. Each trade's page shows its full price guide, what's included and what can raise the price.</p></div>
+    <div class="card" style="margin-top:20px"${reveal()}><h3>${icon('shield', 20)} Checked against a price guide</h3><p>Every price is then checked against a price guide of what UK customers typically pay for that job (for example, fixing a leak: ${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const j = t.guideData.jobs.find((x) => x.key === 'fix-leak'); const r = jobRange(t, j, null); const lo = rangeLow(t, j, null, r); return lo === r.high ? gbp(lo) : `${gbp(lo)}–${gbp(r.high)}`; })()} outside London and Cardiff). Your price never goes below the range, and only goes above it when your photos show a clear reason, such as hidden pipework or an emergency call-out, which the app tells you. Each trade's page shows its full price guide, what's included and what can raise the price.</p></div>
   </div>
 </section>
 <section class="section" aria-labelledby="pay-h">
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">Paying</span><h2 id="pay-h">When and how you pay</h2></div>
     <div class="grid-3">
-      <div class="card"${reveal()}><span class="ico ico--lg">${icon('card', 24)}</span><h3>Card held, not charged</h3><p>When you book, an amount a little above the price is held on your card, so an approved change on the day doesn't need your card again.</p></div>
+      <div class="card"${reveal()}><span class="ico ico--lg">${icon('card', 24)}</span><h3>Card held, not charged</h3><p>When you book, the price is held on your card, not charged. If you approve a higher price on the day, we hold the new price on the same card instead (your bank may ask you to confirm). You're only charged when the job is done.</p></div>
       <div class="card"${reveal(1)}><span class="ico ico--lg">${icon('tag', 24)}</span><h3>Changes need your OK</h3><p>If the job is bigger than it looked, the contractor sends you a new price with a reason. Nothing changes unless you approve it.</p></div>
       <div class="card"${reveal(2)}><span class="ico ico--lg">${icon('check', 24)}</span><h3>Charged when it's done</h3><p>You're charged the final price after the job is finished. The rest of the hold is released. There's no booking fee.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="extras" aria-labelledby="extras-h">
+  <div class="wrap">
+    <div class="section-head"${reveal()}><span class="eyebrow">Good to know</span><h2 id="extras-h">Out of hours, no-shows and VAT</h2></div>
+    <div class="grid-3">
+      <div class="card"${reveal()}><span class="ico ico--lg">${icon('clock', 24)}</span><h3>Out-of-hours prices</h3><p>For urgent trades (plumbing, electrical and roofing), evenings (18:00–22:00) add ${tp.evening - 100}%, Sundays ${tp.sunday - 100}%, and nights (22:00–08:00) and bank holidays ${tp.night - 100}%. Planned trades only add ${tp.plannedNight - 100}% on nights and bank holidays, and removals add ${tp.removalsWeekend - 100}% at weekends. These extras don't stack with Instant: you pay whichever is higher.</p></div>
+      <div class="card"${reveal(1)}><span class="ico ico--lg">${icon('route', 24)}</span><h3>No-show fee</h3><p>If you're not there when the pro arrives, they wait 10 minutes and may then report a no-show. A no-show fee of 20% of the price applies (at least £10, never more than the price).</p></div>
+      <div class="card"${reveal(2)}><span class="ico ico--lg">${icon('tag', 24)}</span><h3>VAT</h3><p>Prices shown are what you pay. There's no VAT added on top at checkout.</p></div>
     </div>
   </div>
 </section>
@@ -2089,6 +2225,7 @@ ${faqSection([
     ['Is there a booking fee?', 'No. The price you see includes everything except parts, which are added at UK trade prices and shown in your price.'],
     ['What does cancelling cost?', 'Free until a contractor accepts and for 3 minutes after. After that, 10% of the price (at least £5) until work starts.'],
     ['Do prices change?', 'We review our rates against UK market prices. After you book, your price only changes if you approve a new one.'],
+    ['Are there extra charges for out-of-hours jobs, no-shows or VAT?', `Prices shown are what you pay. There's no VAT added on top at checkout. For urgent trades (plumbing, electrical and roofing), evenings (18:00–22:00) add ${tp.evening - 100}%, Sundays ${tp.sunday - 100}% and nights (22:00–08:00) and bank holidays ${tp.night - 100}%; planned trades only add ${tp.plannedNight - 100}% on nights and bank holidays, and removals add ${tp.removalsWeekend - 100}% at weekends (extras don't stack with Instant: you pay whichever is higher). If you're not there when the pro arrives, they wait 10 minutes and a no-show fee of 20% of the price applies (at least £10, never more than the price).`],
   ], 'Pricing questions')}`;
   write('pricing/index.html', layout({ title, description, path, body, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld] }));
   return path;
@@ -2231,8 +2368,8 @@ function contractorRolePage(role) {
 <section class="section" aria-labelledby="pay-h">
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">${esc(town.name)} prices</span><h2 id="pay-h">What ${esc(lower(trade.name))} jobs pay in ${esc(town.name)}</h2><p class="lead">Fixmet's current prices for ${esc(town.name)}. The standard fee is 20%, and it can be as low as 10% on some jobs. For work that isn't in the table, the rate is ${gbp(hourly)} an hour, or about ${gbp(daily)} for a full 8-hour day, before the fee.</p></div>
-    <div class="panel panel--scroll"><table class="prices prices--job"><caption class="sr-only">What you keep per ${esc(trade.service)} job in ${esc(town.name)}</caption><thead><tr><th scope="col">Job</th><th scope="col">Typical customer price</th><th scope="col">You keep at 20% fee</th><th scope="col">You keep at 10% fee</th></tr></thead><tbody>${jobs
-      .map(({ job, range }) => `<tr><td>${esc(job.name)}</td><td class="range">${gbp(range.typical)} <span class="unit">(${gbp(range.low)}–${gbp(range.high)})</span></td><td class="range">${gbp(Math.round(range.typical * 0.8))}</td><td class="range"><strong>${gbp(Math.round(range.typical * 0.9))}</strong></td></tr>`)
+    <div class="panel panel--scroll"><table class="prices prices--job"><caption class="sr-only">What you keep per ${esc(trade.service.replace(/ jobs$/, ''))} job in ${esc(town.name)}</caption><thead><tr><th scope="col">Job</th><th scope="col">Typical customer price</th><th scope="col">You keep at 20% fee</th><th scope="col">You keep at 10% fee</th></tr></thead><tbody>${jobs
+      .map(({ job, range }) => { const lo = rangeLow(trade, job, town, range); return `<tr><td>${esc(job.name)}</td><td class="range">${gbp(range.typical)} <span class="unit">(${lo === range.high ? gbp(lo) : `${gbp(lo)}–${gbp(range.high)}`})</span></td><td class="range">${gbp(Math.round(range.typical * 0.8))}</td><td class="range"><strong>${gbp(Math.round(range.typical * 0.9))}</strong></td></tr>`; })
       .join('')}</tbody></table></div>
     <p class="note">Typical prices for a booked weekday, with the usual range in brackets. What you earn depends on the job, and the app shows the exact amount before you accept. These figures are before your own costs and tax. Fixmet is still new, so we can't promise how many jobs you will be offered. Tips go 100% to you.</p>
   </div>
@@ -2304,7 +2441,7 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'Getting things fixed at home <spa
     <div class="prose"${reveal()}>
       <p>Most people don't know what a fair price is for a leaking tap or a broken socket, and good tradespeople spend hours driving out to quote for jobs they never get. Fixmet was built to solve both sides of that problem.</p>
       <p>You show us the job with a few photos and a short description in the app. Our pricing system estimates the time and parts from typical UK trade rates, and offers the job to independent local tradespeople who can see the pay before they accept. You see the price before you book and who is coming before they arrive. Most jobs have a fixed price; roofing and building prices are guides confirmed on site. Any change on the day needs your approval in the app, and your card is only charged once the work is done.</p>
-      <p>Fixmet is run by ${esc(site.company.legalName)} (company number ${site.company.number}), registered in England &amp; Wales and based in Cardiff. We open city by city — currently live in ${esc(liveNames())} — checking local trade rates before launching each area rather than guessing from London averages.</p>
+      <p>Fixmet is run by ${esc(site.company.legalName)} (company number ${site.company.number}), registered in England &amp; Wales and based in Cardiff. We open city by city — currently live in ${esc(liveAreasText())} — checking local trade rates before launching each area rather than guessing from London averages.</p>
     </div>
   </div>
 </section>
@@ -2458,7 +2595,7 @@ function cityCompareVisual(tradeSlug) {
   return `<figure class="visual" aria-label="${esc(trade.name)} prices: Cardiff, UK average and London">
   <figcaption>${esc(cap(trade.service))} prices compared with the UK average</figcaption>
   ${rows.map(([l, v]) => pctBar(l, v, max, vs(v), l === 'Cardiff' || l === 'London')).join('')}
-  <p class="visual-note">${cardiffVsLondon(c, /(work|jobs)$/.test(trade.service) ? trade.service : `${trade.service} work`)}</p>
+  <p class="visual-note">${cardiffVsLondon(c, serviceWork(trade))}</p>
 </figure>`;
 }
 
@@ -2870,7 +3007,7 @@ const blogHelpers = {
     const jobs = keys ? keys.map((k) => trade.guideData.jobs.find((j) => j.key === k)).filter(Boolean) : trade.jobs;
     if (keys && jobs.length !== keys.length) throw new Error(`Blog: unknown job key for ${tradeSlug}`);
     return `<div class="panel"><table class="prices"><caption class="sr-only">${esc(trade.name)} prices in ${esc(town.name)}</caption><thead><tr><th scope="col">Job (${esc(town.name)})</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead><tbody>${jobs
-      .map((j) => { const r = jobRange(trade, j, town); return `<tr><td>${esc(j.name)}</td><td>${gbp(r.low)}–${gbp(r.high)}</td><td>${gbp(r.typical)}</td></tr>`; })
+      .map((j) => { const r = jobRange(trade, j, town); const lo = rangeLow(trade, j, town, r); return `<tr><td>${esc(j.name)}</td><td>${lo === r.high ? gbp(lo) : `${gbp(lo)}–${gbp(r.high)}`}</td><td>${gbp(r.typical)}</td></tr>`; })
       .join('')}</tbody></table></div><p class="note">Typical prices for ${trade.guideData.timePricingGroup === 'removals' ? 'weekdays' : 'weekdays and Saturdays'}, 08:00 to 18:00, checked against local firms and Fixmet's live price data. ${trade.guideData.timePricingGroup === 'removals' ? 'Boxes, packing materials and parking permits are extra.' : plusParts(trade) ? 'Labour only; parts are added at trade prices.' : 'Cleaners bring their own products.'} Your exact ${priceWord(trade)} price is shown in the app before you book.</p>`;
   },
 };
@@ -2886,7 +3023,8 @@ const fillJobPrices = (text) =>
     const job = trade?.guideData.jobs.find((j) => j.key === key);
     const town = townBySlug[townSlug];
     if (!job || !town) throw new Error(`Blog: unknown price ${token}`);
-    return gbp(jobRange(trade, job, town)[field]);
+    const r = jobRange(trade, job, town);
+    return gbp(field === 'low' ? rangeLow(trade, job, town, r) : r[field]);
   }).replace(/\{instant:([a-z-]+)\/([a-z0-9-]+)\/([a-z-]+)\}/g, (token, tradeSlug, key, townSlug) => {
     // The instant (same-day) price of a job's typical price.
     const trade = trades.find((t) => t.slug === tradeSlug);
@@ -2933,7 +3071,7 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(postUpdated)}`, h1: esc(post.t
     <!-- lastmod-ignore-start -->
     <aside class="editorial-note" aria-label="How this guide was checked"><h2>How this guide was checked</h2><p>${editorialCheck}</p></aside>
     ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a ${priceWord(trade)} price from your photos in about a minute: ${tradeLiveCities.map((c) => `<a href="/${trade.slug}/${c.slug}/">${esc(trade.name)} in ${esc(c.name)}</a>`).join(' · ')}${postCity ? ` · <a href="/areas/${postCity.slug}/">All services in ${esc(postCity.name)}</a>` : ''}.</span></p>` : ''}
-    ${cityJobLinks.length ? `<h2 class="h3" style="margin:32px 0 14px">Book common ${esc(trade.service)} jobs in ${esc(postCity.name)}</h2><ul class="chips">${cityJobLinks.map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)} in ${esc(postCity.name)}</a></li>`).join('')}</ul>` : ''}
+    ${cityJobLinks.length ? `<h2 class="h3" style="margin:32px 0 14px">Book common ${esc(serviceJobs(trade))} in ${esc(postCity.name)}</h2><ul class="chips">${cityJobLinks.map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)} in ${esc(postCity.name)}</a></li>`).join('')}</ul>` : ''}
     <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
     <ul class="chips">${others.map((x) => `<li><a href="/blog/${x.slug}/">${esc(withYear(x.title))}</a></li>`).join('')}</ul>
     <!-- lastmod-ignore-end -->
@@ -3036,12 +3174,13 @@ function legalPage({ slug, name, h1, lead, sections, description, updated = LEGA
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name, path }]);
   const title = `${name} | Fixmet`;
   const para = (p) => (Array.isArray(p) ? `<ul>${p.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(p)}</p>`);
+  const secId = (id, i) => id || `s${i + 1}`;
   const body = `
 ${pageHero({ crumbs, eyebrow: `Last updated ${updated}`, h1, lead })}
 <section class="section section--legal">
   <div class="wrap faq-layout">
-    <nav class="section-head toc" aria-label="Contents"><span class="eyebrow">Contents</span><ol>${sections.map(([h], i) => `<li><a href="#s${i + 1}">${esc(h)}</a></li>`).join('')}</ol></nav>
-    <div class="prose legal">${sections.map(([h, ps], i) => `<section id="s${i + 1}"><h2>${i + 1}. ${esc(h)}</h2>${ps.map(para).join('')}</section>`).join('')}</div>
+    <nav class="section-head toc" aria-label="Contents"><span class="eyebrow">Contents</span><ol>${sections.map(([h, , id], i) => `<li><a href="#${secId(id, i)}">${esc(h)}</a></li>`).join('')}</ol></nav>
+    <div class="prose legal">${sections.map(([h, ps, id], i) => `<section id="${secId(id, i)}"><h2>${i + 1}. ${esc(h)}</h2>${ps.map(para).join('')}</section>`).join('')}</div>
   </div>
 </section>`;
   write(`${slug}/index.html`, layout({ title, description, path, body, cta: '', graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld] }));
@@ -3082,6 +3221,46 @@ ${pageHero({ crumbs, eyebrow: 'Your data', h1: 'Delete your <span class="accent"
   return path;
 }
 
+function appPage() {
+  const path = '/app/';
+  const title = 'Get the Fixmet app | Fixmet';
+  const description = 'Book a local pro, see your price first. Download the Fixmet app on the App Store or Google Play.';
+  const body = `
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy hero-copy--narrow" style="padding-top:40px">
+      <h1>Get the Fixmet app</h1>
+      <p class="lead">Book a local pro, see your price first.</p>
+      <div class="cta-row" data-hero-cta>${storeButtons()}</div>
+    </div>
+  </div>
+</section>`;
+  write('app/index.html', layout({ title, description, path, body, cta: '', noindex: true, graph: [webPageLd({ path, title, description })] }));
+  return path;
+}
+
+function requestSentPage() {
+  const path = '/request-sent/';
+  const title = 'Request sent | Fixmet';
+  const description = 'We have received your job request and will get back to you with a price.';
+  const tel = `<a href="tel:${site.phone.replace(/\s/g, '')}">${site.phoneDisplay}</a>`;
+  const body = `
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy hero-copy--narrow" style="padding-top:40px">
+      <div class="request-sent-ok" data-request-sent-ok>
+        <h1>Thanks, we've got your request</h1>
+        <p class="lead">We'll call or email you with a price, usually the same day. If it's urgent, call us on ${tel}.</p>
+      </div>
+      <p class="request-sent-error" role="alert" hidden>Sorry, something went wrong and your request wasn't saved. Please call us on ${tel} or try again.</p>
+      <div class="cta-row"><a class="btn btn--outline" href="/">Back to the homepage</a></div>
+    </div>
+  </div>
+</section>`;
+  write('request-sent/index.html', layout({ title, description, path, body, cta: '', noindex: true, graph: [webPageLd({ path, title, description })] }));
+  return path;
+}
+
 function notFoundPage() {
   const body = `
 <section class="hero">
@@ -3107,6 +3286,7 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 writeFileSync(join(out, 'assets/fixmet-pages.css'), CSS);
 copyFileSync(join(root, 'assets/fixmet-og.png'), join(out, 'assets/fixmet-og.png'));
 copyFileSync(join(root, 'assets/fixmet-logo.png'), join(out, 'assets/fixmet-logo.png'));
+copyFileSync(join(root, 'assets/app-qr.svg'), join(out, 'assets/app-qr.svg'));
 cpSync(join(root, 'assets/contractors'), join(out, 'assets/contractors'), { recursive: true });
 // Fonts are served from our own domain (faster first paint, and no visitor
 // IP addresses sent to Google). Inter and Sora: SIL Open Font License 1.1.
@@ -3122,16 +3302,19 @@ const index = {
   towns: towns.map((t) => [t.slug, t.name, t.region, t.searchPostcodes ?? t.districts, t.areas, Boolean(t.live), t.postcodeAreas ?? null]),
   icons: Object.fromEntries([...trades.map((t) => [t.slug, icon(t.slug, 18)]), ['pin', icon('pin', 18)], ['arrow', icon('arrow', 16)], ['menu', icon('menu', 22)], ['close', icon('close', 22)]]),
   play: site.playStoreUrl,
+  apple: site.appStoreUrl,
 };
 write('assets/fixmet-pages.js', minifyJs(readFileSync(join(root, 'src/client.js'), 'utf8')).replace('__INDEX__', JSON.stringify(index)));
 
 const paths = [
   homePage(), howItWorksPage(), pricingPage(), contractorsPage(), ...contractorRoles.map(contractorRolePage), aboutPage(), helpPage(), contactPage(),
-  legalPage({ slug: 'privacy', name: 'Privacy policy', h1: 'Privacy <span class="accent">policy</span>', lead: 'What personal data Fixmet collects, why, who we share it with and your rights.', description: 'How Fixmet Solutions Ltd collects, uses and protects personal data in the Fixmet apps and website, and your rights under UK data protection law.', sections: privacy(site) }),
+  legalPage({ slug: 'privacy', name: 'Privacy policy', h1: 'Privacy <span class="accent">policy</span>', lead: 'What personal data Fixmet collects, why, who we share it with and your rights.', description: 'How Fixmet Solutions Ltd collects, uses and protects personal data in the Fixmet apps and website, and your rights under UK data protection law.', sections: privacy(site), updated: '17 December 2026' }),
   legalPage({ slug: 'terms', name: 'Terms of service', h1: 'Terms of <span class="accent">service</span>', lead: 'The rules for using Fixmet, including prices, payment, cancellations and the Fixmet guarantee.', description: 'Terms of service for the Fixmet apps and website: bookings, prices, payment, cancellations, the Fixmet guarantee and your rights.', sections: terms(site) }),
   legalPage({ slug: 'contractor-terms', name: 'Contractor terms', h1: 'Contractor <span class="accent">terms</span>', lead: 'The agreement between Fixmet and the independent tradespeople who take jobs through the Fixmet Contractors app.', description: 'Terms for contractors using Fixmet Contractors: self-employed status, documents, insurance, Fixmet\'s fee, payouts, cancellations, the guarantee and ratings.', sections: contractorTerms(site), updated: '7 December 2026' }),
   legalPage({ slug: 'cookies', name: 'Cookie policy', h1: 'Cookie <span class="accent">policy</span>', lead: 'Short version: we use Google Analytics cookies only if you accept them, and never advertising cookies.', description: 'Fixmet\'s cookie policy: Google Analytics cookies only with your consent, no advertising cookies. How our apps store data on your phone.', sections: cookies(site) }),
   deleteAccountPage(),
+  appPage(),
+  requestSentPage(),
   servicesPage(), areasPage(),
   blogIndexPage(), ...posts.map(blogPostPage),
 ];

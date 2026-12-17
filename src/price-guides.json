@@ -645,7 +645,7 @@
         "cleaning"
       ],
       "name": "Cleaning",
-      "summary": "Regular cleaning costs about £21 an hour in London and £17 in Cardiff. An end-of-tenancy clean costs about £205–£400 in London and £195–£410 in Cardiff, depending on size.",
+      "summary": "Regular cleaning costs about £21 an hour in London and £17 in Cardiff. An end-of-tenancy clean costs about £185–£400 in London and £195–£410 in Cardiff, depending on size.",
       "rates": "London: regular cleaning about £17–£26 an hour (typical £21), deep cleans £24–£42. Cardiff: regular cleaning about £14–£23 an hour (typical £17), deep cleans £19–£28. Most cleaners have a 2-hour minimum.",
       "dayRate": {
         "low": 150,
@@ -710,7 +710,7 @@
           "cities": {
             "london": {
               "low": 137,
-              "typical": 205,
+              "typical": 185,
               "high": 260
             },
             "birmingham": {
@@ -939,7 +939,25 @@
           "label": "Extra rooms, inside fridges and cupboards, or balconies"
         }
       ],
-      "timePricingGroup": "planned"
+      "timePricingGroup": "planned",
+      "addOns": [
+        {
+          "key": "appliances",
+          "name": "Appliance add-on: inside the oven, fridge-freezer and washing machine",
+          "forJobs": [
+            "eot-1bed",
+            "eot-2bed",
+            "eot-3bed",
+            "eot-4bed"
+          ],
+          "price": {
+            "london": 45,
+            "cardiff": 33,
+            "birmingham": 38,
+            "sheffield": 33
+          }
+        }
+      ]
     },
     {
       "categoryIds": [
