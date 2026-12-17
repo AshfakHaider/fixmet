@@ -48,6 +48,7 @@ export const site = {
   profiles: [
     'https://www.yell.com/biz/fixmet-cardiff-11074403/',
     'https://www.trustpilot.com/review/fixmet.co.uk',
+    'https://www.freeindex.co.uk/profile(fixmet)_874056.htm',
   ],
   // Google Search Console ownership check (kept from the old site).
   googleVerification: 'google1bf61f721282718c',
