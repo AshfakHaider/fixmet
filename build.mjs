@@ -3109,6 +3109,24 @@ ${pageHero({ crumbs, eyebrow: 'Your data', h1: 'Delete your <span class="accent"
   return path;
 }
 
+function appPage() {
+  const path = '/app/';
+  const title = 'Get the Fixmet app | Fixmet';
+  const description = 'Book a local pro, see your price first. Download the Fixmet app on the App Store or Google Play.';
+  const body = `
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy hero-copy--narrow" style="padding-top:40px">
+      <h1>Get the Fixmet app</h1>
+      <p class="lead">Book a local pro, see your price first.</p>
+      <div class="cta-row" data-hero-cta>${storeButtons()}</div>
+    </div>
+  </div>
+</section>`;
+  write('app/index.html', layout({ title, description, path, body, cta: '', noindex: true, graph: [webPageLd({ path, title, description })] }));
+  return path;
+}
+
 function notFoundPage() {
   const body = `
 <section class="hero">
@@ -3134,6 +3152,7 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 writeFileSync(join(out, 'assets/fixmet-pages.css'), CSS);
 copyFileSync(join(root, 'assets/fixmet-og.png'), join(out, 'assets/fixmet-og.png'));
 copyFileSync(join(root, 'assets/fixmet-logo.png'), join(out, 'assets/fixmet-logo.png'));
+copyFileSync(join(root, 'assets/app-qr.svg'), join(out, 'assets/app-qr.svg'));
 cpSync(join(root, 'assets/contractors'), join(out, 'assets/contractors'), { recursive: true });
 // Fonts are served from our own domain (faster first paint, and no visitor
 // IP addresses sent to Google). Inter and Sora: SIL Open Font License 1.1.
@@ -3149,6 +3168,7 @@ const index = {
   towns: towns.map((t) => [t.slug, t.name, t.region, t.searchPostcodes ?? t.districts, t.areas, Boolean(t.live), t.postcodeAreas ?? null]),
   icons: Object.fromEntries([...trades.map((t) => [t.slug, icon(t.slug, 18)]), ['pin', icon('pin', 18)], ['arrow', icon('arrow', 16)], ['menu', icon('menu', 22)], ['close', icon('close', 22)]]),
   play: site.playStoreUrl,
+  apple: site.appStoreUrl,
 };
 write('assets/fixmet-pages.js', minifyJs(readFileSync(join(root, 'src/client.js'), 'utf8')).replace('__INDEX__', JSON.stringify(index)));
 
@@ -3159,6 +3179,7 @@ const paths = [
   legalPage({ slug: 'contractor-terms', name: 'Contractor terms', h1: 'Contractor <span class="accent">terms</span>', lead: 'The agreement between Fixmet and the independent tradespeople who take jobs through the Fixmet Contractors app.', description: 'Terms for contractors using Fixmet Contractors: self-employed status, documents, insurance, Fixmet\'s fee, payouts, cancellations, the guarantee and ratings.', sections: contractorTerms(site), updated: '7 December 2026' }),
   legalPage({ slug: 'cookies', name: 'Cookie policy', h1: 'Cookie <span class="accent">policy</span>', lead: 'Short version: we use Google Analytics cookies only if you accept them, and never advertising cookies.', description: 'Fixmet\'s cookie policy: Google Analytics cookies only with your consent, no advertising cookies. How our apps store data on your phone.', sections: cookies(site) }),
   deleteAccountPage(),
+  appPage(),
   servicesPage(), areasPage(),
   blogIndexPage(), ...posts.map(blogPostPage),
 ];
