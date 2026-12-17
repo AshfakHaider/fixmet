@@ -179,6 +179,10 @@ const jobRange = (trade, job, town) => {
   return { low: money(from.low * f), typical: money(from.typical * f), high: money(from.high * f) };
 };
 const jobPrice = (trade, job, town) => jobRange(trade, job, town).typical;
+// Floor a job's low end at Fixmet's minimum for the trade and town (never above
+// high). Per-unit jobs (per m², per metre, per hour) aren't whole-job prices.
+const rangeLow = (trade, job, town, r = jobRange(trade, job, town)) =>
+  job.unit ? r.low : Math.min(Math.max(r.low, fromPrice(trade, town)), r.high);
 // What a booked job costs with Fixmet: the typical price, but never below the
 // minimum charge ("From" in titles), unless the whole range is below it.
 const bookedPrice = (trade, job, town) => {
@@ -220,6 +224,8 @@ const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const who = (trade) => trade.person ?? lower(trade.name);
 const an = (word) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
+const serviceJobs = (trade) => (/jobs$/.test(trade.service) ? trade.service : `${trade.service} jobs`);
+const serviceWork = (trade) => (/work$/.test(trade.service) ? trade.service : `${trade.service} work`);
 // London boroughs and Cardiff districts as towns: their city's prices, live,
 // part of that city's service, with pages only for boroughTrades and no place
 // in the site menus. Called "boroughs" in London and "areas" in Cardiff.
@@ -312,8 +318,9 @@ const jobPagesFor = (trade, town) => {
 const rangeText = (trade, key, town) => {
   const job = trade.guideData.jobs.find((j) => j.key === key);
   if (!job) throw new Error(`No price-guide job ${key} (${trade.slug}, ${town.slug})`);
-  const { low, high } = jobRange(trade, job, town);
-  return low === high ? gbp(low) : `${gbp(low)}–${gbp(high)}`;
+  const r = jobRange(trade, job, town);
+  const low = rangeLow(trade, job, town, r);
+  return low === r.high ? gbp(low) : `${gbp(low)}–${gbp(r.high)}`;
 };
 const localGuide = (trade, town) => {
   const guide = localGuides[trade.slug]?.[town.slug];
@@ -865,7 +872,7 @@ function finalCta(trade, town) {
 function priceTable(trade, town, id) {
   return `<div class="panel"${reveal()}>
         <div class="panel-head">
-          <h3>Common ${esc(trade.service)} jobs</h3>
+          <h3>Common ${esc(serviceJobs(trade))}</h3>
           ${isSoon(town, trade) || !instantExtraFor(trade, town) ? '' : `<div class="toggle" data-price-toggle data-instant="${instantPctFor(trade, town)}" data-target="${id}" role="group" aria-label="Booking type" hidden>
             <span class="thumb"></span>
             <button type="button" data-mode="scheduled" aria-pressed="true">Book a time</button>
@@ -877,7 +884,9 @@ function priceTable(trade, town, id) {
           <thead><tr><th scope="col">Job</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead>
           <tbody aria-live="polite">${trade.guideData.jobs
             .map((job) => {
-              const { low: lo, high: hi, typical: typ } = jobRange(trade, job, town);
+              const r = jobRange(trade, job, town);
+              const lo = rangeLow(trade, job, town, r);
+              const { high: hi, typical: typ } = r;
               const unit = job.unit ? ` <small class="unit">${esc(job.unit)}</small>` : '';
               const range = lo === hi
                 ? `<span class="price-val" data-base="${lo}">${gbp(lo)}</span>`
@@ -947,7 +956,7 @@ function guideDetails(trade, town) {
   // London, Croydon and Cardiff pages link to the trade's main page for what
   // a price includes (the same for every city) and keep the city's own notes.
   const cards = !soon && townLocal[town?.slug]
-    ? `<p class="note">What a ${esc(who(trade))}'s price includes, what it doesn't and what can raise it are the same everywhere: see <a href="/${trade.slug}/#prices">${esc(trade.name.toLowerCase())} prices</a>.</p>`
+    ? `<p class="note">What ${esc(an(who(trade)))}'s price includes, what it doesn't and what can raise it are the same everywhere: see <a href="/${trade.slug}/#prices">${esc(trade.name.toLowerCase())} prices</a>.</p>`
     : `<div class="guide-grid">
       <div class="card"${reveal()}><h3>${icon('check', 20)} What's included</h3><p>${esc(g.included)}</p></div>
       <div class="card"${reveal(1)}><h3>Not included</h3><p>${esc(g.notIncluded)}</p></div>
@@ -970,7 +979,7 @@ function soonFaqs(trade, town) {
       ],
       [
         `How much is ${an(who(trade))} expected to cost${place}?`,
-        `We expect ${trade.service} jobs${place} to start from ${gbp(fromPrice(trade, town))}, plus materials. ${cap(trade.service)} prices are guides that a contractor confirms on site, and you must approve any change before work starts.`,
+        `We expect ${serviceJobs(trade)}${place} to start from ${gbp(fromPrice(trade, town))}, plus materials. ${cap(trade.service)} prices are guides that a contractor confirms on site, and you must approve any change before work starts.`,
       ],
       [
         `When will Fixmet open ${trade.service} bookings${place}?`,
@@ -1284,7 +1293,7 @@ ${soon ? '' : trustBar(trade)}
     ${guideDetails(trade, town)}
     <p class="note">${soon ? 'Parts and materials are extra.' : 'Parts and materials are added at UK trade prices.'}${cityNote(trade, town)}${soon ? '' : " There's no booking fee."}</p>
     ${trade.guidePrice && !soon ? `<p class="callout">${icon('clock', 20)}<span>${esc(trade.name)} jobs are hard to price from photos, so these are guide prices. The contractor confirms the price when they see the job, and any change needs your approval.</span></p>` : ''}
-    ${!soon && jobPagesFor(trade, town).length ? `<h3 style="margin:32px 0 16px">Popular ${esc(trade.service)} jobs in ${esc(emergencyTown.name)}</h3><ul class="chips">${jobPagesFor(trade, town).map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>` : ''}
+    ${!soon && jobPagesFor(trade, town).length ? `<h3 style="margin:32px 0 16px">Popular ${esc(serviceJobs(trade))} in ${esc(emergencyTown.name)}</h3><ul class="chips">${jobPagesFor(trade, town).map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>` : ''}
     ${!soon && costGuide ? `<p class="callout">${icon('tag', 20)}<span>Price guide: <a href="/blog/${costGuide.slug}/">${esc(withYear(costGuide.title))}</a>, job by job, and what makes a job cost more.</span></p>` : ''}
     ${!soon && howToGuides(trade.slug).length ? `<h3 style="margin:32px 0 16px">${esc(cap(trade.service))} advice</h3><ul class="chips">${howToGuides(trade.slug).map((g) => `<li><a href="/blog/${g.slug}/">${esc(withYear(g.title))}</a></li>`).join('')}</ul>` : ''}
     ${emergency ? `<p class="callout">${icon('bolt', 20)}<span>Emergency? See <a href="/${emergency.slug}/${emergencyTown.slug}/">emergency ${esc(who(trade))}s in ${esc(emergencyTown.name)}</a>: what to do right now, and how to ask for ${esc(an(who(trade)))} straight away.</span></p>` : ''}
@@ -1760,8 +1769,9 @@ ${trustBar(trade)}
         <caption class="sr-only">${esc(job.name)} prices in ${esc(town.name)}</caption>
         <thead><tr><th scope="col">Job</th><th scope="col">Price range</th><th scope="col">Typical</th><th scope="col">Instant</th></tr></thead>
         <tbody>${ranges.map(({ job: j, r }) => {
+          const lo = rangeLow(trade, j, town, r);
           const unit = j.unit ? ` <small class="unit">${esc(j.unit)}</small>` : '';
-          return `<tr><td>${esc(j.name)}${unit}</td><td>${r.low === r.high ? gbp(r.low) : `${gbp(r.low)}–${gbp(r.high)}`}</td><td>${gbp(r.typical)}</td><td>${gbp(instant(r.typical, j))}</td></tr>`;
+          return `<tr><td>${esc(j.name)}${unit}</td><td>${lo === r.high ? gbp(lo) : `${gbp(lo)}–${gbp(r.high)}`}</td><td>${gbp(r.typical)}</td><td>${gbp(instant(r.typical, j))}</td></tr>`;
         }).join('')}</tbody>
       </table>
     </div>
@@ -1796,7 +1806,7 @@ ${faqSection(faqs, `${job.name} in ${town.name}: your questions`)}
 
 <section class="section" id="more" aria-labelledby="more-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">More</span><h2 id="more-h">${siblings.length ? 'Other' : 'More'} ${esc(trade.service)}${siblings.length ? ' jobs' : ''} in ${esc(town.name)}</h2></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">More</span><h2 id="more-h">${siblings.length ? `Other ${esc(serviceJobs(trade))}` : `More ${esc(trade.service)}`} in ${esc(town.name)}</h2></div>
     <ul class="chips">${siblings.map((j) => `<li><a href="/${trade.slug}/${town.slug}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}<li><a href="/${trade.slug}/${town.slug}/">All ${esc(trade.service)} prices in ${esc(town.name)}</a></li><li><a href="/areas/${town.slug}/">All services in ${esc(town.name)}</a></li></ul>
     ${jobTowns(job).filter((s) => s !== town.slug).length ? `<h3 style="margin:32px 0 16px">${esc(job.name)} in other cities</h3><ul class="chips">${jobTowns(job).filter((s) => s !== town.slug).map((s) => `<li><a href="/${trade.slug}/${s}/${job.slug}/">${icon('pin', 15)}${esc(job.name)} in ${esc(townBySlug[s].name)}</a></li>`).join('')}</ul>` : ''}
     ${areaChips.length ? `<h3 style="margin:32px 0 16px">${esc(cap(trade.plural))} by ${partsWord(town)}</h3><ul class="chips">${areaChips.map((b) => `<li><a href="/${trade.slug}/${b.slug}/">${icon('pin', 15)}${esc(trade.name)} in ${esc(b.name)}</a></li>`).join('')}</ul>` : ''}
@@ -1978,10 +1988,10 @@ ${whySection(null)}
     </div>
     <div class="tiles">${liveTowns().map((t) => townTile(t)).join('')}</div>
     <p class="note">Coming soon to ${towns.filter(isSoon).slice(0, 3).map((t) => esc(t.name)).join(', ')} and more. <a href="/areas/">See all areas</a>.</p>
-    <div class="grid-3" style="margin-top:40px">${liveTowns().map((t, i) => `<div class="card"${reveal(i)}><h3>Services in ${esc(t.name)}</h3><ul class="chips">${Object.keys(localGuides).map((slug) => trades.find((x) => x.slug === slug)).map((x) => `<li><a href="/${x.slug}/${t.slug}/">${esc(x.name)} in ${esc(t.name)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="grid-3" style="margin-top:40px">${liveTowns().map((t, i) => `<div class="card"${reveal(i)}><h3>Services in ${esc(t.name)}</h3><ul class="chips">${Object.keys(localGuides).map((slug) => trades.find((x) => x.slug === slug)).filter((x) => x && !isSoon(t, x)).map((x) => `<li><a href="/${x.slug}/${t.slug}/">${esc(x.name)} in ${esc(t.name)}</a></li>`).join('')}</ul></div>`).join('')}</div>
     <div class="links-grid" style="margin-top:40px">
-      <div class="card"${reveal()}><h3>Popular jobs in London</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('london')).map((j) => `<li><a href="/${j.trade}/london/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
-      <div class="card"${reveal(1)}><h3>Popular jobs in Cardiff</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('cardiff')).map((j) => `<li><a href="/${j.trade}/cardiff/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
+      <div class="card"${reveal()}><h3>Popular jobs in London</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('london') && !isSoon(townBySlug.london, trades.find((t) => t.slug === j.trade))).map((j) => `<li><a href="/${j.trade}/london/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
+      <div class="card"${reveal(1)}><h3>Popular jobs in Cardiff</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('cardiff') && !isSoon(townBySlug.cardiff, trades.find((t) => t.slug === j.trade))).map((j) => `<li><a href="/${j.trade}/cardiff/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
     </div>
   </div>
 </section>
@@ -2059,6 +2069,7 @@ function pricingPage() {
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Pricing', path }]);
   const title = 'Fixmet pricing: rates, call-out fees and how prices work';
   const description = 'See how Fixmet prices home jobs: hourly rates, call-out fees and minimum times for every trade, plus instant and London prices. No booking fees.';
+  const tp = priceGuides.timePricing;
   const body = `
 ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent">worked out the same way</span> every time', lead: 'Our system estimates the work from your photos. A rate card for each trade turns that into your price. It also depends on where you live and when you book.' })}
 <section class="section" aria-labelledby="rates-h">
@@ -2082,7 +2093,7 @@ ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent"
       <div class="card"${reveal(2)}><span class="ico ico--lg">${icon('bolt', 24)}</span><h3>Instant and London</h3><p>${instantNote} London and Cardiff have their own prices for each trade, checked against local firms.</p></div>
     </div>
     <p class="formula" style="margin-top:20px"${reveal()}>${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const london = towns.find((x) => x.slug === 'london'); const base = fromPrice(t, null); return `Example: a leak fixed outside London, booked for a time: ${gbp(t.callout)} call-out + ${hours(t.minHours)} × ${gbp(t.rate)} = <strong>${gbp(base)}</strong>. As an instant job: <strong>${gbp(round((base * instantPctFor(t, null)) / 100))}</strong>. In London, instant: <strong>${gbp(round((fromPrice(t, london) * instantPctFor(t, london)) / 100))}</strong>.`; })()}</p>
-    <div class="card" style="margin-top:20px"${reveal()}><h3>${icon('shield', 20)} Checked against a price guide</h3><p>Every price is then checked against a price guide of what UK customers typically pay for that job (for example, fixing a leak: ${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const j = t.guideData.jobs.find((x) => x.key === 'fix-leak'); const r = jobRange(t, j, null); return `${gbp(r.low)}–${gbp(r.high)}`; })()} outside London and Cardiff). Your price never goes below the range, and only goes above it when your photos show a clear reason, such as hidden pipework or an emergency call-out, which the app tells you. Each trade's page shows its full price guide, what's included and what can raise the price.</p></div>
+    <div class="card" style="margin-top:20px"${reveal()}><h3>${icon('shield', 20)} Checked against a price guide</h3><p>Every price is then checked against a price guide of what UK customers typically pay for that job (for example, fixing a leak: ${(() => { const t = trades.find((x) => x.guide === 'plumbing'); const j = t.guideData.jobs.find((x) => x.key === 'fix-leak'); const r = jobRange(t, j, null); const lo = rangeLow(t, j, null, r); return lo === r.high ? gbp(lo) : `${gbp(lo)}–${gbp(r.high)}`; })()} outside London and Cardiff). Your price never goes below the range, and only goes above it when your photos show a clear reason, such as hidden pipework or an emergency call-out, which the app tells you. Each trade's page shows its full price guide, what's included and what can raise the price.</p></div>
   </div>
 </section>
 <section class="section" aria-labelledby="pay-h">
@@ -2095,11 +2106,22 @@ ${pageHero({ crumbs, eyebrow: 'Pricing', h1: 'Clear prices, <span class="accent"
     </div>
   </div>
 </section>
+<section class="section" id="extras" aria-labelledby="extras-h">
+  <div class="wrap">
+    <div class="section-head"${reveal()}><span class="eyebrow">Good to know</span><h2 id="extras-h">Out of hours, no-shows and VAT</h2></div>
+    <div class="grid-3">
+      <div class="card"${reveal()}><span class="ico ico--lg">${icon('clock', 24)}</span><h3>Out-of-hours prices</h3><p>For urgent trades (plumbing, electrical and roofing), evenings (18:00–22:00) add ${tp.evening - 100}%, Sundays ${tp.sunday - 100}%, and nights (22:00–08:00) and bank holidays ${tp.night - 100}%. Planned trades only add ${tp.plannedNight - 100}% on nights and bank holidays, and removals add ${tp.removalsWeekend - 100}% at weekends. These extras don't stack with Instant: you pay whichever is higher.</p></div>
+      <div class="card"${reveal(1)}><span class="ico ico--lg">${icon('route', 24)}</span><h3>No-show fee</h3><p>If you're not there when the pro arrives, they wait 10 minutes and may then report a no-show. A no-show fee of 20% of the price applies (at least £10, never more than the price).</p></div>
+      <div class="card"${reveal(2)}><span class="ico ico--lg">${icon('tag', 24)}</span><h3>VAT</h3><p>Prices shown are what you pay. There's no VAT added on top at checkout.</p></div>
+    </div>
+  </div>
+</section>
 ${faqSection([
     ['Why do some trades show a guide price?', 'Roofing and building jobs are hard to judge from photos, so the price is a guide until the contractor sees the job. Any change still needs your approval.'],
     ['Is there a booking fee?', 'No. The price you see includes everything except parts, which are added at UK trade prices and shown in your price.'],
     ['What does cancelling cost?', 'Free until a contractor accepts and for 3 minutes after. After that, 10% of the price (at least £5) until work starts.'],
     ['Do prices change?', 'We review our rates against UK market prices. After you book, your price only changes if you approve a new one.'],
+    ['Are there extra charges for out-of-hours jobs, no-shows or VAT?', `Prices shown are what you pay. There's no VAT added on top at checkout. For urgent trades (plumbing, electrical and roofing), evenings (18:00–22:00) add ${tp.evening - 100}%, Sundays ${tp.sunday - 100}% and nights (22:00–08:00) and bank holidays ${tp.night - 100}%; planned trades only add ${tp.plannedNight - 100}% on nights and bank holidays, and removals add ${tp.removalsWeekend - 100}% at weekends (extras don't stack with Instant: you pay whichever is higher). If you're not there when the pro arrives, they wait 10 minutes and a no-show fee of 20% of the price applies (at least £10, never more than the price).`],
   ], 'Pricing questions')}`;
   write('pricing/index.html', layout({ title, description, path, body, graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld] }));
   return path;
@@ -2242,8 +2264,8 @@ function contractorRolePage(role) {
 <section class="section" aria-labelledby="pay-h">
   <div class="wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">${esc(town.name)} prices</span><h2 id="pay-h">What ${esc(lower(trade.name))} jobs pay in ${esc(town.name)}</h2><p class="lead">Fixmet's current prices for ${esc(town.name)}. The standard fee is 20%, and it can be as low as 10% on some jobs. For work that isn't in the table, the rate is ${gbp(hourly)} an hour, or about ${gbp(daily)} for a full 8-hour day, before the fee.</p></div>
-    <div class="panel panel--scroll"><table class="prices prices--job"><caption class="sr-only">What you keep per ${esc(trade.service)} job in ${esc(town.name)}</caption><thead><tr><th scope="col">Job</th><th scope="col">Typical customer price</th><th scope="col">You keep at 20% fee</th><th scope="col">You keep at 10% fee</th></tr></thead><tbody>${jobs
-      .map(({ job, range }) => `<tr><td>${esc(job.name)}</td><td class="range">${gbp(range.typical)} <span class="unit">(${gbp(range.low)}–${gbp(range.high)})</span></td><td class="range">${gbp(Math.round(range.typical * 0.8))}</td><td class="range"><strong>${gbp(Math.round(range.typical * 0.9))}</strong></td></tr>`)
+    <div class="panel panel--scroll"><table class="prices prices--job"><caption class="sr-only">What you keep per ${esc(trade.service.replace(/ jobs$/, ''))} job in ${esc(town.name)}</caption><thead><tr><th scope="col">Job</th><th scope="col">Typical customer price</th><th scope="col">You keep at 20% fee</th><th scope="col">You keep at 10% fee</th></tr></thead><tbody>${jobs
+      .map(({ job, range }) => { const lo = rangeLow(trade, job, town, range); return `<tr><td>${esc(job.name)}</td><td class="range">${gbp(range.typical)} <span class="unit">(${lo === range.high ? gbp(lo) : `${gbp(lo)}–${gbp(range.high)}`})</span></td><td class="range">${gbp(Math.round(range.typical * 0.8))}</td><td class="range"><strong>${gbp(Math.round(range.typical * 0.9))}</strong></td></tr>`; })
       .join('')}</tbody></table></div>
     <p class="note">Typical prices for a booked weekday, with the usual range in brackets. What you earn depends on the job, and the app shows the exact amount before you accept. These figures are before your own costs and tax. Fixmet is still new, so we can't promise how many jobs you will be offered. Tips go 100% to you.</p>
   </div>
@@ -2462,7 +2484,7 @@ function cityCompareVisual(tradeSlug) {
   return `<figure class="visual" aria-label="${esc(trade.name)} prices: Cardiff, UK average and London">
   <figcaption>${esc(cap(trade.service))} prices compared with the UK average</figcaption>
   ${rows.map(([l, v]) => pctBar(l, v, max, vs(v), l === 'Cardiff' || l === 'London')).join('')}
-  <p class="visual-note">Cardiff is about ${Math.round((1 - c.cardiff / c.london) * 100)}% cheaper than London for ${esc(/work$/.test(trade.service) ? trade.service : `${trade.service} work`)}.</p>
+  <p class="visual-note">Cardiff is about ${Math.round((1 - c.cardiff / c.london) * 100)}% cheaper than London for ${esc(serviceWork(trade))}.</p>
 </figure>`;
 }
 
@@ -2874,7 +2896,7 @@ const blogHelpers = {
     const jobs = keys ? keys.map((k) => trade.guideData.jobs.find((j) => j.key === k)).filter(Boolean) : trade.jobs;
     if (keys && jobs.length !== keys.length) throw new Error(`Blog: unknown job key for ${tradeSlug}`);
     return `<div class="panel"><table class="prices"><caption class="sr-only">${esc(trade.name)} prices in ${esc(town.name)}</caption><thead><tr><th scope="col">Job (${esc(town.name)})</th><th scope="col">Price range</th><th scope="col">Typical</th></tr></thead><tbody>${jobs
-      .map((j) => { const r = jobRange(trade, j, town); return `<tr><td>${esc(j.name)}</td><td>${gbp(r.low)}–${gbp(r.high)}</td><td>${gbp(r.typical)}</td></tr>`; })
+      .map((j) => { const r = jobRange(trade, j, town); const lo = rangeLow(trade, j, town, r); return `<tr><td>${esc(j.name)}</td><td>${lo === r.high ? gbp(lo) : `${gbp(lo)}–${gbp(r.high)}`}</td><td>${gbp(r.typical)}</td></tr>`; })
       .join('')}</tbody></table></div><p class="note">Typical prices for ${trade.guideData.timePricingGroup === 'removals' ? 'weekdays' : 'weekdays and Saturdays'}, 08:00 to 18:00, checked against local firms and Fixmet's live price data. ${trade.guideData.timePricingGroup === 'removals' ? 'Boxes, packing materials and parking permits are extra.' : plusParts(trade) ? 'Labour only; parts are added at trade prices.' : 'Cleaners bring their own products.'} Your exact ${priceWord(trade)} price is shown in the app before you book.</p>`;
   },
 };
@@ -2890,7 +2912,8 @@ const fillJobPrices = (text) =>
     const job = trade?.guideData.jobs.find((j) => j.key === key);
     const town = townBySlug[townSlug];
     if (!job || !town) throw new Error(`Blog: unknown price ${token}`);
-    return gbp(jobRange(trade, job, town)[field]);
+    const r = jobRange(trade, job, town);
+    return gbp(field === 'low' ? rangeLow(trade, job, town, r) : r[field]);
   }).replace(/\{instant:([a-z-]+)\/([a-z0-9-]+)\/([a-z-]+)\}/g, (token, tradeSlug, key, townSlug) => {
     // The instant (same-day) price of a job's typical price.
     const trade = trades.find((t) => t.slug === tradeSlug);
@@ -2937,7 +2960,7 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(postUpdated)}`, h1: esc(post.t
     <!-- lastmod-ignore-start -->
     <aside class="editorial-note" aria-label="How this guide was checked"><h2>How this guide was checked</h2><p>${editorialCheck}</p></aside>
     ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a ${priceWord(trade)} price from your photos in about a minute: ${tradeLiveCities.map((c) => `<a href="/${trade.slug}/${c.slug}/">${esc(trade.name)} in ${esc(c.name)}</a>`).join(' · ')}${postCity ? ` · <a href="/areas/${postCity.slug}/">All services in ${esc(postCity.name)}</a>` : ''}.</span></p>` : ''}
-    ${cityJobLinks.length ? `<h2 class="h3" style="margin:32px 0 14px">Book common ${esc(trade.service)} jobs in ${esc(postCity.name)}</h2><ul class="chips">${cityJobLinks.map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)} in ${esc(postCity.name)}</a></li>`).join('')}</ul>` : ''}
+    ${cityJobLinks.length ? `<h2 class="h3" style="margin:32px 0 14px">Book common ${esc(serviceJobs(trade))} in ${esc(postCity.name)}</h2><ul class="chips">${cityJobLinks.map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)} in ${esc(postCity.name)}</a></li>`).join('')}</ul>` : ''}
     <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
     <ul class="chips">${others.map((x) => `<li><a href="/blog/${x.slug}/">${esc(withYear(x.title))}</a></li>`).join('')}</ul>
     <!-- lastmod-ignore-end -->
