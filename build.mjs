@@ -242,7 +242,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const who = (trade) => trade.person ?? lower(trade.name);
 const an = (word) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
 const serviceJobs = (trade) => (/jobs$/.test(trade.service) ? trade.service : `${trade.service} jobs`);
-const serviceWork = (trade) => (/work$/.test(trade.service) ? trade.service : `${trade.service} work`);
+const serviceWork = (trade) => (/(work|jobs)$/.test(trade.service) ? trade.service : `${trade.service} work`);
 // London boroughs and Cardiff districts as towns: their city's prices, live,
 // part of that city's service, with pages only for boroughTrades and no place
 // in the site menus. Called "boroughs" in London and "areas" in Cardiff.
