@@ -351,6 +351,20 @@
     a.href += (a.href.includes('?') ? '&' : '?') + 'pt=128762261&ct=' + encodeURIComponent(ct) + '&mt=8';
   });
 
+  /* /app/ QR landing page: send phones straight to the right store. */
+  const ua = navigator.userAgent;
+  const isAndroid = /android/i.test(ua);
+  const isIos = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (location.pathname === '/app/' || location.pathname === '/app') {
+    if (isAndroid) {
+      const playBtn = $('main a[href*="play.google.com/store/apps/details?id=com.fixmet.app"]');
+      location.replace(playBtn ? playBtn.href : INDEX.play);
+    } else if (isIos) {
+      const appleBtn = $('main a[href*="apps.apple.com/gb/app/fixmet/"]');
+      if (appleBtn) location.replace(appleBtn.href);
+    }
+  }
+
   /* Key clicks, sent only when Analytics is on. */
   document.addEventListener('click', (e) => {
     if (!gaLoaded) return;
@@ -364,6 +378,58 @@
       gtag('event', 'contact_click', { method: href.startsWith('tel:') ? 'phone' : 'email' });
     }
   });
+
+  /* ---------- Desktop QR popup for customer app links ---------- */
+  const isDesktop = matchMedia('(hover: hover) and (pointer: fine)').matches && !/android|iphone|ipad|ipod/i.test(ua);
+  if (isDesktop) {
+    let qrDialog = null;
+    let qrTrigger = null;
+    const getQrDialog = () => {
+      if (qrDialog) return qrDialog;
+      const dlg = document.createElement('dialog');
+      dlg.className = 'qr-dialog';
+      dlg.setAttribute('aria-labelledby', 'qr-title');
+      const appleHref = INDEX.apple + (INDEX.apple.includes('?') ? '&' : '?') + 'pt=128762261&ct=' + encodeURIComponent(('web-' + section).slice(0, 40)) + '&mt=8';
+      const playHref = INDEX.play + '&referrer=' + encodeURIComponent('utm_source=fixmet.co.uk&utm_medium=website&utm_campaign=' + section);
+      dlg.innerHTML = '<div class="qr-body">'
+        + '<button type="button" class="qr-close" aria-label="Close">' + INDEX.icons.close + '</button>'
+        + '<h2 id="qr-title">Scan with your phone\'s camera</h2>'
+        + '<img src="/assets/app-qr.svg" width="200" height="200" alt="QR code to get the Fixmet app">'
+        + '<p class="qr-sub">It opens the App Store or Google Play.</p>'
+        + '<div class="qr-links">'
+        + '<a href="' + esc(appleHref) + '" rel="noopener">Open the App Store</a>'
+        + '<span aria-hidden="true">·</span>'
+        + '<a href="' + esc(playHref) + '" rel="noopener">Open Google Play</a>'
+        + '</div>'
+        + '</div>';
+      $('.qr-close', dlg).addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', () => {
+        if (qrTrigger && qrTrigger.isConnected) qrTrigger.focus();
+        qrTrigger = null;
+      });
+      document.body.appendChild(dlg);
+      qrDialog = dlg;
+      return dlg;
+    };
+    document.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href]');
+      if (!a || (qrDialog && qrDialog.contains(a))) return;
+      const href = a.href;
+      if (/fixmet-contractors|fixmet_contractors/.test(href)) return;
+      const isCustomerApp = a.hasAttribute('data-app-link')
+        || href.includes('apps.apple.com/gb/app/fixmet/')
+        || href.includes('play.google.com/store/apps/details?id=com.fixmet.app');
+      if (!isCustomerApp) return;
+      const dlg = getQrDialog();
+      if (typeof dlg.showModal !== 'function') return;
+      e.preventDefault();
+      qrTrigger = a;
+      if (!dlg.open) dlg.showModal();
+      if (gaLoaded) gtag('event', 'app_qr_shown', { page_section: section });
+    });
+  }
 
 
 
