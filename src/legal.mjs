@@ -1,5 +1,5 @@
 // Legal text for the website. Plain data so it is easy to review and edit.
-// Each section: [heading, paragraphs[]]; a paragraph that is an array is a list.
+// Each section: [heading, paragraphs[], optionalId]; a paragraph that is an array is a list.
 
 export const LEGAL_UPDATED = '29 November 2026';
 
@@ -81,6 +81,9 @@ export const privacy = (site) => {
     ['This website', [
       'This website does not use advertising cookies. We count page visits with Vercel Web Analytics, which sets no cookies and does not identify you. If you accept, we also use Google Analytics, which sets cookies to measure how the site is used; Google processes that data for us. See our Cookie policy for details and to change your choice.',
     ]],
+    ['Job requests sent from our website', [
+      `If you send a job request using the form on our website, we collect your name, phone number and/or email address, postcode (and town if you give it), the description of the job and when you'd like it done. We use these only to reply to you about that job and arrange it. The lawful basis is taking steps at your request before entering into a contract. Requests are stored on our servers in the UK/EU and seen only by Fixmet staff and, if you go ahead, the tradesperson who does the job. We delete requests 12 months after they were sent. You can ask us to delete yours sooner at ${site.supportEmail}.`,
+    ], 'web-requests'],
     ['Changes to this policy', [
       'We will update this policy when the way we use data changes. If a change is significant, we will tell you in the app or by email.',
     ]],

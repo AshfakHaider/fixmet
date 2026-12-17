@@ -794,6 +794,92 @@ function howItWorks(trade, town) {
 </section>`;
 }
 
+function requestForm(trade, town) {
+  if (isSoon(town, trade)) return '';
+  const liveTrades = trade ? [] : trades.filter((t) => !isSoon(town, t));
+  if (!trade && !liveTrades.length) return '';
+  const source = trade && town ? `/${trade.slug}/${town.slug}/` : trade ? `/${trade.slug}/` : `/areas/${town.slug}/`;
+  const hiddenInputs = [
+    trade ? `<input type="hidden" name="trade" value="${esc(trade.slug)}">` : '',
+    town ? `<input type="hidden" name="town" value="${esc(town.name)}">` : '',
+    `<input type="hidden" name="source" value="${esc(source)}">`,
+    '<input type="hidden" name="t" value="">',
+  ].filter(Boolean).join('\n      ');
+  const tradeField = trade
+    ? ''
+    : `<div class="request-field request-field--full">
+          <label for="req-trade">Service</label>
+          <select id="req-trade" name="trade" required>
+            <option value="">Choose a service</option>
+            ${liveTrades.map((t) => `<option value="${esc(t.slug)}">${esc(t.name)}</option>`).join('')}
+          </select>
+        </div>`;
+  const townField = town
+    ? ''
+    : `<div class="request-field">
+          <label for="req-town">Town or city <span class="request-opt">(optional)</span></label>
+          <input id="req-town" name="town" type="text" maxlength="80" autocomplete="address-level2">
+        </div>`;
+  return `<section class="section" id="request" aria-labelledby="request-h">
+  <div class="wrap">
+    <div class="section-head"${reveal()}>
+      <span class="eyebrow">No app? No problem</span>
+      <h2 id="request-h">Send us the job</h2>
+      <p class="lead">Tell us what needs doing and we'll get back to you with a price, usually the same day. Nothing to pay now.</p>
+    </div>
+    <form method="post" action="https://api.fixmet.co.uk/api/v1/public/web-requests" class="request-form" data-request-form${reveal()}>
+      <p class="request-error" role="alert" hidden></p>
+      ${hiddenInputs}
+      <div class="hp" aria-hidden="true">
+        <label for="req-website">Leave this empty</label>
+        <input id="req-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="request-grid">
+        ${tradeField}
+        <div class="request-field request-field--full">
+          <label for="req-description">What needs doing?</label>
+          <textarea id="req-description" name="description" required minlength="5" maxlength="1500" rows="4" placeholder="e.g. Kitchen tap dripping, needs a new washer or cartridge"></textarea>
+        </div>
+        <div class="request-field">
+          <label for="req-postcode">Postcode</label>
+          <input id="req-postcode" name="postcode" type="text" required maxlength="8" autocomplete="postal-code">
+        </div>
+        ${townField}
+        <div class="request-field${town ? '' : ' request-field--full'}">
+          <label for="req-name">Your name</label>
+          <input id="req-name" name="name" type="text" required maxlength="80" autocomplete="name">
+        </div>
+        <div class="request-field">
+          <label for="req-phone">Phone</label>
+          <input id="req-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="request-field">
+          <label for="req-email">Email</label>
+          <input id="req-email" name="email" type="email" autocomplete="email">
+        </div>
+        <p class="request-hint request-field--full">Give a phone number or an email, or both.</p>
+        <div class="request-field request-field--full">
+          <label for="req-timing">When do you need it?</label>
+          <select id="req-timing" name="timing">
+            <option value="asap">As soon as possible</option>
+            <option value="this-week">This week</option>
+            <option value="flexible">I'm flexible</option>
+          </select>
+        </div>
+        <div class="request-consent request-field--full">
+          <input id="req-consent" type="checkbox" name="consent" value="yes" required>
+          <label for="req-consent">I agree that Fixmet can use these details to reply about this job. See our <a href="/privacy/#web-requests">Privacy policy</a>.</label>
+        </div>
+      </div>
+      <div class="request-actions">
+        <button class="btn btn--primary" type="submit">Send request</button>
+        <p class="request-alt">Prefer the app? You'll see a price in about a minute. <a href="${site.appStoreUrl}" data-app-link rel="noopener">Get the app</a></p>
+      </div>
+    </form>
+  </div>
+</section>`;
+}
+
 function whySection(trade, town) {
   const soon = isSoon(town, trade);
   const person = trade ? who(trade) : 'tradesperson';
@@ -1310,7 +1396,7 @@ ${local ? `<section class="section" id="local" aria-labelledby="local-h">
     </div>
   </div>
 </section>` : ''}
-${town.parent ? boroughBookingStrip(trade, town) : `${howItWorks(trade, town)}\n${whySection(trade, town)}`}
+${town.parent ? `${boroughBookingStrip(trade, town)}\n${requestForm(trade, town)}` : `${howItWorks(trade, town)}\n${requestForm(trade, town)}\n${whySection(trade, town)}`}
 ${faqSection(faqs, `${trade.name} in ${town.name}: your questions`, townLocal[town.slug] ? `<p class="note">More about how booking, paying and contractor checks work: <a href="/${trade.slug}/#faqs">${esc(trade.name)} questions</a>.</p>` : '')}
 
 <section class="section" id="areas" aria-labelledby="areas-h">
@@ -1419,6 +1505,7 @@ ${soon ? '' : trustBar(trade)}
   </div>
 </section>
 ${howItWorks(trade)}
+${requestForm(trade, null)}
 ${whySection(trade)}
 ${faqSection(faqs, `${trade.name}: your questions`)}`;
   write(
@@ -1517,7 +1604,7 @@ ${guide ? `<section class="section section--tint" id="local" aria-labelledby="lo
   </div>
 </section>` : ''}
 ${soon ? '' : knowHowSection(town, null)}
-${town.parent ? boroughBookingStrip(null, town) : `${howItWorks(null, town)}\n${whySection(null, town)}`}
+${town.parent ? `${boroughBookingStrip(null, town)}\n${requestForm(null, town)}` : `${howItWorks(null, town)}\n${requestForm(null, town)}\n${whySection(null, town)}`}
 ${guide ? faqSection(guide.faqs, `Home services in ${town.name}: your questions`) : ''}`;
   write(
     `areas/${town.slug}/index.html`,
@@ -3063,12 +3150,13 @@ function legalPage({ slug, name, h1, lead, sections, description, updated = LEGA
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name, path }]);
   const title = `${name} | Fixmet`;
   const para = (p) => (Array.isArray(p) ? `<ul>${p.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(p)}</p>`);
+  const secId = (id, i) => id || `s${i + 1}`;
   const body = `
 ${pageHero({ crumbs, eyebrow: `Last updated ${updated}`, h1, lead })}
 <section class="section section--legal">
   <div class="wrap faq-layout">
-    <nav class="section-head toc" aria-label="Contents"><span class="eyebrow">Contents</span><ol>${sections.map(([h], i) => `<li><a href="#s${i + 1}">${esc(h)}</a></li>`).join('')}</ol></nav>
-    <div class="prose legal">${sections.map(([h, ps], i) => `<section id="s${i + 1}"><h2>${i + 1}. ${esc(h)}</h2>${ps.map(para).join('')}</section>`).join('')}</div>
+    <nav class="section-head toc" aria-label="Contents"><span class="eyebrow">Contents</span><ol>${sections.map(([h, , id], i) => `<li><a href="#${secId(id, i)}">${esc(h)}</a></li>`).join('')}</ol></nav>
+    <div class="prose legal">${sections.map(([h, ps, id], i) => `<section id="${secId(id, i)}"><h2>${i + 1}. ${esc(h)}</h2>${ps.map(para).join('')}</section>`).join('')}</div>
   </div>
 </section>`;
   write(`${slug}/index.html`, layout({ title, description, path, body, cta: '', graph: [webPageLd({ path, title, description, breadcrumb: crumbs.ld }), crumbs.ld] }));
@@ -3127,6 +3215,28 @@ function appPage() {
   return path;
 }
 
+function requestSentPage() {
+  const path = '/request-sent/';
+  const title = 'Request sent | Fixmet';
+  const description = 'We have received your job request and will get back to you with a price.';
+  const tel = `<a href="tel:${site.phone.replace(/\s/g, '')}">${site.phoneDisplay}</a>`;
+  const body = `
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy hero-copy--narrow" style="padding-top:40px">
+      <div class="request-sent-ok" data-request-sent-ok>
+        <h1>Thanks, we've got your request</h1>
+        <p class="lead">We'll call or email you with a price, usually the same day. If it's urgent, call us on ${tel}.</p>
+      </div>
+      <p class="request-sent-error" role="alert" hidden>Sorry, something went wrong and your request wasn't saved. Please call us on ${tel} or try again.</p>
+      <div class="cta-row"><a class="btn btn--outline" href="/">Back to the homepage</a></div>
+    </div>
+  </div>
+</section>`;
+  write('request-sent/index.html', layout({ title, description, path, body, cta: '', noindex: true, graph: [webPageLd({ path, title, description })] }));
+  return path;
+}
+
 function notFoundPage() {
   const body = `
 <section class="hero">
@@ -3174,12 +3284,13 @@ write('assets/fixmet-pages.js', minifyJs(readFileSync(join(root, 'src/client.js'
 
 const paths = [
   homePage(), howItWorksPage(), pricingPage(), contractorsPage(), ...contractorRoles.map(contractorRolePage), aboutPage(), helpPage(), contactPage(),
-  legalPage({ slug: 'privacy', name: 'Privacy policy', h1: 'Privacy <span class="accent">policy</span>', lead: 'What personal data Fixmet collects, why, who we share it with and your rights.', description: 'How Fixmet Solutions Ltd collects, uses and protects personal data in the Fixmet apps and website, and your rights under UK data protection law.', sections: privacy(site) }),
+  legalPage({ slug: 'privacy', name: 'Privacy policy', h1: 'Privacy <span class="accent">policy</span>', lead: 'What personal data Fixmet collects, why, who we share it with and your rights.', description: 'How Fixmet Solutions Ltd collects, uses and protects personal data in the Fixmet apps and website, and your rights under UK data protection law.', sections: privacy(site), updated: '17 December 2026' }),
   legalPage({ slug: 'terms', name: 'Terms of service', h1: 'Terms of <span class="accent">service</span>', lead: 'The rules for using Fixmet, including prices, payment, cancellations and the Fixmet guarantee.', description: 'Terms of service for the Fixmet apps and website: bookings, prices, payment, cancellations, the Fixmet guarantee and your rights.', sections: terms(site) }),
   legalPage({ slug: 'contractor-terms', name: 'Contractor terms', h1: 'Contractor <span class="accent">terms</span>', lead: 'The agreement between Fixmet and the independent tradespeople who take jobs through the Fixmet Contractors app.', description: 'Terms for contractors using Fixmet Contractors: self-employed status, documents, insurance, Fixmet\'s fee, payouts, cancellations, the guarantee and ratings.', sections: contractorTerms(site), updated: '7 December 2026' }),
   legalPage({ slug: 'cookies', name: 'Cookie policy', h1: 'Cookie <span class="accent">policy</span>', lead: 'Short version: we use Google Analytics cookies only if you accept them, and never advertising cookies.', description: 'Fixmet\'s cookie policy: Google Analytics cookies only with your consent, no advertising cookies. How our apps store data on your phone.', sections: cookies(site) }),
   deleteAccountPage(),
   appPage(),
+  requestSentPage(),
   servicesPage(), areasPage(),
   blogIndexPage(), ...posts.map(blogPostPage),
 ];

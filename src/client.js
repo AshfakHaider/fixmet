@@ -518,4 +518,62 @@
   /* ---------- Printable checklists on blog posts ---------- */
   $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 
+  /* ---------- Web job request form ---------- */
+  const reqForms = $$('form[data-request-form]');
+  if (reqForms.length) {
+    reqForms.forEach((form) => {
+      const tInput = $('input[name="t"]', form);
+      if (tInput) tInput.value = String(Date.now());
+      form.addEventListener('submit', (e) => {
+        const phone = $('input[name="phone"]', form);
+        const email = $('input[name="email"]', form);
+        const err = $('.request-error', form);
+        if (phone && email && !phone.value.trim() && !email.value.trim()) {
+          e.preventDefault();
+          if (err) {
+            err.textContent = 'Please give a phone number or an email.';
+            err.hidden = false;
+          }
+          phone.focus();
+          return;
+        }
+        if (err) err.hidden = true;
+        if (gaLoaded) gtag('event', 'web_request_submit', { page_section: section });
+      });
+    });
+
+    const reqParams = new URLSearchParams(location.search);
+    if (reqParams.has('request_error')) {
+      const reqErrors = {
+        consent: 'Please tick the box to agree we can use your details.',
+        contact: 'Please give a phone number or an email.',
+        phone: 'Please check the phone number (a UK number).',
+        email: 'Please check the email address.',
+        postcode: 'Please check the postcode.',
+        description: 'Please tell us a bit more about the job.',
+        name: 'Please add your name.',
+        trade: 'Please choose a service.',
+      };
+      const code = reqParams.get('request_error') || '';
+      const err = $('.request-error', reqForms[0]);
+      if (err) {
+        err.textContent = Object.prototype.hasOwnProperty.call(reqErrors, code)
+          ? reqErrors[code]
+          : 'Please check the form and try again.';
+        err.hidden = false;
+      }
+      const reqSec = $('#request');
+      if (reqSec) reqSec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    }
+  }
+
+  /* ---------- /request-sent/ server error state ---------- */
+  if ((location.pathname === '/request-sent/' || location.pathname === '/request-sent')
+    && new URLSearchParams(location.search).get('error') === 'server') {
+    const ok = $('[data-request-sent-ok]');
+    const fail = $('.request-sent-error');
+    if (ok) ok.hidden = true;
+    if (fail) fail.hidden = false;
+  }
+
 })();
