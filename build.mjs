@@ -2042,20 +2042,14 @@ function homePage() {
   const title = 'Plumbers & Electricians in London, Cardiff & More | Fixmet';
   const description = 'Send a photo, get a price in about a minute and book a local tradesperson: plumbers, electricians, cleaners and more. Pay when it\'s done.';
   const plumber = trades.find((t) => t.slug === 'plumber') ?? trades[0];
-  const examples = [
-    ['plumber', 0], ['electrician', 0], ['handyman', 4], ['cleaner', 0],
-  ].map(([slug, i]) => {
-    const t = trades.find((x) => x.slug === slug);
-    return t ? { t, job: t.jobs[i] ?? t.jobs[0] } : null;
-  }).filter(Boolean);
   const body = `
 <section class="hero hero--home">
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="pill"><span class="dot">${icon('check', 14)}</span>Local tradespeople in ${esc(liveAreasText())}</span>
-        <h1>Home jobs done, at a <span class="accent">clear price</span></h1>
-        <p class="lead">Snap a photo of the job and get a price in about a minute. Most prices are fixed; roofing and building prices are guides. Book a local tradesperson for a time that suits you, or today if one is free nearby, and pay when it's done.</p>
+        <h1>Local tradespeople for your <span class="accent">home jobs</span></h1>
+        <p class="lead">Snap a photo, see your price in about a minute, and book a local pro. Pay when it's done.</p>
         <div data-hero-cta>${finder({ heading: 'Find a tradesperson' })}</div>
         <div class="cta-row">${storeButtons()}</div>
       </div>
@@ -2067,23 +2061,14 @@ ${trustBar()}
 <section class="section" id="services" aria-labelledby="svc-h">
   <div class="wrap">
     <div class="section-head section-head--row"${reveal()}>
-      <div style="display:grid;gap:14px"><span class="eyebrow">Services</span><h2 id="svc-h">What do you need done?</h2><p class="lead">${trades.length} trades, one app. Tap a service to see local prices.</p></div>
+      <div style="display:grid;gap:14px"><span class="eyebrow">Services</span><h2 id="svc-h">What do you need done?</h2><p class="lead">Tap a service to see local prices.</p></div>
       <a class="btn btn--outline btn--sm" href="/services/">All services ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
     </div>
     <div class="tiles">${trades.map((t) => tradeTile(t)).join('')}</div>
+    <p class="note">Roofing prices are a guide until the roofer sees the job.</p>
   </div>
 </section>
 ${howItWorks(null)}
-<section class="section" id="prices" aria-labelledby="prices-h">
-  <div class="wrap">
-    <div class="section-head section-head--row"${reveal()}>
-      <div style="display:grid;gap:14px"><span class="eyebrow">Clear prices</span><h2 id="prices-h">Know the price before anyone comes round</h2><p class="lead">Typical prices outside London, booked for a time that suits you. You see your own price before you book.</p></div>
-      <a class="btn btn--outline btn--sm" href="/pricing/">How pricing works ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
-    </div>
-    <div class="grid-4">${examples.map(({ t, job }, i) => `<a class="card price-card" href="/${t.slug}/"${reveal(i)}><span class="ico ico--lg">${icon(t.slug, 24)}</span><span class="muted">${esc(t.name)}</span><h3>${esc(job.name)}</h3><p class="price-card-price">${gbp(jobPrice(t, job, null))}</p></a>`).join('')}</div>
-  </div>
-</section>
-${whySection(null)}
 <section class="section section--tint" id="areas" aria-labelledby="areas-h">
   <div class="wrap">
     <div class="section-head section-head--row"${reveal()}>
@@ -2092,20 +2077,6 @@ ${whySection(null)}
     </div>
     <div class="tiles">${liveTowns().map((t) => townTile(t)).join('')}</div>
     <p class="note">Coming soon to ${towns.filter(isSoon).slice(0, 3).map((t) => esc(t.name)).join(', ')} and more. <a href="/areas/">See all areas</a>.</p>
-    <div class="grid-3" style="margin-top:40px">${liveTowns().map((t, i) => `<div class="card"${reveal(i)}><h3>Services in ${esc(t.name)}</h3><ul class="chips">${Object.keys(localGuides).map((slug) => trades.find((x) => x.slug === slug)).filter((x) => x && !isSoon(t, x)).map((x) => `<li><a href="/${x.slug}/${t.slug}/">${esc(x.name)} in ${esc(t.name)}</a></li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="links-grid" style="margin-top:40px">
-      <div class="card"${reveal()}><h3>Popular jobs in London</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('london') && !isSoon(townBySlug.london, trades.find((t) => t.slug === j.trade))).map((j) => `<li><a href="/${j.trade}/london/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
-      <div class="card"${reveal(1)}><h3>Popular jobs in Cardiff</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('cardiff') && !isSoon(townBySlug.cardiff, trades.find((t) => t.slug === j.trade))).map((j) => `<li><a href="/${j.trade}/cardiff/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
-    </div>
-  </div>
-</section>
-<section class="section" id="guides" aria-labelledby="guides-h">
-  <div class="wrap">
-    <div class="section-head section-head--row"${reveal()}>
-      <div style="display:grid;gap:14px"><span class="eyebrow">Guides</span><h2 id="guides-h">Before you book</h2></div>
-      <a class="btn btn--outline btn--sm" href="/blog/">All guides ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
-    </div>
-    ${homeGuides()}
   </div>
 </section>
 <section class="section" id="contractors" aria-labelledby="pro-h">
@@ -2114,7 +2085,7 @@ ${whySection(null)}
       <div style="display:grid;gap:14px">
         <span class="eyebrow eyebrow--light">For tradespeople</span>
         <h2 id="pro-h">Get local jobs sent straight to your phone</h2>
-        <p>Choose your trade, request the areas you want to cover and go online when you want work. Accept the jobs you want, see the pay before you go, and get paid to your bank after each job.</p>
+        <p>Go online when you're free, accept the jobs you want and get paid to your bank after each job.</p>
         <div class="cta-row">${contractorStoreButtons({ light: true })}</div>
         <a class="btn btn--outline-light btn--sm" href="/contractors/" style="width:fit-content">How it works for contractors ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
       </div>
@@ -2122,7 +2093,6 @@ ${whySection(null)}
         <li>${icon('pin', 20)}<span><b>Jobs near you</b>Offers based on your trade and location</span></li>
         <li>${icon('tag', 20)}<span><b>Pay shown upfront</b>Know what you'll earn before you accept</span></li>
         <li>${icon('card', 20)}<span><b>Paid after every job</b>Straight to your bank through Stripe</span></li>
-        <li>${icon('star', 20)}<span><b>Build your reputation</b>Ratings and reviews from real customers</span></li>
       </ul>
       <div class="band-mark">${markSvg({ size: 300, variant: 'white', title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</div>
     </div>
