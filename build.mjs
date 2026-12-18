@@ -2049,7 +2049,7 @@ function homePage() {
       <div class="hero-copy">
         <span class="pill"><span class="dot">${icon('check', 14)}</span>Local tradespeople in ${esc(liveAreasText())}</span>
         <h1>Local tradespeople for your <span class="accent">home jobs</span></h1>
-        <p class="lead">Snap a photo, see your price in about a minute, and book a local pro. Pay when it's done.</p>
+        <p class="lead">Snap a photo and see your price in about a minute. Most prices are fixed. Book a local pro and pay when it's done.</p>
         <div data-hero-cta>${finder({ heading: 'Find a tradesperson' })}</div>
         <div class="cta-row">${storeButtons()}</div>
       </div>
@@ -2077,6 +2077,15 @@ ${howItWorks(null)}
     </div>
     <div class="tiles">${liveTowns().map((t) => townTile(t)).join('')}</div>
     <p class="note">Coming soon to ${towns.filter(isSoon).slice(0, 3).map((t) => esc(t.name)).join(', ')} and more. <a href="/areas/">See all areas</a>.</p>
+    <details class="home-links">
+      <summary>Popular services and jobs near you</summary>
+      <div class="grid-3" style="margin-top:20px">${liveTowns().map((t) => `<div><h3>Services in ${esc(t.name)}</h3><ul class="chips">${Object.keys(localGuides).map((slug) => trades.find((x) => x.slug === slug)).filter((x) => x && !isSoon(t, x)).map((x) => `<li><a href="/${x.slug}/${t.slug}/">${esc(x.name)} in ${esc(t.name)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+      <div class="links-grid" style="margin-top:20px">
+        <div><h3>Popular jobs in London</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('london') && !isSoon(townBySlug.london, trades.find((t) => t.slug === j.trade))).map((j) => `<li><a href="/${j.trade}/london/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
+        <div><h3>Popular jobs in Cardiff</h3><ul class="chips">${jobPages.filter((j) => jobTowns(j).includes('cardiff') && !isSoon(townBySlug.cardiff, trades.find((t) => t.slug === j.trade))).map((j) => `<li><a href="/${j.trade}/cardiff/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul></div>
+        <div><h3>Guides</h3><ul class="chips">${homeGuidePosts().map((p) => `<li><a href="/blog/${p.slug}/">${esc(withYear(p.title))}</a></li>`).join('')}</ul></div>
+      </div>
+    </details>
   </div>
 </section>
 <section class="section" id="contractors" aria-labelledby="pro-h">
@@ -3065,6 +3074,17 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(postUpdated)}`, h1: esc(post.t
 // Home page "Before you book": the 6 newest guides (the newest as a big
 // card), plus up to 6 per trade filter rendered hidden (data-extra).
 const HOME_GUIDE_TRADES = ['plumber', 'gutter-cleaning', 'roofer', 'electrician', 'carpenter'];
+// The guides the old home page linked to (6 newest plus up to 6 per trade filter),
+// kept as plain links in the home page's folded list.
+function homeGuidePosts() {
+  const sorted = guidesNewestFirst();
+  const out = sorted.slice(0, 6);
+  for (const t of HOME_GUIDE_TRADES) {
+    for (const p of sorted.filter((x) => x.trade === t || !x.trade).slice(0, 6)) if (!out.includes(p)) out.push(p);
+  }
+  return out;
+}
+
 function homeGuides() {
   const sorted = guidesNewestFirst();
   const top = sorted.slice(0, 6);

@@ -1009,3 +1009,11 @@ html:not(.js) .b-tools { display: none; }
   .request-actions { justify-items: stretch; }
   .request-actions .btn { width: 100%; }
 }
+
+/* Home page: folded list of local service and job links */
+.home-links { margin-top: 28px; border-top: 1px solid var(--line, #dfe7e7); padding-top: 18px; }
+.home-links > summary { cursor: pointer; font-weight: 600; color: var(--brand-deep, #0b4f55); list-style: none; }
+.home-links > summary::-webkit-details-marker { display: none; }
+.home-links > summary::after { content: " +"; }
+.home-links[open] > summary::after { content: " −"; }
+.home-links h3 { font-size: 1rem; margin-bottom: 10px; }
