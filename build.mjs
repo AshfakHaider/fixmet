@@ -242,7 +242,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const who = (trade) => trade.person ?? lower(trade.name);
 const an = (word) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
 const serviceJobs = (trade) => (/jobs$/.test(trade.service) ? trade.service : `${trade.service} jobs`);
-const serviceWork = (trade) => (/work$/.test(trade.service) ? trade.service : `${trade.service} work`);
+const serviceWork = (trade) => (/(work|jobs)$/.test(trade.service) ? trade.service : `${trade.service} work`);
 // London boroughs and Cardiff districts as towns: their city's prices, live,
 // part of that city's service, with pages only for boroughTrades and no place
 // in the site menus. Called "boroughs" in London and "areas" in Cardiff.
@@ -2554,6 +2554,13 @@ ${faqSection(generalFaqs.slice(0, 4), 'Before you get in touch')}`;
 const pctBar = (label, value, max, note = '', strong = false) =>
   `<div class="vbar${strong ? ' vbar--strong' : ''}"><span class="vbar-label">${esc(label)}</span><span class="vbar-track"><span class="vbar-fill" style="width:${Math.round((value / max) * 100)}%"></span></span><span class="vbar-val">${esc(note)}</span></div>`;
 
+// "Cardiff is about 14% cheaper than London", or "about the same" when the gap is tiny.
+function cardiffVsLondon(c, what) {
+  const diff = Math.round((1 - c.cardiff / c.london) * 100);
+  if (Math.abs(diff) < 3) return `Cardiff and London cost about the same for ${esc(what)}.`;
+  return `Cardiff is about ${Math.abs(diff)}% ${diff > 0 ? 'cheaper' : 'dearer'} than London for ${esc(what)}.`;
+}
+
 function cityCompareVisual(tradeSlug) {
   const trade = trades.find((t) => t.slug === tradeSlug);
   const c = trade.guideData.cityPercent;
@@ -2567,7 +2574,7 @@ function cityCompareVisual(tradeSlug) {
   return `<figure class="visual" aria-label="${esc(trade.name)} prices: Cardiff, UK average and London">
   <figcaption>${esc(cap(trade.service))} prices compared with the UK average</figcaption>
   ${rows.map(([l, v]) => pctBar(l, v, max, vs(v), l === 'Cardiff' || l === 'London')).join('')}
-  <p class="visual-note">Cardiff is about ${Math.round((1 - c.cardiff / c.london) * 100)}% cheaper than London for ${esc(serviceWork(trade))}.</p>
+  <p class="visual-note">${cardiffVsLondon(c, serviceWork(trade))}</p>
 </figure>`;
 }
 
