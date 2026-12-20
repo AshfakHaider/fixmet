@@ -293,15 +293,6 @@ export const towns = [
     near: ['bristol'],
   },
   {
-    slug: 'manchester',
-    name: 'Manchester',
-    region: 'Greater Manchester',
-    priceLevel: 100,
-    districts: ['M1', 'M4', 'M14', 'M15', 'M16', 'M20', 'M21', 'M50'],
-    areas: ['City Centre', 'Didsbury', 'Chorlton', 'Fallowfield', 'Salford Quays', 'Ancoats'],
-    near: ['liverpool', 'leeds', 'sheffield'],
-  },
-  {
     slug: 'birmingham',
     name: 'Birmingham',
     region: 'West Midlands',
@@ -310,6 +301,27 @@ export const towns = [
     districts: ['B1', 'B5', 'B13', 'B15', 'B17', 'B29', 'B30'],
     areas: ['City Centre', 'Edgbaston', 'Moseley', 'Harborne', 'Selly Oak', 'Kings Heath'],
     near: ['leicester', 'nottingham'],
+  },
+  {
+    slug: 'sheffield',
+    name: 'Sheffield',
+    region: 'South Yorkshire',
+    live: true,
+    // Only plumbing is open in Sheffield so far (backend "Trades open in Sheffield").
+    liveTrades: ['plumber'],
+    priceLevel: 95,
+    districts: ['S1', 'S2', 'S7', 'S10', 'S11'],
+    areas: ['City Centre', 'Ecclesall', 'Crookes', 'Nether Edge', 'Hillsborough'],
+    near: ['leeds', 'manchester', 'nottingham'],
+  },
+  {
+    slug: 'manchester',
+    name: 'Manchester',
+    region: 'Greater Manchester',
+    priceLevel: 100,
+    districts: ['M1', 'M4', 'M14', 'M15', 'M16', 'M20', 'M21', 'M50'],
+    areas: ['City Centre', 'Didsbury', 'Chorlton', 'Fallowfield', 'Salford Quays', 'Ancoats'],
+    near: ['liverpool', 'leeds', 'sheffield'],
   },
   {
     slug: 'leeds',
@@ -328,18 +340,6 @@ export const towns = [
     districts: ['L1', 'L3', 'L8', 'L15', 'L17', 'L18'],
     areas: ['City Centre', 'Toxteth', 'Wavertree', 'Allerton', 'Aigburth'],
     near: ['manchester'],
-  },
-  {
-    slug: 'sheffield',
-    name: 'Sheffield',
-    region: 'South Yorkshire',
-    live: true,
-    // Only plumbing is open in Sheffield so far (backend "Trades open in Sheffield").
-    liveTrades: ['plumber'],
-    priceLevel: 95,
-    districts: ['S1', 'S2', 'S7', 'S10', 'S11'],
-    areas: ['City Centre', 'Ecclesall', 'Crookes', 'Nether Edge', 'Hillsborough'],
-    near: ['leeds', 'manchester', 'nottingham'],
   },
   {
     slug: 'bristol',

@@ -1386,7 +1386,7 @@ export const areaGuides = {
     jobs: [['plumber', 'unblock-drain', 'blocked-drain'], ['plumber', 'replace-tap', 'tap-replacement'], ['electrician', 'socket-switch', 'socket-installation'], ['handyman', 'flat-pack', 'flat-pack-assembly'], ['cleaner', 'eot-1bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 1-bed']],
     faqs: [
       ['Can I book trades on Arsenal matchdays in N5 and N7?', 'Yes, though parking around Emirates Stadium is tightly restricted on matchdays. Mention it in your booking notes or pick a morning slot.'],
-      ['Does Fixmet cover all trades in Islington?', 'Yes — plumbers, electricians, handymen and cleaners have dedicated Islington pages, and you can book all 12 trades at London prices through the app.'],
+      ['Does Fixmet cover all trades in Islington?', 'Yes — plumbers, electricians, handymen and cleaners have dedicated Islington pages, and you can book all 11 live trades at London prices through the app.'],
     ],
   },
   hackney: {
@@ -1497,7 +1497,7 @@ export const areaGuides = {
     jobs: [['plumber', 'fix-leak', 'leak-repair'], ['plumber', 'replace-tap', 'tap-replacement'], ['electrician', 'socket-switch', 'socket-installation'], ['handyman', 'curtain-pole'], ['cleaner', 'deep-clean-2bed', 'deep-cleaning']],
     faqs: [
       ['Does Fixmet cover both Canton and Pontcanna?', 'Yes — all of CF5 and CF11 across Canton, Pontcanna, Victoria Park and Leckwith at Cardiff prices.'],
-      ['Can I book trades other than plumber, electrician, handyman and cleaner in Canton?', 'Yes. All 12 Fixmet trades cover Canton and Pontcanna through the Cardiff service, including carpenters, roofers, gutter cleaners and painters.'],
+      ['Can I book trades other than plumber, electrician, handyman and cleaner in Canton?', 'Yes. All 11 live Fixmet trades cover Canton and Pontcanna through the Cardiff service, including carpenters, roofers, gutter cleaners and painters.'],
     ],
   },
   llandaff: {

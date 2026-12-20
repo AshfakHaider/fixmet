@@ -44,7 +44,7 @@ export const contractorRoles = [
       'An asbestos awareness certificate, and a G3 certificate if you work on unvented hot water cylinders',
     ],
     faqs: [
-      ['How much can I earn per plumbing job in Cardiff?', 'Customers typically pay about {job:plumber/replace-tap/cardiff} to have a tap replaced and about {job:plumber/external-drain/cardiff} to unblock an outside drain. You keep 80% at the standard 20% fee, or up to 90% when the fee is lower. The app shows your exact pay before you accept.'],
+      ['How much can I earn per plumbing job in Cardiff?', 'Customers typically pay about {job:plumber/replace-tap/cardiff} to have a tap replaced and about {job:plumber/external-drain/cardiff} to unblock an outside drain. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%. The app shows your exact pay before you accept.'],
       ['Do I need to be Gas Safe registered?', 'No. Fixmet does not take gas work, so you will only be offered water, waste and heating-side jobs such as leaks, taps, toilets and radiators. Never work on gas through Fixmet.'],
       ['What if the job turns out to be bigger?', 'Send the customer a new price with a reason in the app before you do the extra work. It only applies if they approve it. If they decline, you can do the job at the agreed price or cancel without a fee.'],
     ],
@@ -78,7 +78,7 @@ export const contractorRoles = [
       'Public liability insurance of at least £1 million',
     ],
     faqs: [
-      ['What does an EICR or fuse box job pay in Cardiff?', 'Customers typically pay about {job:electrician/eicr/cardiff} for an EICR on a 2–3 bed home and about {job:electrician/fuse-box/cardiff} for a new fuse box. At the standard 20% fee you keep 80% of the price, and up to 90% when the fee is lower.'],
+      ['What does an EICR or fuse box job pay in Cardiff?', 'Customers typically pay about {job:electrician/eicr/cardiff} for an EICR on a 2–3 bed home and about {job:electrician/fuse-box/cardiff} for a new fuse box. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['Can I take only small electrical jobs?', 'Yes. Each offer says what the job is, and you decide whether to accept it. There is no charge for letting one pass.'],
       ['When am I paid?', 'After the customer confirms the job is done, or automatically, normally 24 hours after you finish, if they don’t respond. The money goes to your bank through Stripe. If the customer reports a problem, the payout waits until it is sorted out.'],
     ],
@@ -112,7 +112,7 @@ export const contractorRoles = [
       'A waste carrier registration if you take waste away, and your own ladders or gutter vacuum',
     ],
     faqs: [
-      ['What do customers pay for gutter cleaning in Cardiff?', 'Typically about {job:gutter-cleaning/clean-terrace/cardiff} for a small terraced house, {job:gutter-cleaning/clean-semi/cardiff} for a semi and {job:gutter-cleaning/clean-three-storey/cardiff} for a three-storey house. You keep between 80% and 90%, depending on the fee for that job.'],
+      ['What do customers pay for gutter cleaning in Cardiff?', 'Typically about {job:gutter-cleaning/clean-terrace/cardiff} for a small terraced house, {job:gutter-cleaning/clean-semi/cardiff} for a semi and {job:gutter-cleaning/clean-three-storey/cardiff} for a three-storey house. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['What if I can’t reach the gutter safely?', 'Don’t do it. Tell the customer in the app. If the job needs different access, send a new price with a reason, or cancel if it can’t be done safely.'],
       ['Is there gutter work all year?', 'Leaves make autumn the natural busy season, and leaks show up whenever it rains. Fixmet is still new, so we can’t promise how many jobs you will be offered.'],
     ],
@@ -146,7 +146,7 @@ export const contractorRoles = [
       'Your own tools and fixings for the jobs you accept',
     ],
     faqs: [
-      ['What do handyman jobs pay in Cardiff?', 'Customers typically pay about {job:handyman/tv-mount/cardiff} to have a TV mounted and about {job:handyman/reseal/cardiff} to have a bath resealed. Your share is 80% at the standard fee and up to 90% when the fee is lower.'],
+      ['What do handyman jobs pay in Cardiff?', 'Customers typically pay about {job:handyman/tv-mount/cardiff} to have a TV mounted and about {job:handyman/reseal/cardiff} to have a bath resealed. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['What if the wall won’t hold the bracket?', 'Stop before you drill. Explain the problem and send a new price for the extra work in the app. The customer can approve it or decline it.'],
       ['Can I turn down jobs I don’t want?', 'Yes. Let the offer pass and it goes to someone else. It costs you nothing.'],
     ],
@@ -180,7 +180,7 @@ export const contractorRoles = [
       'Public liability insurance and a DBS check if you have them (optional for cleaners)',
     ],
     faqs: [
-      ['What do customers pay for cleaning in Cardiff?', 'Typically about {job:cleaner/deep-clean-2bed/cardiff} for a deep clean of a 2-bed flat and about {job:cleaner/oven-clean/cardiff} for a single oven. You keep 80% at the standard fee, or up to 90% when the fee is lower.'],
+      ['What do customers pay for cleaning in Cardiff?', 'Typically about {job:cleaner/deep-clean-2bed/cardiff} for a deep clean of a 2-bed flat and about {job:cleaner/oven-clean/cardiff} for a single oven. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['Do I need insurance to join as a cleaner?', 'Not to join. Public liability insurance is optional for cleaners, but it protects you if something gets broken, so we recommend it.'],
       ['What if the place is much dirtier than described?', 'Take photos and send the customer a new price in the app before you start the extra work. They need to approve it.'],
     ],
@@ -214,7 +214,7 @@ export const contractorRoles = [
       'Asbestos awareness training, and a G3 certificate for unvented cylinders if you work on them',
     ],
     faqs: [
-      ['What do customers pay for plumbing in London?', 'Typically about {job:plumber/fix-leak/london} to fix a leak, {job:plumber/unblock-drain/london} to unblock a sink or toilet and {job:plumber/burst-pipe/london} to repair a burst pipe. You keep 80% at the standard fee and up to 90% when it is lower.'],
+      ['What do customers pay for plumbing in London?', 'Typically about {job:plumber/fix-leak/london} to fix a leak, {job:plumber/unblock-drain/london} to unblock a sink or toilet and {job:plumber/burst-pipe/london} to repair a burst pipe. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['Who pays for parking and the Congestion Charge?', 'Travel within the area is part of the price, so check where the job is before you accept. If you face a cost you couldn’t have known about, talk to the customer. Any new price needs their approval in the app.'],
       ['Can I keep my own customers?', 'Yes. You are self-employed and can work for anyone else, including other platforms. Jobs you get through Fixmet must be paid through Fixmet.'],
     ],
@@ -248,7 +248,7 @@ export const contractorRoles = [
       'A public liability policy with at least £1 million of cover',
     ],
     faqs: [
-      ['What do customers pay for an EICR in London?', 'Typically about {job:electrician/eicr-flat/london} for a studio or 1-bed flat and {job:electrician/eicr/london} for a 2–3 bed home. An EV charger is about {job:electrician/ev-charger/london}, including the charger. You keep between 80% and 90% of the job price.'],
+      ['What do customers pay for an EICR in London?', 'Typically about {job:electrician/eicr-flat/london} for a studio or 1-bed flat and {job:electrician/eicr/london} for a 2–3 bed home. An EV charger is about {job:electrician/ev-charger/london}, including the charger. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['Will I get alerts when I am offline?', 'Possibly. Online contractors come first, but the app can also alert people who are offline nearby. You can ignore any alert, and it costs you nothing.'],
       ['Is there a fee if I let an offer pass?', 'No. You only pay Fixmet’s fee on jobs you complete, and it is taken from the job price.'],
     ],
@@ -282,7 +282,7 @@ export const contractorRoles = [
       'Optional: public liability insurance and a DBS check',
     ],
     faqs: [
-      ['What do customers pay for an end of tenancy clean in London?', 'Typically about {job:cleaner/eot-1bed/london} for a 1-bed flat and {job:cleaner/eot-2bed/london} for a 2-bed. A clean after building work is about {job:cleaner/after-builders/london}. You keep 80% at the standard fee, or up to 90% when it is lower.'],
+      ['What do customers pay for an end of tenancy clean in London?', 'Typically about {job:cleaner/eot-1bed/london} for a 1-bed flat and {job:cleaner/eot-2bed/london} for a 2-bed. A clean after building work is about {job:cleaner/after-builders/london}. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['Who brings the cleaning products?', 'You do. Fixmet doesn’t supply products or equipment, so allow for them when you decide which jobs to accept.'],
       ['Am I employed by Fixmet?', 'No. You are self-employed and responsible for your own tax and National Insurance. Fixmet finds the job, takes the payment and pays you.'],
     ],
@@ -317,7 +317,7 @@ export const contractorRoles = [
     ],
     faqs: [
       ['How many jobs will I get in Birmingham?', 'We can’t say yet. Fixmet is new in the city, so use it alongside your other work.'],
-      ['What do customers pay for plumbing in Birmingham?', 'Typically about {job:plumber/fix-leak/birmingham} to fix a leak, {job:plumber/replace-tap/birmingham} to replace a tap and {job:plumber/outside-tap/birmingham} to fit an outside tap. You keep 80% at the standard fee, or up to 90% when it is lower.'],
+      ['What do customers pay for plumbing in Birmingham?', 'Typically about {job:plumber/fix-leak/birmingham} to fix a leak, {job:plumber/replace-tap/birmingham} to replace a tap and {job:plumber/outside-tap/birmingham} to fit an outside tap. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['Do I have to cover the whole city?', 'No. You request the areas you want to cover in the app, and you can let any offer pass.'],
     ],
   },
@@ -350,7 +350,7 @@ export const contractorRoles = [
       'An asbestos awareness certificate, and G3 if you take on unvented cylinders',
     ],
     faqs: [
-      ['Do Croydon jobs pay London prices?', 'Yes. For example, customers typically pay about {job:plumber/fix-leak/croydon} to fix a leak and {job:plumber/toilet-repair/croydon} to repair a toilet. You keep between 80% and 90%.'],
+      ['Do Croydon jobs pay London prices?', 'Yes. For example, customers typically pay about {job:plumber/fix-leak/croydon} to fix a leak and {job:plumber/toilet-repair/croydon} to repair a toilet. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
       ['Can I work in nearby areas too?', 'Yes. Request the areas you want to cover in the app. Fixmet also covers the rest of London.'],
       ['Does Fixmet take a share of tips?', 'No. Tips go 100% to you.'],
     ],
