@@ -514,7 +514,7 @@ const organization = {
     addressCountry: 'GB',
   },
   // Profiles that are about Fixmet itself (App Store, Google Play, Companies House, official social profiles).
-  sameAs: [site.appStoreUrl, site.playStoreUrl, site.company.companiesHouseUrl, ...site.socials.map((s) => s.url), ...(site.profiles ?? [])],
+  sameAs: [site.appStoreUrl, site.playStoreUrl, site.company.companiesHouseUrl, ...site.socials.map((s) => s.url), ...(site.profiles ?? []).map((p) => p.url)],
 };
 const website = {
   '@type': 'WebSite',
@@ -641,6 +641,7 @@ function footer(town) {
         <p>${isSoon(town) ? `Book home repairs in ${liveAreasText()}. More UK cities are coming soon.` : "See a price for your home job in about a minute. Local tradespeople, and you're only charged when the job is done."}</p>
         ${isSoon(town) ? '' : `<div class="cta-row">${storeButtons({ light: true })}</div>`}
         <p style="margin-top:14px;font-size:.86rem">${site.socials.map((s) => `<a href="${s.url}" rel="noopener" style="color:inherit;margin-right:14px">${esc(s.name)}</a>`).join('')}</p>
+        <p style="margin-top:8px;font-size:.86rem">Read and leave reviews on ${(site.profiles ?? []).map((p) => `<a href="${p.url}" rel="noopener" style="color:inherit;text-decoration:underline">${esc(p.name)}</a>`).join(' and ')}.</p>
       </div>
       <div>
         <h2>Services</h2>
