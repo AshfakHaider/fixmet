@@ -44,11 +44,10 @@ export const site = {
     { name: 'Instagram', url: 'https://www.instagram.com/fixmetuk/' },
     { name: 'Facebook', url: 'https://www.facebook.com/fixmetuk/' },
   ],
-  // Verified directory and review profiles (used in Organization.sameAs only).
+  // Directory and review profiles (used in Organization.sameAs and in the footer).
   profiles: [
-    'https://www.yell.com/biz/fixmet-cardiff-11074403/',
-    'https://www.trustpilot.com/review/fixmet.co.uk',
-    'https://www.freeindex.co.uk/profile(fixmet)_874056.htm',
+    { name: 'Trustpilot', url: 'https://uk.trustpilot.com/review/fixmet.co.uk' },
+    { name: 'Yell', url: 'https://www.yell.com/biz/fixmet-cardiff-11074403/' },
   ],
   // Google Search Console ownership check (kept from the old site).
   googleVerification: 'google1bf61f721282718c',
