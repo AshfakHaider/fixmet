@@ -17,7 +17,10 @@
   $$('.js-email[data-e]').forEach((el) => { el.textContent = unhide(el.dataset.e); });
 
   /* ---------- "Get a price" opens the right store ---------- */
-  if (/android/i.test(navigator.userAgent)) $$('[data-app-link]').forEach((a) => { a.href = INDEX.play; });
+  if (/android/i.test(navigator.userAgent)) {
+    $$('[data-app-link]').forEach((a) => { a.href = INDEX.play; });
+    $$('[data-contractor-app-link]').forEach((a) => { a.href = INDEX.contractorPlay; });
+  }
 
   /* ---------- Header shadow, mobile CTA, subnav CTA ---------- */
   const header = $('.header');
@@ -105,7 +108,7 @@
   const findTrades = (q) => trades.map((t) => [scoreText(norm(q), t), t]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).map(([, t]) => t);
   const findTowns = (q) => {
     const pc = postcodeTown(q);
-    const list = towns.map((t) => [scoreText(norm(q), t), t]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).map(([, t]) => t);
+    const list = towns.map((t) => [scoreText(norm(q), t), t]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0] || Number(b[1].live) - Number(a[1].live)).map(([, t]) => t);
     return pc ? [pc, ...list.filter((t) => t !== pc)] : list;
   };
   const gbp = (n) => `£${Number(n).toLocaleString('en-GB')}`;
@@ -177,12 +180,14 @@
     let links = [];
     let active = 0;
     const row = (href, icon, title, sub) => `<li><a href="${href}" role="option" aria-selected="false"><span class="ico">${icon}</span><span>${esc(title)}<small>${esc(sub)}</small></span><span class="tile-go">${INDEX.icons.arrow}</span></a></li>`;
+    const townSub = (t) => (t.live ? t.region : `${t.region} · Coming soon`);
+    const liveFirst = [...towns.filter((t) => t.live), ...towns.filter((t) => !t.live)];
     const render = () => {
       const q = input.value.trim();
       const out = [];
       if (!q) {
         out.push('<li class="group">Popular services</li>', ...trades.slice(0, 6).map((t) => row(`/${t.slug}/`, INDEX.icons[t.slug], t.name, `From ${gbp(t.from)}`)));
-        out.push('<li class="group">Areas</li>', ...towns.slice(0, 5).map((t) => row(`/areas/${t.slug}/`, INDEX.icons.pin, t.name, t.region)));
+        out.push('<li class="group">Areas</li>', ...liveFirst.slice(0, 5).map((t) => row(`/areas/${t.slug}/`, INDEX.icons.pin, t.name, townSub(t))));
       } else {
         // "plumber manchester", "electrician in M20", "leak leeds"
         const words = norm(q).split(' ');
@@ -194,11 +199,11 @@
           const w = findTowns(b)[0] ?? postcodeTown(b);
           if (t && w) combo = [t, w];
         }
-        if (combo) out.push('<li class="group">Best match</li>', row(`/${combo[0].slug}/${combo[1].slug}/`, INDEX.icons[combo[0].slug], `${combo[0].name} in ${combo[1].name}`, 'Prices, areas covered and how it works'));
+        if (combo) out.push('<li class="group">Best match</li>', row(`/${combo[0].slug}/${combo[1].slug}/`, INDEX.icons[combo[0].slug], `${combo[0].name} in ${combo[1].name}`, combo[1].live ? 'Prices, areas covered and how it works' : 'Coming soon · expected prices'));
         const ts = findTrades(q).slice(0, 6);
         const ws = findTowns(q).slice(0, 5);
         if (ts.length) out.push('<li class="group">Services</li>', ...ts.map((t) => row(`/${t.slug}/`, INDEX.icons[t.slug], t.name, `From ${gbp(t.from)}`)));
-        if (ws.length) out.push('<li class="group">Areas</li>', ...ws.map((t) => row(`/areas/${t.slug}/`, INDEX.icons.pin, t.name, t.region)));
+        if (ws.length) out.push('<li class="group">Areas</li>', ...ws.map((t) => row(`/areas/${t.slug}/`, INDEX.icons.pin, t.name, townSub(t))));
       }
       list.innerHTML = out.length ? out.join('') : `<li class="palette-empty">Nothing found for “${esc(q)}”. Try a trade like “plumber” or a town.</li>`;
       links = $$('a', list);
@@ -238,7 +243,13 @@
       const instant = btn.dataset.mode === 'instant';
       $$('.price-val', table).forEach((el) => {
         const base = Number(el.dataset.base);
-        el.textContent = gbp(Math.round(instant ? base * pct : base));
+        const max = Number(el.dataset.max);
+        let val = base;
+        if (instant) {
+          const raised = Math.round(base * pct);
+          val = max ? Math.max(base, Math.min(raised, max)) : raised;
+        }
+        el.textContent = gbp(val);
         if (!reduced) { el.classList.remove('is-changing'); void el.offsetWidth; el.classList.add('is-changing'); }
       });
     };
@@ -309,6 +320,9 @@
     box.innerHTML = '<p>Can we use Google Analytics cookies to see how people use this site? They help us improve it. <a href="/cookies/">Cookie policy</a></p>'
       + '<div class="consent-btns"><button type="button" class="btn btn--dark" data-consent="denied">Reject</button>'
       + '<button type="button" class="btn btn--dark" data-consent="granted">Accept</button></div>';
+    const setConsentSpace = () => {
+      document.body.style.setProperty('--consent-h', box.offsetHeight + 'px');
+    };
     box.addEventListener('click', (e) => {
       const b = e.target.closest('[data-consent]');
       if (!b) return;
@@ -316,6 +330,9 @@
       saveChoice(v);
       box.hidden = true;
       box.parentNode.removeChild(box);
+      document.body.classList.remove('has-consent');
+      document.body.style.removeProperty('--consent-h');
+      removeEventListener('resize', setConsentSpace);
       if (v === 'granted') loadGa();
       else {
         if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'denied' });
@@ -323,6 +340,9 @@
       }
     });
     document.body.appendChild(box);
+    document.body.classList.add('has-consent');
+    setConsentSpace();
+    addEventListener('resize', setConsentSpace);
   };
   const choice = readChoice();
   if (choice === 'granted') loadGa();
@@ -458,23 +478,6 @@
   let fitTimer;
   window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 120); });
 
-  const homeGrid = $('[data-guides-home]');
-  if (homeGrid) {
-    const chips = $$('[data-filter]', homeGrid.parentElement);
-    chips.forEach((b) => b.addEventListener('click', () => {
-      const t = b.dataset.filter;
-      press(chips, b);
-      let n = 0;
-      $$('.gcard', homeGrid).forEach((c) => {
-        const show = t === 'all' ? !c.hasAttribute('data-extra') : (c.dataset.trade === t || !c.dataset.trade) && n < 6;
-        if (show) n++;
-        c.hidden = !show;
-      });
-      homeGrid.classList.toggle('is-filtered', t !== 'all');
-      fitGrid(homeGrid);
-    }));
-  }
-
   const blog = $('[data-guides-blog]');
   if (blog) {
     const q = $('[data-q]', blog);
@@ -519,6 +522,8 @@
   $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 
   /* ---------- Web job request form ---------- */
+  const REQ_DRAFT_KEY = 'fixmet.webRequestDraft';
+  const draftFields = ['trade', 'description', 'postcode', 'town', 'name', 'phone', 'email', 'timing'];
   const reqForms = $$('form[data-request-form]');
   if (reqForms.length) {
     reqForms.forEach((form) => {
@@ -538,12 +543,38 @@
           return;
         }
         if (err) err.hidden = true;
+        try {
+          const draft = { path: location.pathname };
+          draftFields.forEach((k) => {
+            const el = form.elements[k];
+            if (el && el.type !== 'hidden') draft[k] = el.value;
+          });
+          const consent = $('input[name="consent"]', form);
+          if (consent) draft.consent = consent.checked;
+          sessionStorage.setItem(REQ_DRAFT_KEY, JSON.stringify(draft));
+        } catch {}
         if (gaLoaded) gtag('event', 'web_request_submit', { page_section: section });
       });
     });
 
     const reqParams = new URLSearchParams(location.search);
     if (reqParams.has('request_error')) {
+      try {
+        const raw = sessionStorage.getItem(REQ_DRAFT_KEY);
+        if (raw) {
+          const draft = JSON.parse(raw);
+          if (draft && draft.path === location.pathname) {
+            const form = reqForms[0];
+            draftFields.forEach((k) => {
+              const el = form.elements[k];
+              if (el && el.type !== 'hidden' && typeof draft[k] === 'string') el.value = draft[k];
+            });
+            const consent = $('input[name="consent"]', form);
+            if (consent && typeof draft.consent === 'boolean') consent.checked = draft.consent;
+          }
+          sessionStorage.removeItem(REQ_DRAFT_KEY);
+        }
+      } catch {}
       const reqErrors = {
         consent: 'Please tick the box to agree we can use your details.',
         contact: 'Please give a phone number or an email.',
@@ -568,12 +599,15 @@
   }
 
   /* ---------- /request-sent/ server error state ---------- */
-  if ((location.pathname === '/request-sent/' || location.pathname === '/request-sent')
-    && new URLSearchParams(location.search).get('error') === 'server') {
-    const ok = $('[data-request-sent-ok]');
-    const fail = $('.request-sent-error');
-    if (ok) ok.hidden = true;
-    if (fail) fail.hidden = false;
+  if (location.pathname === '/request-sent/' || location.pathname === '/request-sent') {
+    if (new URLSearchParams(location.search).get('error') === 'server') {
+      const ok = $('[data-request-sent-ok]');
+      const fail = $('.request-sent-error');
+      if (ok) ok.hidden = true;
+      if (fail) fail.hidden = false;
+    } else {
+      try { sessionStorage.removeItem(REQ_DRAFT_KEY); } catch {}
+    }
   }
 
 })();
