@@ -107,7 +107,7 @@ ${h.uplifts()}
     seoDescription: 'UK plumber prices for {YEAR}: hourly and day rates, leaks, blocked drains, toilets, taps and radiators across London, Cardiff, Birmingham and Sheffield.',
     title: 'How much does a plumber cost in the UK? ({YEAR} price list)',
     description: 'UK plumber prices for {YEAR}, job by job: leaks, burst pipes, blocked sinks and toilets, taps, radiators and outside drains, plus hourly and day rates across London, Cardiff, Birmingham and Sheffield.',
-    date: '2027-01-08',
+    date: '2027-01-05',
     trade: 'plumber',
     priceCheck: true,
     image: { eyebrow: 'Prices · UK', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in the UK' },
