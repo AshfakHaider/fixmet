@@ -935,7 +935,7 @@ ${h.prices('removals', 'london', ['few-items', 'move-1bed', 'move-2bed', 'move-3
 ${h.uplifts()}
 <h2>The same job, three ways</h2>
 ${h.emergencyTable('plumber', ['fix-leak', 'unblock-drain', 'burst-pipe'], ['london', 'cardiff'])}
-<p>Out of hours, the extras don't stack: you pay whichever is higher, the instant charge or the time-of-day rate, so an instant job at night costs the same as booking a night slot. You see the exact price in the app before anyone is sent. Some plumbing jobs cost less in Cardiff than in London and others cost a little more, so compare your own job.</p>
+<p>Out of hours, the extras don't stack: you pay whichever is higher, the instant charge or the time-of-day rate, so an instant job at night costs the same as booking a night slot. You see the exact price in the app before anyone is sent. Many plumbing jobs cost about the same in both cities, and some cost less in Cardiff.</p>
 <h2>When is it a real emergency?</h2>
 <p>Call someone now if:</p>
 <ul>
