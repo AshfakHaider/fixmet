@@ -424,8 +424,6 @@ ${h.prices('electrician', 'london', ['socket-switch', 'light-fitting', 'tripping
 <h2>Power cut or tripped switch?</h2>
 <p>If your power goes off, check the neighbours. If the street is off, call 105 (free). UK Power Networks covers most of London, and SSEN covers parts of west London.</p>
 <p>If only your home is off, read <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a>. Tracing a tripping circuit can take longer in older London flats with altered wiring. If a socket or switch is scorched, buzzing or hot, stop using it and switch it off at the fuse box.</p>
-<h2>How London compares with Cardiff</h2>
-${h.cityCompare('electrician')}
 <h2>Before you book</h2>
 <p>For notifiable work such as a new circuit or fuse box under Part P of the Building Regulations, ask about NICEIC or NAPIT registration so the electrician can self-certify the job. Check it on the scheme's website, and ask for proof of insurance.</p>
 <p>Book an <a href="/electrician/london/">electrician in London</a>, or for something urgent, an <a href="/emergency-electrician/london/">emergency electrician in London</a>. In Cardiff? See <a href="/blog/electrician-cost-cardiff/">electrician prices in Cardiff</a>.</p>`,
