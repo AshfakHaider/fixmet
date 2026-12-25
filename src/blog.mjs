@@ -388,47 +388,53 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
     slug: 'electrician-cost-london',
     cardPhoto: 'electrician-socket',
     seoTitle: 'Electrician cost in London ({YEAR} prices, job by job)',
-    seoDescription: 'Electrician prices in London job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates.',
+    seoDescription: 'London electrician prices job by job: sockets, EICRs and fuse boxes, plus hourly rates, leasehold rules, Congestion Charge and ULEZ.',
     title: 'How much does an electrician cost in London? ({YEAR} prices)',
-    description: 'Electrician prices in London job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates and what makes a job cost more.',
+    description: 'Electrician prices in London job by job: sockets, lights, tripping circuits, EICRs, fuse boxes and EV chargers, plus London home types, leasehold rules, Congestion Charge and ULEZ.',
     date: '2026-12-06',
+    updated: '2026-12-25',
     trade: 'electrician',
     image: { eyebrow: 'Prices · London', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in London' },
     body: (h) => `
-<p>Most small electrical jobs in London cost about <strong>£85 to £130</strong> at local firms, and the first hour often costs £85 to £140. With Fixmet, the minimum price for a booked electrical job in London is ${h.from('electrician', 'london')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price always sits inside the range for the job in the table below.</p>
+<p>Most small electrical jobs in London cost about <strong>£85 to £130</strong> at local firms, and the first hour often costs £85 to £140. With Fixmet, the minimum price for a booked electrical job in London is ${h.from('electrician', 'london')} for the visit and first hour. Every job has one fixed price shown in the app before you book, sitting inside the London ranges below.</p>
 <h2>Electrician prices in London, job by job</h2>
 ${h.prices('electrician', 'london', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
-<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instantIn('electrician', 'london') - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
-<h2>How much is an electrician per hour and per day in London?</h2>
-<p>London electricians typically charge about <strong>£45 to £95 an hour</strong> (around £65 is common) and <strong>£330 to £465 a day</strong>. Emergency work is usually £75 to £110 an hour.</p>
-<p>With Fixmet the London rate is ${h.rate('electrician', 'london')} an hour, and a full 8-hour day works out at ${h.day('electrician', 'london')} before parts. Most household jobs take an hour or two, so you pay one fixed price for the job rather than a day rate. For a long job like a fuse box change, the fixed price is shown before you book, the same as a small one.</p>
-<h2>How do London prices compare with Cardiff?</h2>
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job costs ${h.instantIn('electrician', 'london') - 100}% more than booking a time. These extras do not stack: out of hours, you pay whichever rate is higher.</p>
+<h2>Hourly and day rates in London</h2>
+<p>London electricians typically charge about <strong>£45 to £95 an hour</strong> (around £65 is common) and <strong>£330 to £465 a day</strong>, with emergency work usually £75 to £110 an hour. Fixmet's London rate is ${h.rate('electrician', 'london')} an hour, or ${h.day('electrician', 'london')} for an 8-hour day before parts. Most jobs, from a socket swap to a fuse box change, are priced as one fixed job rather than by the hour.</p>
+<h2>What the job looks like in your type of London home</h2>
+<p>Access, wall types and where the electrics sit vary across London homes, which affects how long a job takes.</p>
+<h3>Victorian and Edwardian conversions</h3>
+<p>In divided London houses, the electricity meter often sits in a shared hallway cupboard or basement, while each flat has its own fuse box inside. Older wiring may reveal small faults once a circuit is opened, and with Fixmet any extra work needs your approval first. Lifting floorboards or chasing brick and plaster walls takes longer than surface trunking.</p>
+<h3>Mansion blocks and period flats</h3>
+<p>Meters and main switches in London mansion blocks may sit in a locked basement or communal riser cupboard that needs a porter, caretaker or managing agent to open. Thick masonry walls and coving often limit chasing, so electricians may suggest neat trunking or routing cables under floorboards. Many blocks also restrict noisy drilling to weekday daytime hours.</p>
+<h3>Ex-council flats</h3>
+<p>In post-war London blocks, the meter may sit in an outside cupboard on the landing, while the fuse box is often high in the hallway. Concrete walls and ceilings are hard to chase, so adding a socket or light often means running cables in surface trunking or conduit. Mention entry fobs, intercoms or a small lift ahead of the visit.</p>
+<h3>New-build flats</h3>
+<p>Modern London developments usually have a consumer unit in a hallway or utility cupboard, with meters grouped in a central riser room. Hollow stud walls make running new cables faster than in brick or concrete, though communal fire-stopping rules still apply. Arrange fob access, concierge sign-in and any loading-bay slot before the electrician arrives.</p>
+<h2>Leasehold flats: check before you add wiring</h2>
+<p>Many London flats are leasehold, and lease rules sit alongside electrical regulations. Depending on your lease, you may need the freeholder's written permission before making alterations, such as adding circuits or moving sockets, even with building regulations approval.</p>
+<p>Like-for-like swaps, such as replacing a socket faceplate or light fitting, are usually simpler, but check the lease first. Shared wiring outside the flat, including communal lighting, risers and mains cupboards, is usually for the freeholder or managing agent.</p>
+<h2>Parking, Congestion Charge and ULEZ</h2>
+<p>Driving a van across London adds costs that affect local quotes. The <a href="https://tfl.gov.uk/modes/driving/congestion-charge" rel="noopener">Congestion Charge</a> is £18 a day in central London (Monday to Friday 07:00 to 18:00, weekends and bank holidays 12:00 to 18:00). ULEZ covers every London borough and costs £12.50 a day for vans up to 3.5 tonnes that don't meet its standards. These are 2026 charges, so check TfL for changes.</p>
+<p>Before a visit, say where a van can stop, whether your street has controlled parking hours, and if a visitor permit or loading bay is available. Ask any firm whether parking, Congestion Charge and ULEZ are included. With Fixmet, the app shows the price before you book.</p>
+<h2>Renting or letting in London</h2>
+<p>Private landlords in London need an EICR at least every five years, and must give tenants a copy. London boroughs enforce these rules across private lets and HMOs. See our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a> or book an <a href="/electrician/london/eicr/">EICR in London</a>.</p>
+<p>If you rent, tell your landlord or letting agent first. Fixed wiring is normally their responsibility, so booking repairs without their go-ahead may leave you paying the bill.</p>
+<h2>Power cut or tripped switch?</h2>
+<p>If your power goes off, check the neighbours. If the street is off, call 105 (free). UK Power Networks covers most of London, and SSEN covers parts of west London.</p>
+<p>If only your home is off, read <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a>. Tracing a tripping circuit can take longer in older London flats with altered wiring. If a socket or switch is scorched, buzzing or hot, stop using it and switch it off at the fuse box.</p>
+<h2>How London compares with Cardiff</h2>
 ${h.cityCompare('electrician')}
-<h2>What makes an electrical job cost more?</h2>
-<ul>
-<li><strong>Finding the fault.</strong> A tripping circuit can take minutes or hours to trace, depending on how many appliances and cables are on it.</li>
-<li><strong>Chasing cables into walls.</strong> A new socket with cable hidden in the plaster takes longer than surface trunking.</li>
-<li><strong>Certificates.</strong> Work like a new circuit or fuse box must be certified under Building Regulations (Part P), which is part of the price.</li>
-<li><strong>Age of the wiring.</strong> Many London homes are Victorian or Edwardian terraces and conversions with older wiring, so small fixes are often found along the way. With Fixmet, anything extra needs your approval first.</li>
-<li><strong>Parking and access.</strong> Paid parking and congestion charges add to an electrician's costs in central London, which is part of why London prices are higher.</li>
-</ul>
-<h2>When should you call an electrician?</h2>
-<ul>
-<li>A fuse or switch keeps tripping, or won't reset (see <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a>).</li>
-<li>A socket or switch is scorched, buzzing, warm or smells of burning. Stop using it and switch it off at the fuse box.</li>
-<li>Lights flicker or dim across the house, not just one bulb.</li>
-<li>You are adding a socket, circuit, outdoor light or EV charger.</li>
-<li>You let out a property: landlords in England need an EICR at least every five years (see our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a>).</li>
-</ul>
-<h2>Do I need a qualified electrician?</h2>
-<p>For anything beyond swapping a like-for-like fitting, yes. Ask whether they are registered with a scheme such as NICEIC or NAPIT, which lets them self-certify notifiable work. Check the registration on the scheme's website, and ask to see proof of insurance. If you book with Fixmet, you can see the contractor's rating and any reviews before they arrive, but still ask about registration and insurance for the work you need.</p>
-<p>Book an <a href="/electrician/london/">electrician in London</a>, an <a href="/electrician/london/eicr/">EICR in London</a>, or for something urgent, an <a href="/emergency-electrician/london/">emergency electrician in London</a>. In Cardiff? See <a href="/blog/electrician-cost-cardiff/">electrician prices in Cardiff</a>.</p>`,
+<h2>Before you book</h2>
+<p>For notifiable work such as a new circuit or fuse box under Part P of the Building Regulations, ask about NICEIC or NAPIT registration so the electrician can self-certify the job. Check it on the scheme's website, and ask for proof of insurance.</p>
+<p>Book an <a href="/electrician/london/">electrician in London</a>, or for something urgent, an <a href="/emergency-electrician/london/">emergency electrician in London</a>. In Cardiff? See <a href="/blog/electrician-cost-cardiff/">electrician prices in Cardiff</a>.</p>`,
     faqs: [
       ['How much is an electrician per day in London?', 'Usually about £330 to £465 a day at London firms. With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
-      ['What is the minimum charge for an electrician in London?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
+      ['What is the minimum charge for an electrician in London?', 'With Fixmet, the minimum for a booked weekday job covers the visit and first hour; small jobs like a socket or light swap often fit inside it. The app shows the exact price before you book.'],
       ['How much is an EICR in London?', 'Typically about {job:electrician/eicr-flat/london} for a studio or 1-bed flat and {job:electrician/eicr/london} for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
-      ['Is an emergency electrician more expensive?', 'An instant job in London costs 10% more than booking a time. At night the night rate applies instead; the two do not add together.'],
-      ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
+      ['Does a London flat need the freeholder\'s permission for electrical work?', 'It may, for alterations like adding circuits or moving sockets. It depends on your lease. Like-for-like swaps are usually simpler, but check your lease first.'],
+      ['Do London electricians add Congestion Charge or parking?', 'Many London firms add parking, Congestion Charge or ULEZ, so ask first and say where a van can stop. With Fixmet, the app shows the price before you book.'],
     ],
   },
   {
