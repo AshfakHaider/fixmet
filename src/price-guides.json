@@ -105,7 +105,7 @@
             },
             "cardiff": {
               "low": 76,
-              "typical": 130,
+              "typical": 105,
               "high": 185
             },
             "birmingham": {
@@ -150,7 +150,8 @@
             }
           },
           "instantMax": {
-            "london": 110
+            "london": 110,
+            "cardiff": 109
           }
         },
         {
@@ -162,7 +163,7 @@
           "instantMax": {
             "london": 90,
             "sheffield": 80,
-            "cardiff": 132
+            "cardiff": 90
           },
           "cities": {
             "london": {
@@ -171,9 +172,9 @@
               "high": 185
             },
             "cardiff": {
-              "low": 81,
-              "typical": 125,
-              "high": 165
+              "low": 76,
+              "typical": 88,
+              "high": 140
             },
             "sheffield": {
               "low": 65,
