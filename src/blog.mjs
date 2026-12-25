@@ -207,7 +207,6 @@ ${h.uplifts()}
 </tbody></table></div>
 <p class="note">Extras do not stack: out of hours you pay whichever is higher, so an instant job at night costs the same as a booked night slot. Read our guide to <a href="/blog/emergency-plumber-vs-booking-ahead/">emergency plumber vs booking ahead</a> to see when a leak can safely wait.</p>
 <h2>How plumber prices compare across UK cities</h2>
-${h.cityCompare('plumber')}
 <ul>
 <li><strong>London and Croydon:</strong> higher on bigger jobs such as fitting a radiator, unblocking an outside drain or tracing a hidden leak, reflecting travel time, paid parking, congestion charges and hard water limescale. Croydon uses London prices. See <a href="/blog/plumber-cost-london/">plumber prices in London</a> and <a href="/blog/plumber-cost-croydon/">plumber prices in Croydon</a>.</li>
 <li><strong>Cardiff:</strong> lower minimum charge and lower typical prices on bigger jobs like radiators and outside drains, though a few quick repairs like a visible leak or blocked sink sit slightly higher locally. See <a href="/blog/plumber-cost-cardiff/">plumber prices in Cardiff</a>.</li>
