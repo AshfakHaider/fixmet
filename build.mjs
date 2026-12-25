@@ -74,7 +74,9 @@ const round = (n) => Math.round(n);
 // guides). Other towns use the national figures times their estimated
 // price level (see towns in data.mjs) until we check them.
 // Towns with their own price levels in the backend price guides.
-const PRICE_CITIES = { london: 'London', cardiff: 'Cardiff', birmingham: 'Birmingham', sheffield: 'Sheffield' };
+const PRICE_CITIES = { london: 'London', cardiff: 'Cardiff', birmingham: 'Birmingham', sheffield: 'Sheffield',
+  // Not open yet: prices are ready, from the backend's planned-cities.data.ts.
+  manchester: 'Manchester', leeds: 'Leeds', liverpool: 'Liverpool', bristol: 'Bristol', nottingham: 'Nottingham', leicester: 'Leicester', reading: 'Reading' };
 const cityOf = (town) =>
   town?.london
     ? 'london'
@@ -209,8 +211,8 @@ const bookedPrice = (trade, job, town) => {
 // How a town's prices compare with the rest of the UK for this trade.
 const cityNote = (trade, town) => {
   const city = cityOf(town);
-  if (!city) {
-    if (!town || !isSoon(town, trade)) return '';
+  if (!city && !(town && isSoon(town, trade))) return '';
+  if (!city || !town.live) {
     const level = Math.round(area(town, trade) * 100) - 100;
     const vs = Math.abs(level) < 3 ? 'about the same as the UK average' : `about ${Math.abs(level)}% ${level > 0 ? 'above' : 'below'} the UK average`;
     return ` These are expected ${town.name} prices, ${vs}. We'll check them against local firms before we open in ${town.name}.`;
