@@ -84,37 +84,24 @@ ${h.prices('plumber', 'london', ['fit-radiator', 'power-flush'])}
     ],
   },
   {
-    slug: 'uk-home-repair-price-index-2026',
+    slug: 'uk-home-repair-price-index',
     cardPhoto: 'handyman-toolbox',
     seoTitle: 'UK Home Repair Price Index {YEAR}: 12 Trades Compared',
     seoDescription: 'Compare {YEAR} prices for 14 common home repairs and hourly rates for 12 trades in London, Cardiff, Birmingham and Sheffield.',
     title: 'UK Home Repair Price Index {YEAR}: 12 Trades Across 4 Cities',
     description: 'What common home repairs cost in London, Cardiff, Birmingham and Sheffield in {YEAR}: 14 jobs, hourly rates for 12 trades, and what evenings and urgent jobs add.',
     date: '2026-12-13',
+    updated: '2026-12-28',
     priceCheck: true,
     image: { eyebrow: 'UK Price Index', icons: ['tag', 'plumber', 'pin'], alt: 'Fixmet UK Home Repair Price Index across 12 trades and 4 cities' },
     body: (h) => `
 <p>This index compares Fixmet's typical prices for 14 common jobs, and the hourly rates for 12 trades, in London, Cardiff, Birmingham and Sheffield. The app uses the same price guides when it prices a job. Croydon uses London prices.</p>
 <p>The figures are for a <strong>booked weekday, 08:00 to 18:00</strong>. They cover labour and any call-out fee. Parts are added at trade prices unless the job says they're included.</p>
+<p>Added together, the 14 jobs cost <strong>${h.indexTotal(INDEX_JOBS, 'london')} in London</strong>, ${h.indexTotal(INDEX_JOBS, 'birmingham')} in Birmingham, ${h.indexTotal(INDEX_JOBS, 'cardiff')} in Cardiff and <strong>${h.indexTotal(INDEX_JOBS, 'sheffield')} in Sheffield</strong>.</p>
 <h2>14 home repair prices in 4 UK cities</h2>
-${h.ukJobIndex([
-  ['plumber', 'fix-leak'],
-  ['plumber', 'unblock-drain'],
-  ['plumber', 'replace-tap'],
-  ['electrician', 'socket-switch'],
-  ['electrician', 'eicr'],
-  ['electrician', 'fuse-box'],
-  ['cleaner', 'deep-clean-2bed'],
-  ['cleaner', 'eot-2bed'],
-  ['handyman', 'tv-mount'],
-  ['carpenter', 'hang-door-softwood'],
-  ['gutter-cleaning', 'clean-semi'],
-  ['roofer', 'slipped-tiles'],
-  ['window-cleaner', 'outside-semi'],
-  ['removals', 'move-2bed'],
-])}
+${h.ukJobIndex(INDEX_JOBS)}
 <h2>Hourly rates for 12 trades</h2>
-<p>Use these for work that isn't a standard job. The London column also shows a full 8-hour day.</p>
+<p>Use these for work that isn't a standard job. Each box shows the minimum booking, then the price of every extra hour.</p>
 ${h.ukRateIndex()}
 <h2>What evenings, weekends and urgent jobs add</h2>
 <p>Plumbing, electrical and roofing cost more out of hours: ${h.t.evening - 100}% more in the evening (18:00 to 22:00), ${h.t.sunday - 100}% more on Sundays and ${h.t.night - 100}% more at night and on bank holidays. These three trades also cost a little more for an instant job. The extras don't stack: you pay whichever is higher.</p>
@@ -122,7 +109,7 @@ ${h.uplifts()}
 <p>Planned work such as carpentry, painting, cleaning and gardening costs the same in the evening and at weekends. Nights and bank holidays cost ${h.t.plannedNight - 100}% more. Removals cost ${h.t.removalsWeekend - 100}% more at weekends.</p>
 <h2>How the cities compare</h2>
 <ul>
-<li><strong>London and Croydon:</strong> hourly rates are above our base rate in most trades: ${h.cityPremium('carpenter', 'london')} for carpentry, ${h.cityPremium('builder', 'london')} for building, ${h.cityPremium('handyman', 'london')} for handyman work and ${h.cityPremium('plumber', 'london')} for plumbing. See <a href="/areas/london/">London</a> and <a href="/areas/croydon/">Croydon</a>.</li>
+<li><strong>London and Croydon:</strong> the dearest overall. The 14 jobs together cost ${h.indexMore(INDEX_JOBS, 'london', 'cardiff')} more than in Cardiff and ${h.indexMore(INDEX_JOBS, 'london', 'sheffield')} more than in Sheffield. Some jobs show little or no gap, such as an electrical safety certificate. See <a href="/areas/london/">London</a> and <a href="/areas/croydon/">Croydon</a>.</li>
 <li><strong>Cardiff:</strong> compare job by job. A 2-bed end of tenancy clean is about {job:cleaner/eot-2bed/cardiff}, against {job:cleaner/eot-2bed/london} in London. A visible leak is about {job:plumber/fix-leak/cardiff}, against {job:plumber/fix-leak/london}. See <a href="/areas/cardiff/">Cardiff</a>.</li>
 <li><strong>Birmingham:</strong> a visible leak is about {job:plumber/fix-leak/birmingham} and a new fuse box about {job:electrician/fuse-box/birmingham}. Fixmet opened here in December 2026. See <a href="/areas/birmingham/">Birmingham</a>.</li>
 <li><strong>Sheffield:</strong> the lowest, or joint lowest, for most jobs in the table. A visible leak is about {job:plumber/fix-leak/sheffield}. Only plumbing is open to book in Sheffield so far, so the other prices there are planned prices. See <a href="/plumber/sheffield/">plumbers in Sheffield</a>.</li>
@@ -1774,4 +1761,23 @@ ${h.prices('roofer', 'london', ['roof-leak', 'slipped-tiles', 'make-safe', 'roof
       ['Does home insurance cover a leaking roof?', 'Often if a storm caused sudden damage, but not usually for wear and tear or poor upkeep. Call your insurer early and keep photos and receipts.'],
     ],
   },
+];
+
+// The 14 jobs in the UK Home Repair Price Index. The post's address
+// has no year, so links to it stay right when the prices are rechecked.
+const INDEX_JOBS = [
+  ['plumber', 'fix-leak'],
+  ['plumber', 'unblock-drain'],
+  ['plumber', 'replace-tap'],
+  ['electrician', 'socket-switch'],
+  ['electrician', 'eicr'],
+  ['electrician', 'fuse-box'],
+  ['cleaner', 'deep-clean-2bed'],
+  ['cleaner', 'eot-2bed'],
+  ['handyman', 'tv-mount'],
+  ['carpenter', 'hang-door-softwood'],
+  ['gutter-cleaning', 'clean-semi'],
+  ['roofer', 'slipped-tiles'],
+  ['window-cleaner', 'outside-semi'],
+  ['removals', 'move-2bed'],
 ];
