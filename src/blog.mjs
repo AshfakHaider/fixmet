@@ -223,6 +223,8 @@ ${h.prices('plumber', 'cardiff', ['fix-leak', 'unblock-drain', 'toilet-repair', 
   {
     slug: 'burst-pipe-what-to-do',
     cardPhoto: 'frozen-drain-outlet',
+    seoTitle: 'Burst pipe: what to do first (UK step-by-step guide)',
+    seoDescription: 'What to do if a pipe bursts: turn off the stopcock, make electrics safe, drain the pipes and limit damage. Plain UK guide and typical repair costs.',
     image: { eyebrow: 'Guide · Emergency', icons: ['plumber', 'bolt', 'shield'], alt: 'Fixmet guide: what to do when a pipe bursts' },
     title: 'Burst pipe? What to do in the first 10 minutes',
     description: 'A step-by-step guide to a burst or leaking pipe: find the stopcock, protect your electrics, limit the damage, and what a repair costs in London and Cardiff.',
@@ -249,9 +251,15 @@ ${h.stopSteps()}
 ${h.prices('plumber', 'london', ['burst-pipe', 'fix-leak', 'leak-detection', 'stopcock'])}
 <p>An instant job, offered to available plumbers nearby straight away, costs ${h.instantIn('plumbing', 'london') - 100}% more in London and ${h.instantIn('plumbing', 'cardiff') - 100}% more in Cardiff. See <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>
 <h2>Frozen pipes</h2>
-<p>In a cold snap, a pipe can freeze and split. If a tap gives no water and the pipe feels icy, turn off the stopcock and thaw it slowly with a hairdryer or hot-water bottle, working from the tap end. Never use a flame. Lagging pipes in lofts and garages helps prevent it.</p>
+<p>In a cold snap, a pipe can freeze and split. If a pipe has frozen, follow our guide on <a href="/blog/frozen-pipes-prevent-and-thaw/">how to thaw a frozen pipe safely</a>. Lagging pipes in lofts and garages helps prevent it.</p>
 <h2>Who pays?</h2>
 <p>Inside your home, pipes are usually your responsibility, and home insurance often covers the damage ("escape of water"). If you rent, tell your landlord straight away. If water is coming from a flat above, tell your neighbour or the managing agent. If the whole street has no water, call your water company.</p>`,
+    faqs: [
+      ['Where do I find the stopcock?', 'Look under the kitchen sink first. If it is not there, check a downstairs toilet, under the stairs or a cupboard near the front door, and turn it clockwise to shut the water off.'],
+      ['Should I turn off the electricity if a pipe bursts?', 'Yes, if water is near sockets, lights or the fuse box. Switch it off at the fuse box only if you can reach it without standing in water, and do not touch wet switches.'],
+      ['Does home insurance cover a burst pipe?', 'Home insurance often covers water damage from a burst pipe, usually under escape of water. Policies vary, so take photos of the damage and check your cover with your insurer.'],
+      ['Who do I call for a burst pipe in a rented home or flat?', 'Turn off the water first, then tell your landlord or letting agent straight away. In a flat, if water is coming from above or shared pipes, contact the neighbour or managing agent too.'],
+    ],
   },
   {
     slug: 'end-of-tenancy-cleaning-checklist',
@@ -1181,13 +1189,13 @@ ${h.stopSteps()}
 <h2>Typical repair prices</h2>
 <p>In London and Croydon, plumbing repairs after a freeze typically cost:</p>
 ${h.prices('plumber', 'london', ['fix-leak', 'burst-pipe', 'outside-tap', 'stopcock'])}
-<p>For Cardiff prices and to book, see <a href="/plumber/london/leak-repair/">leak repair in London</a> or <a href="/plumber/cardiff/leak-repair/">in Cardiff</a>, <a href="/plumber/croydon/">plumbers in Croydon</a>, or for a leak right now, <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>`,
+<p>For Cardiff prices and to book, see <a href="/plumber/london/leak-repair/">leak repair in London</a> or <a href="/plumber/cardiff/leak-repair/">in Cardiff</a>, <a href="/plumber/croydon/">plumbers in Croydon</a>, or for a leak right now, <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>. See also <a href="/plumber/birmingham/">plumbers in Birmingham</a> or <a href="/plumber/sheffield/">plumbers in Sheffield</a>.</p>`,
     faqs: [
-      ['At what temperature do pipes freeze?', 'Water freezes at 0°C, but pipes usually only freeze after several hours below freezing, especially in cold, draughty spaces like lofts, garages and outside walls.'],
-      ['Should I leave the heating on to stop pipes freezing?', 'Yes, on low or on the frost setting during a cold snap, even when you are out or away. It costs far less than repairing a burst pipe.'],
+      ['At what temperature can pipes freeze?', 'Pipes can freeze when the air around them stays around 0°C or below for several hours. Pipes in cold, draughty places like lofts, garages and outside walls freeze first.'],
       ['How do I know if a pipe is frozen?', 'A tap gives no water or only a trickle in freezing weather, and a pipe feels icy or has frost on it. Turn off the stopcock before you thaw it.'],
-      ['Can I use a hairdryer to thaw a pipe?', 'Yes, on a low setting, kept moving, starting at the tap end. Never use a blowtorch or open flame, and keep electrics away from any water.'],
-      ['Who pays for a burst pipe in a rented home?', 'Repairing the pipe is usually the landlord\'s job. Report it straight away. If the burst was caused by the tenant not taking reasonable care, the landlord may look to recover the cost; check your agreement.'],
+      ['Is it safe to use a hairdryer to thaw a frozen pipe?', 'Yes, on a low setting, kept moving from the tap end backwards, after turning off the stopcock and opening the tap. Keep electrics away from water, do not stand on a wet floor, and never use an open flame.'],
+      ['Should I leave the heating on when I am away in winter?', 'Yes. In freezing weather, leave the heating on low, set it to come on for a few hours a day, or use the frost setting. That helps keep pipes warm while you are away.'],
+      ['What should I do if a pipe freezes or bursts and I rent?', 'Turn off the water at the stopcock straight away, then report it to your landlord or letting agent in writing with photos. Landlords are usually responsible for repairing the pipes, while tenants should take reasonable care in freezing weather.'],
     ],
   },
   {
