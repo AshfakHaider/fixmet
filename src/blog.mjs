@@ -1132,6 +1132,77 @@ ${h.prices('gutter-cleaning', 'london', ['clean-terrace', 'clean-semi', 'clean-d
     ],
   },
   {
+    slug: 'blocked-drain-who-is-responsible',
+    cardPhoto: 'ai-plumber-sink',
+    seoTitle: 'Blocked drain? Who is responsible and who to call (UK)',
+    seoDescription: 'Work out where a drain blockage sits, when the water company pays in England and Wales, what you can safely try, and when to call a plumber.',
+    title: 'Blocked drain? Find where it is, who pays and who to call',
+    description: 'How to tell where a drain blockage is, when it is yours or the water company\'s in England and Wales, safe ways to clear it, what to avoid, and who pays in flats and rentals.',
+    date: '2027-01-02',
+    trade: 'plumber',
+    image: { eyebrow: 'Guide · Plumbing', icons: ['plumber', 'search', 'shield'], alt: 'Fixmet guide: blocked drain responsibility and how to clear it' },
+    body: (h) => `
+<p><strong>Before you pay anyone to clear a blocked drain, check how many drains are affected.</strong> One slow sink or bath usually means a blockage in your own pipework, which is yours to clear. If several drains back up at once, or your neighbours have the same trouble, the blockage may sit in a shared sewer, which is usually the water company's to clear. Here is how to tell where it is, what is safe to try, and who to call.</p>
+<h2>Where is the blockage?</h2>
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">How to tell where a drain blockage is located</caption><thead><tr><th scope="col">What you notice</th><th scope="col">Where the blockage usually is</th></tr></thead><tbody>
+<tr><td>One sink, basin or bath drains slowly</td><td>Usually the trap or waste pipe right under that fixture</td></tr>
+<tr><td>Several fixtures are slow, or pipes gurgle when another drains</td><td>Further down the run, often the outside drain</td></tr>
+<tr><td>Neighbours have slow drains or backed-up gullies too</td><td>Likely a shared sewer</td></tr>
+</tbody></table></div>
+<p>Check outside as well as inside. Look at the gully under the kitchen waste pipe and any inspection cover in the garden, without lifting heavy covers on your own. Water pooling around a gully points to an outside blockage. Ask a neighbour next door whether their sinks or toilets are draining slowly too, as that quick check often tells you straight away if the pipe is shared.</p>
+<h2>Yours or the water company's?</h2>
+<p>In England and Wales, responsibility depends on where the pipe sits and how many homes it serves. A drain that serves only your home, inside your property boundary, belongs to the homeowner. Shared pipes that carry waste from more than one home, and pipes beyond your boundary that connect to the public sewer, are usually the water company's responsibility. Most private shared sewers transferred to water companies in October 2011.</p>
+${h.drainMap()}
+<p>There are exceptions, such as some private drainage systems, cesspits and septic tanks, so always ask your water company before paying a private contractor. In most of London and Croydon, the water company is Thames Water. In Cardiff, it is Dŵr Cymru Welsh Water. Blocked road gullies in the street are handled by the local council, not the water company.</p>
+<h2>What you can safely try</h2>
+<p>If the blockage is only on one indoor sink, basin or bath, these simple checks clear many everyday build-ups of soap, hair and grease:</p>
+<ol>
+<li><strong>Put on rubber gloves.</strong> Drain water carries bacteria, even from a kitchen sink.</li>
+<li><strong>Use a plunger properly.</strong> Cover the overflow opening with a damp cloth so air cannot escape, hold the plunger firmly over the plughole, and pump steadily.</li>
+<li><strong>Flush grease with hot tap water.</strong> Pour hot, not boiling, water with a squirt of washing-up liquid down a slow kitchen sink. Boiling water can soften plastic joints and crack ceramic basins.</li>
+<li><strong>Clean the trap under the sink.</strong> Put a bucket underneath, unscrew the curved U-bend or bottle trap by hand, rinse out hair and food scraps, and refit the rubber seals carefully before testing for drips. Skip this step if anyone has poured drain cleaner down the sink.</li>
+</ol>
+${h.photo('ai-plumber-sink', 'Gloved hands working on the waste pipe trap under a kitchen sink', 'A slow single sink is often cleared by emptying and rinsing the trap directly underneath it.')}
+<h2>What not to do</h2>
+<ul>
+<li><strong>Do not mix drain cleaners.</strong> Combining different chemical cleaners can produce dangerous fumes and heat.</li>
+<li><strong>Do not pour chemical cleaner into a fully blocked toilet.</strong> It sits in the pan, rarely shifts wipes, and can splash back when a plunger is used.</li>
+<li><strong>Tell any plumber if you used a chemical cleaner.</strong> They need to know what is sitting in the pipe before opening a trap or rodding it.</li>
+<li><strong>Do not keep flushing</strong> a blocked toilet or running taps into a blocked sink.</li>
+<li><strong>Do not lift heavy manhole covers alone</strong>, and never climb into an inspection chamber or drain.</li>
+</ul>
+<p>Once the drain runs freely again, prevention is simple: keep wet wipes, cooking fat, oils and cotton buds out of sinks and toilets, and use a mesh strainer in the kitchen sink.</p>
+<h2>Stop and call a plumber if</h2>
+<ul>
+<li>plunging and cleaning the trap do not clear it</li>
+<li>water backs up into a shower tray, bath or downstairs sink when you flush or run the washing machine</li>
+<li>sewage is coming up indoors: stop using all water, keep children and pets away from the area, and call your water company first if it could be a shared sewer</li>
+<li>your only toilet is blocked and overflowing</li>
+</ul>
+<p>If the problem is just the toilet, read our guide to a <a href="/blog/toilet-running-leaking-or-blocked/">running, leaking or blocked toilet</a>. Not sure whether to call someone straight away or book a daytime slot? See <a href="/blog/emergency-plumber-vs-booking-ahead/">emergency plumber versus booking ahead</a>.</p>
+<h2>Flats and converted houses</h2>
+<p>In a block of flats or a house split into flats, several homes usually share a vertical soil stack and underground drain run. Blockages in a shared stack or communal drain are normally the freeholder's or managing agent's job, while the short waste pipe inside your own flat is usually yours. Check your lease and report a shared blockage to the managing agent before booking anyone yourself.</p>
+<h2>Tenant or landlord: who pays?</h2>
+<ul>
+<li><strong>Landlords</strong> in England and Wales are usually responsible for keeping drains, gutters and pipes in working repair.</li>
+<li><strong>Tenants</strong> may have to pay for clearing a blockage if they caused it through misuse, such as flushing wipes or pouring cooking fat down the sink.</li>
+<li><strong>Report it early:</strong> tell your landlord or letting agent in writing with clear photos, especially if water is backing up or an outside gully is overflowing.</li>
+</ul>
+<h2>What a plumber does</h2>
+<p>A plumber will first confirm whether the blockage is inside your boundary and clear it using heavy-duty plungers, a drain auger (snake) or drain rods. Once water flows away freely, they flush the line to check the run is clear. If the same drain keeps blocking, they may suggest a CCTV camera survey to look for tree roots, heavy scale or a cracked pipe. Having photos of the affected gully or sink helps them bring the right kit.</p>
+<h2>Typical prices</h2>
+<p>In London and Croydon, typical prices for clearing indoor and outside blockages are:</p>
+${h.prices('plumber', 'london', ['unblock-drain', 'external-drain'])}
+<p>To book a local plumber, see <a href="/plumber/london/blocked-drain/">blocked drain clearing in London</a>, <a href="/plumber/cardiff/blocked-drain/">blocked drains in Cardiff</a> or <a href="/plumber/croydon/">plumbers in Croydon</a>. If dirty water is backing up inside right now, see <a href="/emergency-plumber/london/">emergency plumbers in London</a>.</p>`,
+    faqs: [
+      ['Who pays for a blocked shared drain in England and Wales?', 'Usually the water company, because most shared drains and sewers transferred to them in October 2011. There are exceptions for some private systems, so check with your water company before paying a contractor.'],
+      ['Who clears a blocked drain in the road?', 'Road gullies along the kerb are normally the local council\'s responsibility. Report them through your council website rather than booking a private plumber.'],
+      ['Can I use chemical drain cleaner before calling a plumber?', 'It is better not to, especially on a fully blocked toilet or standing water. Never mix cleaners, and if you have already put chemicals down the drain, always tell the plumber before they start.'],
+      ['Who pays for a blocked drain in a rented home?', 'Landlords in England and Wales normally keep drains and pipes in repair, though a tenant may have to pay if they caused the blockage with items such as wet wipes or fat. Report it in writing with photos.'],
+      ['How much does it cost to unblock a drain in London?', 'Clearing a blocked indoor sink, bath or toilet is typically about {job:plumber/unblock-drain/london}, and an outside drain is typically about {job:plumber/external-drain/london}.'],
+    ],
+  },
+  {
     slug: 'frozen-pipes-prevent-and-thaw',
     cardPhoto: 'frozen-outdoor-tap',
     seoTitle: 'How to stop pipes freezing, and what to do if one does',
