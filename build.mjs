@@ -2800,6 +2800,45 @@ function gutterFlowVisual() {
 </figure>`;
 }
 
+// Old rewirable fuse box beside a modern consumer unit with an RCD test button.
+function fuseBoxTypesVisual() {
+  const oldX = [110, 152, 194, 236];
+  const oldFuses = oldX.map((x) => `<g><rect x="${x}" y="72" width="34" height="86" rx="4" class="fb-unit"/><rect x="${x + 7}" y="86" width="20" height="44" rx="3" class="dg-bracket"/><rect x="${x + 10}" y="138" width="14" height="8" rx="2" class="dg-seal"/></g>`).join('');
+  const newX = [476, 508, 540, 572];
+  const newMcbs = newX.map((x) => `<g><rect x="${x}" y="72" width="26" height="86" rx="4" class="fb-unit"/><rect x="${x + 6}" y="88" width="14" height="24" rx="3" class="fb-lever"/></g>`).join('');
+  return `<figure class="visual visual--plain"><figcaption>Old rewirable fuse box compared with a modern consumer unit</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 296" role="img" aria-label="Side by side comparison of an old rewirable fuse box with a main switch and four pull-out fuse holders on the left, and a modern metal consumer unit with a main switch, an RCD with a T test button, and circuit breakers on the right.">
+    <text x="160" y="30" class="fb-label" text-anchor="middle">Old rewirable fuse box</text>
+    <rect x="28" y="48" width="264" height="148" rx="10" class="fb-box"/>
+    <rect x="44" y="72" width="52" height="86" rx="6" class="fb-unit fb-off"/>
+    <rect x="60" y="96" width="20" height="32" rx="4" class="fb-lever-off"/>
+    <text x="70" y="176" class="fb-small" text-anchor="middle">Main</text>
+    ${oldFuses}
+    <text x="190" y="176" class="fb-small" text-anchor="middle">Pull-out fuse holders</text>
+    <text x="160" y="224" class="fb-label fb-warn" text-anchor="middle">Fuse wire inside each holder</text>
+    <text x="160" y="246" class="fb-small" text-anchor="middle">Often plastic, no T test button</text>
+    <text x="160" y="266" class="fb-small" text-anchor="middle">No RCD shock protection</text>
+    <path d="M320 20 v256" class="dg-line"/>
+    <text x="480" y="30" class="fb-label" text-anchor="middle">Modern consumer unit</text>
+    <rect x="348" y="48" width="264" height="148" rx="10" class="fb-box"/>
+    <rect x="362" y="72" width="44" height="86" rx="6" class="fb-unit fb-main"/>
+    <rect x="376" y="88" width="16" height="24" rx="3" class="fb-lever"/>
+    <text x="384" y="176" class="fb-small" text-anchor="middle">Main</text>
+    <rect x="414" y="72" width="54" height="86" rx="6" class="fb-unit fb-rcd"/>
+    <rect x="433" y="88" width="16" height="24" rx="3" class="fb-lever"/>
+    <circle cx="441" cy="134" r="9" class="fb-test"/>
+    <text x="441" y="138" class="fb-tiny" text-anchor="middle">T</text>
+    <text x="441" y="176" class="fb-small" text-anchor="middle">RCD</text>
+    ${newMcbs}
+    <text x="537" y="176" class="fb-small" text-anchor="middle">Circuit breakers</text>
+    <text x="480" y="224" class="fb-label" text-anchor="middle">Metal case and RCD test button</text>
+    <text x="480" y="246" class="fb-small" text-anchor="middle">Switches trip and reset by hand</text>
+    <text x="480" y="266" class="fb-small" text-anchor="middle">RCDs or RCBOs protect circuits</text>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}Look through the front flap only. Never unscrew or open the cover.</p>
+</figure>`;
+}
+
 // A UK push-button cistern: fill valve, float, overflow and flush valve.
 function cisternVisual() {
   return `<figure class="visual visual--plain"><figcaption>Inside a typical UK push-button cistern</figcaption>
@@ -2966,6 +3005,7 @@ const blogHelpers = {
   steps: stepsVisual,
   fuseBox: fuseBoxVisual,
   gutterFlow: gutterFlowVisual,
+  fuseBoxTypes: fuseBoxTypesVisual,
   cistern: cisternVisual,
   gutterJoint: gutterJointVisual,
   garageRoof: garageRoofVisual,

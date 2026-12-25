@@ -221,6 +221,77 @@ ${h.prices('plumber', 'cardiff', ['fix-leak', 'unblock-drain', 'toilet-repair', 
 <p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
   },
   {
+    slug: 'does-my-fuse-box-need-replacing',
+    cardPhoto: 'electrician-socket',
+    seoTitle: 'Does my fuse box need replacing? How to tell (UK guide)',
+    seoDescription: 'How to tell if your fuse box needs replacing, which type you have, what UK rules say, when an EICR comes first, and what certificates to keep.',
+    title: 'Does my fuse box need replacing? How to tell, and what to ask first',
+    description: 'How to tell which fuse box you have, when an older one is still fine, the danger signs to watch for, when to get an EICR first, and what Part P paperwork to keep.',
+    date: '2026-12-30',
+    trade: 'electrician',
+    image: { eyebrow: 'Guide · Electrics', icons: ['electrician', 'shield', 'check'], alt: 'Fixmet guide: does my fuse box need replacing' },
+    body: (h) => `
+<p><strong>An old fuse box does not automatically need replacing just because of its age.</strong> UK wiring rules are not retrospective, so an older box that is undamaged and passes testing can often stay. You should plan a replacement if it shows heat or damage, has rewirable fuse wire, lacks RCD protection where you need it, or fails an inspection. Here is how to tell which type you have and what to ask before you spend money.</p>
+<h2>Which type do you have? (look, don't open)</h2>
+<p>A consumer unit is the modern name for a fuse box. You can usually tell which generation you have by lifting the hinged front flap, without touching any screws or wires. <strong>Never open the cover.</strong></p>
+${h.fuseBoxTypes()}
+<ul>
+<li><strong>Rewirable fuses:</strong> pull-out holders with fuse wire inside, often in an older plastic or wooden box and usually with no test button.</li>
+<li><strong>Circuit breakers with no RCD:</strong> toggle switches for each circuit, but no wider switch marked RCD and no button marked "T".</li>
+<li><strong>Breakers with one or two RCDs:</strong> one or two RCD switches with a "T" test button, each covering a group of circuit breakers.</li>
+<li><strong>RCBOs:</strong> each circuit has its own combined breaker and RCD, so a fault on one circuit leaves the rest of the home on.</li>
+</ul>
+<h2>Old doesn't always mean unsafe</h2>
+<p>The UK wiring regulations (BS 7671) are not retrospective. A consumer unit that met the rules when it was fitted does not become illegal just because the standard has moved on.</p>
+<p>Since 2016, new domestic consumer units have been expected to have a non-combustible case, which in practice usually means metal. An existing plastic unit in good condition does not have to be replaced for its case alone. What matters is the condition of the unit and the circuits behind it.</p>
+<p>Keep one practical point in mind: a new consumer unit does not fix faulty wiring. Modern RCDs and RCBOs are more sensitive than old fuses, so hidden faults on old cables often show up as tripping once a new board goes in. That is why an electrician tests the circuits first.</p>
+<h2>Signs you need an electrician now</h2>
+<p>Stop and call an electrician straight away if you notice any of these:</p>
+<ul>
+<li>a burning or fishy smell near the fuse box</li>
+<li>scorch marks, melted plastic or darkened patches around the switches</li>
+<li>buzzing or crackling from the box</li>
+<li>a case or switch that feels warm to the touch</li>
+<li>water dripping onto or near the unit</li>
+<li>a cracked cover, missing blanks or any exposed internal parts</li>
+</ul>
+<p>Leave the box alone. Only turn off the main switch if it is dry and safe to reach. If there is smoke or any sign of fire, get out and call 999. If a switch keeps tripping with no sign of heat or damage, start with our guide on <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a>.</p>
+<h2>When to get an EICR first</h2>
+<p>If your fuse box looks dated and you are unsure whether to replace it, an Electrical Installation Condition Report (EICR) is often the sensible first step. The electrician tests the fixed wiring and the board together, so you find out whether a new consumer unit is all you need or whether wiring repairs come first.</p>
+<p>A missing RCD is often noted on an EICR, especially on socket circuits or circuits feeding bathrooms and gardens. The code it gets depends on the installation and how the circuits are used, so ask the electrician to explain any code in plain English before you agree to work. You can read what each code means in our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a>, or see <a href="/electrician/london/eicr/">EICR testing in London</a>.</p>
+${h.photo('ai-fuse-box', 'A hand switching a breaker on a modern home consumer unit', 'Modern consumer units use trip switches and RCD protection rather than pull-out fuse wire.')}
+<h2>Repair or replace?</h2>
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">When to repair or replace a fuse box</caption><thead><tr><th scope="col">What you have</th><th scope="col">Usual next step</th></tr></thead><tbody>
+<tr><td>Modern metal unit, one circuit trips</td><td>Find and repair the circuit or appliance fault</td></tr>
+<tr><td>Plastic unit with RCDs, undamaged and passes testing</td><td>Usually fine to keep</td></tr>
+<tr><td>No RCD protection, or rewirable fuses</td><td>Get an EICR or quote to upgrade</td></tr>
+<tr><td>Scorched, cracked, buzzing or damaged case</td><td>Leave it alone and call an electrician now</td></tr>
+<tr><td>Adding an EV charger, shower or new circuit</td><td>Ask if the unit has space and the right protection</td></tr>
+</tbody></table></div>
+<p>If a single breaker or RCD has failed on a newer board, replacing that one part may be enough. If parts are obsolete or the unit lacks RCD protection, replacing the whole board usually makes more sense.</p>
+<h2>Landlords and renters</h2>
+<ul>
+<li><strong>Landlords:</strong> in England and Wales, private rentals need an EICR at least every 5 years. In England, repairs coded C1 or C2, and further checks coded FI, must be done within 28 days, or sooner if the report says so. Ask whether the report requires a new consumer unit or targeted fixes.</li>
+<li><strong>Renters:</strong> do not arrange a fuse box replacement yourself. Report any damage, heat, smells or repeated tripping to your landlord or letting agent in writing, with a photo of the front of the box from a safe distance.</li>
+</ul>
+<h2>Flats</h2>
+<p>In blocks of flats and converted houses, the electricity meter and main isolation switch are often in a shared hallway or locked cupboard, while the consumer unit sits inside your flat. The unit inside the flat is usually the leaseholder's responsibility, though the lease sets the exact boundary. Check your lease and arrange access to the meter cupboard before booking, because the electrician needs to isolate the supply safely.</p>
+<h2>What happens on the day</h2>
+<p>Replacing a consumer unit usually leaves the power off for much of the day. Charge phones beforehand, keep the fridge and freezer doors closed, and warn anyone working from home.</p>
+<p>In England and Wales, replacing a consumer unit is notifiable work under Part P of the Building Regulations. Before work starts, ask the electrician how they will notify it, for example through a scheme such as NICEIC or NAPIT. Once the circuits are tested and the new board is fitted, keep two documents in a safe place: the Electrical Installation Certificate and the Building Regulations compliance certificate. Buyers' solicitors and insurers often ask for both.</p>
+<h2>Typical prices</h2>
+<p>In London and Croydon, typical prices for consumer unit work, fault finding and flat testing are:</p>
+${h.prices('electrician', 'london', ['fuse-box', 'tripping-fuse', 'eicr-flat'])}
+<p>To book or check local ranges, see <a href="/electrician/london/fuse-box-replacement/">fuse box replacement in London</a>, <a href="/electrician/cardiff/fuse-box-replacement/">fuse box replacement in Cardiff</a> or <a href="/electrician/croydon/">electricians in Croydon</a>.</p>`,
+    faqs: [
+      ['Is an old plastic fuse box illegal in the UK?', 'No. BS 7671 wiring rules are not retrospective. Since 2016 new domestic consumer units are expected to have a non-combustible case, usually metal, but an existing plastic unit in good condition does not have to be replaced for that reason alone.'],
+      ['Does a new consumer unit fix tripping electrics?', 'No. A new board protects the circuits, it does not repair damaged cables or faulty appliances. Circuits are tested first so hidden faults are found before the new unit is fitted.'],
+      ['Do I need an EICR before replacing a fuse box?', 'Not always, though an EICR is useful if the wiring is old and you want to know its condition first. During a replacement, the electrician tests every circuit before signing off the new board.'],
+      ['What paperwork should I keep after a fuse box replacement?', 'In England and Wales the work is notifiable under Part P. Keep the Electrical Installation Certificate from the electrician and the Building Regulations compliance certificate that follows notification.'],
+      ['How much does it cost to replace a fuse box?', 'Typical labour and testing prices are about {job:electrician/fuse-box/london} in London and {job:electrician/fuse-box/cardiff} in Cardiff, before any extra circuit repairs found during testing.'],
+    ],
+  },
+  {
     slug: 'burst-pipe-what-to-do',
     cardPhoto: 'frozen-drain-outlet',
     seoTitle: 'Burst pipe: what to do first (UK step-by-step guide)',
