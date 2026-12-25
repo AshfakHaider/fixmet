@@ -396,6 +396,8 @@ ${h.prices('plumber', 'cardiff', ['fix-leak', 'unblock-drain', 'toilet-repair', 
   {
     slug: 'burst-pipe-what-to-do',
     cardPhoto: 'frozen-drain-outlet',
+    seoTitle: 'Burst pipe: what to do first (UK step-by-step guide)',
+    seoDescription: 'What to do if a pipe bursts: turn off the stopcock, make electrics safe, drain the pipes and limit damage. Plain UK guide and typical repair costs.',
     image: { eyebrow: 'Guide · Emergency', icons: ['plumber', 'bolt', 'shield'], alt: 'Fixmet guide: what to do when a pipe bursts' },
     title: 'Burst pipe? What to do in the first 10 minutes',
     description: 'A step-by-step guide to a burst or leaking pipe: find the stopcock, protect your electrics, limit the damage, and what a repair costs in London and Cardiff.',
@@ -422,9 +424,15 @@ ${h.stopSteps()}
 ${h.prices('plumber', 'london', ['burst-pipe', 'fix-leak', 'leak-detection', 'stopcock'])}
 <p>An instant job, offered to available plumbers nearby straight away, costs ${h.instantIn('plumbing', 'london') - 100}% more in London and ${h.instantIn('plumbing', 'cardiff') - 100}% more in Cardiff. See <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>
 <h2>Frozen pipes</h2>
-<p>In a cold snap, a pipe can freeze and split. If a tap gives no water and the pipe feels icy, turn off the stopcock and thaw it slowly with a hairdryer or hot-water bottle, working from the tap end. Never use a flame. Lagging pipes in lofts and garages helps prevent it.</p>
+<p>In a cold snap, a pipe can freeze and split. If a pipe has frozen, follow our guide on <a href="/blog/frozen-pipes-prevent-and-thaw/">how to thaw a frozen pipe safely</a>. Lagging pipes in lofts and garages helps prevent it.</p>
 <h2>Who pays?</h2>
 <p>Inside your home, pipes are usually your responsibility, and home insurance often covers the damage ("escape of water"). If you rent, tell your landlord straight away. If water is coming from a flat above, tell your neighbour or the managing agent. If the whole street has no water, call your water company.</p>`,
+    faqs: [
+      ['Where do I find the stopcock?', 'Look under the kitchen sink first. If it is not there, check a downstairs toilet, under the stairs or a cupboard near the front door, and turn it clockwise to shut the water off.'],
+      ['Should I turn off the electricity if a pipe bursts?', 'Yes, if water is near sockets, lights or the fuse box. Switch it off at the fuse box only if you can reach it without standing in water, and do not touch wet switches.'],
+      ['Does home insurance cover a burst pipe?', 'Home insurance often covers water damage from a burst pipe, usually under escape of water. Policies vary, so take photos of the damage and check your cover with your insurer.'],
+      ['Who do I call for a burst pipe in a rented home or flat?', 'Turn off the water first, then tell your landlord or letting agent straight away. In a flat, if water is coming from above or shared pipes, contact the neighbour or managing agent too.'],
+    ],
   },
   {
     slug: 'end-of-tenancy-cleaning-checklist',
@@ -553,47 +561,51 @@ ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'trippin
     slug: 'electrician-cost-london',
     cardPhoto: 'electrician-socket',
     seoTitle: 'Electrician cost in London ({YEAR} prices, job by job)',
-    seoDescription: 'Electrician prices in London job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates.',
+    seoDescription: 'London electrician prices job by job: sockets, EICRs and fuse boxes, plus hourly rates, leasehold rules, Congestion Charge and ULEZ.',
     title: 'How much does an electrician cost in London? ({YEAR} prices)',
-    description: 'Electrician prices in London job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates and what makes a job cost more.',
+    description: 'Electrician prices in London job by job: sockets, lights, tripping circuits, EICRs, fuse boxes and EV chargers, plus London home types, leasehold rules, Congestion Charge and ULEZ.',
     date: '2026-12-06',
+    updated: '2026-12-25',
     trade: 'electrician',
     image: { eyebrow: 'Prices · London', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in London' },
     body: (h) => `
-<p>Most small electrical jobs in London cost about <strong>£85 to £130</strong> at local firms, and the first hour often costs £85 to £140. With Fixmet, the minimum price for a booked electrical job in London is ${h.from('electrician', 'london')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price always sits inside the range for the job in the table below.</p>
+<p>Most small electrical jobs in London cost about <strong>£85 to £130</strong> at local firms, and the first hour often costs £85 to £140. With Fixmet, the minimum price for a booked electrical job in London is ${h.from('electrician', 'london')} for the visit and first hour. Every job has one fixed price shown in the app before you book, sitting inside the London ranges below.</p>
 <h2>Electrician prices in London, job by job</h2>
 ${h.prices('electrician', 'london', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
-<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instantIn('electrician', 'london') - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
-<h2>How much is an electrician per hour and per day in London?</h2>
-<p>London electricians typically charge about <strong>£45 to £95 an hour</strong> (around £65 is common) and <strong>£330 to £465 a day</strong>. Emergency work is usually £75 to £110 an hour.</p>
-<p>With Fixmet the London rate is ${h.rate('electrician', 'london')} an hour, and a full 8-hour day works out at ${h.day('electrician', 'london')} before parts. Most household jobs take an hour or two, so you pay one fixed price for the job rather than a day rate. For a long job like a fuse box change, the fixed price is shown before you book, the same as a small one.</p>
-<h2>How do London prices compare with Cardiff?</h2>
-${h.cityCompare('electrician')}
-<h2>What makes an electrical job cost more?</h2>
-<ul>
-<li><strong>Finding the fault.</strong> A tripping circuit can take minutes or hours to trace, depending on how many appliances and cables are on it.</li>
-<li><strong>Chasing cables into walls.</strong> A new socket with cable hidden in the plaster takes longer than surface trunking.</li>
-<li><strong>Certificates.</strong> Work like a new circuit or fuse box must be certified under Building Regulations (Part P), which is part of the price.</li>
-<li><strong>Age of the wiring.</strong> Many London homes are Victorian or Edwardian terraces and conversions with older wiring, so small fixes are often found along the way. With Fixmet, anything extra needs your approval first.</li>
-<li><strong>Parking and access.</strong> Paid parking and congestion charges add to an electrician's costs in central London, which is part of why London prices are higher.</li>
-</ul>
-<h2>When should you call an electrician?</h2>
-<ul>
-<li>A fuse or switch keeps tripping, or won't reset (see <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a>).</li>
-<li>A socket or switch is scorched, buzzing, warm or smells of burning. Stop using it and switch it off at the fuse box.</li>
-<li>Lights flicker or dim across the house, not just one bulb.</li>
-<li>You are adding a socket, circuit, outdoor light or EV charger.</li>
-<li>You let out a property: landlords in England need an EICR at least every five years (see our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a>).</li>
-</ul>
-<h2>Do I need a qualified electrician?</h2>
-<p>For anything beyond swapping a like-for-like fitting, yes. Ask whether they are registered with a scheme such as NICEIC or NAPIT, which lets them self-certify notifiable work. Check the registration on the scheme's website, and ask to see proof of insurance. If you book with Fixmet, you can see the contractor's rating and any reviews before they arrive, but still ask about registration and insurance for the work you need.</p>
-<p>Book an <a href="/electrician/london/">electrician in London</a>, an <a href="/electrician/london/eicr/">EICR in London</a>, or for something urgent, an <a href="/emergency-electrician/london/">emergency electrician in London</a>. In Cardiff? See <a href="/blog/electrician-cost-cardiff/">electrician prices in Cardiff</a>.</p>`,
+<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job costs ${h.instantIn('electrician', 'london') - 100}% more than booking a time. These extras do not stack: out of hours, you pay whichever rate is higher.</p>
+<h2>Hourly and day rates in London</h2>
+<p>London electricians typically charge about <strong>£45 to £95 an hour</strong> (around £65 is common) and <strong>£330 to £465 a day</strong>, with emergency work usually £75 to £110 an hour. Fixmet's London rate is ${h.rate('electrician', 'london')} an hour, or ${h.day('electrician', 'london')} for an 8-hour day before parts. Most jobs, from a socket swap to a fuse box change, are priced as one fixed job rather than by the hour.</p>
+<h2>What the job looks like in your type of London home</h2>
+<p>Access, wall types and where the electrics sit vary across London homes, which affects how long a job takes.</p>
+<h3>Victorian and Edwardian conversions</h3>
+<p>In divided London houses, the electricity meter often sits in a shared hallway cupboard or basement, while each flat has its own fuse box inside. Older wiring may reveal small faults once a circuit is opened, and with Fixmet any extra work needs your approval first. Lifting floorboards or chasing brick and plaster walls takes longer than surface trunking.</p>
+<h3>Mansion blocks and period flats</h3>
+<p>Meters and main switches in London mansion blocks may sit in a locked basement or communal riser cupboard that needs a porter, caretaker or managing agent to open. Thick masonry walls and coving often limit chasing, so electricians may suggest neat trunking or routing cables under floorboards. Many blocks also restrict noisy drilling to weekday daytime hours.</p>
+<h3>Ex-council flats</h3>
+<p>In post-war London blocks, the meter may sit in an outside cupboard on the landing, while the fuse box is often high in the hallway. Concrete walls and ceilings are hard to chase, so adding a socket or light often means running cables in surface trunking or conduit. Mention entry fobs, intercoms or a small lift ahead of the visit.</p>
+<h3>New-build flats</h3>
+<p>Modern London developments usually have a consumer unit in a hallway or utility cupboard, with meters grouped in a central riser room. Hollow stud walls make running new cables faster than in brick or concrete, though communal fire-stopping rules still apply. Arrange fob access, concierge sign-in and any loading-bay slot before the electrician arrives.</p>
+<h2>Leasehold flats: check before you add wiring</h2>
+<p>Many London flats are leasehold, and lease rules sit alongside electrical regulations. Depending on your lease, you may need the freeholder's written permission before making alterations, such as adding circuits or moving sockets, even with building regulations approval.</p>
+<p>Like-for-like swaps, such as replacing a socket faceplate or light fitting, are usually simpler, but check the lease first. Shared wiring outside the flat, including communal lighting, risers and mains cupboards, is usually for the freeholder or managing agent.</p>
+<h2>Parking, Congestion Charge and ULEZ</h2>
+<p>Driving a van across London adds costs that affect local quotes. The <a href="https://tfl.gov.uk/modes/driving/congestion-charge" rel="noopener">Congestion Charge</a> is £18 a day in central London (Monday to Friday 07:00 to 18:00, weekends and bank holidays 12:00 to 18:00). ULEZ covers every London borough and costs £12.50 a day for vans up to 3.5 tonnes that don't meet its standards. These are 2026 charges, so check TfL for changes.</p>
+<p>Before a visit, say where a van can stop, whether your street has controlled parking hours, and if a visitor permit or loading bay is available. Ask any firm whether parking, Congestion Charge and ULEZ are included. With Fixmet, the app shows the price before you book.</p>
+<h2>Renting or letting in London</h2>
+<p>Private landlords in London need an EICR at least every five years, and must give tenants a copy. London boroughs enforce these rules across private lets and HMOs. See our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a> or book an <a href="/electrician/london/eicr/">EICR in London</a>.</p>
+<p>If you rent, tell your landlord or letting agent first. Fixed wiring is normally their responsibility, so booking repairs without their go-ahead may leave you paying the bill.</p>
+<h2>Power cut or tripped switch?</h2>
+<p>If your power goes off, check the neighbours. If the street is off, call 105 (free). UK Power Networks covers most of London, and SSEN covers parts of west London.</p>
+<p>If only your home is off, read <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a>. Tracing a tripping circuit can take longer in older London flats with altered wiring. If a socket or switch is scorched, buzzing or hot, stop using it and switch it off at the fuse box.</p>
+<h2>Before you book</h2>
+<p>For notifiable work such as a new circuit or fuse box under Part P of the Building Regulations, ask about NICEIC or NAPIT registration so the electrician can self-certify the job. Check it on the scheme's website, and ask for proof of insurance.</p>
+<p>Book an <a href="/electrician/london/">electrician in London</a>, or for something urgent, an <a href="/emergency-electrician/london/">emergency electrician in London</a>. In Cardiff? See <a href="/blog/electrician-cost-cardiff/">electrician prices in Cardiff</a>.</p>`,
     faqs: [
       ['How much is an electrician per day in London?', 'Usually about £330 to £465 a day at London firms. With Fixmet you pay one fixed price per job instead, shown in the app before you book.'],
-      ['What is the minimum charge for an electrician in London?', 'With Fixmet, the minimum for a booked weekday job covers the visit and the first hour; small jobs like a socket or light swap often fit inside it. The exact price is shown in the app before you book.'],
+      ['What is the minimum charge for an electrician in London?', 'With Fixmet, the minimum for a booked weekday job covers the visit and first hour; small jobs like a socket or light swap often fit inside it. The app shows the exact price before you book.'],
       ['How much is an EICR in London?', 'Typically about {job:electrician/eicr-flat/london} for a studio or 1-bed flat and {job:electrician/eicr/london} for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
-      ['Is an emergency electrician more expensive?', 'An instant job in London costs 10% more than booking a time. At night the night rate applies instead; the two do not add together.'],
-      ['Do I pay for parts separately?', 'Yes. Sockets, fittings and cable are added at trade prices and shown before the work goes ahead.'],
+      ['Does a London flat need the freeholder\'s permission for electrical work?', 'It may, for alterations like adding circuits or moving sockets. It depends on your lease. Like-for-like swaps are usually simpler, but check your lease first.'],
+      ['Do London electricians add Congestion Charge or parking?', 'Many London firms add parking, Congestion Charge or ULEZ, so ask first and say where a van can stop. With Fixmet, the app shows the price before you book.'],
     ],
   },
   {
@@ -1354,13 +1366,13 @@ ${h.stopSteps()}
 <h2>Typical repair prices</h2>
 <p>In London and Croydon, plumbing repairs after a freeze typically cost:</p>
 ${h.prices('plumber', 'london', ['fix-leak', 'burst-pipe', 'outside-tap', 'stopcock'])}
-<p>For Cardiff prices and to book, see <a href="/plumber/london/leak-repair/">leak repair in London</a> or <a href="/plumber/cardiff/leak-repair/">in Cardiff</a>, <a href="/plumber/croydon/">plumbers in Croydon</a>, or for a leak right now, <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>.</p>`,
+<p>For Cardiff prices and to book, see <a href="/plumber/london/leak-repair/">leak repair in London</a> or <a href="/plumber/cardiff/leak-repair/">in Cardiff</a>, <a href="/plumber/croydon/">plumbers in Croydon</a>, or for a leak right now, <a href="/emergency-plumber/london/">emergency plumbers in London</a> or <a href="/emergency-plumber/cardiff/">in Cardiff</a>. See also <a href="/plumber/birmingham/">plumbers in Birmingham</a> or <a href="/plumber/sheffield/">plumbers in Sheffield</a>.</p>`,
     faqs: [
-      ['At what temperature do pipes freeze?', 'Water freezes at 0°C, but pipes usually only freeze after several hours below freezing, especially in cold, draughty spaces like lofts, garages and outside walls.'],
-      ['Should I leave the heating on to stop pipes freezing?', 'Yes, on low or on the frost setting during a cold snap, even when you are out or away. It costs far less than repairing a burst pipe.'],
+      ['At what temperature can pipes freeze?', 'Pipes can freeze when the air around them stays around 0°C or below for several hours. Pipes in cold, draughty places like lofts, garages and outside walls freeze first.'],
       ['How do I know if a pipe is frozen?', 'A tap gives no water or only a trickle in freezing weather, and a pipe feels icy or has frost on it. Turn off the stopcock before you thaw it.'],
-      ['Can I use a hairdryer to thaw a pipe?', 'Yes, on a low setting, kept moving, starting at the tap end. Never use a blowtorch or open flame, and keep electrics away from any water.'],
-      ['Who pays for a burst pipe in a rented home?', 'Repairing the pipe is usually the landlord\'s job. Report it straight away. If the burst was caused by the tenant not taking reasonable care, the landlord may look to recover the cost; check your agreement.'],
+      ['Is it safe to use a hairdryer to thaw a frozen pipe?', 'Yes, on a low setting, kept moving from the tap end backwards, after turning off the stopcock and opening the tap. Keep electrics away from water, do not stand on a wet floor, and never use an open flame.'],
+      ['Should I leave the heating on when I am away in winter?', 'Yes. In freezing weather, leave the heating on low, set it to come on for a few hours a day, or use the frost setting. That helps keep pipes warm while you are away.'],
+      ['What should I do if a pipe freezes or bursts and I rent?', 'Turn off the water at the stopcock straight away, then report it to your landlord or letting agent in writing with photos. Landlords are usually responsible for repairing the pipes, while tenants should take reasonable care in freezing weather.'],
     ],
   },
   {

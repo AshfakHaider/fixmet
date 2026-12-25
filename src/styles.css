@@ -3,6 +3,16 @@
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('/assets/fonts/inter-latin.woff2') format('woff2'); }
 @font-face { font-family: 'Sora'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('/assets/fonts/sora-latin.woff2') format('woff2'); }
 
+/* Stand-ins shown until Inter and Sora load. The metrics make Arial (Roboto on
+   Android) take up the same space, so text doesn't move when the fonts swap.
+   Recalculate them if a font file in assets/fonts changes. */
+@font-face { font-family: 'Inter Fallback'; font-weight: 400 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 106.97%; ascent-override: 90.56%; descent-override: 22.55%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback'; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 101.16%; ascent-override: 95.76%; descent-override: 23.84%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback Android'; font-weight: 400 500; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 107.32%; ascent-override: 90.26%; descent-override: 22.48%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback Android'; font-weight: 600; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 107.64%; ascent-override: 90%; descent-override: 22.41%; line-gap-override: 0%; }
+@font-face { font-family: 'Sora Fallback'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 107.2%; ascent-override: 90.49%; descent-override: 27.05%; line-gap-override: 0%; }
+@font-face { font-family: 'Sora Fallback Android'; font-weight: 600 700; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 113.75%; ascent-override: 85.28%; descent-override: 25.49%; line-gap-override: 0%; }
+
 /* Fixmet service pages. Colour pairs are chosen for WCAG AA contrast:
    white on --brand 5.0:1, white on --brand-strong 6.7:1, --ink-2 on white 7.4:1,
    --ink-3 on white 5.0:1, --mint on --night 10:1. */
@@ -32,8 +42,8 @@
   --shadow: 0 1px 2px rgb(10 31 36 / 5%), 0 16px 40px -16px rgb(10 31 36 / 22%);
   --shadow-lg: 0 2px 4px rgb(10 31 36 / 4%), 0 30px 80px -24px rgb(10 31 36 / 32%);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-head: 'Sora', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Sora', 'Sora Fallback', 'Sora Fallback Android', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', 'Inter Fallback Android', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --header-h: 72px;
   color-scheme: light;
 }
@@ -516,11 +526,11 @@ body.menu-open { overflow: hidden; }
     display: flex; gap: 10px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 44;
     padding: 8px; border-radius: 20px; background: rgb(255 255 255 / 94%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     border: 1px solid var(--line); box-shadow: var(--shadow-lg);
-    transform: translateY(140%); transition: transform .45s var(--ease), bottom .3s var(--ease);
+    transform: translateY(140%); transition: transform .45s var(--ease);
   }
   .mobile-cta.is-shown, html:not(.js) .mobile-cta { transform: none; }
-  body.has-consent .mobile-cta { bottom: calc(var(--consent-h, 160px) + 28px); }
-  body.has-consent .mobile-cta:not(.is-shown) { transform: translateY(calc(140% + var(--consent-h, 160px) + 28px)); pointer-events: none; }
+  /* Lifted above the cookie banner with transform, not bottom: moving bottom counts as layout shift. */
+  body.has-consent .mobile-cta.is-shown { transform: translateY(calc(-1 * var(--consent-h, 160px) - 16px)); }
   .mobile-cta .btn { flex: 1; min-height: 50px; }
   .mobile-cta .mobile-cta-price { display: grid; align-content: center; padding: 0 8px; line-height: 1.15; font-size: .78rem; color: var(--ink-3); }
   .mobile-cta .mobile-cta-price b { font: 700 1.15rem/1.1 var(--font-head); color: var(--ink); }

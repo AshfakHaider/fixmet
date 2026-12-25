@@ -74,7 +74,9 @@ const round = (n) => Math.round(n);
 // guides). Other towns use the national figures times their estimated
 // price level (see towns in data.mjs) until we check them.
 // Towns with their own price levels in the backend price guides.
-const PRICE_CITIES = { london: 'London', cardiff: 'Cardiff', birmingham: 'Birmingham', sheffield: 'Sheffield' };
+const PRICE_CITIES = { london: 'London', cardiff: 'Cardiff', birmingham: 'Birmingham', sheffield: 'Sheffield',
+  // Not open yet: prices are ready, from the backend's planned-cities.data.ts.
+  manchester: 'Manchester', leeds: 'Leeds', liverpool: 'Liverpool', bristol: 'Bristol', nottingham: 'Nottingham', leicester: 'Leicester', reading: 'Reading' };
 const cityOf = (town) =>
   town?.london
     ? 'london'
@@ -209,8 +211,8 @@ const bookedPrice = (trade, job, town) => {
 // How a town's prices compare with the rest of the UK for this trade.
 const cityNote = (trade, town) => {
   const city = cityOf(town);
-  if (!city) {
-    if (!town || !isSoon(town, trade)) return '';
+  if (!city && !(town && isSoon(town, trade))) return '';
+  if (!city || !town.live) {
     const level = Math.round(area(town, trade) * 100) - 100;
     const vs = Math.abs(level) < 3 ? 'about the same as the UK average' : `about ${Math.abs(level)}% ${level > 0 ? 'above' : 'below'} the UK average`;
     return ` These are expected ${town.name} prices, ${vs}. We'll check them against local firms before we open in ${town.name}.`;
@@ -2251,7 +2253,7 @@ function contractorsPage() {
   const faqs = [
     ['What do I need to join?', 'To sign up, you need to upload proof of ID and proof of address. You can also upload a DBS check, public liability insurance and trade certificates, and we may need some of these before you can go online. We must approve your account before you can take jobs. You\'re responsible for having the insurance, registrations and qualifications your work needs.'],
     ['How do jobs reach me?', 'Switch online in the Fixmet Contractors app. When a job near you comes in, you get an offer with the details, photos and your pay. Accept it within the time shown, or let it pass to the next contractor.'],
-    ['How much does Fixmet take?', 'Fixmet keeps 20% of the job price, or 10% on Instant jobs. You see exactly what you\'ll earn before you accept.'],
+    ['How much does Fixmet take?', 'New contractors pay 10% on every job for the first 3 months after we approve them. After that, Fixmet keeps 20% of the job price, or 10% on Instant jobs. You see exactly what you\'ll earn before you accept.'],
     ['When do I get paid?', 'After the customer confirms the job is done, or 24 hours after you finish if they don\'t respond. Money goes to your bank through Stripe Connect.'],
     ['What if the job is bigger than expected?', 'Send the customer a new price with a reason from the app. If they decline, do the job at the agreed price or cancel without a penalty.'],
     ['Can I choose when I work?', 'Yes. Go online when you want work, and choose which instant and scheduled jobs to accept.'],

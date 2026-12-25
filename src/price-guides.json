@@ -10,19 +10,40 @@
       "london": 105,
       "cardiff": 115,
       "birmingham": 110,
-      "sheffield": 105
+      "sheffield": 105,
+      "manchester": 105,
+      "leeds": 105,
+      "liverpool": 105,
+      "bristol": 105,
+      "nottingham": 105,
+      "leicester": 105,
+      "reading": 105
     },
     "electrician": {
       "london": 110,
       "cardiff": 115,
       "birmingham": 110,
-      "sheffield": 110
+      "sheffield": 110,
+      "manchester": 110,
+      "leeds": 110,
+      "liverpool": 110,
+      "bristol": 110,
+      "nottingham": 110,
+      "leicester": 110,
+      "reading": 110
     },
     "roofer": {
       "london": 115,
       "cardiff": 115,
       "birmingham": 110,
-      "sheffield": 110
+      "sheffield": 110,
+      "manchester": 110,
+      "leeds": 110,
+      "liverpool": 110,
+      "bristol": 110,
+      "nottingham": 110,
+      "leicester": 110,
+      "reading": 110
     }
   },
   "instantPercentElsewhere": 115,
@@ -49,11 +70,25 @@
         "london": 110,
         "cardiff": 95,
         "birmingham": 95,
-        "sheffield": 76
+        "sheffield": 76,
+        "manchester": 95,
+        "leeds": 95,
+        "liverpool": 87,
+        "bristol": 100,
+        "nottingham": 84,
+        "leicester": 87,
+        "reading": 105
       },
       "calloutPercent": {
         "london": 90,
-        "cardiff": 30
+        "cardiff": 30,
+        "manchester": 75,
+        "leeds": 75,
+        "liverpool": 60,
+        "bristol": 90,
+        "nottingham": 60,
+        "leicester": 60,
+        "reading": 85
       },
       "jobs": [
         {
@@ -77,6 +112,41 @@
               "low": 76,
               "typical": 115,
               "high": 180
+            },
+            "manchester": {
+              "low": 71,
+              "typical": 108,
+              "high": 169
+            },
+            "leeds": {
+              "low": 71,
+              "typical": 108,
+              "high": 169
+            },
+            "liverpool": {
+              "low": 70,
+              "typical": 106,
+              "high": 166
+            },
+            "bristol": {
+              "low": 71,
+              "typical": 108,
+              "high": 169
+            },
+            "nottingham": {
+              "low": 67,
+              "typical": 101,
+              "high": 158
+            },
+            "leicester": {
+              "low": 70,
+              "typical": 106,
+              "high": 166
+            },
+            "reading": {
+              "low": 71,
+              "typical": 108,
+              "high": 169
             }
           },
           "instantMax": {
@@ -109,6 +179,41 @@
               "low": 65,
               "typical": 77,
               "high": 92
+            },
+            "manchester": {
+              "low": 65,
+              "typical": 88,
+              "high": 134
+            },
+            "leeds": {
+              "low": 65,
+              "typical": 88,
+              "high": 134
+            },
+            "liverpool": {
+              "low": 65,
+              "typical": 88,
+              "high": 134
+            },
+            "bristol": {
+              "low": 65,
+              "typical": 88,
+              "high": 134
+            },
+            "nottingham": {
+              "low": 65,
+              "typical": 88,
+              "high": 134
+            },
+            "leicester": {
+              "low": 65,
+              "typical": 88,
+              "high": 134
+            },
+            "reading": {
+              "low": 65,
+              "typical": 88,
+              "high": 134
             }
           }
         },
@@ -131,6 +236,41 @@
               "low": 57,
               "typical": 84,
               "high": 110
+            },
+            "manchester": {
+              "low": 57,
+              "typical": 84,
+              "high": 109
+            },
+            "leeds": {
+              "low": 57,
+              "typical": 84,
+              "high": 109
+            },
+            "liverpool": {
+              "low": 52,
+              "typical": 77,
+              "high": 101
+            },
+            "bristol": {
+              "low": 60,
+              "typical": 88,
+              "high": 115
+            },
+            "nottingham": {
+              "low": 50,
+              "typical": 74,
+              "high": 96
+            },
+            "leicester": {
+              "low": 52,
+              "typical": 77,
+              "high": 101
+            },
+            "reading": {
+              "low": 63,
+              "typical": 92,
+              "high": 120
             }
           }
         },
@@ -153,6 +293,41 @@
               "low": 76,
               "typical": 105,
               "high": 140
+            },
+            "manchester": {
+              "low": 75,
+              "typical": 108,
+              "high": 136
+            },
+            "leeds": {
+              "low": 75,
+              "typical": 108,
+              "high": 136
+            },
+            "liverpool": {
+              "low": 70,
+              "typical": 101,
+              "high": 127
+            },
+            "bristol": {
+              "low": 75,
+              "typical": 108,
+              "high": 136
+            },
+            "nottingham": {
+              "low": 67,
+              "typical": 96,
+              "high": 121
+            },
+            "leicester": {
+              "low": 70,
+              "typical": 101,
+              "high": 127
+            },
+            "reading": {
+              "low": 75,
+              "typical": 108,
+              "high": 136
             }
           }
         },
@@ -170,6 +345,41 @@
               "low": 48,
               "typical": 165,
               "high": 370
+            },
+            "manchester": {
+              "low": 41,
+              "typical": 143,
+              "high": 323
+            },
+            "leeds": {
+              "low": 41,
+              "typical": 143,
+              "high": 323
+            },
+            "liverpool": {
+              "low": 38,
+              "typical": 131,
+              "high": 297
+            },
+            "bristol": {
+              "low": 43,
+              "typical": 150,
+              "high": 339
+            },
+            "nottingham": {
+              "low": 36,
+              "typical": 125,
+              "high": 284
+            },
+            "leicester": {
+              "low": 38,
+              "typical": 131,
+              "high": 297
+            },
+            "reading": {
+              "low": 45,
+              "typical": 157,
+              "high": 355
             }
           }
         },
@@ -189,6 +399,41 @@
               "low": 145,
               "typical": 210,
               "high": 280
+            },
+            "manchester": {
+              "low": 143,
+              "typical": 209,
+              "high": 280
+            },
+            "leeds": {
+              "low": 143,
+              "typical": 209,
+              "high": 280
+            },
+            "liverpool": {
+              "low": 131,
+              "typical": 192,
+              "high": 258
+            },
+            "bristol": {
+              "low": 150,
+              "typical": 219,
+              "high": 294
+            },
+            "nottingham": {
+              "low": 125,
+              "typical": 184,
+              "high": 247
+            },
+            "leicester": {
+              "low": 131,
+              "typical": 192,
+              "high": 258
+            },
+            "reading": {
+              "low": 157,
+              "typical": 230,
+              "high": 308
             }
           }
         },
@@ -203,6 +448,41 @@
               "low": 145,
               "typical": 420,
               "high": 745
+            },
+            "manchester": {
+              "low": 124,
+              "typical": 361,
+              "high": 641
+            },
+            "leeds": {
+              "low": 124,
+              "typical": 361,
+              "high": 641
+            },
+            "liverpool": {
+              "low": 114,
+              "typical": 332,
+              "high": 590
+            },
+            "bristol": {
+              "low": 130,
+              "typical": 379,
+              "high": 673
+            },
+            "nottingham": {
+              "low": 109,
+              "typical": 318,
+              "high": 564
+            },
+            "leicester": {
+              "low": 114,
+              "typical": 332,
+              "high": 590
+            },
+            "reading": {
+              "low": 136,
+              "typical": 397,
+              "high": 705
             }
           }
         },
@@ -230,6 +510,41 @@
               "low": 53,
               "typical": 77,
               "high": 116
+            },
+            "manchester": {
+              "low": 67,
+              "typical": 133,
+              "high": 261
+            },
+            "leeds": {
+              "low": 67,
+              "typical": 133,
+              "high": 261
+            },
+            "liverpool": {
+              "low": 61,
+              "typical": 122,
+              "high": 240
+            },
+            "bristol": {
+              "low": 70,
+              "typical": 140,
+              "high": 274
+            },
+            "nottingham": {
+              "low": 59,
+              "typical": 117,
+              "high": 230
+            },
+            "leicester": {
+              "low": 61,
+              "typical": 122,
+              "high": 240
+            },
+            "reading": {
+              "low": 73,
+              "typical": 146,
+              "high": 287
             }
           }
         },
@@ -257,6 +572,41 @@
               "low": 99,
               "typical": 175,
               "high": 365
+            },
+            "manchester": {
+              "low": 100,
+              "typical": 213,
+              "high": 309
+            },
+            "leeds": {
+              "low": 100,
+              "typical": 213,
+              "high": 309
+            },
+            "liverpool": {
+              "low": 100,
+              "typical": 213,
+              "high": 309
+            },
+            "bristol": {
+              "low": 109,
+              "typical": 232,
+              "high": 337
+            },
+            "nottingham": {
+              "low": 84,
+              "typical": 180,
+              "high": 262
+            },
+            "leicester": {
+              "low": 87,
+              "typical": 185,
+              "high": 269
+            },
+            "reading": {
+              "low": 111,
+              "typical": 237,
+              "high": 344
             }
           }
         },
@@ -276,6 +626,41 @@
               "low": 455,
               "typical": 560,
               "high": 835
+            },
+            "manchester": {
+              "low": 418,
+              "typical": 510,
+              "high": 767
+            },
+            "leeds": {
+              "low": 418,
+              "typical": 510,
+              "high": 767
+            },
+            "liverpool": {
+              "low": 418,
+              "typical": 510,
+              "high": 767
+            },
+            "bristol": {
+              "low": 418,
+              "typical": 510,
+              "high": 767
+            },
+            "nottingham": {
+              "low": 401,
+              "typical": 489,
+              "high": 736
+            },
+            "leicester": {
+              "low": 418,
+              "typical": 510,
+              "high": 767
+            },
+            "reading": {
+              "low": 418,
+              "typical": 510,
+              "high": 767
             }
           }
         },
@@ -300,6 +685,41 @@
               "low": 82,
               "typical": 175,
               "high": 315
+            },
+            "manchester": {
+              "low": 82,
+              "typical": 175,
+              "high": 315
+            },
+            "leeds": {
+              "low": 82,
+              "typical": 175,
+              "high": 315
+            },
+            "liverpool": {
+              "low": 75,
+              "typical": 161,
+              "high": 290
+            },
+            "bristol": {
+              "low": 86,
+              "typical": 184,
+              "high": 331
+            },
+            "nottingham": {
+              "low": 72,
+              "typical": 154,
+              "high": 277
+            },
+            "leicester": {
+              "low": 75,
+              "typical": 161,
+              "high": 290
+            },
+            "reading": {
+              "low": 90,
+              "typical": 193,
+              "high": 347
             }
           },
           "instantMax": {
@@ -332,6 +752,41 @@
               "low": 99,
               "typical": 110,
               "high": 224
+            },
+            "manchester": {
+              "low": 122,
+              "typical": 135,
+              "high": 225
+            },
+            "leeds": {
+              "low": 122,
+              "typical": 135,
+              "high": 225
+            },
+            "liverpool": {
+              "low": 112,
+              "typical": 124,
+              "high": 207
+            },
+            "bristol": {
+              "low": 124,
+              "typical": 137,
+              "high": 228
+            },
+            "nottingham": {
+              "low": 107,
+              "typical": 119,
+              "high": 198
+            },
+            "leicester": {
+              "low": 112,
+              "typical": 124,
+              "high": 207
+            },
+            "reading": {
+              "low": 124,
+              "typical": 137,
+              "high": 228
             }
           },
           "instantMax": {
@@ -349,6 +804,41 @@
               "low": 76,
               "typical": 110,
               "high": 165
+            },
+            "manchester": {
+              "low": 66,
+              "typical": 95,
+              "high": 143
+            },
+            "leeds": {
+              "low": 66,
+              "typical": 95,
+              "high": 143
+            },
+            "liverpool": {
+              "low": 60,
+              "typical": 87,
+              "high": 131
+            },
+            "bristol": {
+              "low": 69,
+              "typical": 100,
+              "high": 150
+            },
+            "nottingham": {
+              "low": 58,
+              "typical": 84,
+              "high": 125
+            },
+            "leicester": {
+              "low": 60,
+              "typical": 87,
+              "high": 131
+            },
+            "reading": {
+              "low": 72,
+              "typical": 105,
+              "high": 157
             }
           }
         }
@@ -386,7 +876,14 @@
         "london": 94,
         "cardiff": 95,
         "birmingham": 95,
-        "sheffield": 85
+        "sheffield": 85,
+        "manchester": 94,
+        "leeds": 94,
+        "liverpool": 87,
+        "bristol": 94,
+        "nottingham": 84,
+        "leicester": 87,
+        "reading": 94
       },
       "calloutPercent": {
         "london": 165
@@ -411,6 +908,41 @@
               "low": 67,
               "typical": 88,
               "high": 140
+            },
+            "manchester": {
+              "low": 55,
+              "typical": 73,
+              "high": 114
+            },
+            "leeds": {
+              "low": 55,
+              "typical": 73,
+              "high": 114
+            },
+            "liverpool": {
+              "low": 51,
+              "typical": 67,
+              "high": 105
+            },
+            "bristol": {
+              "low": 58,
+              "typical": 77,
+              "high": 120
+            },
+            "nottingham": {
+              "low": 48,
+              "typical": 64,
+              "high": 100
+            },
+            "leicester": {
+              "low": 51,
+              "typical": 67,
+              "high": 105
+            },
+            "reading": {
+              "low": 61,
+              "typical": 80,
+              "high": 125
             }
           }
         },
@@ -433,6 +965,41 @@
               "low": 48,
               "typical": 84,
               "high": 110
+            },
+            "manchester": {
+              "low": 39,
+              "typical": 69,
+              "high": 92
+            },
+            "leeds": {
+              "low": 39,
+              "typical": 69,
+              "high": 92
+            },
+            "liverpool": {
+              "low": 36,
+              "typical": 64,
+              "high": 85
+            },
+            "bristol": {
+              "low": 41,
+              "typical": 73,
+              "high": 97
+            },
+            "nottingham": {
+              "low": 34,
+              "typical": 61,
+              "high": 81
+            },
+            "leicester": {
+              "low": 36,
+              "typical": 64,
+              "high": 85
+            },
+            "reading": {
+              "low": 43,
+              "typical": 76,
+              "high": 101
             }
           }
         },
@@ -456,6 +1023,41 @@
               "low": 63,
               "typical": 130,
               "high": 152
+            },
+            "manchester": {
+              "low": 63,
+              "typical": 109,
+              "high": 152
+            },
+            "leeds": {
+              "low": 63,
+              "typical": 109,
+              "high": 152
+            },
+            "liverpool": {
+              "low": 58,
+              "typical": 101,
+              "high": 140
+            },
+            "bristol": {
+              "low": 66,
+              "typical": 115,
+              "high": 160
+            },
+            "nottingham": {
+              "low": 55,
+              "typical": 96,
+              "high": 134
+            },
+            "leicester": {
+              "low": 58,
+              "typical": 101,
+              "high": 140
+            },
+            "reading": {
+              "low": 69,
+              "typical": 120,
+              "high": 167
             }
           }
         },
@@ -464,7 +1066,44 @@
           "name": "Repair a ceiling fan",
           "low": 60,
           "typical": 90,
-          "high": 120
+          "high": 120,
+          "cities": {
+            "manchester": {
+              "low": 57,
+              "typical": 85,
+              "high": 113
+            },
+            "leeds": {
+              "low": 57,
+              "typical": 85,
+              "high": 113
+            },
+            "liverpool": {
+              "low": 52,
+              "typical": 79,
+              "high": 105
+            },
+            "bristol": {
+              "low": 57,
+              "typical": 85,
+              "high": 113
+            },
+            "nottingham": {
+              "low": 50,
+              "typical": 75,
+              "high": 100
+            },
+            "leicester": {
+              "low": 52,
+              "typical": 79,
+              "high": 105
+            },
+            "reading": {
+              "low": 57,
+              "typical": 85,
+              "high": 113
+            }
+          }
         },
         {
           "key": "fan-install",
@@ -492,6 +1131,41 @@
               "low": 145,
               "typical": 214,
               "high": 321
+            },
+            "manchester": {
+              "low": 132,
+              "typical": 195,
+              "high": 293
+            },
+            "leeds": {
+              "low": 132,
+              "typical": 195,
+              "high": 293
+            },
+            "liverpool": {
+              "low": 121,
+              "typical": 179,
+              "high": 270
+            },
+            "bristol": {
+              "low": 139,
+              "typical": 205,
+              "high": 308
+            },
+            "nottingham": {
+              "low": 116,
+              "typical": 172,
+              "high": 258
+            },
+            "leicester": {
+              "low": 121,
+              "typical": 179,
+              "high": 270
+            },
+            "reading": {
+              "low": 145,
+              "typical": 214,
+              "high": 322
             }
           }
         },
@@ -527,6 +1201,41 @@
               "low": 107,
               "typical": 115,
               "high": 136
+            },
+            "manchester": {
+              "low": 107,
+              "typical": 115,
+              "high": 136
+            },
+            "leeds": {
+              "low": 107,
+              "typical": 115,
+              "high": 136
+            },
+            "liverpool": {
+              "low": 98,
+              "typical": 106,
+              "high": 125
+            },
+            "bristol": {
+              "low": 105,
+              "typical": 113,
+              "high": 134
+            },
+            "nottingham": {
+              "low": 94,
+              "typical": 101,
+              "high": 120
+            },
+            "leicester": {
+              "low": 98,
+              "typical": 106,
+              "high": 125
+            },
+            "reading": {
+              "low": 105,
+              "typical": 113,
+              "high": 134
             }
           }
         },
@@ -546,6 +1255,41 @@
               "low": 430,
               "typical": 560,
               "high": 790
+            },
+            "manchester": {
+              "low": 428,
+              "typical": 556,
+              "high": 789
+            },
+            "leeds": {
+              "low": 428,
+              "typical": 556,
+              "high": 789
+            },
+            "liverpool": {
+              "low": 393,
+              "typical": 511,
+              "high": 725
+            },
+            "bristol": {
+              "low": 449,
+              "typical": 584,
+              "high": 828
+            },
+            "nottingham": {
+              "low": 376,
+              "typical": 489,
+              "high": 694
+            },
+            "leicester": {
+              "low": 393,
+              "typical": 511,
+              "high": 725
+            },
+            "reading": {
+              "low": 470,
+              "typical": 611,
+              "high": 867
             }
           }
         },
@@ -581,6 +1325,41 @@
               "low": 90,
               "typical": 96,
               "high": 97
+            },
+            "manchester": {
+              "low": 90,
+              "typical": 96,
+              "high": 97
+            },
+            "leeds": {
+              "low": 90,
+              "typical": 96,
+              "high": 97
+            },
+            "liverpool": {
+              "low": 83,
+              "typical": 88,
+              "high": 89
+            },
+            "bristol": {
+              "low": 88,
+              "typical": 94,
+              "high": 95
+            },
+            "nottingham": {
+              "low": 79,
+              "typical": 84,
+              "high": 85
+            },
+            "leicester": {
+              "low": 83,
+              "typical": 88,
+              "high": 89
+            },
+            "reading": {
+              "low": 88,
+              "typical": 94,
+              "high": 95
             }
           }
         },
@@ -600,6 +1379,41 @@
               "low": 95,
               "typical": 130,
               "high": 235
+            },
+            "manchester": {
+              "low": 95,
+              "typical": 128,
+              "high": 233
+            },
+            "leeds": {
+              "low": 95,
+              "typical": 128,
+              "high": 233
+            },
+            "liverpool": {
+              "low": 87,
+              "typical": 118,
+              "high": 214
+            },
+            "bristol": {
+              "low": 100,
+              "typical": 135,
+              "high": 244
+            },
+            "nottingham": {
+              "low": 84,
+              "typical": 113,
+              "high": 205
+            },
+            "leicester": {
+              "low": 87,
+              "typical": 118,
+              "high": 214
+            },
+            "reading": {
+              "low": 105,
+              "typical": 141,
+              "high": 256
             }
           }
         },
@@ -614,6 +1428,41 @@
               "low": 570,
               "typical": 885,
               "high": 1115
+            },
+            "manchester": {
+              "low": 470,
+              "typical": 732,
+              "high": 922
+            },
+            "leeds": {
+              "low": 470,
+              "typical": 732,
+              "high": 922
+            },
+            "liverpool": {
+              "low": 433,
+              "typical": 673,
+              "high": 848
+            },
+            "bristol": {
+              "low": 494,
+              "typical": 768,
+              "high": 968
+            },
+            "nottingham": {
+              "low": 414,
+              "typical": 644,
+              "high": 811
+            },
+            "leicester": {
+              "low": 433,
+              "typical": 673,
+              "high": 848
+            },
+            "reading": {
+              "low": 517,
+              "typical": 805,
+              "high": 1014
             }
           }
         }
@@ -655,7 +1504,14 @@
         "london": 108,
         "cardiff": 80,
         "birmingham": 90,
-        "sheffield": 80
+        "sheffield": 80,
+        "manchester": 90,
+        "leeds": 90,
+        "liverpool": 83,
+        "bristol": 95,
+        "nottingham": 79,
+        "leicester": 83,
+        "reading": 99
       },
       "jobs": [
         {
@@ -684,6 +1540,41 @@
               "low": 36,
               "typical": 51,
               "high": 59
+            },
+            "manchester": {
+              "low": 40,
+              "typical": 51,
+              "high": 66
+            },
+            "leeds": {
+              "low": 40,
+              "typical": 51,
+              "high": 66
+            },
+            "liverpool": {
+              "low": 37,
+              "typical": 47,
+              "high": 61
+            },
+            "bristol": {
+              "low": 40,
+              "typical": 51,
+              "high": 66
+            },
+            "nottingham": {
+              "low": 35,
+              "typical": 45,
+              "high": 58
+            },
+            "leicester": {
+              "low": 37,
+              "typical": 47,
+              "high": 61
+            },
+            "reading": {
+              "low": 40,
+              "typical": 51,
+              "high": 66
             }
           }
         },
@@ -698,6 +1589,41 @@
               "low": 145,
               "typical": 195,
               "high": 250
+            },
+            "manchester": {
+              "low": 108,
+              "typical": 149,
+              "high": 189
+            },
+            "leeds": {
+              "low": 108,
+              "typical": 149,
+              "high": 189
+            },
+            "liverpool": {
+              "low": 99,
+              "typical": 137,
+              "high": 174
+            },
+            "bristol": {
+              "low": 113,
+              "typical": 156,
+              "high": 198
+            },
+            "nottingham": {
+              "low": 95,
+              "typical": 131,
+              "high": 166
+            },
+            "leicester": {
+              "low": 99,
+              "typical": 137,
+              "high": 174
+            },
+            "reading": {
+              "low": 119,
+              "typical": 163,
+              "high": 208
             }
           }
         },
@@ -717,6 +1643,41 @@
               "low": 112,
               "typical": 140,
               "high": 220
+            },
+            "manchester": {
+              "low": 112,
+              "typical": 140,
+              "high": 220
+            },
+            "leeds": {
+              "low": 112,
+              "typical": 140,
+              "high": 220
+            },
+            "liverpool": {
+              "low": 103,
+              "typical": 129,
+              "high": 202
+            },
+            "bristol": {
+              "low": 118,
+              "typical": 147,
+              "high": 231
+            },
+            "nottingham": {
+              "low": 99,
+              "typical": 123,
+              "high": 194
+            },
+            "leicester": {
+              "low": 103,
+              "typical": 129,
+              "high": 202
+            },
+            "reading": {
+              "low": 123,
+              "typical": 154,
+              "high": 242
             }
           }
         },
@@ -741,6 +1702,41 @@
               "low": 148,
               "typical": 245,
               "high": 282
+            },
+            "manchester": {
+              "low": 131,
+              "typical": 217,
+              "high": 250
+            },
+            "leeds": {
+              "low": 148,
+              "typical": 245,
+              "high": 282
+            },
+            "liverpool": {
+              "low": 136,
+              "typical": 225,
+              "high": 259
+            },
+            "bristol": {
+              "low": 151,
+              "typical": 250,
+              "high": 288
+            },
+            "nottingham": {
+              "low": 130,
+              "typical": 216,
+              "high": 248
+            },
+            "leicester": {
+              "low": 136,
+              "typical": 225,
+              "high": 259
+            },
+            "reading": {
+              "low": 151,
+              "typical": 250,
+              "high": 288
             }
           }
         },
@@ -765,6 +1761,41 @@
               "low": 176,
               "typical": 305,
               "high": 387
+            },
+            "manchester": {
+              "low": 147,
+              "typical": 255,
+              "high": 324
+            },
+            "leeds": {
+              "low": 170,
+              "typical": 294,
+              "high": 373
+            },
+            "liverpool": {
+              "low": 162,
+              "typical": 281,
+              "high": 356
+            },
+            "bristol": {
+              "low": 185,
+              "typical": 320,
+              "high": 406
+            },
+            "nottingham": {
+              "low": 143,
+              "typical": 247,
+              "high": 313
+            },
+            "leicester": {
+              "low": 151,
+              "typical": 261,
+              "high": 331
+            },
+            "reading": {
+              "low": 193,
+              "typical": 335,
+              "high": 425
             }
           }
         },
@@ -784,6 +1815,41 @@
               "low": 284,
               "typical": 355,
               "high": 405
+            },
+            "manchester": {
+              "low": 234,
+              "typical": 293,
+              "high": 334
+            },
+            "leeds": {
+              "low": 284,
+              "typical": 355,
+              "high": 405
+            },
+            "liverpool": {
+              "low": 261,
+              "typical": 327,
+              "high": 373
+            },
+            "bristol": {
+              "low": 298,
+              "typical": 373,
+              "high": 425
+            },
+            "nottingham": {
+              "low": 250,
+              "typical": 312,
+              "high": 356
+            },
+            "leicester": {
+              "low": 261,
+              "typical": 327,
+              "high": 373
+            },
+            "reading": {
+              "low": 312,
+              "typical": 391,
+              "high": 446
             }
           }
         },
@@ -803,6 +1869,41 @@
               "low": 33,
               "typical": 51,
               "high": 70
+            },
+            "manchester": {
+              "low": 32,
+              "typical": 49,
+              "high": 66
+            },
+            "leeds": {
+              "low": 32,
+              "typical": 49,
+              "high": 66
+            },
+            "liverpool": {
+              "low": 29,
+              "typical": 45,
+              "high": 60
+            },
+            "bristol": {
+              "low": 33,
+              "typical": 51,
+              "high": 69
+            },
+            "nottingham": {
+              "low": 28,
+              "typical": 43,
+              "high": 58
+            },
+            "leicester": {
+              "low": 29,
+              "typical": 45,
+              "high": 60
+            },
+            "reading": {
+              "low": 35,
+              "typical": 53,
+              "high": 72
             }
           }
         },
@@ -822,6 +1923,41 @@
               "low": 86,
               "typical": 110,
               "high": 140
+            },
+            "manchester": {
+              "low": 81,
+              "typical": 104,
+              "high": 131
+            },
+            "leeds": {
+              "low": 81,
+              "typical": 104,
+              "high": 131
+            },
+            "liverpool": {
+              "low": 75,
+              "typical": 95,
+              "high": 120
+            },
+            "bristol": {
+              "low": 85,
+              "typical": 109,
+              "high": 137
+            },
+            "nottingham": {
+              "low": 71,
+              "typical": 91,
+              "high": 115
+            },
+            "leicester": {
+              "low": 75,
+              "typical": 95,
+              "high": 120
+            },
+            "reading": {
+              "low": 89,
+              "typical": 114,
+              "high": 144
             }
           }
         },
@@ -846,6 +1982,41 @@
               "low": 36,
               "typical": 76,
               "high": 99
+            },
+            "manchester": {
+              "low": 36,
+              "typical": 76,
+              "high": 99
+            },
+            "leeds": {
+              "low": 36,
+              "typical": 76,
+              "high": 99
+            },
+            "liverpool": {
+              "low": 33,
+              "typical": 70,
+              "high": 91
+            },
+            "bristol": {
+              "low": 38,
+              "typical": 80,
+              "high": 104
+            },
+            "nottingham": {
+              "low": 32,
+              "typical": 67,
+              "high": 87
+            },
+            "leicester": {
+              "low": 33,
+              "typical": 70,
+              "high": 91
+            },
+            "reading": {
+              "low": 40,
+              "typical": 84,
+              "high": 109
             }
           }
         },
@@ -870,6 +2041,41 @@
               "low": 19,
               "typical": 23.5,
               "high": 28
+            },
+            "manchester": {
+              "low": 15.5,
+              "typical": 19,
+              "high": 23
+            },
+            "leeds": {
+              "low": 15.5,
+              "typical": 19,
+              "high": 23
+            },
+            "liverpool": {
+              "low": 14.26,
+              "typical": 17.48,
+              "high": 21.16
+            },
+            "bristol": {
+              "low": 16.28,
+              "typical": 19.95,
+              "high": 24.15
+            },
+            "nottingham": {
+              "low": 13.64,
+              "typical": 16.72,
+              "high": 20.24
+            },
+            "leicester": {
+              "low": 14.26,
+              "typical": 17.48,
+              "high": 21.16
+            },
+            "reading": {
+              "low": 17.05,
+              "typical": 20.9,
+              "high": 25.3
             }
           },
           "unit": "per hour"
@@ -895,6 +2101,41 @@
               "low": 60,
               "typical": 67,
               "high": 97
+            },
+            "manchester": {
+              "low": 60,
+              "typical": 67,
+              "high": 97
+            },
+            "leeds": {
+              "low": 60,
+              "typical": 67,
+              "high": 97
+            },
+            "liverpool": {
+              "low": 55,
+              "typical": 62,
+              "high": 89
+            },
+            "bristol": {
+              "low": 63,
+              "typical": 70,
+              "high": 102
+            },
+            "nottingham": {
+              "low": 53,
+              "typical": 59,
+              "high": 85
+            },
+            "leicester": {
+              "low": 55,
+              "typical": 62,
+              "high": 89
+            },
+            "reading": {
+              "low": 66,
+              "typical": 74,
+              "high": 107
             }
           }
         },
@@ -919,6 +2160,41 @@
               "low": 25,
               "typical": 29,
               "high": 45
+            },
+            "manchester": {
+              "low": 25,
+              "typical": 29,
+              "high": 45
+            },
+            "leeds": {
+              "low": 25,
+              "typical": 29,
+              "high": 45
+            },
+            "liverpool": {
+              "low": 23,
+              "typical": 27,
+              "high": 41
+            },
+            "bristol": {
+              "low": 26,
+              "typical": 30,
+              "high": 47
+            },
+            "nottingham": {
+              "low": 22,
+              "typical": 26,
+              "high": 40
+            },
+            "leicester": {
+              "low": 23,
+              "typical": 27,
+              "high": 41
+            },
+            "reading": {
+              "low": 28,
+              "typical": 32,
+              "high": 50
             }
           }
         }
@@ -939,7 +2215,6 @@
           "label": "Extra rooms, inside fridges and cupboards, or balconies"
         }
       ],
-      "timePricingGroup": "planned",
       "addOns": [
         {
           "key": "appliances",
@@ -954,10 +2229,19 @@
             "london": 45,
             "cardiff": 33,
             "birmingham": 38,
-            "sheffield": 33
+            "sheffield": 33,
+            "manchester": 38,
+            "leeds": 38,
+            "liverpool": 35,
+            "bristol": 40,
+            "nottingham": 33,
+            "leicester": 35,
+            "reading": 42
           }
         }
-      ]
+      ],
+      "calloutPercent": {},
+      "timePricingGroup": "planned"
     },
     {
       "categoryIds": [
@@ -974,7 +2258,14 @@
         "london": 100,
         "cardiff": 100,
         "birmingham": 85,
-        "sheffield": 70
+        "sheffield": 70,
+        "manchester": 85,
+        "leeds": 85,
+        "liverpool": 78,
+        "bristol": 89,
+        "nottingham": 75,
+        "leicester": 78,
+        "reading": 94
       },
       "jobs": [
         {
@@ -998,6 +2289,41 @@
               "low": 25,
               "typical": 38,
               "high": 44
+            },
+            "manchester": {
+              "low": 22,
+              "typical": 33,
+              "high": 38
+            },
+            "leeds": {
+              "low": 22,
+              "typical": 33,
+              "high": 38
+            },
+            "liverpool": {
+              "low": 22,
+              "typical": 33,
+              "high": 38
+            },
+            "bristol": {
+              "low": 22,
+              "typical": 33,
+              "high": 38
+            },
+            "nottingham": {
+              "low": 18,
+              "typical": 28,
+              "high": 32
+            },
+            "leicester": {
+              "low": 18,
+              "typical": 28,
+              "high": 32
+            },
+            "reading": {
+              "low": 22,
+              "typical": 33,
+              "high": 38
             }
           }
         },
@@ -1022,6 +2348,41 @@
               "low": 34,
               "typical": 38,
               "high": 48
+            },
+            "manchester": {
+              "low": 52,
+              "typical": 54,
+              "high": 61
+            },
+            "leeds": {
+              "low": 52,
+              "typical": 54,
+              "high": 61
+            },
+            "liverpool": {
+              "low": 48,
+              "typical": 51,
+              "high": 58
+            },
+            "bristol": {
+              "low": 52,
+              "typical": 54,
+              "high": 61
+            },
+            "nottingham": {
+              "low": 46,
+              "typical": 49,
+              "high": 55
+            },
+            "leicester": {
+              "low": 48,
+              "typical": 51,
+              "high": 58
+            },
+            "reading": {
+              "low": 52,
+              "typical": 54,
+              "high": 61
             }
           }
         },
@@ -1046,6 +2407,41 @@
               "low": 9.5,
               "typical": 14,
               "high": 18.5
+            },
+            "manchester": {
+              "low": 6.5,
+              "typical": 9.5,
+              "high": 12.5
+            },
+            "leeds": {
+              "low": 6.5,
+              "typical": 9.5,
+              "high": 12.5
+            },
+            "liverpool": {
+              "low": 5.98,
+              "typical": 8.74,
+              "high": 11.5
+            },
+            "bristol": {
+              "low": 6.83,
+              "typical": 9.98,
+              "high": 13.13
+            },
+            "nottingham": {
+              "low": 5.72,
+              "typical": 8.36,
+              "high": 11
+            },
+            "leicester": {
+              "low": 5.98,
+              "typical": 8.74,
+              "high": 11.5
+            },
+            "reading": {
+              "low": 7.15,
+              "typical": 10.45,
+              "high": 13.75
             }
           },
           "unit": "per room"
@@ -1071,6 +2467,41 @@
               "low": 3,
               "typical": 6,
               "high": 10
+            },
+            "manchester": {
+              "low": 3,
+              "typical": 6,
+              "high": 10
+            },
+            "leeds": {
+              "low": 3,
+              "typical": 6,
+              "high": 10
+            },
+            "liverpool": {
+              "low": 2.76,
+              "typical": 5.52,
+              "high": 9.2
+            },
+            "bristol": {
+              "low": 3.15,
+              "typical": 6.3,
+              "high": 10.5
+            },
+            "nottingham": {
+              "low": 2.64,
+              "typical": 5.28,
+              "high": 8.8
+            },
+            "leicester": {
+              "low": 2.76,
+              "typical": 5.52,
+              "high": 9.2
+            },
+            "reading": {
+              "low": 3.3,
+              "typical": 6.6,
+              "high": 11
             }
           },
           "unit": "per m²"
@@ -1086,6 +2517,41 @@
               "low": 125,
               "typical": 165,
               "high": 205
+            },
+            "manchester": {
+              "low": 106,
+              "typical": 140,
+              "high": 174
+            },
+            "leeds": {
+              "low": 106,
+              "typical": 140,
+              "high": 174
+            },
+            "liverpool": {
+              "low": 98,
+              "typical": 129,
+              "high": 160
+            },
+            "bristol": {
+              "low": 112,
+              "typical": 147,
+              "high": 183
+            },
+            "nottingham": {
+              "low": 94,
+              "typical": 123,
+              "high": 153
+            },
+            "leicester": {
+              "low": 98,
+              "typical": 129,
+              "high": 160
+            },
+            "reading": {
+              "low": 117,
+              "typical": 154,
+              "high": 192
             }
           }
         },
@@ -1105,6 +2571,41 @@
               "low": 285,
               "typical": 420,
               "high": 835
+            },
+            "manchester": {
+              "low": 242,
+              "typical": 357,
+              "high": 710
+            },
+            "leeds": {
+              "low": 242,
+              "typical": 357,
+              "high": 710
+            },
+            "liverpool": {
+              "low": 223,
+              "typical": 328,
+              "high": 653
+            },
+            "bristol": {
+              "low": 251,
+              "typical": 370,
+              "high": 736
+            },
+            "nottingham": {
+              "low": 213,
+              "typical": 314,
+              "high": 625
+            },
+            "leicester": {
+              "low": 223,
+              "typical": 328,
+              "high": 653
+            },
+            "reading": {
+              "low": 251,
+              "typical": 370,
+              "high": 736
             }
           }
         },
@@ -1129,6 +2630,41 @@
               "low": 39,
               "typical": 43,
               "high": 51
+            },
+            "manchester": {
+              "low": 38,
+              "typical": 42,
+              "high": 50
+            },
+            "leeds": {
+              "low": 38,
+              "typical": 42,
+              "high": 50
+            },
+            "liverpool": {
+              "low": 36,
+              "typical": 40,
+              "high": 47
+            },
+            "bristol": {
+              "low": 38,
+              "typical": 42,
+              "high": 50
+            },
+            "nottingham": {
+              "low": 34,
+              "typical": 38,
+              "high": 45
+            },
+            "leicester": {
+              "low": 36,
+              "typical": 40,
+              "high": 47
+            },
+            "reading": {
+              "low": 38,
+              "typical": 42,
+              "high": 50
             }
           }
         }
@@ -1153,6 +2689,7 @@
           "label": "Patterned carpet that needs matching"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "planned"
     },
     {
@@ -1171,7 +2708,14 @@
         "london": 120,
         "cardiff": 95,
         "birmingham": 85,
-        "sheffield": 70
+        "sheffield": 70,
+        "manchester": 85,
+        "leeds": 85,
+        "liverpool": 78,
+        "bristol": 89,
+        "nottingham": 75,
+        "leicester": 78,
+        "reading": 94
       },
       "jobs": [
         {
@@ -1190,6 +2734,41 @@
               "low": 185,
               "typical": 365,
               "high": 595
+            },
+            "manchester": {
+              "low": 166,
+              "typical": 327,
+              "high": 531
+            },
+            "leeds": {
+              "low": 166,
+              "typical": 327,
+              "high": 531
+            },
+            "liverpool": {
+              "low": 152,
+              "typical": 301,
+              "high": 489
+            },
+            "bristol": {
+              "low": 174,
+              "typical": 344,
+              "high": 558
+            },
+            "nottingham": {
+              "low": 146,
+              "typical": 288,
+              "high": 468
+            },
+            "leicester": {
+              "low": 152,
+              "typical": 301,
+              "high": 489
+            },
+            "reading": {
+              "low": 182,
+              "typical": 360,
+              "high": 584
             }
           }
         },
@@ -1205,6 +2784,41 @@
               "low": 8.5,
               "typical": 12.5,
               "high": 16.5
+            },
+            "manchester": {
+              "low": 8.5,
+              "typical": 12.75,
+              "high": 17
+            },
+            "leeds": {
+              "low": 8.5,
+              "typical": 12.75,
+              "high": 17
+            },
+            "liverpool": {
+              "low": 7.82,
+              "typical": 11.73,
+              "high": 15.64
+            },
+            "bristol": {
+              "low": 8.92,
+              "typical": 13.39,
+              "high": 17.85
+            },
+            "nottingham": {
+              "low": 7.48,
+              "typical": 11.22,
+              "high": 14.96
+            },
+            "leicester": {
+              "low": 7.82,
+              "typical": 11.73,
+              "high": 15.64
+            },
+            "reading": {
+              "low": 9.35,
+              "typical": 14.03,
+              "high": 18.7
             }
           }
         },
@@ -1219,6 +2833,41 @@
               "low": 96,
               "typical": 98,
               "high": 120
+            },
+            "manchester": {
+              "low": 68,
+              "typical": 77,
+              "high": 85
+            },
+            "leeds": {
+              "low": 68,
+              "typical": 77,
+              "high": 85
+            },
+            "liverpool": {
+              "low": 63,
+              "typical": 70,
+              "high": 78
+            },
+            "bristol": {
+              "low": 71,
+              "typical": 80,
+              "high": 89
+            },
+            "nottingham": {
+              "low": 60,
+              "typical": 67,
+              "high": 75
+            },
+            "leicester": {
+              "low": 63,
+              "typical": 70,
+              "high": 78
+            },
+            "reading": {
+              "low": 75,
+              "typical": 84,
+              "high": 94
             }
           }
         },
@@ -1227,7 +2876,44 @@
           "name": "Paint skirting and a door in one room",
           "low": 80,
           "typical": 95,
-          "high": 120
+          "high": 120,
+          "cities": {
+            "manchester": {
+              "low": 68,
+              "typical": 81,
+              "high": 102
+            },
+            "leeds": {
+              "low": 68,
+              "typical": 81,
+              "high": 102
+            },
+            "liverpool": {
+              "low": 63,
+              "typical": 74,
+              "high": 94
+            },
+            "bristol": {
+              "low": 71,
+              "typical": 85,
+              "high": 107
+            },
+            "nottingham": {
+              "low": 60,
+              "typical": 71,
+              "high": 90
+            },
+            "leicester": {
+              "low": 63,
+              "typical": 74,
+              "high": 94
+            },
+            "reading": {
+              "low": 75,
+              "typical": 89,
+              "high": 112
+            }
+          }
         },
         {
           "key": "wallpaper-room",
@@ -1245,6 +2931,41 @@
               "low": 235,
               "typical": 410,
               "high": 640
+            },
+            "manchester": {
+              "low": 208,
+              "typical": 366,
+              "high": 574
+            },
+            "leeds": {
+              "low": 208,
+              "typical": 366,
+              "high": 574
+            },
+            "liverpool": {
+              "low": 192,
+              "typical": 336,
+              "high": 528
+            },
+            "bristol": {
+              "low": 219,
+              "typical": 384,
+              "high": 602
+            },
+            "nottingham": {
+              "low": 183,
+              "typical": 322,
+              "high": 505
+            },
+            "leicester": {
+              "low": 192,
+              "typical": 336,
+              "high": 528
+            },
+            "reading": {
+              "low": 229,
+              "typical": 402,
+              "high": 631
             }
           }
         },
@@ -1269,6 +2990,41 @@
               "low": 225,
               "typical": 439,
               "high": 658
+            },
+            "manchester": {
+              "low": 317,
+              "typical": 618,
+              "high": 927
+            },
+            "leeds": {
+              "low": 317,
+              "typical": 618,
+              "high": 927
+            },
+            "liverpool": {
+              "low": 309,
+              "typical": 602,
+              "high": 903
+            },
+            "bristol": {
+              "low": 317,
+              "typical": 618,
+              "high": 927
+            },
+            "nottingham": {
+              "low": 295,
+              "typical": 576,
+              "high": 864
+            },
+            "leicester": {
+              "low": 309,
+              "typical": 602,
+              "high": 903
+            },
+            "reading": {
+              "low": 317,
+              "typical": 618,
+              "high": 927
             }
           }
         },
@@ -1288,6 +3044,41 @@
               "low": 760,
               "typical": 1350,
               "high": 2370
+            },
+            "manchester": {
+              "low": 616,
+              "typical": 1093,
+              "high": 1920
+            },
+            "leeds": {
+              "low": 616,
+              "typical": 1093,
+              "high": 1920
+            },
+            "liverpool": {
+              "low": 567,
+              "typical": 1006,
+              "high": 1766
+            },
+            "bristol": {
+              "low": 647,
+              "typical": 1148,
+              "high": 2016
+            },
+            "nottingham": {
+              "low": 542,
+              "typical": 962,
+              "high": 1690
+            },
+            "leicester": {
+              "low": 567,
+              "typical": 1006,
+              "high": 1766
+            },
+            "reading": {
+              "low": 678,
+              "typical": 1202,
+              "high": 2112
             }
           }
         },
@@ -1302,6 +3093,41 @@
               "low": 1045,
               "typical": 1860,
               "high": 3255
+            },
+            "manchester": {
+              "low": 935,
+              "typical": 1666,
+              "high": 2911
+            },
+            "leeds": {
+              "low": 935,
+              "typical": 1666,
+              "high": 2911
+            },
+            "liverpool": {
+              "low": 860,
+              "typical": 1533,
+              "high": 2678
+            },
+            "bristol": {
+              "low": 982,
+              "typical": 1749,
+              "high": 3057
+            },
+            "nottingham": {
+              "low": 823,
+              "typical": 1466,
+              "high": 2562
+            },
+            "leicester": {
+              "low": 860,
+              "typical": 1533,
+              "high": 2678
+            },
+            "reading": {
+              "low": 1029,
+              "typical": 1833,
+              "high": 3202
             }
           }
         },
@@ -1316,6 +3142,41 @@
               "low": 1025,
               "typical": 1825,
               "high": 3200
+            },
+            "manchester": {
+              "low": 918,
+              "typical": 1636,
+              "high": 2865
+            },
+            "leeds": {
+              "low": 918,
+              "typical": 1636,
+              "high": 2865
+            },
+            "liverpool": {
+              "low": 845,
+              "typical": 1505,
+              "high": 2635
+            },
+            "bristol": {
+              "low": 964,
+              "typical": 1718,
+              "high": 3008
+            },
+            "nottingham": {
+              "low": 808,
+              "typical": 1440,
+              "high": 2521
+            },
+            "leicester": {
+              "low": 845,
+              "typical": 1505,
+              "high": 2635
+            },
+            "reading": {
+              "low": 1010,
+              "typical": 1800,
+              "high": 3151
             }
           }
         },
@@ -1335,6 +3196,41 @@
               "low": 140,
               "typical": 250,
               "high": 455
+            },
+            "manchester": {
+              "low": 123,
+              "typical": 225,
+              "high": 408
+            },
+            "leeds": {
+              "low": 123,
+              "typical": 225,
+              "high": 408
+            },
+            "liverpool": {
+              "low": 113,
+              "typical": 207,
+              "high": 375
+            },
+            "bristol": {
+              "low": 126,
+              "typical": 230,
+              "high": 417
+            },
+            "nottingham": {
+              "low": 108,
+              "typical": 198,
+              "high": 359
+            },
+            "leicester": {
+              "low": 113,
+              "typical": 207,
+              "high": 375
+            },
+            "reading": {
+              "low": 126,
+              "typical": 230,
+              "high": 417
             }
           }
         },
@@ -1349,6 +3245,41 @@
               "low": 140,
               "typical": 275,
               "high": 455
+            },
+            "manchester": {
+              "low": 123,
+              "typical": 247,
+              "high": 408
+            },
+            "leeds": {
+              "low": 123,
+              "typical": 247,
+              "high": 408
+            },
+            "liverpool": {
+              "low": 113,
+              "typical": 227,
+              "high": 375
+            },
+            "bristol": {
+              "low": 129,
+              "typical": 259,
+              "high": 428
+            },
+            "nottingham": {
+              "low": 108,
+              "typical": 217,
+              "high": 359
+            },
+            "leicester": {
+              "low": 113,
+              "typical": 227,
+              "high": 375
+            },
+            "reading": {
+              "low": 136,
+              "typical": 271,
+              "high": 449
             }
           }
         }
@@ -1373,6 +3304,7 @@
           "label": "Lots of woodwork, spindles or detailed mouldings"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "planned"
     },
     {
@@ -1390,7 +3322,14 @@
         "london": 125,
         "cardiff": 95,
         "birmingham": 75,
-        "sheffield": 75
+        "sheffield": 75,
+        "manchester": 75,
+        "leeds": 75,
+        "liverpool": 69,
+        "bristol": 79,
+        "nottingham": 66,
+        "leicester": 69,
+        "reading": 83
       },
       "jobs": [
         {
@@ -1409,6 +3348,41 @@
               "low": 38,
               "typical": 43,
               "high": 58
+            },
+            "manchester": {
+              "low": 30,
+              "typical": 38,
+              "high": 48
+            },
+            "leeds": {
+              "low": 30,
+              "typical": 38,
+              "high": 48
+            },
+            "liverpool": {
+              "low": 28,
+              "typical": 35,
+              "high": 44
+            },
+            "bristol": {
+              "low": 32,
+              "typical": 40,
+              "high": 50
+            },
+            "nottingham": {
+              "low": 26,
+              "typical": 34,
+              "high": 42
+            },
+            "leicester": {
+              "low": 28,
+              "typical": 35,
+              "high": 44
+            },
+            "reading": {
+              "low": 33,
+              "typical": 42,
+              "high": 53
             }
           }
         },
@@ -1423,6 +3397,41 @@
               "low": 45,
               "typical": 49,
               "high": 140
+            },
+            "manchester": {
+              "low": 28,
+              "typical": 48,
+              "high": 79
+            },
+            "leeds": {
+              "low": 28,
+              "typical": 48,
+              "high": 79
+            },
+            "liverpool": {
+              "low": 26,
+              "typical": 44,
+              "high": 72
+            },
+            "bristol": {
+              "low": 28,
+              "typical": 49,
+              "high": 80
+            },
+            "nottingham": {
+              "low": 24,
+              "typical": 42,
+              "high": 69
+            },
+            "leicester": {
+              "low": 26,
+              "typical": 44,
+              "high": 72
+            },
+            "reading": {
+              "low": 28,
+              "typical": 49,
+              "high": 80
             }
           }
         },
@@ -1437,6 +3446,41 @@
               "low": 67,
               "typical": 98,
               "high": 130
+            },
+            "manchester": {
+              "low": 38,
+              "typical": 56,
+              "high": 75
+            },
+            "leeds": {
+              "low": 38,
+              "typical": 56,
+              "high": 75
+            },
+            "liverpool": {
+              "low": 35,
+              "typical": 52,
+              "high": 69
+            },
+            "bristol": {
+              "low": 40,
+              "typical": 59,
+              "high": 79
+            },
+            "nottingham": {
+              "low": 34,
+              "typical": 50,
+              "high": 66
+            },
+            "leicester": {
+              "low": 35,
+              "typical": 52,
+              "high": 69
+            },
+            "reading": {
+              "low": 42,
+              "typical": 62,
+              "high": 83
             }
           }
         },
@@ -1461,6 +3505,41 @@
               "low": 41,
               "typical": 59,
               "high": 86
+            },
+            "manchester": {
+              "low": 41,
+              "typical": 59,
+              "high": 86
+            },
+            "leeds": {
+              "low": 41,
+              "typical": 59,
+              "high": 86
+            },
+            "liverpool": {
+              "low": 38,
+              "typical": 54,
+              "high": 79
+            },
+            "bristol": {
+              "low": 43,
+              "typical": 62,
+              "high": 90
+            },
+            "nottingham": {
+              "low": 36,
+              "typical": 52,
+              "high": 76
+            },
+            "leicester": {
+              "low": 38,
+              "typical": 54,
+              "high": 79
+            },
+            "reading": {
+              "low": 45,
+              "typical": 65,
+              "high": 95
             }
           }
         },
@@ -1480,6 +3559,41 @@
               "low": 38,
               "typical": 84,
               "high": 130
+            },
+            "manchester": {
+              "low": 30,
+              "typical": 66,
+              "high": 101
+            },
+            "leeds": {
+              "low": 30,
+              "typical": 66,
+              "high": 101
+            },
+            "liverpool": {
+              "low": 28,
+              "typical": 61,
+              "high": 93
+            },
+            "bristol": {
+              "low": 32,
+              "typical": 69,
+              "high": 106
+            },
+            "nottingham": {
+              "low": 26,
+              "typical": 58,
+              "high": 89
+            },
+            "leicester": {
+              "low": 28,
+              "typical": 61,
+              "high": 93
+            },
+            "reading": {
+              "low": 33,
+              "typical": 73,
+              "high": 111
             }
           }
         },
@@ -1499,6 +3613,41 @@
               "low": 28,
               "typical": 58,
               "high": 77
+            },
+            "manchester": {
+              "low": 22,
+              "typical": 51,
+              "high": 79
+            },
+            "leeds": {
+              "low": 22,
+              "typical": 51,
+              "high": 79
+            },
+            "liverpool": {
+              "low": 20,
+              "typical": 47,
+              "high": 72
+            },
+            "bristol": {
+              "low": 23,
+              "typical": 54,
+              "high": 83
+            },
+            "nottingham": {
+              "low": 19,
+              "typical": 45,
+              "high": 69
+            },
+            "leicester": {
+              "low": 20,
+              "typical": 47,
+              "high": 72
+            },
+            "reading": {
+              "low": 24,
+              "typical": 56,
+              "high": 87
             }
           }
         },
@@ -1513,6 +3662,41 @@
               "low": 140,
               "typical": 155,
               "high": 205
+            },
+            "manchester": {
+              "low": 113,
+              "typical": 150,
+              "high": 188
+            },
+            "leeds": {
+              "low": 113,
+              "typical": 150,
+              "high": 188
+            },
+            "liverpool": {
+              "low": 103,
+              "typical": 138,
+              "high": 173
+            },
+            "bristol": {
+              "low": 118,
+              "typical": 158,
+              "high": 197
+            },
+            "nottingham": {
+              "low": 99,
+              "typical": 132,
+              "high": 165
+            },
+            "leicester": {
+              "low": 103,
+              "typical": 138,
+              "high": 173
+            },
+            "reading": {
+              "low": 124,
+              "typical": 165,
+              "high": 206
             }
           }
         },
@@ -1537,6 +3721,41 @@
               "low": 82,
               "typical": 97,
               "high": 120
+            },
+            "manchester": {
+              "low": 83,
+              "typical": 116,
+              "high": 154
+            },
+            "leeds": {
+              "low": 83,
+              "typical": 116,
+              "high": 154
+            },
+            "liverpool": {
+              "low": 76,
+              "typical": 107,
+              "high": 141
+            },
+            "bristol": {
+              "low": 87,
+              "typical": 122,
+              "high": 161
+            },
+            "nottingham": {
+              "low": 73,
+              "typical": 102,
+              "high": 135
+            },
+            "leicester": {
+              "low": 76,
+              "typical": 107,
+              "high": 141
+            },
+            "reading": {
+              "low": 91,
+              "typical": 128,
+              "high": 169
             }
           }
         },
@@ -1551,6 +3770,41 @@
               "low": 86,
               "typical": 125,
               "high": 165
+            },
+            "manchester": {
+              "low": 50,
+              "typical": 73,
+              "high": 98
+            },
+            "leeds": {
+              "low": 50,
+              "typical": 73,
+              "high": 98
+            },
+            "liverpool": {
+              "low": 46,
+              "typical": 67,
+              "high": 90
+            },
+            "bristol": {
+              "low": 52,
+              "typical": 76,
+              "high": 102
+            },
+            "nottingham": {
+              "low": 44,
+              "typical": 64,
+              "high": 86
+            },
+            "leicester": {
+              "low": 46,
+              "typical": 67,
+              "high": 90
+            },
+            "reading": {
+              "low": 54,
+              "typical": 80,
+              "high": 107
             }
           }
         },
@@ -1565,6 +3819,41 @@
               "low": 57,
               "typical": 84,
               "high": 110
+            },
+            "manchester": {
+              "low": 33,
+              "typical": 48,
+              "high": 65
+            },
+            "leeds": {
+              "low": 33,
+              "typical": 48,
+              "high": 65
+            },
+            "liverpool": {
+              "low": 30,
+              "typical": 44,
+              "high": 59
+            },
+            "bristol": {
+              "low": 35,
+              "typical": 50,
+              "high": 68
+            },
+            "nottingham": {
+              "low": 29,
+              "typical": 42,
+              "high": 57
+            },
+            "leicester": {
+              "low": 30,
+              "typical": 44,
+              "high": 59
+            },
+            "reading": {
+              "low": 36,
+              "typical": 53,
+              "high": 71
             }
           }
         },
@@ -1579,6 +3868,41 @@
               "low": 115,
               "typical": 170,
               "high": 235
+            },
+            "manchester": {
+              "low": 66,
+              "typical": 98,
+              "high": 135
+            },
+            "leeds": {
+              "low": 66,
+              "typical": 98,
+              "high": 135
+            },
+            "liverpool": {
+              "low": 61,
+              "typical": 90,
+              "high": 124
+            },
+            "bristol": {
+              "low": 69,
+              "typical": 102,
+              "high": 142
+            },
+            "nottingham": {
+              "low": 58,
+              "typical": 86,
+              "high": 119
+            },
+            "leicester": {
+              "low": 61,
+              "typical": 90,
+              "high": 124
+            },
+            "reading": {
+              "low": 73,
+              "typical": 107,
+              "high": 149
             }
           }
         }
@@ -1603,6 +3927,7 @@
           "label": "Parking charges or congestion zones"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "planned"
     },
     {
@@ -1620,7 +3945,14 @@
         "london": 130,
         "cardiff": 85,
         "birmingham": 95,
-        "sheffield": 75
+        "sheffield": 75,
+        "manchester": 95,
+        "leeds": 95,
+        "liverpool": 87,
+        "bristol": 100,
+        "nottingham": 84,
+        "leicester": 87,
+        "reading": 105
       },
       "jobs": [
         {
@@ -1639,6 +3971,41 @@
               "low": 43,
               "typical": 63,
               "high": 84
+            },
+            "manchester": {
+              "low": 43,
+              "typical": 64,
+              "high": 84
+            },
+            "leeds": {
+              "low": 43,
+              "typical": 64,
+              "high": 84
+            },
+            "liverpool": {
+              "low": 39,
+              "typical": 59,
+              "high": 77
+            },
+            "bristol": {
+              "low": 45,
+              "typical": 67,
+              "high": 88
+            },
+            "nottingham": {
+              "low": 38,
+              "typical": 56,
+              "high": 74
+            },
+            "leicester": {
+              "low": 39,
+              "typical": 59,
+              "high": 77
+            },
+            "reading": {
+              "low": 47,
+              "typical": 70,
+              "high": 92
             }
           }
         },
@@ -1658,6 +4025,41 @@
               "low": 105,
               "typical": 165,
               "high": 225
+            },
+            "manchester": {
+              "low": 105,
+              "typical": 162,
+              "high": 223
+            },
+            "leeds": {
+              "low": 105,
+              "typical": 162,
+              "high": 223
+            },
+            "liverpool": {
+              "low": 96,
+              "typical": 149,
+              "high": 205
+            },
+            "bristol": {
+              "low": 110,
+              "typical": 170,
+              "high": 234
+            },
+            "nottingham": {
+              "low": 92,
+              "typical": 142,
+              "high": 196
+            },
+            "leicester": {
+              "low": 96,
+              "typical": 149,
+              "high": 205
+            },
+            "reading": {
+              "low": 115,
+              "typical": 178,
+              "high": 246
             }
           }
         },
@@ -1666,7 +4068,44 @@
           "name": "Hang an internal door (hardwood door included)",
           "low": 200,
           "typical": 300,
-          "high": 400
+          "high": 400,
+          "cities": {
+            "manchester": {
+              "low": 190,
+              "typical": 285,
+              "high": 380
+            },
+            "leeds": {
+              "low": 190,
+              "typical": 285,
+              "high": 380
+            },
+            "liverpool": {
+              "low": 175,
+              "typical": 262,
+              "high": 350
+            },
+            "bristol": {
+              "low": 200,
+              "typical": 299,
+              "high": 399
+            },
+            "nottingham": {
+              "low": 167,
+              "typical": 251,
+              "high": 334
+            },
+            "leicester": {
+              "low": 175,
+              "typical": 262,
+              "high": 350
+            },
+            "reading": {
+              "low": 209,
+              "typical": 314,
+              "high": 418
+            }
+          }
         },
         {
           "key": "skirting-room",
@@ -1679,6 +4118,41 @@
               "low": 145,
               "typical": 280,
               "high": 445
+            },
+            "manchester": {
+              "low": 105,
+              "typical": 204,
+              "high": 328
+            },
+            "leeds": {
+              "low": 105,
+              "typical": 204,
+              "high": 328
+            },
+            "liverpool": {
+              "low": 96,
+              "typical": 188,
+              "high": 302
+            },
+            "bristol": {
+              "low": 110,
+              "typical": 214,
+              "high": 344
+            },
+            "nottingham": {
+              "low": 92,
+              "typical": 180,
+              "high": 288
+            },
+            "leicester": {
+              "low": 96,
+              "typical": 188,
+              "high": 302
+            },
+            "reading": {
+              "low": 115,
+              "typical": 225,
+              "high": 361
             }
           }
         },
@@ -1698,6 +4172,41 @@
               "low": 170,
               "typical": 261,
               "high": 397
+            },
+            "manchester": {
+              "low": 124,
+              "typical": 190,
+              "high": 289
+            },
+            "leeds": {
+              "low": 124,
+              "typical": 190,
+              "high": 289
+            },
+            "liverpool": {
+              "low": 114,
+              "typical": 175,
+              "high": 266
+            },
+            "bristol": {
+              "low": 130,
+              "typical": 200,
+              "high": 303
+            },
+            "nottingham": {
+              "low": 109,
+              "typical": 167,
+              "high": 254
+            },
+            "leicester": {
+              "low": 114,
+              "typical": 175,
+              "high": 266
+            },
+            "reading": {
+              "low": 136,
+              "typical": 209,
+              "high": 318
             }
           }
         },
@@ -1727,6 +4236,41 @@
               "low": 246,
               "typical": 295,
               "high": 351
+            },
+            "manchester": {
+              "low": 186,
+              "typical": 223,
+              "high": 265
+            },
+            "leeds": {
+              "low": 186,
+              "typical": 223,
+              "high": 265
+            },
+            "liverpool": {
+              "low": 171,
+              "typical": 205,
+              "high": 244
+            },
+            "bristol": {
+              "low": 195,
+              "typical": 234,
+              "high": 278
+            },
+            "nottingham": {
+              "low": 164,
+              "typical": 196,
+              "high": 233
+            },
+            "leicester": {
+              "low": 171,
+              "typical": 205,
+              "high": 244
+            },
+            "reading": {
+              "low": 205,
+              "typical": 245,
+              "high": 292
             }
           }
         }
@@ -1751,6 +4295,7 @@
           "label": "Bespoke sizes that need cutting or building to measure"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "planned"
     },
     {
@@ -1768,7 +4313,14 @@
         "london": 145,
         "cardiff": 85,
         "birmingham": 95,
-        "sheffield": 88
+        "sheffield": 88,
+        "manchester": 95,
+        "leeds": 95,
+        "liverpool": 87,
+        "bristol": 100,
+        "nottingham": 84,
+        "leicester": 87,
+        "reading": 105
       },
       "jobs": [
         {
@@ -1797,6 +4349,41 @@
               "low": 130,
               "typical": 145,
               "high": 216
+            },
+            "manchester": {
+              "low": 122,
+              "typical": 135,
+              "high": 225
+            },
+            "leeds": {
+              "low": 122,
+              "typical": 135,
+              "high": 225
+            },
+            "liverpool": {
+              "low": 112,
+              "typical": 124,
+              "high": 207
+            },
+            "bristol": {
+              "low": 128,
+              "typical": 142,
+              "high": 236
+            },
+            "nottingham": {
+              "low": 107,
+              "typical": 119,
+              "high": 198
+            },
+            "leicester": {
+              "low": 112,
+              "typical": 124,
+              "high": 207
+            },
+            "reading": {
+              "low": 134,
+              "typical": 149,
+              "high": 248
             }
           }
         },
@@ -1816,6 +4403,41 @@
               "low": 19,
               "typical": 32.5,
               "high": 60.5
+            },
+            "manchester": {
+              "low": 19,
+              "typical": 32.78,
+              "high": 60.33
+            },
+            "leeds": {
+              "low": 19,
+              "typical": 32.78,
+              "high": 60.33
+            },
+            "liverpool": {
+              "low": 17.48,
+              "typical": 30.15,
+              "high": 55.5
+            },
+            "bristol": {
+              "low": 19.95,
+              "typical": 34.41,
+              "high": 63.34
+            },
+            "nottingham": {
+              "low": 16.72,
+              "typical": 28.84,
+              "high": 53.09
+            },
+            "leicester": {
+              "low": 17.48,
+              "typical": 30.15,
+              "high": 55.5
+            },
+            "reading": {
+              "low": 20.9,
+              "typical": 36.05,
+              "high": 66.36
             }
           },
           "unit": "per m²"
@@ -1831,6 +4453,41 @@
               "low": 66.5,
               "typical": 88.5,
               "high": 111.5
+            },
+            "manchester": {
+              "low": 43.7,
+              "typical": 57.95,
+              "high": 73.15
+            },
+            "leeds": {
+              "low": 43.7,
+              "typical": 57.95,
+              "high": 73.15
+            },
+            "liverpool": {
+              "low": 40.2,
+              "typical": 53.31,
+              "high": 67.3
+            },
+            "bristol": {
+              "low": 45.89,
+              "typical": 60.85,
+              "high": 76.81
+            },
+            "nottingham": {
+              "low": 38.46,
+              "typical": 51,
+              "high": 64.37
+            },
+            "leicester": {
+              "low": 40.2,
+              "typical": 53.31,
+              "high": 67.3
+            },
+            "reading": {
+              "low": 48.07,
+              "typical": 63.75,
+              "high": 80.46
             }
           },
           "unit": "per m²"
@@ -1840,7 +4497,44 @@
           "name": "Repair a section of garden wall",
           "low": 300,
           "typical": 500,
-          "high": 800
+          "high": 800,
+          "cities": {
+            "manchester": {
+              "low": 285,
+              "typical": 475,
+              "high": 760
+            },
+            "leeds": {
+              "low": 285,
+              "typical": 475,
+              "high": 760
+            },
+            "liverpool": {
+              "low": 262,
+              "typical": 437,
+              "high": 699
+            },
+            "bristol": {
+              "low": 299,
+              "typical": 499,
+              "high": 798
+            },
+            "nottingham": {
+              "low": 251,
+              "typical": 418,
+              "high": 669
+            },
+            "leicester": {
+              "low": 262,
+              "typical": 437,
+              "high": 699
+            },
+            "reading": {
+              "low": 314,
+              "typical": 523,
+              "high": 836
+            }
+          }
         },
         {
           "key": "repoint-chimney",
@@ -1858,6 +4552,41 @@
               "low": 260,
               "typical": 465,
               "high": 685
+            },
+            "manchester": {
+              "low": 261,
+              "typical": 466,
+              "high": 684
+            },
+            "leeds": {
+              "low": 261,
+              "typical": 466,
+              "high": 684
+            },
+            "liverpool": {
+              "low": 240,
+              "typical": 428,
+              "high": 629
+            },
+            "bristol": {
+              "low": 274,
+              "typical": 489,
+              "high": 718
+            },
+            "nottingham": {
+              "low": 230,
+              "typical": 410,
+              "high": 602
+            },
+            "leicester": {
+              "low": 240,
+              "typical": 428,
+              "high": 629
+            },
+            "reading": {
+              "low": 287,
+              "typical": 512,
+              "high": 752
             }
           }
         },
@@ -1877,6 +4606,41 @@
               "low": 760,
               "typical": 1210,
               "high": 1675
+            },
+            "manchester": {
+              "low": 760,
+              "typical": 1211,
+              "high": 1672
+            },
+            "leeds": {
+              "low": 760,
+              "typical": 1211,
+              "high": 1672
+            },
+            "liverpool": {
+              "low": 699,
+              "typical": 1114,
+              "high": 1538
+            },
+            "bristol": {
+              "low": 798,
+              "typical": 1272,
+              "high": 1756
+            },
+            "nottingham": {
+              "low": 669,
+              "typical": 1066,
+              "high": 1471
+            },
+            "leicester": {
+              "low": 699,
+              "typical": 1114,
+              "high": 1538
+            },
+            "reading": {
+              "low": 836,
+              "typical": 1332,
+              "high": 1839
             }
           }
         },
@@ -1906,6 +4670,41 @@
               "low": 211,
               "typical": 455,
               "high": 620
+            },
+            "manchester": {
+              "low": 228,
+              "typical": 430,
+              "high": 585
+            },
+            "leeds": {
+              "low": 228,
+              "typical": 430,
+              "high": 585
+            },
+            "liverpool": {
+              "low": 210,
+              "typical": 396,
+              "high": 538
+            },
+            "bristol": {
+              "low": 239,
+              "typical": 452,
+              "high": 614
+            },
+            "nottingham": {
+              "low": 201,
+              "typical": 378,
+              "high": 515
+            },
+            "leicester": {
+              "low": 204,
+              "typical": 384,
+              "high": 522
+            },
+            "reading": {
+              "low": 251,
+              "typical": 473,
+              "high": 644
             }
           }
         }
@@ -1930,6 +4729,7 @@
           "label": "Hidden problems such as failed foundations or damp"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "planned"
     },
     {
@@ -1947,7 +4747,14 @@
         "london": 111,
         "cardiff": 95,
         "birmingham": 85,
-        "sheffield": 75
+        "sheffield": 75,
+        "manchester": 85,
+        "leeds": 85,
+        "liverpool": 78,
+        "bristol": 89,
+        "nottingham": 75,
+        "leicester": 78,
+        "reading": 94
       },
       "jobs": [
         {
@@ -1966,6 +4773,41 @@
               "low": 114,
               "typical": 160,
               "high": 370
+            },
+            "manchester": {
+              "low": 102,
+              "typical": 166,
+              "high": 332
+            },
+            "leeds": {
+              "low": 102,
+              "typical": 166,
+              "high": 332
+            },
+            "liverpool": {
+              "low": 94,
+              "typical": 152,
+              "high": 305
+            },
+            "bristol": {
+              "low": 102,
+              "typical": 166,
+              "high": 332
+            },
+            "nottingham": {
+              "low": 90,
+              "typical": 146,
+              "high": 292
+            },
+            "leicester": {
+              "low": 94,
+              "typical": 152,
+              "high": 305
+            },
+            "reading": {
+              "low": 102,
+              "typical": 166,
+              "high": 332
             }
           }
         },
@@ -1980,6 +4822,41 @@
               "low": 146,
               "typical": 325,
               "high": 1115
+            },
+            "manchester": {
+              "low": 136,
+              "typical": 230,
+              "high": 791
+            },
+            "leeds": {
+              "low": 136,
+              "typical": 230,
+              "high": 791
+            },
+            "liverpool": {
+              "low": 125,
+              "typical": 211,
+              "high": 727
+            },
+            "bristol": {
+              "low": 143,
+              "typical": 241,
+              "high": 830
+            },
+            "nottingham": {
+              "low": 120,
+              "typical": 202,
+              "high": 696
+            },
+            "leicester": {
+              "low": 125,
+              "typical": 211,
+              "high": 727
+            },
+            "reading": {
+              "low": 150,
+              "typical": 252,
+              "high": 870
             }
           }
         },
@@ -1989,7 +4866,44 @@
           "low": 90,
           "typical": 105,
           "high": 120,
-          "unit": "per m²"
+          "unit": "per m²",
+          "cities": {
+            "manchester": {
+              "low": 76.5,
+              "typical": 89.25,
+              "high": 102
+            },
+            "leeds": {
+              "low": 76.5,
+              "typical": 89.25,
+              "high": 102
+            },
+            "liverpool": {
+              "low": 70.38,
+              "typical": 82.11,
+              "high": 93.84
+            },
+            "bristol": {
+              "low": 80.33,
+              "typical": 93.71,
+              "high": 107.1
+            },
+            "nottingham": {
+              "low": 67.32,
+              "typical": 78.54,
+              "high": 89.76
+            },
+            "leicester": {
+              "low": 70.38,
+              "typical": 82.11,
+              "high": 93.84
+            },
+            "reading": {
+              "low": 84.15,
+              "typical": 98.18,
+              "high": 112.2
+            }
+          }
         },
         {
           "key": "clay-tiles-m2",
@@ -1997,7 +4911,44 @@
           "low": 110,
           "typical": 135,
           "high": 160,
-          "unit": "per m²"
+          "unit": "per m²",
+          "cities": {
+            "manchester": {
+              "low": 93.5,
+              "typical": 114.75,
+              "high": 136
+            },
+            "leeds": {
+              "low": 93.5,
+              "typical": 114.75,
+              "high": 136
+            },
+            "liverpool": {
+              "low": 86.02,
+              "typical": 105.57,
+              "high": 125.12
+            },
+            "bristol": {
+              "low": 98.18,
+              "typical": 120.49,
+              "high": 142.8
+            },
+            "nottingham": {
+              "low": 82.28,
+              "typical": 100.98,
+              "high": 119.68
+            },
+            "leicester": {
+              "low": 86.02,
+              "typical": 105.57,
+              "high": 125.12
+            },
+            "reading": {
+              "low": 102.85,
+              "typical": 126.23,
+              "high": 149.6
+            }
+          }
         },
         {
           "key": "slate-m2",
@@ -2005,7 +4956,44 @@
           "low": 150,
           "typical": 185,
           "high": 220,
-          "unit": "per m²"
+          "unit": "per m²",
+          "cities": {
+            "manchester": {
+              "low": 127.5,
+              "typical": 157.25,
+              "high": 187
+            },
+            "leeds": {
+              "low": 127.5,
+              "typical": 157.25,
+              "high": 187
+            },
+            "liverpool": {
+              "low": 117.3,
+              "typical": 144.67,
+              "high": 172.04
+            },
+            "bristol": {
+              "low": 133.88,
+              "typical": 165.11,
+              "high": 196.35
+            },
+            "nottingham": {
+              "low": 112.2,
+              "typical": 138.38,
+              "high": 164.56
+            },
+            "leicester": {
+              "low": 117.3,
+              "typical": 144.67,
+              "high": 172.04
+            },
+            "reading": {
+              "low": 140.25,
+              "typical": 172.98,
+              "high": 205.7
+            }
+          }
         },
         {
           "key": "flat-roof-m2",
@@ -2013,7 +5001,44 @@
           "low": 100,
           "typical": 140,
           "high": 180,
-          "unit": "per m²"
+          "unit": "per m²",
+          "cities": {
+            "manchester": {
+              "low": 85,
+              "typical": 119,
+              "high": 153
+            },
+            "leeds": {
+              "low": 85,
+              "typical": 119,
+              "high": 153
+            },
+            "liverpool": {
+              "low": 78.2,
+              "typical": 109.48,
+              "high": 140.76
+            },
+            "bristol": {
+              "low": 89.25,
+              "typical": 124.95,
+              "high": 160.65
+            },
+            "nottingham": {
+              "low": 74.8,
+              "typical": 104.72,
+              "high": 134.64
+            },
+            "leicester": {
+              "low": 78.2,
+              "typical": 109.48,
+              "high": 140.76
+            },
+            "reading": {
+              "low": 93.5,
+              "typical": 130.9,
+              "high": 168.3
+            }
+          }
         },
         {
           "key": "lead-flashing-m",
@@ -2021,7 +5046,44 @@
           "low": 50,
           "typical": 60,
           "high": 70,
-          "unit": "per metre"
+          "unit": "per metre",
+          "cities": {
+            "manchester": {
+              "low": 42.5,
+              "typical": 51,
+              "high": 59.5
+            },
+            "leeds": {
+              "low": 42.5,
+              "typical": 51,
+              "high": 59.5
+            },
+            "liverpool": {
+              "low": 39.1,
+              "typical": 46.92,
+              "high": 54.74
+            },
+            "bristol": {
+              "low": 44.63,
+              "typical": 53.55,
+              "high": 62.47
+            },
+            "nottingham": {
+              "low": 37.4,
+              "typical": 44.88,
+              "high": 52.36
+            },
+            "leicester": {
+              "low": 39.1,
+              "typical": 46.92,
+              "high": 54.74
+            },
+            "reading": {
+              "low": 46.75,
+              "typical": 56.1,
+              "high": 65.45
+            }
+          }
         },
         {
           "key": "stepped-flashing-m",
@@ -2034,6 +5096,41 @@
               "low": 76,
               "typical": 107,
               "high": 139.5
+            },
+            "manchester": {
+              "low": 53.98,
+              "typical": 75.65,
+              "high": 99.03
+            },
+            "leeds": {
+              "low": 53.98,
+              "typical": 75.65,
+              "high": 99.03
+            },
+            "liverpool": {
+              "low": 49.66,
+              "typical": 69.6,
+              "high": 91.1
+            },
+            "bristol": {
+              "low": 56.67,
+              "typical": 79.43,
+              "high": 103.98
+            },
+            "nottingham": {
+              "low": 47.5,
+              "typical": 66.57,
+              "high": 87.14
+            },
+            "leicester": {
+              "low": 49.66,
+              "typical": 69.6,
+              "high": 91.1
+            },
+            "reading": {
+              "low": 59.37,
+              "typical": 83.22,
+              "high": 108.93
             }
           },
           "unit": "per metre"
@@ -2049,6 +5146,41 @@
               "low": 71.5,
               "typical": 99.5,
               "high": 130
+            },
+            "manchester": {
+              "low": 50.58,
+              "typical": 70.55,
+              "high": 92.23
+            },
+            "leeds": {
+              "low": 50.58,
+              "typical": 70.55,
+              "high": 92.23
+            },
+            "liverpool": {
+              "low": 46.53,
+              "typical": 64.91,
+              "high": 84.85
+            },
+            "bristol": {
+              "low": 53.1,
+              "typical": 74.08,
+              "high": 96.84
+            },
+            "nottingham": {
+              "low": 44.51,
+              "typical": 62.08,
+              "high": 81.16
+            },
+            "leicester": {
+              "low": 46.53,
+              "typical": 64.91,
+              "high": 84.85
+            },
+            "reading": {
+              "low": 55.63,
+              "typical": 77.61,
+              "high": 101.45
             }
           },
           "unit": "per metre"
@@ -2064,6 +5196,41 @@
               "low": 86,
               "typical": 140,
               "high": 280
+            },
+            "manchester": {
+              "low": 77,
+              "typical": 123,
+              "high": 251
+            },
+            "leeds": {
+              "low": 77,
+              "typical": 123,
+              "high": 251
+            },
+            "liverpool": {
+              "low": 70,
+              "typical": 113,
+              "high": 231
+            },
+            "bristol": {
+              "low": 80,
+              "typical": 129,
+              "high": 263
+            },
+            "nottingham": {
+              "low": 67,
+              "typical": 108,
+              "high": 221
+            },
+            "leicester": {
+              "low": 70,
+              "typical": 113,
+              "high": 231
+            },
+            "reading": {
+              "low": 84,
+              "typical": 136,
+              "high": 276
             }
           }
         },
@@ -2088,6 +5255,41 @@
               "low": 240,
               "typical": 370,
               "high": 560
+            },
+            "manchester": {
+              "low": 123,
+              "typical": 190,
+              "high": 285
+            },
+            "leeds": {
+              "low": 123,
+              "typical": 190,
+              "high": 285
+            },
+            "liverpool": {
+              "low": 113,
+              "typical": 175,
+              "high": 262
+            },
+            "bristol": {
+              "low": 129,
+              "typical": 200,
+              "high": 299
+            },
+            "nottingham": {
+              "low": 108,
+              "typical": 167,
+              "high": 251
+            },
+            "leicester": {
+              "low": 113,
+              "typical": 175,
+              "high": 262
+            },
+            "reading": {
+              "low": 135,
+              "typical": 209,
+              "high": 314
             }
           }
         }
@@ -2112,6 +5314,7 @@
           "label": "Rare or reclaimed tiles that are hard to match"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "emergency"
     },
     {
@@ -2129,7 +5332,14 @@
         "london": 95,
         "cardiff": 82,
         "birmingham": 95,
-        "sheffield": 90
+        "sheffield": 90,
+        "manchester": 95,
+        "leeds": 95,
+        "liverpool": 87,
+        "bristol": 95,
+        "nottingham": 84,
+        "leicester": 87,
+        "reading": 95
       },
       "calloutPercent": {
         "cardiff": 0,
@@ -2152,6 +5362,41 @@
               "low": 48,
               "typical": 70,
               "high": 84
+            },
+            "manchester": {
+              "low": 57,
+              "typical": 69,
+              "high": 84
+            },
+            "leeds": {
+              "low": 57,
+              "typical": 69,
+              "high": 84
+            },
+            "liverpool": {
+              "low": 52,
+              "typical": 64,
+              "high": 77
+            },
+            "bristol": {
+              "low": 60,
+              "typical": 73,
+              "high": 88
+            },
+            "nottingham": {
+              "low": 47,
+              "typical": 57,
+              "high": 69
+            },
+            "leicester": {
+              "low": 52,
+              "typical": 64,
+              "high": 77
+            },
+            "reading": {
+              "low": 62,
+              "typical": 75,
+              "high": 90
             }
           }
         },
@@ -2171,6 +5416,41 @@
               "low": 47,
               "typical": 82,
               "high": 150
+            },
+            "manchester": {
+              "low": 47,
+              "typical": 82,
+              "high": 147
+            },
+            "leeds": {
+              "low": 47,
+              "typical": 82,
+              "high": 147
+            },
+            "liverpool": {
+              "low": 43,
+              "typical": 75,
+              "high": 135
+            },
+            "bristol": {
+              "low": 49,
+              "typical": 86,
+              "high": 155
+            },
+            "nottingham": {
+              "low": 41,
+              "typical": 72,
+              "high": 130
+            },
+            "leicester": {
+              "low": 43,
+              "typical": 75,
+              "high": 135
+            },
+            "reading": {
+              "low": 51,
+              "typical": 90,
+              "high": 162
             }
           }
         },
@@ -2190,6 +5470,41 @@
               "low": 84,
               "typical": 135,
               "high": 180
+            },
+            "manchester": {
+              "low": 74,
+              "typical": 117,
+              "high": 159
+            },
+            "leeds": {
+              "low": 74,
+              "typical": 117,
+              "high": 159
+            },
+            "liverpool": {
+              "low": 74,
+              "typical": 117,
+              "high": 159
+            },
+            "bristol": {
+              "low": 74,
+              "typical": 117,
+              "high": 159
+            },
+            "nottingham": {
+              "low": 69,
+              "typical": 109,
+              "high": 148
+            },
+            "leicester": {
+              "low": 72,
+              "typical": 114,
+              "high": 155
+            },
+            "reading": {
+              "low": 74,
+              "typical": 117,
+              "high": 159
             }
           }
         },
@@ -2209,6 +5524,41 @@
               "low": 145,
               "typical": 215,
               "high": 280
+            },
+            "manchester": {
+              "low": 64,
+              "typical": 96,
+              "high": 126
+            },
+            "leeds": {
+              "low": 64,
+              "typical": 96,
+              "high": 126
+            },
+            "liverpool": {
+              "low": 64,
+              "typical": 96,
+              "high": 126
+            },
+            "bristol": {
+              "low": 64,
+              "typical": 96,
+              "high": 126
+            },
+            "nottingham": {
+              "low": 64,
+              "typical": 96,
+              "high": 126
+            },
+            "leicester": {
+              "low": 64,
+              "typical": 96,
+              "high": 126
+            },
+            "reading": {
+              "low": 64,
+              "typical": 96,
+              "high": 126
             }
           }
         },
@@ -2223,6 +5573,41 @@
               "low": 38,
               "typical": 42,
               "high": 46.5
+            },
+            "manchester": {
+              "low": 30.19,
+              "typical": 33.25,
+              "high": 37.19
+            },
+            "leeds": {
+              "low": 30.19,
+              "typical": 33.25,
+              "high": 37.19
+            },
+            "liverpool": {
+              "low": 30.15,
+              "typical": 33.21,
+              "high": 37.15
+            },
+            "bristol": {
+              "low": 34.41,
+              "typical": 37.91,
+              "high": 42.39
+            },
+            "nottingham": {
+              "low": 25.88,
+              "typical": 28.5,
+              "high": 31.88
+            },
+            "leicester": {
+              "low": 25.88,
+              "typical": 28.5,
+              "high": 31.88
+            },
+            "reading": {
+              "low": 34.5,
+              "typical": 38,
+              "high": 42.5
             }
           },
           "unit": "per metre"
@@ -2244,6 +5629,41 @@
               "low": 50.5,
               "typical": 54.5,
               "high": 58.5
+            },
+            "manchester": {
+              "low": 50.5,
+              "typical": 54.5,
+              "high": 58.5
+            },
+            "leeds": {
+              "low": 50.5,
+              "typical": 54.5,
+              "high": 58.5
+            },
+            "liverpool": {
+              "low": 46.46,
+              "typical": 50.14,
+              "high": 53.82
+            },
+            "bristol": {
+              "low": 53.03,
+              "typical": 57.23,
+              "high": 61.43
+            },
+            "nottingham": {
+              "low": 44.44,
+              "typical": 47.96,
+              "high": 51.48
+            },
+            "leicester": {
+              "low": 46.46,
+              "typical": 50.14,
+              "high": 53.82
+            },
+            "reading": {
+              "low": 55.55,
+              "typical": 59.95,
+              "high": 64.35
             }
           }
         },
@@ -2252,7 +5672,44 @@
           "name": "Replace a leaking gutter joint",
           "low": 50,
           "typical": 85,
-          "high": 125
+          "high": 125,
+          "cities": {
+            "manchester": {
+              "low": 48,
+              "typical": 81,
+              "high": 119
+            },
+            "leeds": {
+              "low": 48,
+              "typical": 81,
+              "high": 119
+            },
+            "liverpool": {
+              "low": 44,
+              "typical": 74,
+              "high": 109
+            },
+            "bristol": {
+              "low": 48,
+              "typical": 81,
+              "high": 119
+            },
+            "nottingham": {
+              "low": 42,
+              "typical": 71,
+              "high": 105
+            },
+            "leicester": {
+              "low": 44,
+              "typical": 74,
+              "high": 109
+            },
+            "reading": {
+              "low": 48,
+              "typical": 81,
+              "high": 119
+            }
+          }
         },
         {
           "key": "downpipe-m",
@@ -2260,7 +5717,44 @@
           "low": 25,
           "typical": 25,
           "high": 25,
-          "unit": "per metre"
+          "unit": "per metre",
+          "cities": {
+            "manchester": {
+              "low": 23.75,
+              "typical": 23.75,
+              "high": 23.75
+            },
+            "leeds": {
+              "low": 23.75,
+              "typical": 23.75,
+              "high": 23.75
+            },
+            "liverpool": {
+              "low": 21.85,
+              "typical": 21.85,
+              "high": 21.85
+            },
+            "bristol": {
+              "low": 23.75,
+              "typical": 23.75,
+              "high": 23.75
+            },
+            "nottingham": {
+              "low": 20.9,
+              "typical": 20.9,
+              "high": 20.9
+            },
+            "leicester": {
+              "low": 21.85,
+              "typical": 21.85,
+              "high": 21.85
+            },
+            "reading": {
+              "low": 23.75,
+              "typical": 23.75,
+              "high": 23.75
+            }
+          }
         },
         {
           "key": "fascia-clean",
@@ -2273,6 +5767,41 @@
               "low": 43,
               "typical": 74,
               "high": 110
+            },
+            "manchester": {
+              "low": 37,
+              "typical": 65,
+              "high": 95
+            },
+            "leeds": {
+              "low": 37,
+              "typical": 65,
+              "high": 95
+            },
+            "liverpool": {
+              "low": 34,
+              "typical": 59,
+              "high": 87
+            },
+            "bristol": {
+              "low": 39,
+              "typical": 68,
+              "high": 100
+            },
+            "nottingham": {
+              "low": 33,
+              "typical": 57,
+              "high": 84
+            },
+            "leicester": {
+              "low": 34,
+              "typical": 59,
+              "high": 87
+            },
+            "reading": {
+              "low": 41,
+              "typical": 71,
+              "high": 105
             }
           }
         }
@@ -2314,7 +5843,14 @@
         "london": 115,
         "cardiff": 95,
         "birmingham": 95,
-        "sheffield": 85
+        "sheffield": 85,
+        "manchester": 95,
+        "leeds": 95,
+        "liverpool": 87,
+        "bristol": 100,
+        "nottingham": 84,
+        "leicester": 87,
+        "reading": 105
       },
       "jobs": [
         {
@@ -2336,6 +5872,41 @@
               "low": 11,
               "typical": 28,
               "high": 33
+            },
+            "manchester": {
+              "low": 11,
+              "typical": 23,
+              "high": 32
+            },
+            "leeds": {
+              "low": 11,
+              "typical": 23,
+              "high": 32
+            },
+            "liverpool": {
+              "low": 10,
+              "typical": 21,
+              "high": 30
+            },
+            "bristol": {
+              "low": 12,
+              "typical": 24,
+              "high": 34
+            },
+            "nottingham": {
+              "low": 10,
+              "typical": 20,
+              "high": 28
+            },
+            "leicester": {
+              "low": 10,
+              "typical": 21,
+              "high": 30
+            },
+            "reading": {
+              "low": 13,
+              "typical": 25,
+              "high": 36
             }
           }
         },
@@ -2355,6 +5926,41 @@
               "low": 14,
               "typical": 29,
               "high": 65
+            },
+            "manchester": {
+              "low": 14,
+              "typical": 30,
+              "high": 66
+            },
+            "leeds": {
+              "low": 14,
+              "typical": 30,
+              "high": 66
+            },
+            "liverpool": {
+              "low": 13,
+              "typical": 28,
+              "high": 60
+            },
+            "bristol": {
+              "low": 15,
+              "typical": 32,
+              "high": 69
+            },
+            "nottingham": {
+              "low": 13,
+              "typical": 27,
+              "high": 58
+            },
+            "leicester": {
+              "low": 13,
+              "typical": 28,
+              "high": 60
+            },
+            "reading": {
+              "low": 16,
+              "typical": 33,
+              "high": 72
             }
           }
         },
@@ -2374,6 +5980,41 @@
               "low": 19,
               "typical": 37,
               "high": 93
+            },
+            "manchester": {
+              "low": 19,
+              "typical": 37,
+              "high": 93
+            },
+            "leeds": {
+              "low": 19,
+              "typical": 37,
+              "high": 93
+            },
+            "liverpool": {
+              "low": 17,
+              "typical": 34,
+              "high": 86
+            },
+            "bristol": {
+              "low": 20,
+              "typical": 39,
+              "high": 98
+            },
+            "nottingham": {
+              "low": 17,
+              "typical": 33,
+              "high": 82
+            },
+            "leicester": {
+              "low": 17,
+              "typical": 34,
+              "high": 86
+            },
+            "reading": {
+              "low": 21,
+              "typical": 41,
+              "high": 102
             }
           }
         },
@@ -2398,6 +6039,41 @@
               "low": 28,
               "typical": 43,
               "high": 72
+            },
+            "manchester": {
+              "low": 28,
+              "typical": 43,
+              "high": 72
+            },
+            "leeds": {
+              "low": 28,
+              "typical": 43,
+              "high": 72
+            },
+            "liverpool": {
+              "low": 26,
+              "typical": 40,
+              "high": 66
+            },
+            "bristol": {
+              "low": 29,
+              "typical": 45,
+              "high": 76
+            },
+            "nottingham": {
+              "low": 25,
+              "typical": 38,
+              "high": 63
+            },
+            "leicester": {
+              "low": 26,
+              "typical": 40,
+              "high": 66
+            },
+            "reading": {
+              "low": 31,
+              "typical": 47,
+              "high": 79
             }
           }
         },
@@ -2417,6 +6093,41 @@
               "low": 38,
               "typical": 74,
               "high": 140
+            },
+            "manchester": {
+              "low": 31,
+              "typical": 60,
+              "high": 112
+            },
+            "leeds": {
+              "low": 31,
+              "typical": 60,
+              "high": 112
+            },
+            "liverpool": {
+              "low": 31,
+              "typical": 60,
+              "high": 112
+            },
+            "bristol": {
+              "low": 31,
+              "typical": 60,
+              "high": 112
+            },
+            "nottingham": {
+              "low": 31,
+              "typical": 60,
+              "high": 112
+            },
+            "leicester": {
+              "low": 31,
+              "typical": 60,
+              "high": 112
+            },
+            "reading": {
+              "low": 31,
+              "typical": 60,
+              "high": 112
             }
           }
         }
@@ -2441,6 +6152,7 @@
           "label": "Lots of small panes such as Georgian or leaded windows"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "planned"
     },
     {
@@ -2458,7 +6170,14 @@
         "london": 95,
         "cardiff": 95,
         "birmingham": 90,
-        "sheffield": 80
+        "sheffield": 80,
+        "manchester": 90,
+        "leeds": 90,
+        "liverpool": 83,
+        "bristol": 95,
+        "nottingham": 79,
+        "leicester": 83,
+        "reading": 95
       },
       "jobs": [
         {
@@ -2477,6 +6196,41 @@
               "low": 3,
               "typical": 3.8,
               "high": 5.5
+            },
+            "manchester": {
+              "low": 2.7,
+              "typical": 3.6,
+              "high": 5.4
+            },
+            "leeds": {
+              "low": 2.7,
+              "typical": 3.6,
+              "high": 5.4
+            },
+            "liverpool": {
+              "low": 2.48,
+              "typical": 3.31,
+              "high": 4.97
+            },
+            "bristol": {
+              "low": 2.84,
+              "typical": 3.78,
+              "high": 5.67
+            },
+            "nottingham": {
+              "low": 2.38,
+              "typical": 3.17,
+              "high": 4.75
+            },
+            "leicester": {
+              "low": 2.48,
+              "typical": 3.31,
+              "high": 4.97
+            },
+            "reading": {
+              "low": 2.85,
+              "typical": 3.8,
+              "high": 5.7
             }
           },
           "unit": "per m²"
@@ -2507,6 +6261,41 @@
               "low": 3,
               "typical": 3.5,
               "high": 4.5
+            },
+            "manchester": {
+              "low": 3,
+              "typical": 3.5,
+              "high": 4.5
+            },
+            "leeds": {
+              "low": 3,
+              "typical": 3.5,
+              "high": 4.5
+            },
+            "liverpool": {
+              "low": 2.76,
+              "typical": 3.22,
+              "high": 4.14
+            },
+            "bristol": {
+              "low": 3.15,
+              "typical": 3.68,
+              "high": 4.73
+            },
+            "nottingham": {
+              "low": 2.64,
+              "typical": 3.08,
+              "high": 3.96
+            },
+            "leicester": {
+              "low": 2.76,
+              "typical": 3.22,
+              "high": 4.14
+            },
+            "reading": {
+              "low": 3.3,
+              "typical": 3.85,
+              "high": 4.95
             }
           },
           "unit": "per m²"
@@ -2522,6 +6311,41 @@
               "low": 3,
               "typical": 4,
               "high": 5.5
+            },
+            "manchester": {
+              "low": 2.67,
+              "typical": 4,
+              "high": 5.33
+            },
+            "leeds": {
+              "low": 2.67,
+              "typical": 4,
+              "high": 5.33
+            },
+            "liverpool": {
+              "low": 2.48,
+              "typical": 3.73,
+              "high": 4.97
+            },
+            "bristol": {
+              "low": 2.67,
+              "typical": 4,
+              "high": 5.33
+            },
+            "nottingham": {
+              "low": 2.38,
+              "typical": 3.56,
+              "high": 4.75
+            },
+            "leicester": {
+              "low": 2.48,
+              "typical": 3.73,
+              "high": 4.97
+            },
+            "reading": {
+              "low": 2.67,
+              "typical": 4,
+              "high": 5.33
             }
           },
           "unit": "per m²"
@@ -2542,6 +6366,41 @@
               "low": 9.5,
               "typical": 13,
               "high": 16.5
+            },
+            "manchester": {
+              "low": 7.41,
+              "typical": 10,
+              "high": 12.96
+            },
+            "leeds": {
+              "low": 7.41,
+              "typical": 10,
+              "high": 12.96
+            },
+            "liverpool": {
+              "low": 7.41,
+              "typical": 10,
+              "high": 12.96
+            },
+            "bristol": {
+              "low": 7.41,
+              "typical": 10,
+              "high": 12.96
+            },
+            "nottingham": {
+              "low": 7.41,
+              "typical": 10,
+              "high": 12.96
+            },
+            "leicester": {
+              "low": 7.41,
+              "typical": 10,
+              "high": 12.96
+            },
+            "reading": {
+              "low": 7.41,
+              "typical": 10,
+              "high": 12.96
             }
           },
           "unit": "per m²"
@@ -2567,6 +6426,41 @@
               "low": 11.5,
               "typical": 15,
               "high": 18.5
+            },
+            "manchester": {
+              "low": 9.5,
+              "typical": 12,
+              "high": 15
+            },
+            "leeds": {
+              "low": 9.5,
+              "typical": 12,
+              "high": 15
+            },
+            "liverpool": {
+              "low": 8.74,
+              "typical": 11.04,
+              "high": 13.8
+            },
+            "bristol": {
+              "low": 9.98,
+              "typical": 12.6,
+              "high": 15.75
+            },
+            "nottingham": {
+              "low": 8.36,
+              "typical": 10.56,
+              "high": 13.2
+            },
+            "leicester": {
+              "low": 8.74,
+              "typical": 11.04,
+              "high": 13.8
+            },
+            "reading": {
+              "low": 10.45,
+              "typical": 13.2,
+              "high": 16.5
             }
           },
           "unit": "per m²"
@@ -2582,6 +6476,41 @@
               "low": 19,
               "typical": 22,
               "high": 24.5
+            },
+            "manchester": {
+              "low": 18,
+              "typical": 22.05,
+              "high": 31.05
+            },
+            "leeds": {
+              "low": 18,
+              "typical": 22.05,
+              "high": 31.05
+            },
+            "liverpool": {
+              "low": 16.56,
+              "typical": 20.29,
+              "high": 28.57
+            },
+            "bristol": {
+              "low": 18.9,
+              "typical": 23.15,
+              "high": 32.6
+            },
+            "nottingham": {
+              "low": 15.84,
+              "typical": 19.4,
+              "high": 27.32
+            },
+            "leicester": {
+              "low": 16.56,
+              "typical": 20.29,
+              "high": 28.57
+            },
+            "reading": {
+              "low": 19,
+              "typical": 23.27,
+              "high": 32.77
             }
           },
           "unit": "per m²"
@@ -2602,6 +6531,41 @@
               "low": 76,
               "typical": 110,
               "high": 140
+            },
+            "manchester": {
+              "low": 56,
+              "typical": 81,
+              "high": 102
+            },
+            "leeds": {
+              "low": 56,
+              "typical": 81,
+              "high": 102
+            },
+            "liverpool": {
+              "low": 56,
+              "typical": 81,
+              "high": 102
+            },
+            "bristol": {
+              "low": 56,
+              "typical": 81,
+              "high": 102
+            },
+            "nottingham": {
+              "low": 56,
+              "typical": 81,
+              "high": 102
+            },
+            "leicester": {
+              "low": 56,
+              "typical": 81,
+              "high": 102
+            },
+            "reading": {
+              "low": 56,
+              "typical": 81,
+              "high": 102
             }
           }
         },
@@ -2621,6 +6585,41 @@
               "low": 48,
               "typical": 70,
               "high": 93
+            },
+            "manchester": {
+              "low": 45,
+              "typical": 66,
+              "high": 88
+            },
+            "leeds": {
+              "low": 45,
+              "typical": 66,
+              "high": 88
+            },
+            "liverpool": {
+              "low": 41,
+              "typical": 60,
+              "high": 81
+            },
+            "bristol": {
+              "low": 47,
+              "typical": 69,
+              "high": 93
+            },
+            "nottingham": {
+              "low": 40,
+              "typical": 58,
+              "high": 78
+            },
+            "leicester": {
+              "low": 41,
+              "typical": 60,
+              "high": 81
+            },
+            "reading": {
+              "low": 50,
+              "typical": 72,
+              "high": 97
             }
           }
         },
@@ -2640,6 +6639,41 @@
               "low": 95,
               "typical": 130,
               "high": 165
+            },
+            "manchester": {
+              "low": 90,
+              "typical": 122,
+              "high": 158
+            },
+            "leeds": {
+              "low": 90,
+              "typical": 122,
+              "high": 158
+            },
+            "liverpool": {
+              "low": 83,
+              "typical": 112,
+              "high": 145
+            },
+            "bristol": {
+              "low": 95,
+              "typical": 128,
+              "high": 165
+            },
+            "nottingham": {
+              "low": 79,
+              "typical": 107,
+              "high": 139
+            },
+            "leicester": {
+              "low": 83,
+              "typical": 112,
+              "high": 145
+            },
+            "reading": {
+              "low": 99,
+              "typical": 134,
+              "high": 173
             }
           }
         }
@@ -2664,6 +6698,7 @@
           "label": "Steps, walls and edging on top of the flat area"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "planned"
     },
     {
@@ -2681,7 +6716,14 @@
         "london": 135,
         "cardiff": 95,
         "birmingham": 85,
-        "sheffield": 75
+        "sheffield": 75,
+        "manchester": 85,
+        "leeds": 85,
+        "liverpool": 78,
+        "bristol": 89,
+        "nottingham": 75,
+        "leicester": 78,
+        "reading": 94
       },
       "jobs": [
         {
@@ -2710,6 +6752,41 @@
               "low": 20,
               "typical": 23,
               "high": 29
+            },
+            "manchester": {
+              "low": 26,
+              "typical": 32,
+              "high": 54
+            },
+            "leeds": {
+              "low": 26,
+              "typical": 32,
+              "high": 54
+            },
+            "liverpool": {
+              "low": 24,
+              "typical": 29,
+              "high": 50
+            },
+            "bristol": {
+              "low": 27,
+              "typical": 34,
+              "high": 57
+            },
+            "nottingham": {
+              "low": 23,
+              "typical": 28,
+              "high": 48
+            },
+            "leicester": {
+              "low": 24,
+              "typical": 29,
+              "high": 50
+            },
+            "reading": {
+              "low": 29,
+              "typical": 35,
+              "high": 59
             }
           }
         },
@@ -2739,6 +6816,41 @@
               "low": 42,
               "typical": 46.5,
               "high": 55
+            },
+            "manchester": {
+              "low": 51,
+              "typical": 62.5,
+              "high": 72
+            },
+            "leeds": {
+              "low": 51,
+              "typical": 62.5,
+              "high": 72
+            },
+            "liverpool": {
+              "low": 46.92,
+              "typical": 57.5,
+              "high": 66.24
+            },
+            "bristol": {
+              "low": 53.55,
+              "typical": 65.63,
+              "high": 75.6
+            },
+            "nottingham": {
+              "low": 44.88,
+              "typical": 55,
+              "high": 63.36
+            },
+            "leicester": {
+              "low": 46.92,
+              "typical": 57.5,
+              "high": 66.24
+            },
+            "reading": {
+              "low": 56.1,
+              "typical": 68.75,
+              "high": 79.2
             }
           },
           "unit": "per hour"
@@ -2755,6 +6867,41 @@
               "low": 66,
               "typical": 79,
               "high": 92
+            },
+            "manchester": {
+              "low": 65.83,
+              "typical": 79,
+              "high": 92.17
+            },
+            "leeds": {
+              "low": 65.83,
+              "typical": 79,
+              "high": 92.17
+            },
+            "liverpool": {
+              "low": 65.83,
+              "typical": 79,
+              "high": 92.17
+            },
+            "bristol": {
+              "low": 65.83,
+              "typical": 79,
+              "high": 92.17
+            },
+            "nottingham": {
+              "low": 65.83,
+              "typical": 79,
+              "high": 92.17
+            },
+            "leicester": {
+              "low": 65.83,
+              "typical": 79,
+              "high": 92.17
+            },
+            "reading": {
+              "low": 65.83,
+              "typical": 79,
+              "high": 92.17
             }
           }
         },
@@ -2779,6 +6926,41 @@
               "low": 85,
               "typical": 125,
               "high": 144
+            },
+            "manchester": {
+              "low": 85,
+              "typical": 125,
+              "high": 144
+            },
+            "leeds": {
+              "low": 85,
+              "typical": 125,
+              "high": 144
+            },
+            "liverpool": {
+              "low": 78,
+              "typical": 115,
+              "high": 132
+            },
+            "bristol": {
+              "low": 89,
+              "typical": 131,
+              "high": 151
+            },
+            "nottingham": {
+              "low": 75,
+              "typical": 110,
+              "high": 127
+            },
+            "leicester": {
+              "low": 78,
+              "typical": 115,
+              "high": 132
+            },
+            "reading": {
+              "low": 94,
+              "typical": 138,
+              "high": 158
             }
           }
         },
@@ -2787,21 +6969,132 @@
           "name": "Clear an overgrown garden",
           "low": 70,
           "typical": 185,
-          "high": 300
+          "high": 300,
+          "cities": {
+            "manchester": {
+              "low": 60,
+              "typical": 157,
+              "high": 255
+            },
+            "leeds": {
+              "low": 60,
+              "typical": 157,
+              "high": 255
+            },
+            "liverpool": {
+              "low": 55,
+              "typical": 145,
+              "high": 235
+            },
+            "bristol": {
+              "low": 62,
+              "typical": 165,
+              "high": 268
+            },
+            "nottingham": {
+              "low": 52,
+              "typical": 138,
+              "high": 224
+            },
+            "leicester": {
+              "low": 55,
+              "typical": 145,
+              "high": 235
+            },
+            "reading": {
+              "low": 65,
+              "typical": 173,
+              "high": 281
+            }
+          }
         },
         {
           "key": "hedge-remove-small",
           "name": "Remove a small hedge (2–4 m)",
           "low": 100,
           "typical": 175,
-          "high": 250
+          "high": 250,
+          "cities": {
+            "manchester": {
+              "low": 85,
+              "typical": 149,
+              "high": 213
+            },
+            "leeds": {
+              "low": 85,
+              "typical": 149,
+              "high": 213
+            },
+            "liverpool": {
+              "low": 78,
+              "typical": 137,
+              "high": 196
+            },
+            "bristol": {
+              "low": 89,
+              "typical": 156,
+              "high": 223
+            },
+            "nottingham": {
+              "low": 75,
+              "typical": 131,
+              "high": 187
+            },
+            "leicester": {
+              "low": 78,
+              "typical": 137,
+              "high": 196
+            },
+            "reading": {
+              "low": 94,
+              "typical": 164,
+              "high": 234
+            }
+          }
         },
         {
           "key": "hedge-remove-large",
           "name": "Remove a large hedge",
           "low": 250,
           "typical": 325,
-          "high": 400
+          "high": 400,
+          "cities": {
+            "manchester": {
+              "low": 213,
+              "typical": 276,
+              "high": 340
+            },
+            "leeds": {
+              "low": 213,
+              "typical": 276,
+              "high": 340
+            },
+            "liverpool": {
+              "low": 196,
+              "typical": 254,
+              "high": 313
+            },
+            "bristol": {
+              "low": 223,
+              "typical": 290,
+              "high": 357
+            },
+            "nottingham": {
+              "low": 187,
+              "typical": 243,
+              "high": 299
+            },
+            "leicester": {
+              "low": 196,
+              "typical": 254,
+              "high": 313
+            },
+            "reading": {
+              "low": 234,
+              "typical": 304,
+              "high": 374
+            }
+          }
         },
         {
           "key": "stump-grind",
@@ -2819,6 +7112,41 @@
               "low": 145,
               "typical": 235,
               "high": 370
+            },
+            "manchester": {
+              "low": 89,
+              "typical": 145,
+              "high": 234
+            },
+            "leeds": {
+              "low": 89,
+              "typical": 145,
+              "high": 234
+            },
+            "liverpool": {
+              "low": 82,
+              "typical": 133,
+              "high": 215
+            },
+            "bristol": {
+              "low": 94,
+              "typical": 152,
+              "high": 245
+            },
+            "nottingham": {
+              "low": 79,
+              "typical": 127,
+              "high": 206
+            },
+            "leicester": {
+              "low": 82,
+              "typical": 133,
+              "high": 215
+            },
+            "reading": {
+              "low": 98,
+              "typical": 159,
+              "high": 257
             }
           }
         }
@@ -2843,6 +7171,7 @@
           "label": "No side access, so everything goes through the house"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "planned"
     },
     {
@@ -2861,7 +7190,14 @@
         "london": 95,
         "cardiff": 89,
         "birmingham": 85,
-        "sheffield": 68
+        "sheffield": 68,
+        "manchester": 85,
+        "leeds": 85,
+        "liverpool": 78,
+        "bristol": 89,
+        "nottingham": 75,
+        "leicester": 78,
+        "reading": 94
       },
       "jobs": [
         {
@@ -2885,6 +7221,41 @@
               "low": 68,
               "typical": 114,
               "high": 131
+            },
+            "manchester": {
+              "low": 68,
+              "typical": 114,
+              "high": 131
+            },
+            "leeds": {
+              "low": 68,
+              "typical": 114,
+              "high": 131
+            },
+            "liverpool": {
+              "low": 63,
+              "typical": 105,
+              "high": 121
+            },
+            "bristol": {
+              "low": 68,
+              "typical": 114,
+              "high": 131
+            },
+            "nottingham": {
+              "low": 60,
+              "typical": 100,
+              "high": 115
+            },
+            "leicester": {
+              "low": 63,
+              "typical": 105,
+              "high": 121
+            },
+            "reading": {
+              "low": 68,
+              "typical": 114,
+              "high": 131
             }
           }
         },
@@ -2904,6 +7275,41 @@
               "low": 140,
               "typical": 180,
               "high": 270
+            },
+            "manchester": {
+              "low": 170,
+              "typical": 315,
+              "high": 468
+            },
+            "leeds": {
+              "low": 170,
+              "typical": 315,
+              "high": 468
+            },
+            "liverpool": {
+              "low": 156,
+              "typical": 289,
+              "high": 430
+            },
+            "bristol": {
+              "low": 179,
+              "typical": 330,
+              "high": 491
+            },
+            "nottingham": {
+              "low": 150,
+              "typical": 277,
+              "high": 411
+            },
+            "leicester": {
+              "low": 156,
+              "typical": 289,
+              "high": 430
+            },
+            "reading": {
+              "low": 187,
+              "typical": 346,
+              "high": 514
             }
           }
         },
@@ -2918,6 +7324,41 @@
               "low": 335,
               "typical": 435,
               "high": 530
+            },
+            "manchester": {
+              "low": 298,
+              "typical": 417,
+              "high": 582
+            },
+            "leeds": {
+              "low": 298,
+              "typical": 417,
+              "high": 582
+            },
+            "liverpool": {
+              "low": 274,
+              "typical": 383,
+              "high": 536
+            },
+            "bristol": {
+              "low": 312,
+              "typical": 437,
+              "high": 611
+            },
+            "nottingham": {
+              "low": 262,
+              "typical": 367,
+              "high": 512
+            },
+            "leicester": {
+              "low": 274,
+              "typical": 383,
+              "high": 536
+            },
+            "reading": {
+              "low": 327,
+              "typical": 458,
+              "high": 640
             }
           }
         },
@@ -2937,6 +7378,41 @@
               "low": 475,
               "typical": 630,
               "high": 775
+            },
+            "manchester": {
+              "low": 349,
+              "typical": 611,
+              "high": 684
+            },
+            "leeds": {
+              "low": 349,
+              "typical": 611,
+              "high": 684
+            },
+            "liverpool": {
+              "low": 349,
+              "typical": 611,
+              "high": 684
+            },
+            "bristol": {
+              "low": 349,
+              "typical": 611,
+              "high": 684
+            },
+            "nottingham": {
+              "low": 349,
+              "typical": 611,
+              "high": 684
+            },
+            "leicester": {
+              "low": 349,
+              "typical": 611,
+              "high": 684
+            },
+            "reading": {
+              "low": 349,
+              "typical": 611,
+              "high": 684
             }
           }
         },
@@ -2966,6 +7442,41 @@
               "low": 760,
               "typical": 970,
               "high": 1165
+            },
+            "manchester": {
+              "low": 511,
+              "typical": 750,
+              "high": 1123
+            },
+            "leeds": {
+              "low": 511,
+              "typical": 750,
+              "high": 1123
+            },
+            "liverpool": {
+              "low": 511,
+              "typical": 750,
+              "high": 1123
+            },
+            "bristol": {
+              "low": 511,
+              "typical": 750,
+              "high": 1123
+            },
+            "nottingham": {
+              "low": 511,
+              "typical": 750,
+              "high": 1123
+            },
+            "leicester": {
+              "low": 511,
+              "typical": 750,
+              "high": 1123
+            },
+            "reading": {
+              "low": 511,
+              "typical": 750,
+              "high": 1123
             }
           }
         },
@@ -2980,6 +7491,41 @@
               "low": 145,
               "typical": 350,
               "high": 560
+            },
+            "manchester": {
+              "low": 128,
+              "typical": 310,
+              "high": 497
+            },
+            "leeds": {
+              "low": 128,
+              "typical": 310,
+              "high": 497
+            },
+            "liverpool": {
+              "low": 117,
+              "typical": 285,
+              "high": 457
+            },
+            "bristol": {
+              "low": 134,
+              "typical": 326,
+              "high": 522
+            },
+            "nottingham": {
+              "low": 112,
+              "typical": 273,
+              "high": 438
+            },
+            "leicester": {
+              "low": 117,
+              "typical": 285,
+              "high": 457
+            },
+            "reading": {
+              "low": 140,
+              "typical": 341,
+              "high": 547
             }
           }
         }
@@ -3004,6 +7550,7 @@
           "label": "Weekends, bank holidays and month-end dates"
         }
       ],
+      "calloutPercent": {},
       "timePricingGroup": "removals"
     }
   ]

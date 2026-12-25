@@ -39,7 +39,7 @@ export const townLocal = {
       {
         trades: ['electrician'],
         title: 'Rented flats and electrical checks',
-        text: 'In England, private landlords must have the electrics inspected and tested at least every 5 years and give tenants a copy of the report (EICR). If you rent and something electrical fails, tell your landlord first. For a power cut in your street, call 105; UK Power Networks runs the network across London.',
+        text: 'In England, private landlords must have the electrics inspected and tested at least every 5 years and give tenants a copy of the report (EICR). If you rent and something electrical fails, tell your landlord first. For a power cut in your street, call 105 (free). UK Power Networks covers most of London, and SSEN covers parts of west London.',
       },
       {
         trades: ['roofer', 'gutter-cleaning'],
