@@ -2828,6 +2828,39 @@ function cisternVisual() {
 </figure>`;
 }
 
+// Two homes, their own drains inside the boundary, and the shared pipe and public sewer.
+function drainMapVisual() {
+  return `<figure class="visual visual--plain"><figcaption>Who is usually responsible for a blocked drain (England and Wales)</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 362" role="img" aria-label="Two houses above a dashed property boundary line. Each house has its own drain pipe inside the boundary, which is usually the owner's responsibility. Where the two drains meet into a shared pipe and run past the boundary to the public sewer in the street, it is usually the water company's responsibility.">
+    <path d="M56 76 L146 28 L236 76" class="gf-roof"/>
+    <rect x="72" y="76" width="148" height="72" class="gf-wall"/>
+    <text x="146" y="118" class="fb-label" text-anchor="middle">Your home</text>
+    <path d="M376 76 L466 28 L556 76" class="gf-roof"/>
+    <rect x="392" y="76" width="148" height="72" class="gf-wall"/>
+    <text x="466" y="118" class="fb-label" text-anchor="middle">Neighbour</text>
+    <path d="M312 60 V188" class="dg-line"/>
+    <path d="M24 238 H616" class="dg-line"/>
+    <path d="M146 148 V196 H312" class="dg-flash"/>
+    <path d="M466 148 V196 H312" class="dg-flash"/>
+    <path d="M312 196 V276" class="dg-deck"/>
+    <circle cx="312" cy="196" r="7" class="fb-test"/>
+    <path d="M30 276 H610" class="dg-pipe"/>
+    <text x="134" y="174" class="fb-label fb-warn" text-anchor="end">Own drain</text>
+    <text x="134" y="191" class="fb-small" text-anchor="end">(usually yours)</text>
+    <text x="478" y="174" class="fb-label fb-warn" text-anchor="start">Own drain</text>
+    <text x="478" y="191" class="fb-small" text-anchor="start">(neighbour's)</text>
+    <text x="328" y="220" class="fb-label" text-anchor="start">Shared pipe</text>
+    <text x="30" y="230" class="fb-small" text-anchor="start">Property boundary</text>
+    <text x="30" y="298" class="fb-small" text-anchor="start">Public sewer (outside your boundary)</text>
+    <path d="M30 322 h28" class="dg-flash"/>
+    <text x="66" y="326" class="fb-small">Drain for your home only, inside your boundary: usually yours</text>
+    <path d="M30 344 h28" class="dg-deck"/>
+    <text x="66" y="348" class="fb-small">Shared pipe and public sewer: usually the water company's</text>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}Some private drainage systems are exceptions. Ask your water company before paying anyone.</p>
+</figure>`;
+}
+
 // Two plastic gutter sections meeting in a union bracket with a rubber seal.
 function gutterJointVisual() {
   return `<figure class="visual visual--plain"><figcaption>Where a plastic gutter joint leaks</figcaption>
@@ -2967,6 +3000,7 @@ const blogHelpers = {
   fuseBox: fuseBoxVisual,
   gutterFlow: gutterFlowVisual,
   cistern: cisternVisual,
+  drainMap: drainMapVisual,
   gutterJoint: gutterJointVisual,
   garageRoof: garageRoofVisual,
   roofLeak: roofLeakVisual,
