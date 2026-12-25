@@ -2778,6 +2778,44 @@ function fuseBoxVisual() {
 </figure>`;
 }
 
+// Three small radiators showing cold at top (air), cold at bottom (sludge) and cold all over (valve).
+function radiatorColdVisual() {
+  const radFrame = (x, valveClass = 'dg-bracket') =>
+    `<rect x="${x}" y="58" width="152" height="106" rx="8" class="fb-box"/><rect x="${x + 148}" y="66" width="8" height="10" rx="2" class="dg-bracket"/><rect x="${x - 10}" y="144" width="12" height="14" rx="2" class="${valveClass}"/><rect x="${x + 150}" y="144" width="12" height="14" rx="2" class="dg-bracket"/><path d="M${x - 4} 158 v18 M${x + 156} 158 v18" class="dg-felt"/>`;
+  return `<figure class="visual visual--plain"><figcaption>What the cold patch on a radiator tells you</figcaption>
+  <div class="fb-wrap"><svg viewBox="0 0 640 264" role="img" aria-label="Three radiators side by side. The first is cold at the top and hot at the bottom, showing trapped air that needs bleeding. The second is hot at the top and cold at the bottom, showing sludge that bleeding will not clear. The third is cold all over, showing a closed or stuck valve or a balancing issue.">
+    <text x="110" y="34" class="fb-label" text-anchor="middle">1. Cold at the top</text>
+    ${radFrame(34)}
+    <rect x="36" y="60" width="148" height="38" rx="6" class="dg-water"/>
+    <rect x="36" y="98" width="148" height="64" rx="4" class="fb-off"/>
+    <text x="110" y="84" class="fb-small" text-anchor="middle">Cold (trapped air)</text>
+    <text x="110" y="135" class="fb-label fb-warn" text-anchor="middle">Hot</text>
+    <text x="110" y="204" class="fb-label" text-anchor="middle">Trapped air</text>
+    <text x="110" y="224" class="fb-small" text-anchor="middle">Bleed the radiator</text>
+    <text x="110" y="242" class="fb-small" text-anchor="middle">with a bleed key</text>
+
+    <text x="320" y="34" class="fb-label" text-anchor="middle">2. Cold at the bottom</text>
+    ${radFrame(244)}
+    <rect x="246" y="60" width="148" height="64" rx="4" class="fb-off"/>
+    <rect x="246" y="124" width="148" height="38" rx="6" class="dg-water"/>
+    <text x="320" y="97" class="fb-label fb-warn" text-anchor="middle">Hot</text>
+    <text x="320" y="148" class="fb-small" text-anchor="middle">Cold (sludge)</text>
+    <text x="320" y="204" class="fb-label" text-anchor="middle">Sludge build-up</text>
+    <text x="320" y="224" class="fb-small" text-anchor="middle">Bleeding won't clear it;</text>
+    <text x="320" y="242" class="fb-small" text-anchor="middle">may need flushing</text>
+
+    <text x="530" y="34" class="fb-label" text-anchor="middle">3. Cold all over</text>
+    ${radFrame(454, 'dg-seal')}
+    <rect x="456" y="60" width="148" height="102" rx="6" class="dg-water"/>
+    <text x="530" y="116" class="fb-label" text-anchor="middle">Cold all over</text>
+    <text x="530" y="204" class="fb-label" text-anchor="middle">Valve or balance</text>
+    <text x="530" y="224" class="fb-small" text-anchor="middle">Closed or stuck valve,</text>
+    <text x="530" y="242" class="fb-small" text-anchor="middle">or needs balancing</text>
+  </svg></div>
+  <p class="visual-note">${icon('shield', 16)}If every radiator is cold, the issue is usually the boiler or controls. Fixmet does not do gas or boiler work.</p>
+</figure>`;
+}
+
 // How rain gets from the roof to the drain, and where a blockage stops it.
 function gutterFlowVisual() {
   return `<figure class="visual visual--plain"><figcaption>Where gutters usually block</figcaption>
@@ -2965,6 +3003,7 @@ const blogHelpers = {
   photo: photoVisual,
   steps: stepsVisual,
   fuseBox: fuseBoxVisual,
+  radiatorCold: radiatorColdVisual,
   gutterFlow: gutterFlowVisual,
   cistern: cisternVisual,
   gutterJoint: gutterJointVisual,
