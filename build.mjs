@@ -208,20 +208,13 @@ const bookedPrice = (trade, job, town) => {
   const r = jobRange(trade, job, town);
   return Math.max(r.typical, Math.min(fromPrice(trade, town), r.high));
 };
-// How a town's prices compare with the rest of the UK for this trade.
-const cityNote = (trade, town) => {
-  const city = cityOf(town);
-  if (!city && !(town && isSoon(town, trade))) return '';
-  if (!city || !town.live) {
-    const level = Math.round(area(town, trade) * 100) - 100;
-    const vs = Math.abs(level) < 3 ? 'about the same as the UK average' : `about ${Math.abs(level)}% ${level > 0 ? 'above' : 'below'} the UK average`;
-    return ` These are expected ${town.name} prices, ${vs}. We'll check them against local firms before we open in ${town.name}.`;
-  }
-  const pct = trade.guideData.cityPercent[city] - 100;
-  const name = PRICE_CITIES[city];
-  if (Math.abs(pct) < 3) return ` ${name} prices are about the same as elsewhere in the UK.`;
-  return ` ${name} ${trade.service} prices are about ${Math.abs(pct)}% ${pct > 0 ? 'higher' : 'lower'} than elsewhere in the UK, in line with local firms.`;
-};
+// Coming-soon towns: say the prices are expected ones. Never turn cityPercent
+// into "x% above or below the UK": it only scales the hourly rate card, and
+// job prices in a city can move the other way.
+const cityNote = (town) =>
+  town && !town.live
+    ? ` These are expected ${town.name} prices. We'll check them against local firms before we open in ${town.name}.`
+    : '';
 const gbp = (n) => `£${n.toLocaleString('en-GB', { maximumFractionDigits: 2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}`;
 // When the price guides were last updated. Never use the build date here: a
 // rebuild doesn't mean the prices were checked again.
@@ -1413,7 +1406,7 @@ ${soon ? '' : trustBar(trade)}
       ${breakdown(trade, town)}
     </div>
     ${guideDetails(trade, town)}
-    <p class="note">${plusParts(trade) ? (soon ? 'Parts and materials are extra.' : 'Parts and materials are added at UK trade prices.') : (soon ? 'Cleaners usually bring their own products.' : 'Cleaners bring their own products; anything special is added to the price before you book.')}${cityNote(trade, town)}${soon ? '' : " There's no booking fee."}</p>
+    <p class="note">${plusParts(trade) ? (soon ? 'Parts and materials are extra.' : 'Parts and materials are added at UK trade prices.') : (soon ? 'Cleaners usually bring their own products.' : 'Cleaners bring their own products; anything special is added to the price before you book.')}${cityNote(town)}${soon ? '' : " There's no booking fee."}</p>
     ${trade.guidePrice && !soon ? `<p class="callout">${icon('clock', 20)}<span>${esc(trade.name)} jobs are hard to price from photos, so these are guide prices. The contractor confirms the price when they see the job, and any change needs your approval.</span></p>` : ''}
     ${!soon && jobPagesFor(trade, town).length ? `<h3 style="margin:32px 0 16px">Popular ${esc(serviceJobs(trade))} in ${esc(emergencyTown.name)}</h3><ul class="chips">${jobPagesFor(trade, town).map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)}</a></li>`).join('')}</ul>` : ''}
     ${!soon && costGuide ? `<p class="callout">${icon('tag', 20)}<span>Price guide: <a href="/blog/${costGuide.slug}/">${esc(withYear(costGuide.title))}</a>, job by job, and what makes a job cost more.</span></p>` : ''}
@@ -1535,7 +1528,7 @@ ${soon ? '' : trustBar(trade)}
 </section>
 <section class="section section--tint" id="prices" aria-labelledby="prices-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">${esc(trade.name)} prices</h2><p class="lead">What most people pay outside London and Cardiff.${cityNote(trade, towns.find((t) => t.slug === 'london'))} Choose your town for local prices.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Prices · checked ${GUIDES_MONTH}</span><h2 id="prices-h">${esc(trade.name)} prices</h2><p class="lead">What most people pay outside London and Cardiff. Choose your town for local prices.</p></div>
     <div class="price-layout">${priceTable(trade, null, 'price-table')}${breakdown(trade, null)}</div>
     ${guideDetails(trade)}
   </div>
@@ -2583,28 +2576,29 @@ ${faqSection(generalFaqs.slice(0, 4), 'Before you get in touch')}`;
 const pctBar = (label, value, max, note = '', strong = false) =>
   `<div class="vbar${strong ? ' vbar--strong' : ''}"><span class="vbar-label">${esc(label)}</span><span class="vbar-track"><span class="vbar-fill" style="width:${Math.round((value / max) * 100)}%"></span></span><span class="vbar-val">${esc(note)}</span></div>`;
 
+// The same jobs in London and Cardiff, from the real job prices. Only whole
+// jobs with a price checked in both cities, so the two columns compare like
+// with like.
 function cityCompareVisual(tradeSlug) {
   const trade = trades.find((t) => t.slug === tradeSlug);
-  const c = trade.guideData.cityPercent;
-  const rows = [
-    ['Cardiff', c.cardiff],
-    ['UK average', 100],
-    ['London', c.london],
-  ];
-  const max = Math.max(...rows.map(([, v]) => v)) * 1.05;
-  const vs = (v) => (v === 100 ? 'baseline' : `${v > 100 ? '+' : '−'}${Math.abs(v - 100)}%`);
-  const cheaper = Math.round((1 - c.cardiff / c.london) * 100);
-  const dearer = Math.round((c.cardiff / c.london - 1) * 100);
-  const compareNote = cheaper > 0
-    ? `Cardiff is about ${cheaper}% cheaper than London`
-    : dearer > 0
-      ? `Cardiff is about ${dearer}% dearer than London`
-      : 'Cardiff is about the same as London';
-  return `<figure class="visual" aria-label="${esc(trade.name)} prices: Cardiff, UK average and London">
-  <figcaption>${esc(cap(trade.service))} prices compared with the UK average</figcaption>
-  ${rows.map(([l, v]) => pctBar(l, v, max, vs(v), l === 'Cardiff' || l === 'London')).join('')}
-  <p class="visual-note">${compareNote} for ${esc(serviceWork(trade))}.</p>
-</figure>`;
+  const rows = trade.jobs
+    .filter((j) => j.cities?.london && j.cities?.cardiff)
+    .slice(0, 8)
+    .map((j) => [j.name, jobPrice(trade, j, LONDON), jobPrice(trade, j, CARDIFF)]);
+  if (!rows.length) throw new Error(`Blog cityCompare: no jobs priced in both cities for ${tradeSlug}`);
+  const count = (test) => rows.filter(([, l, c]) => test(c / l)).length;
+  // Within 3% counts as about the same.
+  const parts = [
+    [count((r) => r < 0.97), 'cheaper in Cardiff'],
+    [count((r) => r > 1.03), 'cheaper in London'],
+    [count((r) => r >= 0.97 && r <= 1.03), 'about the same in both'],
+  ].filter(([n]) => n);
+  const note = parts.length === 1
+    ? `All ${rows.length} of these jobs are ${parts[0][1]}.`
+    : `Of these ${rows.length} jobs, ${parts.map(([n, label]) => `${n} ${n === 1 ? 'is' : 'are'} ${label}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
+  return `<div class="panel"><table class="prices"><caption class="sr-only">Typical ${esc(trade.service)} prices in London and Cardiff</caption><thead><tr><th scope="col">Job</th><th scope="col">London</th><th scope="col">Cardiff</th></tr></thead><tbody>${rows
+    .map(([name, l, c]) => `<tr><td>${esc(name)}</td><td>${gbp(l)}</td><td>${gbp(c)}</td></tr>`)
+    .join('')}</tbody></table></div><p class="note">${note} These are Fixmet's typical prices for a booked weekday, 08:00 to 18:00.</p>`;
 }
 
 function upliftsVisual() {

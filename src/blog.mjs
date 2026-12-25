@@ -200,8 +200,7 @@ ${h.prices('plumber', 'london')}
 <p>Prices are for weekdays and Saturdays, 08:00 to 18:00, before parts. Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. If you need someone straight away, an instant job costs ${h.instantIn('plumbing', 'london') - 100}% more than booking a time.</p>
 <h2>How do London prices compare with Cardiff?</h2>
 ${h.cityCompare('plumber')}
-<p>London plumbing costs about 10% more than the UK average, mostly because of travel, parking and congestion charges. In Cardiff the same jobs are about 5% below the UK average:</p>
-${h.prices('plumber', 'cardiff', ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'fit-radiator'])}
+<p>For full Cardiff price ranges, see <a href="/blog/plumber-cost-cardiff/">plumber prices in Cardiff</a>.</p>
 <h2>What makes a plumbing job cost more?</h2>
 <ul>
 <li><strong>Access.</strong> A leak behind tiles, under floorboards or in a ceiling takes longer to reach than one under the sink.</li>
@@ -360,10 +359,11 @@ ${h.prices('electrician', 'cardiff', ['eicr-flat', 'eicr', 'fuse-box'])}
     image: { eyebrow: 'Prices · Cardiff', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in Cardiff' },
     body: (h) => `
 <p>Most small electrical jobs in Cardiff cost about <strong>£70 to £130</strong> at local firms. With Fixmet, the minimum price for a booked electrical job in Cardiff is ${h.from('electrician', 'cardiff')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price always sits inside the range for the job in the table below.</p>
-${h.cityCompare('electrician')}
 <h2>Electrician prices in Cardiff, job by job</h2>
 ${h.prices('electrician', 'cardiff', ['socket-switch', 'light-fitting', 'tripping-fuse', 'new-socket', 'eicr-flat', 'eicr', 'fuse-box', 'ev-charger'])}
 <p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instantIn('electrician', 'cardiff') - 100}% more. These don't stack: out of hours you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
+<h2>How do Cardiff prices compare with London?</h2>
+${h.cityCompare('electrician')}
 <h2>How much is an electrician per hour and per day in Cardiff?</h2>
 <p>Cardiff electricians typically charge about <strong>£35 to £85 an hour</strong> and <strong>£240 to £390 a day</strong> before materials. With Fixmet, the Cardiff electrical rate is ${h.rate('electrician', 'cardiff')} an hour and a full 8-hour day works out at ${h.day('electrician', 'cardiff')}, but most jobs, like an EICR ({job:electrician/eicr/cardiff}) or a new fuse box ({job:electrician/fuse-box/cardiff}), have one fixed price.</p>
 <h2>What makes an electrical job cost more?</h2>
@@ -935,7 +935,7 @@ ${h.prices('removals', 'london', ['few-items', 'move-1bed', 'move-2bed', 'move-3
 ${h.uplifts()}
 <h2>The same job, three ways</h2>
 ${h.emergencyTable('plumber', ['fix-leak', 'unblock-drain', 'burst-pipe'], ['london', 'cardiff'])}
-<p>Out of hours, the extras don't stack: you pay whichever is higher, the instant charge or the time-of-day rate, so an instant job at night costs the same as booking a night slot. You see the exact price in the app before anyone is sent. Plumbing in Cardiff is typically about 14% cheaper than in London, though a few jobs, like unblocking a toilet, cost a little more there.</p>
+<p>Out of hours, the extras don't stack: you pay whichever is higher, the instant charge or the time-of-day rate, so an instant job at night costs the same as booking a night slot. You see the exact price in the app before anyone is sent. Some plumbing jobs cost less in Cardiff than in London and others cost a little more, so compare your own job.</p>
 <h2>When is it a real emergency?</h2>
 <p>Call someone now if:</p>
 <ul>
