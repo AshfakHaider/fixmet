@@ -18,6 +18,179 @@
  */
 export const posts = [
   {
+    slug: 'electrician-prices-uk',
+    cardPhoto: 'electrician-socket',
+    seoTitle: 'Electrician cost UK ({YEAR} price list & rates) | Fixmet',
+    seoDescription: 'UK electrician prices for {YEAR}: hourly and day rates, sockets, EICRs and fuse boxes, plus out-of-hours costs in London, Cardiff and Birmingham.',
+    title: 'How much does an electrician cost in the UK? ({YEAR} price list)',
+    description: 'UK electrician prices for {YEAR}, job by job: sockets, lights, tripping fuses, EICRs, fuse boxes and EV chargers, plus hourly and day rates across London, Cardiff and Birmingham.',
+    date: '2027-01-05',
+    trade: 'electrician',
+    priceCheck: true,
+    image: { eyebrow: 'Prices · UK', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in the UK' },
+    body: (h) => `
+<p>Replacing a socket or light switch in the UK typically costs about <strong>{job:electrician/socket-switch/cardiff} in Cardiff</strong>, <strong>{job:electrician/socket-switch/birmingham} in Birmingham</strong> and <strong>{job:electrician/socket-switch/london} in London and Croydon</strong>, while a 2–3 bed EICR is typically {job:electrician/eicr/london} to {job:electrician/eicr/cardiff}. With Fixmet, the minimum for a booked weekday electrical job is ${h.from('electrician', 'cardiff')} in Cardiff and Birmingham and ${h.from('electrician', 'london')} in London and Croydon, covering the visit and first hour.</p>
+<p>All figures below are for a <strong>booked weekday or Saturday, 08:00 to 18:00</strong>, for labour. Parts and materials are added at trade prices unless noted, and Fixmet shows one fixed price in the app before you book. Fixmet takes electrical bookings in London, Croydon, Cardiff and Birmingham (Sheffield is plumbing only so far). Elsewhere in the UK, use these prices as a guide to what local firms charge.</p>
+<h2>Electrician hourly rates and day rates in the UK ({YEAR})</h2>
+<p>Many UK electricians quote by the hour or a full 8-hour day for open-ended fault-finding or larger rewires, and a fixed price for standard household jobs. Most everyday repairs take one to two hours, so you rarely need a full day rate.</p>
+<div class="panel"><table class="prices prices--job"><caption class="sr-only">Fixmet electrician minimum, hourly and 8-hour day rates across UK cities</caption><thead><tr><th scope="col">City</th><th scope="col">Minimum booked job</th><th scope="col">Hourly rate</th><th scope="col">Full 8-hour day</th></tr></thead><tbody>
+<tr><td>London &amp; Croydon</td><td class="range">${h.from('electrician', 'london')}</td><td class="range">${h.rate('electrician', 'london')}/h</td><td class="range">${h.day('electrician', 'london')}</td></tr>
+<tr><td>Cardiff</td><td class="range">${h.from('electrician', 'cardiff')}</td><td class="range">${h.rate('electrician', 'cardiff')}/h</td><td class="range">${h.day('electrician', 'cardiff')}</td></tr>
+<tr><td>Birmingham</td><td class="range">${h.from('electrician', 'birmingham')}</td><td class="range">${h.rate('electrician', 'birmingham')}/h</td><td class="range">${h.day('electrician', 'birmingham')}</td></tr>
+</tbody></table></div>
+<p class="note">Fixmet's booked weekday rates (08:00 to 18:00), labour only. The minimum booked job covers the visit and first hour; the day figure is 8 hours plus call-out. Croydon uses London prices. With Fixmet you pay one fixed price per job rather than by the hour.</p>
+<h2>UK electrician price list, job by job</h2>
+<p>These are Fixmet's typical booked daytime prices for common home electrical jobs across our live electrical cities:</p>
+<div class="panel"><table class="prices prices--job"><caption class="sr-only">Typical UK electrician job prices across London, Cardiff and Birmingham</caption><thead><tr><th scope="col">Job</th><th scope="col">London &amp; Croydon</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th></tr></thead><tbody>
+<tr><td>Replace a socket or light switch</td><td class="range">{job:electrician/socket-switch/london}</td><td class="range">{job:electrician/socket-switch/cardiff}</td><td class="range">{job:electrician/socket-switch/birmingham}</td></tr>
+<tr><td>Replace a light fitting (fitting supplied)</td><td class="range">{job:electrician/light-fitting/london}</td><td class="range">{job:electrician/light-fitting/cardiff}</td><td class="range">{job:electrician/light-fitting/birmingham}</td></tr>
+<tr><td>Find and fix a tripping fuse</td><td class="range">{job:electrician/tripping-fuse/london}</td><td class="range">{job:electrician/tripping-fuse/cardiff}</td><td class="range">{job:electrician/tripping-fuse/birmingham}</td></tr>
+<tr><td>Add a new socket</td><td class="range">{job:electrician/new-socket/london}</td><td class="range">{job:electrician/new-socket/cardiff}</td><td class="range">{job:electrician/new-socket/birmingham}</td></tr>
+<tr><td>EICR, studio or 1-bed flat</td><td class="range">{job:electrician/eicr-flat/london}</td><td class="range">{job:electrician/eicr-flat/cardiff}</td><td class="range">{job:electrician/eicr-flat/birmingham}</td></tr>
+<tr><td>EICR, 2–3 bed home</td><td class="range">{job:electrician/eicr/london}</td><td class="range">{job:electrician/eicr/cardiff}</td><td class="range">{job:electrician/eicr/birmingham}</td></tr>
+<tr><td>Replace a fuse box (consumer unit)</td><td class="range">{job:electrician/fuse-box/london}</td><td class="range">{job:electrician/fuse-box/cardiff}</td><td class="range">{job:electrician/fuse-box/birmingham}</td></tr>
+<tr><td>Install an EV charger (charger included)</td><td class="range">{job:electrician/ev-charger/london}</td><td class="range">{job:electrician/ev-charger/cardiff}</td><td class="range">{job:electrician/ev-charger/birmingham}</td></tr>
+</tbody></table></div>
+<p class="note">Typical booked weekday and Saturday prices (08:00 to 18:00), including labour, testing and Part P certification for notifiable work. Fittings, switches, cable, fuse boxes and remedial repairs found during an EICR are extra (added at trade prices). Your exact fixed price is shown in the app before you book.</p>
+<p>Want to see your own price? Send a few photos in the app via our <a href="/electrician/">electricians</a> page, or read <a href="/pricing/">how Fixmet pricing works</a>.</p>
+<h2>Evening, Sunday, night and emergency electrician prices</h2>
+<p>Electrical work costs more out of hours and for urgent instant jobs. Evenings (18:00 to 22:00) cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights (22:00 to 08:00) and bank holidays ${h.t.night - 100}% more. An instant job, offered to available electricians nearby straight away, costs ${h.instantIn('electrician', 'london') - 100}% more in London, Croydon and Birmingham, and ${h.instantIn('electrician', 'cardiff') - 100}% more in Cardiff.</p>
+${h.uplifts()}
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">Out-of-hours and instant electrical pricing uplifts</caption><thead><tr><th scope="col">Time or booking type</th><th scope="col">Extra on daytime price</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><td>Weekday or Saturday, 08:00–18:00 (booked)</td><td>Standard price</td><td>Base daytime rate</td></tr>
+<tr><td>Instant job (offered straight away)</td><td>+${h.instantIn('electrician', 'london') - 100}% (London, Croydon, Birmingham) / +${h.instantIn('electrician', 'cardiff') - 100}% (Cardiff)</td><td>Does not stack out of hours</td></tr>
+<tr><td>Sunday (08:00–18:00)</td><td>+${h.t.sunday - 100}%</td><td>Does not stack with instant</td></tr>
+<tr><td>Evening (18:00–22:00)</td><td>+${h.t.evening - 100}%</td><td>Does not stack with instant</td></tr>
+<tr><td>Night (22:00–08:00) &amp; bank holidays</td><td>+${h.t.night - 100}%</td><td>Does not stack with instant</td></tr>
+</tbody></table></div>
+<p class="note">Extras do not stack: you pay whichever is higher, so an instant job at night costs the same as booking a night slot.</p>
+<h2>How electrician prices compare across UK cities</h2>
+<p>Prices vary from city to city, mainly because of travel time, paid parking and the age of local housing:</p>
+<ul>
+<li><strong>London and Croydon:</strong> higher minimum and job prices on most electrical work because of traffic, paid parking, congestion charges and older Victorian or Edwardian conversions. Croydon uses London prices. See <a href="/blog/electrician-cost-london/">electrician prices in London</a>.</li>
+<li><strong>Cardiff:</strong> lower typical prices on small jobs like socket swaps and consumer units, though older terraces in Roath, Cathays and Canton and shared student homes can still uncover extra wiring fixes. See <a href="/blog/electrician-cost-cardiff/">electrician prices in Cardiff</a>.</li>
+<li><strong>Birmingham:</strong> the same hourly rate as Cardiff, with most job prices sitting close to Cardiff and below London. Larger shared houses around Selly Oak and period terraces often have more circuits to test. See <a href="/blog/electrician-cost-birmingham/">electrician prices in Birmingham</a>.</li>
+<li><strong>Sheffield and the rest of the UK:</strong> Fixmet is open for plumbing only in Sheffield so far, not electrical bookings. If you live in Sheffield or outside London, Croydon, Cardiff and Birmingham, use the figures above as a guide to what local firms charge. You can also compare all 12 trades in our <a href="/blog/uk-home-repair-price-index-2026/">UK Home Repair Price Index</a>.</li>
+</ul>
+<h2>What makes an electrical job cost more?</h2>
+<ul>
+<li><strong>Tracing a tripping fault.</strong> An intermittent trip can take minutes or hours to pin down depending on how many circuits and appliances are involved. Read <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a> before you book.</li>
+<li><strong>Chasing cables into walls.</strong> Sinking cable into solid brick or plaster takes longer than surface trunking, and making good plaster or paint afterwards isn't included.</li>
+<li><strong>Notifiable work and certificates.</strong> Replacing a consumer unit, adding a new circuit or working in a bathroom needs testing and Building Regulations notification, which is built into those job prices.</li>
+<li><strong>Older wiring and EICR repairs.</strong> Period homes with old wiring or no earth can turn up faults during testing. An EICR price covers the test and report only; repairs for C1 or C2 faults are priced separately. See our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a>.</li>
+<li><strong>Parts and access.</strong> Sockets, fittings, cable and consumer units are added at trade prices. High ceilings or awkward access add time. With Fixmet, anything extra needs your approval before work goes ahead.</li>
+</ul>
+<h2>Part P rules and choosing a registered electrician</h2>
+<p>Consumer units (fuse boxes), EICRs, new circuits and most electrical work in bathrooms must be done by a qualified, registered electrician. In England (and Wales), work such as a new consumer unit or new circuit is notifiable under Part P of the Building Regulations and must be tested and certified.</p>
+<p>Before work starts, ask whether the electrician is registered with a Competent Person Scheme such as NICEIC or NAPIT, which lets them self-certify notifiable work. Look up their registration directly on the scheme's official website and ask for proof of public liability insurance. In the Fixmet app you can see the contractor's rating and any reviews before they arrive, plus one fixed price upfront, but still confirm scheme registration and insurance for the work you need.</p>
+<h2>How to avoid surprise bills</h2>
+<ol>
+<li>Send clear photos before anyone comes, including the socket or fitting, the wall and a closed-cover photo of your fuse box.</li>
+<li>Ask for one fixed price for the whole job rather than a vague "from" quote or an open-ended hourly rate.</li>
+<li>Agree upfront that any extra fault or part found on the day needs your approval before it is added.</li>
+<li>Pay when the work is finished and tested, and keep any Part P or EICR paperwork for your records.</li>
+</ol>
+<p>With Fixmet, add a few photos or a short description in the app to see one fixed price before you book. Any change on the day needs your approval, and your card is only charged once the work is done. Book an <a href="/electrician/">electrician</a> in <a href="/electrician/london/">London</a>, <a href="/electrician/croydon/">Croydon</a>, <a href="/electrician/cardiff/">Cardiff</a> or <a href="/electrician/birmingham/">Birmingham</a>, book an EICR in <a href="/electrician/london/eicr/">London</a>, <a href="/electrician/cardiff/eicr/">Cardiff</a> or <a href="/electrician/birmingham/eicr/">Birmingham</a>, or for urgent faults see an <a href="/emergency-electrician/london/">emergency electrician in London</a>, <a href="/emergency-electrician/cardiff/">Cardiff</a> or <a href="/emergency-electrician/birmingham/">Birmingham</a>.</p>`,
+    faqs: [
+      ['How much does an electrician charge per hour in the UK?', 'Local firms typically charge about £45–£95 an hour in London (the first hour often costs £85–£140) and £35–£85 an hour in Cardiff. With Fixmet you see one fixed price for the job in the app before you book rather than paying an open-ended hourly rate.'],
+      ['How much is an electrician per day?', 'Local firms typically charge about £330–£465 a day in London and £240–£390 a day in Cardiff before materials. Most home electrical repairs take one to two hours, so a fixed job price applies instead of a full day rate.'],
+      ['Is there a minimum charge or call-out fee?', 'With Fixmet, the minimum booked weekday price covers the visit and the first hour, with no separate surprise call-out fee added on top. Small jobs like swapping a socket or light fitting often sit close to the minimum, and you see the exact price before you book.'],
+      ['How much does an EICR certificate cost in the UK?', 'With Fixmet, an EICR for a studio or 1-bed flat is typically about {job:electrician/eicr-flat/london} in London and Birmingham and {job:electrician/eicr-flat/cardiff} in Cardiff. For a 2–3 bed home it is typically {job:electrician/eicr/london} in London and Birmingham and {job:electrician/eicr/cardiff} in Cardiff. Any C1 or C2 repairs found are priced separately and need your approval first.'],
+      ['How much does it cost to replace a consumer unit (fuse box)?', 'Typically about {job:electrician/fuse-box/london} in London and Croydon, {job:electrician/fuse-box/cardiff} in Cardiff and {job:electrician/fuse-box/birmingham} in Birmingham, including testing and Part P certification. Extra repairs on older circuits are priced separately.'],
+      ['Do electricians cost more in the evening, on Sundays or for urgent jobs?', 'Yes. Evenings (18:00 to 22:00) cost 35% more, Sundays 20% more, and nights (22:00 to 08:00) and bank holidays 75% more. An instant job costs 10% more in London, Croydon and Birmingham and 15% more in Cardiff. Extras do not stack: you pay whichever is higher.'],
+    ],
+  },
+  {
+    slug: 'plumber-prices-uk',
+    cardPhoto: 'ai-plumber-sink',
+    seoTitle: 'Plumber cost UK ({YEAR} price list & hourly rates) | Fixmet',
+    seoDescription: 'UK plumber prices for {YEAR}: hourly and day rates, leaks, blocked drains, toilets, taps and radiators across London, Cardiff, Birmingham and Sheffield.',
+    title: 'How much does a plumber cost in the UK? ({YEAR} price list)',
+    description: 'UK plumber prices for {YEAR}, job by job: leaks, burst pipes, blocked sinks and toilets, taps, radiators and outside drains, plus hourly and day rates across London, Cardiff, Birmingham and Sheffield.',
+    date: '2027-01-05',
+    trade: 'plumber',
+    priceCheck: true,
+    image: { eyebrow: 'Prices · UK', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in the UK' },
+    body: (h) => `
+<p>Fixing a visible water leak in the UK typically costs about <strong>{job:plumber/fix-leak/sheffield} in Sheffield</strong>, <strong>{job:plumber/fix-leak/london} in London and Croydon</strong>, <strong>{job:plumber/fix-leak/birmingham} in Birmingham</strong> and <strong>{job:plumber/fix-leak/cardiff} in Cardiff</strong>, while clearing a blocked sink or toilet is typically {job:plumber/unblock-drain/sheffield} to {job:plumber/unblock-drain/cardiff}. With Fixmet, the minimum for a booked weekday plumbing job is ${h.from('plumber', 'cardiff')} in Cardiff, ${h.from('plumber', 'sheffield')} in Sheffield, ${h.from('plumber', 'birmingham')} in Birmingham and ${h.from('plumber', 'london')} in London and Croydon, covering the visit and first hour.</p>
+<p>All figures below are for a <strong>booked weekday or Saturday, 08:00 to 18:00</strong>, for labour. Parts are added at trade prices unless noted, and Fixmet shows one fixed price in the app before you book. Fixmet takes plumbing bookings in London, Croydon, Cardiff, Birmingham and Sheffield. Elsewhere in the UK, use these figures as a guide to what local firms charge. Fixmet doesn't do gas or boiler work, which by law needs a Gas Safe registered engineer.</p>
+<h2>Plumber hourly rates and day rates in the UK ({YEAR})</h2>
+<p>Plumbers often price open-ended work by the hour or a full 8-hour day, and standard repairs as a set job price. Because most household plumbing fixes take one to two hours, a fixed job price is usually easier to budget for than an open-ended clock.</p>
+<div class="panel"><table class="prices prices--job"><caption class="sr-only">Fixmet plumber minimum, hourly and 8-hour day rates across 4 UK cities</caption><thead><tr><th scope="col">City</th><th scope="col">Minimum booked job</th><th scope="col">Hourly rate</th><th scope="col">Full 8-hour day</th></tr></thead><tbody>
+<tr><td>London &amp; Croydon</td><td class="range">${h.from('plumber', 'london')}</td><td class="range">${h.rate('plumber', 'london')}/h</td><td class="range">${h.day('plumber', 'london')}</td></tr>
+<tr><td>Cardiff</td><td class="range">${h.from('plumber', 'cardiff')}</td><td class="range">${h.rate('plumber', 'cardiff')}/h</td><td class="range">${h.day('plumber', 'cardiff')}</td></tr>
+<tr><td>Birmingham</td><td class="range">${h.from('plumber', 'birmingham')}</td><td class="range">${h.rate('plumber', 'birmingham')}/h</td><td class="range">${h.day('plumber', 'birmingham')}</td></tr>
+<tr><td>Sheffield</td><td class="range">${h.from('plumber', 'sheffield')}</td><td class="range">${h.rate('plumber', 'sheffield')}/h</td><td class="range">${h.day('plumber', 'sheffield')}</td></tr>
+</tbody></table></div>
+<p class="note">Fixmet's booked weekday rates (08:00 to 18:00), labour only. The minimum booked job covers the visit and first hour; the day figure is 8 hours plus call-out. Croydon uses London prices. With Fixmet you pay one fixed price per job rather than by the hour.</p>
+<h2>UK plumber price list, job by job</h2>
+<p>Here are Fixmet's typical booked daytime prices for common plumbing jobs across London and Croydon, Cardiff, Birmingham and Sheffield:</p>
+<div class="panel"><table class="prices prices--job"><caption class="sr-only">Typical UK plumber job prices across London, Cardiff, Birmingham and Sheffield</caption><thead><tr><th scope="col">Job</th><th scope="col">London &amp; Croydon</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield</th></tr></thead><tbody>
+<tr><td>Fix a visible leak (pipe, tap or under sink)</td><td class="range">{job:plumber/fix-leak/london}</td><td class="range">{job:plumber/fix-leak/cardiff}</td><td class="range">{job:plumber/fix-leak/birmingham}</td><td class="range">{job:plumber/fix-leak/sheffield}</td></tr>
+<tr><td>Unblock a sink, bath, shower or toilet</td><td class="range">{job:plumber/unblock-drain/london}</td><td class="range">{job:plumber/unblock-drain/cardiff}</td><td class="range">{job:plumber/unblock-drain/birmingham}</td><td class="range">{job:plumber/unblock-drain/sheffield}</td></tr>
+<tr><td>Fix a running or leaking toilet</td><td class="range">{job:plumber/toilet-repair/london}</td><td class="range">{job:plumber/toilet-repair/cardiff}</td><td class="range">{job:plumber/toilet-repair/birmingham}</td><td class="range">{job:plumber/toilet-repair/sheffield}</td></tr>
+<tr><td>Replace a kitchen or bathroom tap (labour)</td><td class="range">{job:plumber/replace-tap/london}</td><td class="range">{job:plumber/replace-tap/cardiff}</td><td class="range">{job:plumber/replace-tap/birmingham}</td><td class="range">{job:plumber/replace-tap/sheffield}</td></tr>
+<tr><td>Repair a burst pipe</td><td class="range">{job:plumber/burst-pipe/london}</td><td class="range">{job:plumber/burst-pipe/cardiff}</td><td class="range">{job:plumber/burst-pipe/birmingham}</td><td class="range">{job:plumber/burst-pipe/sheffield}</td></tr>
+<tr><td>Replace a stopcock</td><td class="range">{job:plumber/stopcock/london}</td><td class="range">{job:plumber/stopcock/cardiff}</td><td class="range">{job:plumber/stopcock/birmingham}</td><td class="range">{job:plumber/stopcock/sheffield}</td></tr>
+<tr><td>Fit an outside tap</td><td class="range">{job:plumber/outside-tap/london}</td><td class="range">{job:plumber/outside-tap/cardiff}</td><td class="range">{job:plumber/outside-tap/birmingham}</td><td class="range">{job:plumber/outside-tap/sheffield}</td></tr>
+<tr><td>Unblock an outside drain</td><td class="range">{job:plumber/external-drain/london}</td><td class="range">{job:plumber/external-drain/cardiff}</td><td class="range">{job:plumber/external-drain/birmingham}</td><td class="range">{job:plumber/external-drain/sheffield}</td></tr>
+<tr><td>Fit a radiator</td><td class="range">{job:plumber/fit-radiator/london}</td><td class="range">{job:plumber/fit-radiator/cardiff}</td><td class="range">{job:plumber/fit-radiator/birmingham}</td><td class="range">{job:plumber/fit-radiator/sheffield}</td></tr>
+<tr><td>Find a hidden leak (trace and access)</td><td class="range">{job:plumber/leak-detection/london}</td><td class="range">{job:plumber/leak-detection/cardiff}</td><td class="range">{job:plumber/leak-detection/birmingham}</td><td class="range">{job:plumber/leak-detection/sheffield}</td></tr>
+<tr><td>CCTV drain survey</td><td class="range">{job:plumber/drain-cctv/london}</td><td class="range">{job:plumber/drain-cctv/cardiff}</td><td class="range">{job:plumber/drain-cctv/birmingham}</td><td class="range">{job:plumber/drain-cctv/sheffield}</td></tr>
+<tr><td>Power flush the heating system</td><td class="range">{job:plumber/power-flush/london}</td><td class="range">{job:plumber/power-flush/cardiff}</td><td class="range">{job:plumber/power-flush/birmingham}</td><td class="range">{job:plumber/power-flush/sheffield}</td></tr>
+</tbody></table></div>
+<p class="note">Typical booked weekday and Saturday prices (08:00 to 18:00). Covers labour, local travel, small fittings (washers, olives, PTFE) and testing for leaks. New taps, toilets, radiators, valves and making good tiles or plaster are extra. Your exact fixed price is shown in the app before you book.</p>
+<p>Ready to price your job? Start on our <a href="/plumber/">plumbers</a> page, or see <a href="/pricing/">how Fixmet pricing works</a>.</p>
+<h2>Evening, Sunday, night and emergency plumber prices</h2>
+<p>Plumbing costs more out of hours and for urgent instant call-outs. Evenings (18:00 to 22:00) add ${h.t.evening - 100}%, Sundays add ${h.t.sunday - 100}%, and nights (22:00 to 08:00) and bank holidays add ${h.t.night - 100}%. An instant job, offered to available plumbers nearby straight away, adds ${h.instantIn('plumbing', 'london') - 100}% in London, Croydon and Sheffield, ${h.instantIn('plumbing', 'birmingham') - 100}% in Birmingham and ${h.instantIn('plumbing', 'cardiff') - 100}% in Cardiff.</p>
+${h.uplifts()}
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">Out-of-hours and instant plumbing pricing uplifts</caption><thead><tr><th scope="col">Time or booking type</th><th scope="col">Extra on daytime price</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><td>Weekday or Saturday, 08:00–18:00 (booked)</td><td>Standard price</td><td>Base daytime rate</td></tr>
+<tr><td>Instant job (offered straight away)</td><td>+${h.instantIn('plumbing', 'london') - 100}% (London, Croydon, Sheffield) / +${h.instantIn('plumbing', 'birmingham') - 100}% (Birmingham) / +${h.instantIn('plumbing', 'cardiff') - 100}% (Cardiff)</td><td>Does not stack out of hours</td></tr>
+<tr><td>Sunday (08:00–18:00)</td><td>+${h.t.sunday - 100}%</td><td>Does not stack with instant</td></tr>
+<tr><td>Evening (18:00–22:00)</td><td>+${h.t.evening - 100}%</td><td>Does not stack with instant</td></tr>
+<tr><td>Night (22:00–08:00) &amp; bank holidays</td><td>+${h.t.night - 100}%</td><td>Does not stack with instant</td></tr>
+</tbody></table></div>
+<p class="note">Extras do not stack: out of hours you pay whichever is higher, so an instant job at night costs the same as a booked night slot. Read our guide to <a href="/blog/emergency-plumber-vs-booking-ahead/">emergency plumber vs booking ahead</a> to see when a leak can safely wait.</p>
+<h2>How plumber prices compare across UK cities</h2>
+${h.cityCompare('plumber')}
+<ul>
+<li><strong>London and Croydon:</strong> higher on bigger jobs such as fitting a radiator, unblocking an outside drain or tracing a hidden leak, reflecting travel time, paid parking, congestion charges and hard water limescale. Croydon uses London prices. See <a href="/blog/plumber-cost-london/">plumber prices in London</a> and <a href="/blog/plumber-cost-croydon/">plumber prices in Croydon</a>.</li>
+<li><strong>Cardiff:</strong> lower minimum charge and lower typical prices on bigger jobs like radiators and outside drains, though a few quick repairs like a visible leak or blocked sink sit slightly higher locally. See <a href="/blog/plumber-cost-cardiff/">plumber prices in Cardiff</a>.</li>
+<li><strong>Birmingham:</strong> the same hourly rate as Cardiff, with most job prices sitting between Sheffield and London. Older Victorian cellars, lead or iron pipework and shared terrace drains are common local factors. See <a href="/blog/plumber-cost-birmingham/">plumber prices in Birmingham</a>.</li>
+<li><strong>Sheffield:</strong> the lowest prices across our live cities for plumbing, including leaks, burst pipes and blocked drains. Hillside terraces, cellar stopcocks and winter frost splits are common jobs. Fixmet is open for plumbing only in Sheffield so far. See <a href="/blog/plumber-cost-sheffield/">plumber prices in Sheffield</a>, or compare all 12 trades in our <a href="/blog/uk-home-repair-price-index-2026/">UK Home Repair Price Index</a>.</li>
+</ul>
+<p>Outside London, Croydon, Cardiff, Birmingham and Sheffield, Fixmet does not take bookings yet, so treat these figures as a guide to what local firms charge.</p>
+<h2>What makes a plumbing job cost more?</h2>
+<ul>
+<li><strong>Access.</strong> A pipe behind tiles, under floorboards, in a ceiling or inside a boxed-in concealed cistern takes longer to reach than a joint under the kitchen sink.</li>
+<li><strong>Hidden vs visible leaks.</strong> Tightening or replacing a visible leaking joint is a quick job, whereas tracing an unseen leak behind walls or floors can need specialist equipment. See <a href="/blog/hidden-water-leak/">how to check for a hidden water leak</a>.</li>
+<li><strong>Old or frozen pipework.</strong> Seized stopcocks, old lead or corroded iron pipes and split frozen pipes often need sections replaced rather than a simple seal. Read <a href="/blog/frozen-pipes-prevent-and-thaw/">how to stop pipes freezing</a> and <a href="/blog/burst-pipe-what-to-do/">what to do if a pipe bursts</a>.</li>
+<li><strong>Parts and materials.</strong> New taps, cistern valves, radiators and pipe are extra, added at trade prices. With Fixmet, anything extra needs your approval first.</li>
+<li><strong>Timing and parking.</strong> Evening, Sunday, night and instant jobs cost more, and city-centre parking or congestion charges can add to local firms' bills.</li>
+</ul>
+<h2>Gas and boiler work: who to call instead</h2>
+<p>Fixmet doesn't do gas or boiler work. By law, any work on boilers, gas fires, gas hobs or gas pipes must be done by a Gas Safe registered engineer. If you smell gas, leave the home, don't touch light switches and call the National Gas Emergency Service on 0800 111 999.</p>
+<p>A Fixmet plumber covers water-side plumbing jobs: leaks, burst pipes, blocked sinks and drains, running or leaking toilets (see <a href="/blog/toilet-running-leaking-or-blocked/">toilet repairs</a>), dripping taps (see <a href="/blog/dripping-tap-fix-or-replace/">fix or replace a dripping tap</a>), stopcocks, outside taps and radiators.</p>
+<h2>How to avoid surprise bills</h2>
+<ol>
+<li>Take clear photos before anyone comes, including under the sink, inside the cistern and the pipes around the problem.</li>
+<li>Ask whether the price is fixed for the job or a "from" hourly rate with no cap.</li>
+<li>Agree upfront that any extra work or part found on the day needs your approval before it starts.</li>
+<li>Check whether the fault is yours or the water company's: if the whole street has no water or several houses have backed-up drains, call your water company first.</li>
+<li>Pay once the work is finished and tested for leaks.</li>
+</ol>
+<p>With Fixmet, send a few photos or a short description in the app to see one fixed price before you book. Any change on the day needs your approval, and your card is only charged once the work is finished. Book a <a href="/plumber/">plumber</a> in <a href="/plumber/london/">London</a>, <a href="/plumber/croydon/">Croydon</a>, <a href="/plumber/cardiff/">Cardiff</a>, <a href="/plumber/birmingham/">Birmingham</a> or <a href="/plumber/sheffield/">Sheffield</a>, or for an urgent leak see an <a href="/emergency-plumber/london/">emergency plumber in London</a>, <a href="/emergency-plumber/croydon/">Croydon</a>, <a href="/emergency-plumber/cardiff/">Cardiff</a>, <a href="/emergency-plumber/birmingham/">Birmingham</a> or <a href="/emergency-plumber/sheffield/">Sheffield</a>.</p>`,
+    faqs: [
+      ['How much does a plumber charge per hour in the UK?', 'Local firms typically charge about £65–£145 for the first hour in London (typical £98) and £40–£90 for the first hour in Cardiff (typical £56). With Fixmet you see one fixed price for the job in the app before you book instead of paying by the hour.'],
+      ['How much is a plumber per day?', 'Local firms typically charge about £350–£700 a day in London and £200–£250 a day in Cardiff. Most everyday home repairs take one to two hours, so a fixed job price applies instead of a full day rate.'],
+      ['How much does it cost to fix a leak or unblock a drain?', 'With Fixmet, fixing a visible leak is typically about {job:plumber/fix-leak/sheffield} in Sheffield, {job:plumber/fix-leak/london} in London and Croydon, {job:plumber/fix-leak/birmingham} in Birmingham and {job:plumber/fix-leak/cardiff} in Cardiff. Unblocking a sink, bath or toilet is typically {job:plumber/unblock-drain/sheffield} in Sheffield to {job:plumber/unblock-drain/cardiff} in Cardiff. Hidden leaks cost more because they have to be found first.'],
+      ['Do plumbers cost more in the evening, on Sundays or for urgent jobs?', 'Yes. Evenings (18:00 to 22:00) cost 35% more, Sundays 20% more, and nights (22:00 to 08:00) and bank holidays 75% more. An instant job adds 5% in London, Croydon and Sheffield, 10% in Birmingham and 15% in Cardiff. Extras do not stack: you pay whichever is higher.'],
+      ['Do I pay for parts separately?', 'Small consumables such as washers, olives and PTFE tape are included. Replacement valves, taps, toilets, radiators and pipe are extra, added at trade prices and shown before work goes ahead.'],
+      ['Does Fixmet fix boilers or do gas work?', 'No. By law, work on boilers, gas appliances and gas pipes must be done by a Gas Safe registered engineer, so Fixmet does not offer gas or boiler work. Fixmet plumbers cover water-side jobs such as leaks, drains, toilets, taps and radiators.'],
+    ],
+  },
+  {
     slug: 'uk-home-repair-price-index-2026',
     cardPhoto: 'handyman-toolbox',
     seoTitle: 'UK Home Repair Price Index {YEAR}: 12 Trades Compared',
