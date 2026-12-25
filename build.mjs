@@ -2251,7 +2251,7 @@ function contractorsPage() {
   const faqs = [
     ['What do I need to join?', 'To sign up, you need to upload proof of ID and proof of address. You can also upload a DBS check, public liability insurance and trade certificates, and we may need some of these before you can go online. We must approve your account before you can take jobs. You\'re responsible for having the insurance, registrations and qualifications your work needs.'],
     ['How do jobs reach me?', 'Switch online in the Fixmet Contractors app. When a job near you comes in, you get an offer with the details, photos and your pay. Accept it within the time shown, or let it pass to the next contractor.'],
-    ['How much does Fixmet take?', 'Fixmet keeps 20% of the job price, or 10% on Instant jobs. You see exactly what you\'ll earn before you accept.'],
+    ['How much does Fixmet take?', 'New contractors pay 10% on every job for the first 3 months after we approve them. After that, Fixmet keeps 20% of the job price, or 10% on Instant jobs. You see exactly what you\'ll earn before you accept.'],
     ['When do I get paid?', 'After the customer confirms the job is done, or 24 hours after you finish if they don\'t respond. Money goes to your bank through Stripe Connect.'],
     ['What if the job is bigger than expected?', 'Send the customer a new price with a reason from the app. If they decline, do the job at the agreed price or cancel without a penalty.'],
     ['Can I choose when I work?', 'Yes. Go online when you want work, and choose which instant and scheduled jobs to accept.'],
