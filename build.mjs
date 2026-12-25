@@ -2576,6 +2576,19 @@ ${faqSection(generalFaqs.slice(0, 4), 'Before you get in touch')}`;
 const pctBar = (label, value, max, note = '', strong = false) =>
   `<div class="vbar${strong ? ' vbar--strong' : ''}"><span class="vbar-label">${esc(label)}</span><span class="vbar-track"><span class="vbar-fill" style="width:${Math.round((value / max) * 100)}%"></span></span><span class="vbar-val">${esc(note)}</span></div>`;
 
+const INDEX_CITIES = ['london', 'cardiff', 'birmingham', 'sheffield'];
+const indexJob = (tradeSlug, jobKey) => {
+  const trade = trades.find((t) => t.slug === tradeSlug);
+  const job = trade?.guideData.jobs.find((j) => j.key === jobKey);
+  if (!job) throw new Error(`Blog price index: unknown ${tradeSlug}/${jobKey}`);
+  return { trade, job };
+};
+const indexTotal = (rows, city) =>
+  rows.reduce((sum, [tradeSlug, jobKey]) => {
+    const { trade, job } = indexJob(tradeSlug, jobKey);
+    return sum + jobRange(trade, job, townBySlug[city]).typical;
+  }, 0);
+
 // The same jobs in London and Cardiff, from the real job prices. Only whole
 // jobs with a price checked in both cities, so the two columns compare like
 // with like.
@@ -3012,35 +3025,38 @@ const blogHelpers = {
   // Instant percent for a trade's guide in a city: h.instantIn('plumbing', 'london').
   instantIn: (guide, city) => instantPctFor({ guide }, city === 'london' ? LONDON : townBySlug[city] ?? null),
   t: priceGuides.timePricing,
-  cityPremium: (tradeSlug, citySlug) => {
-    const trade = trades.find((t) => t.slug === tradeSlug);
-    const pct = (trade?.guideData.cityPercent[citySlug] ?? 100) - 100;
-    return pct === 0 ? 'the same' : `${pct > 0 ? '+' : '−'}${Math.abs(pct)}%`;
-  },
   ukJobIndex: (rows) => {
-    const cities = ['london', 'cardiff', 'birmingham', 'sheffield'];
     const body = rows.map(([tradeSlug, jobKey]) => {
-      const trade = trades.find((t) => t.slug === tradeSlug);
-      const job = trade?.guideData.jobs.find((j) => j.key === jobKey);
-      if (!job) throw new Error(`Blog ukJobIndex: unknown ${tradeSlug}/${jobKey}`);
-      return `<tr><td><a href="/${trade.slug}/">${esc(job.name)}</a> <span class="unit">(${esc(trade.name)})</span></td>${cities
+      const { trade, job } = indexJob(tradeSlug, jobKey);
+      return `<tr><td><a href="/${trade.slug}/">${esc(job.name)}</a> <span class="unit">(${esc(trade.name)})</span></td>${INDEX_CITIES
         .map((c) => `<td class="range">${gbp(jobRange(trade, job, townBySlug[c]).typical)}</td>`)
         .join('')}</tr>`;
     }).join('');
-    return `<div class="panel"><table class="prices prices--job"><caption class="sr-only">Typical job prices across London, Cardiff, Birmingham and Sheffield</caption><thead><tr><th scope="col">Job (Trade)</th><th scope="col">London</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield</th></tr></thead><tbody>${body}</tbody></table></div><p class="note">Fixmet's typical prices for a booked weekday, 08:00 to 18:00, checked against local firms in ${GUIDES_MONTH}. Parts are extra unless the job says they're included.</p>`;
+    const total = `<tr><td><strong>All ${rows.length} jobs together</strong></td>${INDEX_CITIES.map((c) => `<td class="range"><strong>${gbp(indexTotal(rows, c))}</strong></td>`).join('')}</tr>`;
+    return `<div class="panel"><table class="prices prices--job prices--cities"><caption class="sr-only">Typical job prices across London, Cardiff, Birmingham and Sheffield</caption><thead><tr><th scope="col">Job (Trade)</th><th scope="col">London</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield</th></tr></thead><tbody>${body}${total}</tbody></table></div><p class="note">Fixmet's typical prices for a booked weekday, 08:00 to 18:00, checked against local firms in ${GUIDES_MONTH}. Parts are extra unless the job says they're included.</p>`;
   },
+  // The index's jobs added up: h.indexTotal(rows, 'london'), and how much more
+  // one city costs than another. The build stops if the text would be wrong.
+  indexTotal: (rows, city) => gbp(indexTotal(rows, city)),
+  indexMore: (rows, dear, cheap) => {
+    const pct = Math.round((indexTotal(rows, dear) / indexTotal(rows, cheap) - 1) * 100);
+    if (pct <= 0) throw new Error(`Blog indexMore: ${dear} is not dearer than ${cheap}`);
+    return `${pct}%`;
+  },
+  // What time-based work costs: the minimum booking (visit and first hours),
+  // then each extra hour. Hourly rates alone mislead, because some cities have
+  // a higher first hour and a lower rate after it.
   ukRateIndex: (tradeSlugs = trades.map((t) => t.slug)) => {
     const body = tradeSlugs.map((slug) => {
       const t = trades.find((x) => x.slug === slug);
       if (!t) throw new Error(`Blog ukRateIndex: unknown trade ${slug}`);
-      const lonHr = round(t.rate * area(townBySlug.london, t));
-      const cdfHr = round(t.rate * area(townBySlug.cardiff, t));
-      const bhmHr = round(t.rate * area(townBySlug.birmingham, t));
-      const shfHr = round(t.rate * area(townBySlug.sheffield, t));
-      const gap = Math.round(((lonHr - cdfHr) / cdfHr) * 100);
-      return `<tr><td><a href="/${t.slug}/">${esc(t.name)}</a></td><td class="range">${gbp(lonHr)}/h <span class="unit">(${gbp(dayPrice(t, townBySlug.london))} day)</span></td><td class="range">${gbp(cdfHr)}/h</td><td class="range">${gbp(bhmHr)}/h</td><td class="range">${gbp(shfHr)}/h</td><td class="range">${gap === 0 ? 'Same' : `${gap > 0 ? '+' : '−'}${Math.abs(gap)}%`}</td></tr>`;
+      const cells = INDEX_CITIES.map((c) => {
+        const town = townBySlug[c];
+        return `<td class="range">${gbp(fromPrice(t, town))} <span class="unit">then ${gbp(round(t.rate * area(town, t)))}/h</span></td>`;
+      }).join('');
+      return `<tr><td><a href="/${t.slug}/">${esc(t.name)}</a> <span class="unit">(first ${t.minHours === 1 ? 'hour' : `${t.minHours} hours`})</span></td>${cells}</tr>`;
     }).join('');
-    return `<div class="panel"><table class="prices prices--job"><caption class="sr-only">Hourly and 8-hour day rates across 12 UK trades</caption><thead><tr><th scope="col">Trade</th><th scope="col">London</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield</th><th scope="col">London vs Cardiff</th></tr></thead><tbody>${body}</tbody></table></div><p class="note">Fixmet's hourly rates. The London day price is 8 hours, including any call-out fee.</p>`;
+    return `<div class="panel"><table class="prices prices--job prices--cities"><caption class="sr-only">Minimum booking and extra hourly rate for 12 UK trades</caption><thead><tr><th scope="col">Trade</th><th scope="col">London</th><th scope="col">Cardiff</th><th scope="col">Birmingham</th><th scope="col">Sheffield</th></tr></thead><tbody>${body}</tbody></table></div><p class="note">The first figure is Fixmet's minimum booking, including any call-out fee. The second is each extra hour.</p>`;
   },
   prices: (tradeSlug, townSlug, keys) => {
     const trade = trades.find((t) => t.slug === tradeSlug);

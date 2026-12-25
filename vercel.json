@@ -8,7 +8,9 @@
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/:path+/index.html", "destination": "/:path+/", "permanent": true },
-    { "source": "/sitemap-services.xml", "destination": "/sitemap.xml", "permanent": true }
+    { "source": "/sitemap-services.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/blog/uk-home-repair-price-index-2026", "destination": "/blog/uk-home-repair-price-index/", "permanent": true },
+    { "source": "/blog/uk-home-repair-price-index-2026/", "destination": "/blog/uk-home-repair-price-index/", "permanent": true }
   ],
   "headers": [
     {
