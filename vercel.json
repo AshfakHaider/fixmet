@@ -10,7 +10,25 @@
     { "source": "/:path+/index.html", "destination": "/:path+/", "permanent": true },
     { "source": "/sitemap-services.xml", "destination": "/sitemap.xml", "permanent": true },
     { "source": "/blog/uk-home-repair-price-index-2026", "destination": "/blog/uk-home-repair-price-index/", "permanent": true },
-    { "source": "/blog/uk-home-repair-price-index-2026/", "destination": "/blog/uk-home-repair-price-index/", "permanent": true }
+    { "source": "/blog/uk-home-repair-price-index-2026/", "destination": "/blog/uk-home-repair-price-index/", "permanent": true },
+    {
+      "source": "/contractors/",
+      "has": [
+        { "type": "query", "key": "src", "value": "poster" },
+        { "type": "header", "key": "user-agent", "value": ".*(iPhone|iPad|iPod).*" }
+      ],
+      "destination": "https://apps.apple.com/gb/app/fixmet-contractors/id6762412056?pt=128762261&ct=poster-contractors&mt=8",
+      "permanent": false
+    },
+    {
+      "source": "/contractors/",
+      "has": [
+        { "type": "query", "key": "src", "value": "poster" },
+        { "type": "header", "key": "user-agent", "value": ".*Android.*" }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.fixmet_contractors.app&referrer=utm_source%3Dposter%26utm_medium%3Dqr%26utm_campaign%3Dcontractors",
+      "permanent": false
+    }
   ],
   "headers": [
     {
