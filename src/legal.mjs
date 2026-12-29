@@ -28,7 +28,7 @@ export const privacy = (site) => {
       [
         'To provide Fixmet (performance of our contract with you): to give you a price, take bookings, find and offer jobs to nearby contractors, hold and take payments, pay contractors, run in-app chat, send notifications and receipts, and give support.',
         'To price your job (performance of contract): your description, photos and voice note are analysed by OpenAI so we can estimate the work involved. Voice notes are turned into text first. The price itself is worked out by our own rate card. Under OpenAI\'s API terms, this data is not used to train their models.',
-        'To keep people safe (legitimate interests and legal obligations): to check contractors\' identity, DBS checks and insurance before they can take jobs, to prevent fraud and misuse, and to investigate problems and complaints. We only use DBS information to decide whether someone is suitable to work in people\'s homes, with strict access controls.',
+        'To keep people safe (legitimate interests and legal obligations): to check contractors\' identity and DBS checks before they can take jobs, to review any insurance they send us, to prevent fraud and misuse, and to investigate problems and complaints. We only use DBS information to decide whether someone is suitable to work in people\'s homes, with strict access controls.',
         'To meet legal duties (legal obligation): for example keeping accounting and tax records and answering lawful requests.',
         'To improve Fixmet (legitimate interests): using combined figures such as how many quotes are booked, how often prices change and how long it takes to find a contractor. We use Google Analytics for Firebase to count how the apps are used; we do not use it for advertising or to track you across other companies\' apps or websites.',
         'Marketing: we only send marketing messages if you have agreed to receive them, and you can stop them at any time. Service messages about your jobs are not marketing.',
@@ -137,7 +137,7 @@ export const terms = (site) => {
       'This guarantee is in addition to your legal rights, including your right under the Consumer Rights Act 2015 to have services carried out with reasonable care and skill.',
     ]],
     ['Contractors and checks', [
-      'Before contractors can take jobs, we check their identity and ask for a DBS check and insurance. We take reasonable care with these checks, but contractors are independent businesses responsible for their own work, tools, insurance and tax.',
+      'Before contractors can take jobs, we check their identity and ask for a DBS check. Public liability insurance is optional for contractors, so ask your contractor about it before work starts. We take reasonable care with these checks, but contractors are independent businesses responsible for their own work, tools, insurance and tax.',
     ]],
     ['What we expect from you', [
       [
@@ -206,7 +206,7 @@ export const contractorTerms = (site) => {
     ['Who can join', [
       [
         'You must be 18 or over and have the right to work in the UK. We will ask you for evidence and may check it with the Home Office, including by video call.',
-        'You must hold the qualifications, registrations and insurance the law and good practice require for your trade. The app lists the documents we ask for each trade.',
+        'You must hold the qualifications and registrations the law and good practice require for your trade, and any insurance the law requires. The app lists the documents we ask for each trade.',
         'Fixmet does not take gas work. Never work on gas appliances or pipes through Fixmet.',
         'You must give us accurate information and tell us straight away if anything changes, for example if your insurance ends or a registration is withdrawn.',
       ],
@@ -217,7 +217,9 @@ export const contractorTerms = (site) => {
       'Our checks help us decide who can use Fixmet. They do not replace your own legal duties, and they are not a promise to customers about your work.',
     ]],
     ['Insurance', [
-      'Unless your trade is listed in the app as not needing it, you must hold public liability insurance of at least £1 million (£2 million for roofing and building work) while you are online or doing a Fixmet job, and keep it up to date in the app. You are responsible for any other insurance your work needs, such as employers\' liability if you have staff.',
+      'You do not need public liability insurance to join Fixmet, but we strongly recommend it. If you cause damage or injury and are not insured, you may have to pay for it yourself.',
+      'If you add an insurance policy in the app, it must be genuine and current, with cover of at least £1 million (£2 million for roofing and building work). If a customer asks whether you are insured, you must answer honestly.',
+      'You must hold any insurance the law requires, such as employers\' liability if you have staff. This section does not change your responsibility for your work, set out under "Responsibility" below.',
     ]],
     ['Getting jobs', [
       [
