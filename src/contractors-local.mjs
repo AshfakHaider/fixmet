@@ -40,7 +40,7 @@ export const contractorRoles = [
     docs: [
       'Photo ID and proof of your right to work in the UK',
       'A recent proof of address',
-      'Public liability insurance of at least £1 million',
+      'Public liability insurance if you have it (optional, but we recommend it)',
       'An asbestos awareness certificate, and a G3 certificate if you work on unvented hot water cylinders',
     ],
     faqs: [
@@ -75,7 +75,7 @@ export const contractorRoles = [
       'Photo ID, proof of your right to work in the UK and proof of address',
       'Your registration with a scheme such as NICEIC or NAPIT',
       'An 18th Edition (BS 7671) certificate and asbestos awareness training',
-      'Public liability insurance of at least £1 million',
+      'Public liability insurance if you have it (optional, but we recommend it)',
     ],
     faqs: [
       ['What does an EICR or fuse box job pay in Cardiff?', 'Customers typically pay about {job:electrician/eicr/cardiff} for an EICR on a 2–3 bed home and about {job:electrician/fuse-box/cardiff} for a new fuse box. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
@@ -107,7 +107,7 @@ export const contractorRoles = [
     docsHeading: 'Documents and kit for gutter work',
     docs: [
       'Photo ID, proof of your right to work in the UK and proof of address',
-      'Public liability insurance of at least £1 million that covers the heights you work at',
+      'Optional: public liability insurance. If you have it, check it covers the heights you work at',
       'Asbestos awareness training, as some older gutters and soffits contain it',
       'A waste carrier registration if you take waste away, and your own ladders or gutter vacuum',
     ],
@@ -142,7 +142,7 @@ export const contractorRoles = [
     docs: [
       'Passport or photo driving licence, and proof of your right to work in the UK',
       'A recent proof of address',
-      'Public liability insurance of at least £1 million, and an asbestos awareness certificate',
+      'An asbestos awareness certificate, and public liability insurance if you have it (optional)',
       'Your own tools and fixings for the jobs you accept',
     ],
     faqs: [
@@ -210,7 +210,7 @@ export const contractorRoles = [
     docs: [
       'Passport or photo driving licence, and proof of your right to work in the UK',
       'Proof of address, and a bank account for your payouts',
-      'Public liability insurance of at least £1 million',
+      'Public liability insurance if you have it (optional, but we recommend it)',
       'Asbestos awareness training, and a G3 certificate for unvented cylinders if you work on them',
     ],
     faqs: [
@@ -312,7 +312,7 @@ export const contractorRoles = [
     docs: [
       'Photo ID and proof of your right to work in the UK',
       'Proof of address, and bank details for your payouts (these go straight to Stripe)',
-      'Public liability insurance with at least £1 million of cover',
+      'Public liability insurance if you have it (optional)',
       'Asbestos awareness training, plus G3 if you work on unvented cylinders',
     ],
     faqs: [
