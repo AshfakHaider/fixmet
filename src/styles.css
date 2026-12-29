@@ -601,6 +601,7 @@ body.menu-open { overflow: hidden; }
 /* Price guides: ranges, what's included, what can raise the price */
 .prices td.range { white-space: nowrap; }
 .prices td:nth-child(2), .prices th:nth-child(2) { text-align: right; }
+.prices--job td:nth-child(n+3), .prices--job th:nth-child(n+3) { text-align: right; }
 /* Word tables in guides (what you see / what it means): left-aligned, wrapping. */
 .prices--text td:nth-child(2), .prices--text th:nth-child(2) { width: 42%; text-align: left; white-space: normal; }
 .prices .unit { color: var(--ink-3); font-size: .8rem; font-weight: 400; }
@@ -644,6 +645,13 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 480px) {
   .prices--job th, .prices--job td { padding-left: 8px; padding-right: 8px; font-size: .85rem; white-space: normal; }
   .prices--job th { font-size: .62rem; letter-spacing: 0; }
+  .prices--cities { table-layout: fixed; }
+  .prices--cities th, .prices--cities td { padding-left: 3px; padding-right: 3px; }
+  .prices--cities th:first-child, .prices--cities td:first-child { width: 29%; padding-left: 10px; }
+  .prices--cities th:last-child, .prices--cities td:last-child { padding-right: 8px; }
+  .prices--cities th { font-size: clamp(.46rem, 2.4vw, .6rem); text-transform: none; white-space: nowrap; }
+  .prices--cities td.range { font-size: .8rem; white-space: nowrap; }
+  .prices--cities td.range .unit { display: block; font-size: .68rem; white-space: normal; }
 }
 /* A table wider than a phone scrolls sideways instead of being cut off. */
 .panel--scroll { overflow-x: auto; }
