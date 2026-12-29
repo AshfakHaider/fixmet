@@ -18,6 +18,72 @@
  */
 export const posts = [
   {
+    slug: 'radiator-not-heating-up',
+    cardPhoto: 'plumber-radiator',
+    seoTitle: 'Radiator not heating up? Bleed it, fix it or replace it',
+    seoDescription: 'Why a radiator stays cold at the top, bottom or all over, how to bleed it safely, stuck valves, leaks, and when you need a plumber or Gas Safe engineer.',
+    title: 'Radiator not heating up? Bleed it, fix it or replace it',
+    description: 'How to tell why a radiator is cold at the top, bottom or all over, how to bleed it safely, what to do with a stuck or leaking valve, and when you need a plumber or a Gas Safe engineer.',
+    date: '2026-12-28',
+    trade: 'plumber',
+    image: { eyebrow: 'Guide · Plumbing', icons: ['plumber', 'check', 'shield'], alt: 'Fixmet guide: radiator not heating up, bleed, fix or replace' },
+    body: (h) => `
+<p><strong>Start by checking whether one radiator is cold or all of them.</strong> If just one is cold at the top, trapped air is the usual cause and bleeding it is usually a quick job. If it is cold at the bottom, sludge has built up inside. If it is cold all over while others are hot, look at the valves. If every radiator is cold, check your heating controls and boiler: Fixmet does not do gas or boiler work, so boiler faults need a Gas Safe registered engineer.</p>
+<h2>One radiator or all of them?</h2>
+<p>Walk round the home with the heating on and feel each radiator carefully. If every radiator is cold, check the simplest things first: is the room thermostat turned up, is the timer or programmer calling for heat, and is the boiler switched on with no error light?</p>
+<p>If the controls are set right and the boiler still will not heat the radiators, stop here and call a Gas Safe registered engineer. <strong>Fixmet does not do gas or boiler work.</strong> If you ever smell gas, leave the building straight away, do not touch light switches or appliances, and call the National Gas Emergency Service.</p>
+<h2>What the cold patch tells you</h2>
+<p>When only one or two radiators are playing up, where the radiator feels cold usually tells you why.</p>
+${h.radiatorCold()}
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">What a cold patch on a radiator means</caption><thead><tr><th scope="col">How the radiator feels</th><th scope="col">Likely cause and next step</th></tr></thead><tbody>
+<tr><td>Cold at the top, hot at the bottom</td><td>Trapped air: bleed the radiator</td></tr>
+<tr><td>Cold at the bottom, hot at the top</td><td>Sludge inside: bleeding will not help; may need flushing</td></tr>
+<tr><td>Cold all over while other radiators are hot</td><td>Closed or stuck valve, or the system needs balancing</td></tr>
+<tr><td>All radiators cold</td><td>Thermostat, timer or boiler fault (Gas Safe engineer)</td></tr>
+</tbody></table></div>
+<p>If you find yourself bleeding the same radiator again and again, or more than one radiator is cold at the bottom, have them looked at together. Repeated air or sludge points to a wider system issue rather than one isolated fault.</p>
+<h2>How to bleed a radiator</h2>
+<p>You only need a radiator bleed key, an old cloth and a small bowl or jug.</p>
+${h.steps('How to bleed a radiator safely', [
+  ['close', 'Switch the heating off', 'Let the radiator cool down first so you do not get scalded by hot water or spray.'],
+  ['shield', 'Protect the floor', 'Hold a cloth and container right under the small square bleed valve at the top corner.'],
+  ['handyman', 'Open a quarter turn', 'Put the bleed key on the valve and turn anticlockwise a quarter turn until you hear air hissing out.'],
+  ['check', 'Close as soon as water shows', 'When the hiss stops and a steady trickle of water appears, turn the key clockwise gently to close it. Do not overtighten.'],
+  ['search', 'Check boiler pressure', 'Look at the pressure gauge on your boiler against the boiler manual. Top it up only if the manual shows how.'],
+])}
+<h2>A stuck valve</h2>
+<p>If a radiator is cold all over, check the thermostatic radiator valve (TRV), which is the numbered dial at one end. Turn it up to the maximum setting and wait to see if the pipe below it warms up.</p>
+${h.photo('plumber-radiator', 'A hand turning the valve at the base of a white radiator', 'Turning a thermostatic valve to maximum is a quick first check when a single radiator is cold all over.')}
+<p>On older TRVs, the small metal pin under the plastic head can stick down over the summer when the heating is off. Some heads unscrew by hand so you can see if the pin moves, though if you are not confident, stop there. <strong>Never force the pin or pull it with pliers</strong>, as it can come out and leak. A plumber can free or swap a stuck valve.</p>
+<h2>A leaking valve or rusty radiator</h2>
+<p>If you spot drips around a radiator, put a towel and container underneath and close the valves at both ends if you can do it without forcing them, to slow the leak. Wipe the joints dry with tissue so you can see where the water starts.</p>
+<p>A weeping pipe joint or valve nut is usually a small repair for a plumber. Rust spots bubbling through the paint or pinholes weeping from the metal body of the radiator itself are different: once the steel has rusted through, the radiator cannot be patched and needs replacing. If you are losing pressure or see damp patches nearby, see <a href="/plumber/london/leak-repair/">leak repair in London</a> or our guide on <a href="/blog/hidden-water-leak/">checking for a hidden water leak</a>.</p>
+<h2>Repair or replace?</h2>
+<ul>
+<li><strong>Repair:</strong> a single cold top that clears with bleeding, a stuck TRV, a weeping valve joint, or a system that simply needs balancing so hot water reaches the furthest rooms.</li>
+<li><strong>Flush:</strong> several radiators cold at the bottom with dark, sludgy water when bled. Flushing clears the build-up rather than swapping good radiators.</li>
+<li><strong>Replace:</strong> rust holes in the panel, heavy corrosion along the bottom seam, or a radiator that is too small for the room.</li>
+</ul>
+<p>If you buy a replacement radiator yourself, measure the distance between the pipe centres (the middle of the left pipe to the middle of the right pipe) so it matches the existing pipework. In freezing weather, a cold radiator on an outside wall or in an unheated room can also mean a frozen pipe: see <a href="/blog/frozen-pipes-prevent-and-thaw/">how to prevent and thaw frozen pipes</a>.</p>
+<h2>Renters and flats with communal heating</h2>
+<p>In England and Wales, landlords are usually responsible for keeping the heating and hot water working. Bleeding a radiator is normally fine if you ask your landlord or agent first, especially where boiler pressure might need topping up afterwards. Always report leaking valves, rusty radiators or broken heating in writing with photos.</p>
+<p>If you live in a block of flats with communal or district heating, do not drain the system, loosen valve nuts or remove a radiator yourself. Tell the building manager or managing agent first, because your pipes are shared with the rest of the building.</p>
+<h2>Plumber or Gas Safe engineer?</h2>
+<p>Use a plumber for the water side of your heating: replacing radiators, swapping stuck or leaking valves, fixing weeping radiator pipework, balancing radiators or flushing sludge out of the system.</p>
+<p>Use a Gas Safe registered engineer for anything involving the boiler itself, gas pipes or the flue. <strong>Fixmet does not do gas or boiler work.</strong> If you smell gas at any time, leave the property, do not use electrical switches, and call the National Gas Emergency Service.</p>
+<h2>Typical prices</h2>
+<p>In London and Croydon, typical labour prices for radiator fitting and flushing are:</p>
+${h.prices('plumber', 'london', ['fit-radiator', 'power-flush'])}
+<p>To book a plumber for radiator work, see <a href="/plumber/london/radiator-fitting/">radiator fitting in London</a>, <a href="/plumber/cardiff/radiator-fitting/">radiator fitting in Cardiff</a> or <a href="/plumber/croydon/">plumbers in Croydon</a>.</p>`,
+    faqs: [
+      ['Why is my radiator cold at the bottom and hot at the top?', 'That usually means sludge has settled at the bottom of the radiator, blocking hot water there. Bleeding only lets air out at the top; the radiator or system may need flushing.'],
+      ['Should the heating be on or off when I bleed a radiator?', 'Switch the heating off and wait for the radiator to cool down first. Bleeding a hot radiator risks scalding water spraying out, and the pump can draw more air in while it runs.'],
+      ['Can a plumber fix my boiler if all the radiators are cold?', 'No. Only a Gas Safe registered engineer can work on a gas boiler. Fixmet does not do gas or boiler work, though a plumber can help with radiators, valves and water-side pipework.'],
+      ['What do I need to measure before buying a new radiator?', 'Measure the pipe centres, which is the distance from the middle of the inlet pipe to the middle of the outlet pipe, along with the wall space and height. Matching the existing centres keeps fitting simpler.'],
+      ['How much does it cost to fit a radiator or flush the system in London?', 'Fitting a radiator is typically about {job:plumber/fit-radiator/london} for labour (you supply the radiator), and a power flush is typically about {job:plumber/power-flush/london}.'],
+    ],
+  },
+  {
     slug: 'uk-home-repair-price-index-2026',
     cardPhoto: 'handyman-toolbox',
     seoTitle: 'UK Home Repair Price Index {YEAR}: 12 Trades Compared',
