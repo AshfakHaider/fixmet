@@ -245,7 +245,7 @@ export const contractorRoles = [
       'Photo ID, proof of your right to work in the UK and proof of address',
       'Registration with a scheme such as NICEIC or NAPIT, so you can certify your own work',
       '18th Edition (BS 7671) and asbestos awareness certificates',
-      'A public liability policy with at least £1 million of cover',
+      'Public liability insurance if you have it (optional, but we recommend it)',
     ],
     faqs: [
       ['What do customers pay for an EICR in London?', 'Typically about {job:electrician/eicr-flat/london} for a studio or 1-bed flat and {job:electrician/eicr/london} for a 2–3 bed home. An EV charger is about {job:electrician/ev-charger/london}, including the charger. Fixmet’s fee is 20% of the job price, or 10% on Instant jobs, so you keep 80% or 90%.'],
@@ -346,7 +346,7 @@ export const contractorRoles = [
     docs: [
       'Your passport or photo driving licence, plus proof of your right to work in the UK',
       'Something recent that shows your address',
-      'At least £1 million of public liability cover',
+      'Public liability insurance if you have it (optional, but we recommend it)',
       'An asbestos awareness certificate, and G3 if you take on unvented cylinders',
     ],
     faqs: [
