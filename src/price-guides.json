@@ -5296,7 +5296,7 @@
         }
       ],
       "included": "Labour, matching tiles or slates for small areas, fixings, taking away broken tiles.",
-      "notIncluded": "Scaffolding or access towers, full strip-and-replace, VAT, internal repairs to ceilings.",
+      "notIncluded": "Scaffolding or access towers, full strip-and-replace, internal repairs to ceilings.",
       "raisers": [
         {
           "key": "scaffolding",
