@@ -2351,7 +2351,7 @@ function contractorRolePage(role) {
         <h1>${role.h1}</h1>
         <p class="lead">${esc(fillJobPrices(role.heroLead))}</p>
         <div class="cta-row" data-hero-cta>${contractorStoreButtons()}</div>
-        <ul class="ticks"><li>${icon('check', 18)}£0 lead fees</li><li>${icon('check', 18)}Keep 80–90% of each job</li><li>${icon('check', 18)}Paid to your bank</li></ul>
+        <ul class="ticks"><li>${icon('check', 18)}10% fee for your first 3 months</li><li>${icon('check', 18)}£0 lead fees</li><li>${icon('check', 18)}Paid to your bank</li></ul>
       </div>
       <div class="mock" aria-hidden="true">
         <div class="mock-card">
@@ -2367,7 +2367,7 @@ function contractorRolePage(role) {
 </section>
 <section class="section" aria-labelledby="pay-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">${esc(town.name)} prices</span><h2 id="pay-h">What ${esc(lower(trade.name))} jobs pay in ${esc(town.name)}</h2><p class="lead">Fixmet's current prices for ${esc(town.name)}. Fixmet's fee is 20% of the job price, or 10% on Instant jobs. For work that isn't in the table, the rate is ${gbp(hourly)} an hour, or about ${gbp(daily)} for a full 8-hour day, before the fee.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">${esc(town.name)} prices</span><h2 id="pay-h">What ${esc(lower(trade.name))} jobs pay in ${esc(town.name)}</h2><p class="lead">Fixmet's current prices for ${esc(town.name)}. New contractors pay a 10% fee on every job for the first 3 months after we approve them. After that, it's 20% of the job price, or 10% on Instant jobs. For work that isn't in the table, the rate is ${gbp(hourly)} an hour, or about ${gbp(daily)} for a full 8-hour day, before the fee.</p></div>
     <div class="panel panel--scroll"><table class="prices prices--job"><caption class="sr-only">What you keep per ${esc(trade.service.replace(/ jobs$/, ''))} job in ${esc(town.name)}</caption><thead><tr><th scope="col">Job</th><th scope="col">Typical customer price</th><th scope="col">You keep at 20% fee</th><th scope="col">You keep at 10% fee</th></tr></thead><tbody>${jobs
       .map(({ job, range }) => { const lo = rangeLow(trade, job, town, range); return `<tr><td>${esc(job.name)}</td><td class="range">${gbp(range.typical)} <span class="unit">(${lo === range.high ? gbp(lo) : `${gbp(lo)}–${gbp(range.high)}`})</span></td><td class="range">${gbp(Math.round(range.typical * 0.8))}</td><td class="range"><strong>${gbp(Math.round(range.typical * 0.9))}</strong></td></tr>`; })
       .join('')}</tbody></table></div>
