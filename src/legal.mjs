@@ -79,7 +79,9 @@ export const privacy = (site) => {
       'Fixmet is for adults. You must be 18 or over to book a job or work as a contractor, and we do not knowingly collect data from children.',
     ]],
     ['This website', [
-      'This website does not use advertising cookies. We count page visits with Vercel Web Analytics, which sets no cookies and does not identify you. If you accept, we also use Google Analytics, which sets cookies to measure how the site is used; Google processes that data for us. See our Cookie policy for details and to change your choice.',
+      'We do not show adverts on this website. We count page visits with Vercel Web Analytics, which sets no cookies and does not identify you. If you accept, we also use Google Analytics, which sets cookies to measure how the site is used; Google processes that data for us.',
+      'If you accept, we also use Microsoft Clarity to see how people use our pages, through heatmaps and recordings of visits: clicks, taps, scrolling, mouse movement, the pages viewed, and device and browser details. What you type into forms is hidden from recordings. Microsoft collects this data as a separate controller, and may use it to improve its own products and for advertising (Microsoft Advertising). Its privacy statement is at privacy.microsoft.com/privacystatement.',
+      'We rely on your consent for Google Analytics and Microsoft Clarity. You can say no, or change your mind at any time with "Cookie settings" at the bottom of any page. See our Cookie policy for details.',
     ]],
     ['Job requests sent from our website', [
       `If you send a job request using the form on our website, we collect your name, phone number and/or email address, postcode (and town if you give it), the description of the job and when you'd like it done. We use these only to reply to you about that job and arrange it. The lawful basis is taking steps at your request before entering into a contract. Requests are stored on our servers in the UK/EU and seen only by Fixmet staff and, if you go ahead, the tradesperson who does the job. We delete requests 12 months after they were sent. You can ask us to delete yours sooner at ${site.supportEmail}.`,
@@ -168,9 +170,10 @@ export const terms = (site) => {
 
 export const cookies = (site) => [
   ['Our website', [
-    'This website does not set advertising cookies, and it does not track you across other websites.',
+    'We do not show adverts on this website, and nothing beyond a simple page count runs unless you accept it.',
     'We count page visits with Vercel Web Analytics, which sets no cookies and does not identify you: it records the page, where you came from, and your country and device type, so we can see which pages are useful.',
     'Google Analytics cookies are set only if you tap "Accept" in the cookie banner. They are _ga and _ga_<id>, last up to 2 years, and let us see how visitors use the site, for example which pages lead people to download the app. Google provides this service for us, with advertising features turned off. If you tap "Reject", no Google Analytics code runs.',
+    'Microsoft Clarity cookies are also set only if you tap "Accept". Clarity gives us heatmaps and recordings of how visitors click and scroll; what you type into forms is hidden. Its cookies on our site are _clck, which remembers your Clarity ID, and _clsk, which joins the pages of one visit together. Microsoft may also set its own cookies, such as MUID and CLID, which can recognise your browser on other websites. We turn Clarity\'s advertising storage setting off, but Microsoft may still use the data for advertising, as its privacy statement explains: privacy.microsoft.com/privacystatement. If you tap "Reject", no Clarity code runs.',
     'To change your choice at any time, use "Cookie settings" at the bottom of any page.',
     'Pages load fonts from Google Fonts, which means Google receives your IP address to send the font files. Our hosting provider, Vercel, keeps short-term technical logs to run the site securely.',
   ]],

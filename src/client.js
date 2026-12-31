@@ -283,13 +283,23 @@
     map.forEach((_, section) => section && spy.observe(section));
   }
 
-  /* ---------- Cookie choice and Google Analytics ----------
-     Google Analytics loads only after the visitor taps "Accept". The choice is
-     kept in localStorage (strictly necessary, so it needs no consent itself). */
+  /* ---------- Cookie choice, Google Analytics and Microsoft Clarity ----------
+     Both load only after the visitor taps "Accept". The choice is kept in
+     localStorage (strictly necessary, so it needs no consent itself).
+     An empty CLARITY_ID keeps Clarity off and the banner as it was. */
   const GA_ID = 'G-79DK650P7G';
+  const CLARITY_ID = '101ly2ocbbf';
   const CONSENT_KEY = 'fixmet.analyticsConsent';
-  const readChoice = () => { try { return localStorage.getItem(CONSENT_KEY); } catch { return null; } };
-  const saveChoice = (v) => { try { localStorage.setItem(CONSENT_KEY, v); } catch { /* private mode */ } };
+  /* An "Accept" given before Clarity was added covered Google Analytics only,
+     so Clarity needs its own record and those visitors are asked again. */
+  const CLARITY_KEY = 'fixmet.clarityConsent';
+  const readChoice = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const saveChoice = (v) => {
+    try {
+      localStorage.setItem(CONSENT_KEY, v);
+      if (CLARITY_ID) localStorage.setItem(CLARITY_KEY, v);
+    } catch { /* private mode */ }
+  };
   let gaLoaded = false;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -304,9 +314,24 @@
     sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(sc);
   };
-  const clearGaCookies = () => {
+  let clarityLoaded = false;
+  const loadClarity = () => {
+    if (!CLARITY_ID) return;
+    const first = !clarityLoaded;
+    clarityLoaded = true;
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    if (!first) return;
+    /* Clarity always hides form fields; this hides the text around them too. */
+    $$('[data-request-form]').forEach((f) => f.setAttribute('data-clarity-mask', 'true'));
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    document.head.appendChild(sc);
+  };
+  const clearAnalyticsCookies = () => {
     const base = location.hostname.replace(/^www\./, '');
-    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^(_ga|_clck$|_clsk$)/.test(n)).forEach((n) => {
       document.cookie = n + '=; Max-Age=0; path=/';
       document.cookie = n + '=; Max-Age=0; path=/; domain=.' + base;
     });
@@ -317,7 +342,9 @@
     box.className = 'consent';
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p>Can we use Google Analytics cookies to see how people use this site? They help us improve it. <a href="/cookies/">Cookie policy</a></p>'
+    box.innerHTML = (CLARITY_ID
+      ? '<p>Can we use Google Analytics and Microsoft Clarity cookies to see how people use this site? Clarity records clicks and scrolling, and Microsoft may use its data for advertising. <a href="/cookies/">Cookie policy</a></p>'
+      : '<p>Can we use Google Analytics cookies to see how people use this site? They help us improve it. <a href="/cookies/">Cookie policy</a></p>')
       + '<div class="consent-btns"><button type="button" class="btn btn--dark" data-consent="denied">Reject</button>'
       + '<button type="button" class="btn btn--dark" data-consent="granted">Accept</button></div>';
     const setConsentSpace = () => {
@@ -333,10 +360,20 @@
       document.body.classList.remove('has-consent');
       document.body.style.removeProperty('--consent-h');
       removeEventListener('resize', setConsentSpace);
-      if (v === 'granted') loadGa();
-      else {
+      if (v === 'granted') {
+        if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'granted' });
+        loadGa();
+        loadClarity();
+      } else {
+        const wasLoaded = gaLoaded || clarityLoaded;
         if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'denied' });
-        clearGaCookies();
+        if (clarityLoaded) {
+          window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+          window.clarity('consent', false);
+        }
+        clearAnalyticsCookies();
+        /* A script that has already run can't be unloaded, so reload without it. */
+        if (wasLoaded) location.reload();
       }
     });
     document.body.appendChild(box);
@@ -344,8 +381,10 @@
     setConsentSpace();
     addEventListener('resize', setConsentSpace);
   };
-  const choice = readChoice();
+  const choice = readChoice(CONSENT_KEY);
+  const clarityChoice = CLARITY_ID ? readChoice(CLARITY_KEY) : choice;
   if (choice === 'granted') loadGa();
+  if (choice === 'granted' && clarityChoice === 'granted') loadClarity();
   else if (choice !== 'denied') showBanner();
   $$('[data-cookie-settings]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); showBanner(); }));
 
