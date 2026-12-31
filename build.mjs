@@ -262,7 +262,7 @@ const GUIDE_TRADES = {
 };
 const GUIDE_CITIES = { london: 'London', croydon: 'Croydon', cardiff: 'Cardiff', birmingham: 'Birmingham', sheffield: 'Sheffield' };
 const guideCity = (p) => p.slug.match(new RegExp(`-(${Object.keys(GUIDE_CITIES).join('|')})$`))?.[1] ?? '';
-const isPriceGuide = (p) => /-cost-/.test(p.slug);
+const isPriceGuide = (p) => /-cost-|-prices-uk$/.test(p.slug);
 const isLandlordGuide = (p) => /landlord|tenancy|eicr/.test(p.slug);
 const guidesNewestFirst = () => [...posts].sort((a, b) => b.date.localeCompare(a.date));
 const readMinsCache = new Map();
@@ -3152,6 +3152,8 @@ function blogPostPage(source) {
   const postCity = postCitySlug ? townBySlug[postCitySlug] : null;
   const tradeLiveCities = trade ? liveTowns().filter((t) => !isSoon(t, trade)) : [];
   const cityJobLinks = trade && postCity ? jobPagesFor(trade, postCity) : [];
+  // City price guides link to the trade's UK-wide price list, if there is one.
+  const ukGuide = trade && postCity && isPriceGuide(post) ? posts.find((p) => p.slug === `${trade.slug}-prices-uk`) : null;
   const postUpdated = post.updated || post.date;
   const editorialCheck = isPriceGuide(post) || post.priceCheck
     ? `Prices in this guide pull from Fixmet's live rate cards and price guides, checked against local UK firms in ${GUIDES_MONTH}. Figures are typical daytime labour rates with no hidden VAT on top; parts and out-of-hours surcharges are noted separately. See <a href="/pricing/">how Fixmet pricing works</a> and our <a href="/about/#editorial">editorial standards</a>.`
@@ -3168,6 +3170,7 @@ ${pageHero({ crumbs, eyebrow: `Updated ${postDate(postUpdated)}`, h1: esc(post.t
     <!-- lastmod-ignore-start -->
     <aside class="editorial-note" aria-label="How this guide was checked"><h2>How this guide was checked</h2><p>${editorialCheck}</p></aside>
     ${trade ? `<p class="callout">${icon('tag', 20)}<span>Need ${esc(an(who(trade)))}? Get a ${priceWord(trade)} price from your photos in about a minute: ${tradeLiveCities.map((c) => `<a href="/${trade.slug}/${c.slug}/">${esc(trade.name)} in ${esc(c.name)}</a>`).join(' · ')}${postCity ? ` · <a href="/areas/${postCity.slug}/">All services in ${esc(postCity.name)}</a>` : ''}.</span></p>` : ''}
+    ${ukGuide ? `<p class="callout">${icon('pin', 20)}<span>Comparing cities? See <a href="/blog/${ukGuide.slug}/">${esc(withYear(ukGuide.title))}</a></span></p>` : ''}
     ${cityJobLinks.length ? `<h2 class="h3" style="margin:32px 0 14px">Book common ${esc(serviceJobs(trade))} in ${esc(postCity.name)}</h2><ul class="chips">${cityJobLinks.map((j) => `<li><a href="/${trade.slug}/${j.city}/${j.slug}/">${esc(j.name)} in ${esc(postCity.name)}</a></li>`).join('')}</ul>` : ''}
     <h2 class="h3" style="margin:48px 0 16px">More from the blog</h2>
     <ul class="chips">${others.map((x) => `<li><a href="/blog/${x.slug}/">${esc(withYear(x.title))}</a></li>`).join('')}</ul>
@@ -3230,6 +3233,7 @@ function blogIndexPage() {
     const p = posts.find((x) => x.slug === `${trade}-cost-${city}`);
     return `<span role="cell">${p ? `<a href="/blog/${p.slug}/"><span class="b-long">${name} prices</span><span class="b-short">${name}</span>${icon('arrow', 14)}</a>` : '<span class="b-soon"><span class="b-long">Coming soon</span><span class="b-short">soon</span></span>'}</span>`;
   };
+  const ukGuides = [...sorted.filter((p) => /-prices-uk$/.test(p.slug)), posts.find((p) => p.slug === 'uk-home-repair-price-index')].filter(Boolean);
   const section = (id, h, sub, inner) => `<section class="b-sec" aria-labelledby="${id}"><div class="wrap"><h2 id="${id}">${h}</h2><p class="b-sub">${sub}</p>${inner}</div></section>`;
   const card = (p, o = {}) => guideCard(p, { city: true, ...o });
   const body = `
@@ -3246,7 +3250,7 @@ ${pageHero({ crumbs, eyebrow: 'Guides', h1: 'The Fixmet <span class="accent">blo
   </div>
   <div class="b-browse">
     ${section('latest-h', 'Latest guides', 'The newest guides first.', `<div class="b-feature">${card(latest, { big: true })}<div class="b-side">${side.map((p) => card(p, { row: true })).join('')}</div></div>`)}
-    ${section('costs-h', 'What it costs', 'Typical prices from local firms, job by job. Pick your trade and area.', `<div class="b-finder" role="table" aria-label="Price guides by trade and area"><div class="b-row b-row--head" role="row"><span role="columnheader">Trade</span>${cities.map(([, name]) => `<span role="columnheader">${icon('pin', 14)}${name}</span>`).join('')}</div>${priceTrades.map((t) => `<div class="b-row" role="row"><span role="rowheader" class="b-trade">${icon(t, 18)}${GUIDE_TRADES[t]}</span>${cities.map(([slug, name]) => cell(t, slug, name)).join('')}</div>`).join('')}</div>${priceCta('Want an exact price for your job?', 'Send a few photos in the Fixmet app and get a price in about a minute. Your card is only charged when the job is done.')}`)}
+    ${section('costs-h', 'What it costs', 'Typical prices from local firms, job by job. Pick your trade and area.', `<div class="b-finder" role="table" aria-label="Price guides by trade and area"><div class="b-row b-row--head" role="row"><span role="columnheader">Trade</span>${cities.map(([, name]) => `<span role="columnheader">${icon('pin', 14)}${name}</span>`).join('')}</div>${priceTrades.map((t) => `<div class="b-row" role="row"><span role="rowheader" class="b-trade">${icon(t, 18)}${GUIDE_TRADES[t]}</span>${cities.map(([slug, name]) => cell(t, slug, name)).join('')}</div>`).join('')}</div><p class="note">Comparing cities? ${ukGuides.map((p) => `<a href="/blog/${p.slug}/">${esc(withYear(p.title))}</a>`).join(' · ')}</p>${priceCta('Want an exact price for your job?', 'Send a few photos in the Fixmet app and get a price in about a minute. Your card is only charged when the job is done.')}`)}
     ${section('fixit-h', 'Fix it or call a pro', 'What you can safely do yourself, and when to book someone.', `<div class="ggrid" data-fit>${fixIt.map((p) => card(p)).join('')}</div>`)}
     ${section('landlords-h', 'Landlords and tenants', 'Checks, certificates and deposits in England and Wales.', `<div class="ggrid" data-fit>${landlords.map((p) => card(p)).join('')}</div>`)}
   </div>
