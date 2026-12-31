@@ -2,7 +2,8 @@
 // <slug>.jpg for social previews (Open Graph) and <slug>.webp for the page.
 // Branded cards only: no prices or years in images (prices change; pages
 // read live data). Re-run after adding a post or changing a title:
-//   node scripts/blog-images.mjs
+//   node scripts/blog-images.mjs            (every post)
+//   node scripts/blog-images.mjs <slug>...  (only these)
 // Needs Google Chrome and cwebp (brew install webp).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync, statSync } from 'node:fs';
@@ -22,7 +23,7 @@ mkdirSync(work, { recursive: true });
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Titles in images never carry a year: "(2026 prices)" would go stale.
-const imageTitle = (t) => t.replace(/\s*\(\{YEAR\} prices\)/, '').replace(/\{YEAR\}/g, '').trim();
+const imageTitle = (t) => t.replace(/\s*\(\{YEAR\} [^)]*\)/, '').replace(/\{YEAR\}/g, '').trim();
 
 const page = (post) => `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Sora:wght@700&display=block" rel="stylesheet">
@@ -59,7 +60,8 @@ const page = (post) => `<!doctype html><html><head><meta charset="utf-8">
   <div class="tiles">${post.image.icons.slice(0, 3).map((n) => `<div class="tile">${icon(n, 64)}</div>`).join('')}</div>
 </div></body></html>`;
 
-for (const post of posts.filter((p) => p.image)) {
+const only = process.argv.slice(2);
+for (const post of posts.filter((p) => p.image && (!only.length || only.includes(p.slug)))) {
   const html = join(work, `${post.slug}.html`);
   const png = join(work, `${post.slug}.png`);
   const jpg = join(outDir, `${post.slug}.jpg`);
