@@ -128,40 +128,59 @@ ${h.uplifts()}
     slug: 'plumber-cost-birmingham',
     cardPhoto: 'plumber-wrench',
     seoTitle: 'Plumber cost in Birmingham ({YEAR} prices, job by job)',
-    seoDescription: 'Plumber prices in Birmingham job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus the hourly and day rate.',
+    seoDescription: 'What a plumber costs in Birmingham: hourly, day, night and weekend prices, plus leaks, blocked toilets, taps and radiators, job by job.',
     title: 'How much does a plumber cost in Birmingham? ({YEAR} prices)',
-    description: 'Plumber prices in Birmingham job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus the hourly and day rate and what makes a job cost more in Birmingham homes.',
+    description: 'Plumber prices in Birmingham job by job: leaks, blocked sinks and toilets, taps, radiators and outside drains, plus hourly, night and weekend rates, and what changes the price in Birmingham homes.',
     date: '2026-12-11',
+    updated: '2026-12-31',
     trade: 'plumber',
     image: { eyebrow: 'Prices · Birmingham', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in Birmingham' },
     body: (h) => `
-<p>Fixing a leak you can see in Birmingham typically costs about {job:plumber/fix-leak/birmingham}, and clearing a blocked sink or toilet about {job:plumber/unblock-drain/birmingham}. With Fixmet, the minimum price for a booked plumbing job in Birmingham is ${h.from('plumber', 'birmingham')} (the visit and first hour), every job is one fixed price shown in the app before you book, and that price sits inside the range for the job in the table below.</p>
+<p>A plumber in Birmingham costs <strong>${h.from('plumber', 'birmingham')} for a small booked job</strong> with Fixmet, covering the visit and the first hour, and ${h.rate('plumber', 'birmingham')} an hour after that. Fixing a leak you can see is typically about <strong>{job:plumber/fix-leak/birmingham}</strong>, and clearing a blocked sink or toilet about <strong>{job:plumber/unblock-drain/birmingham}</strong>. You see one fixed price in the app before you book.</p>
 <h2>Plumber prices in Birmingham, job by job</h2>
-${h.prices('plumber', 'birmingham', ['fix-leak', 'unblock-drain', 'toilet-repair', 'replace-tap', 'outside-tap', 'external-drain', 'fit-radiator', 'drain-cctv', 'power-flush'])}
-<p>Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available plumbers nearby straight away, costs ${h.instantIn('plumbing', 'birmingham') - 100}% more. These don't stack: out of hours you pay whichever is higher.</p>
+${h.prices('plumber', 'birmingham', ['fix-leak', 'unblock-drain', 'toilet-repair', 'toilet-fit', 'replace-tap', 'outside-tap', 'stopcock', 'burst-pipe', 'leak-detection', 'external-drain', 'fit-radiator', 'drain-cctv', 'power-flush'])}
+<p>The price covers labour, local travel, small fittings such as washers and olives, and testing for leaks. New taps, toilets, radiators and valves are extra, and so is making good tiles or plaster.</p>
 <h2>How much is a plumber per hour and per day in Birmingham?</h2>
-<p>Fixmet's Birmingham rate is ${h.rate('plumber', 'birmingham')} an hour, and a full 8-hour day works out at ${h.day('plumber', 'birmingham')}. You don't pay by the hour, though: you pay one fixed price for the job, and most small repairs take an hour or two.</p>
-<h2>What makes a plumbing job cost more in Birmingham?</h2>
-<ul>
-<li><strong>Cellars and old pipework.</strong> Many Victorian houses in Moseley, Kings Heath and Handsworth have the stopcock and supply pipe in the cellar, sometimes still in lead or iron. Older pipe can need more than a quick joint repair.</li>
-<li><strong>Shared drains.</strong> Terraces often share a drain run along the backs of the houses. If the blockage is in a shared sewer, Severn Trent usually clears it, not you.</li>
-<li><strong>City-centre flats.</strong> In apartment blocks the main valve can be in a locked riser cupboard, and parking inside the Middleway is mostly paid. Sort out access before the plumber arrives.</li>
-<li><strong>Parts.</strong> Valves, fittings and pipe are extra, added at trade prices. With Fixmet, anything extra needs your approval first.</li>
-</ul>
-<h2>Before you book a plumber</h2>
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">Fixmet plumber rates in Birmingham</caption><thead><tr><th scope="col">Rate</th><th scope="col">Birmingham price</th></tr></thead><tbody>
+<tr><td>Visit and first hour (the minimum)</td><td>${h.from('plumber', 'birmingham')}</td></tr>
+<tr><td>Hourly rate</td><td>${h.rate('plumber', 'birmingham')}</td></tr>
+<tr><td>Full 8-hour day, with call-out</td><td>${h.day('plumber', 'birmingham')}</td></tr>
+</tbody></table></div>
+<p>These are the rates behind Fixmet's Birmingham prices. You don't pay by the hour, though: you pay one fixed price for the job, and most small repairs take an hour or two. If you're comparing firms, ask each one what the first hour costs, because that is most of the bill on a small job.</p>
+<h2>What does a plumber cost at night or at the weekend?</h2>
+<p>Saturday daytime is the normal price. Evenings (18:00 to 22:00) cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. An instant job, offered to available plumbers nearby straight away, costs ${h.instantIn('plumbing', 'birmingham') - 100}% more. These don't stack: out of hours you pay whichever is higher.</p>
+${h.emergencyTable('plumber', ['fix-leak', 'unblock-drain', 'burst-pipe'], ['birmingham'])}
+<p>If the water is off and nothing is getting worse, waiting for a weekday saves the most. See <a href="/blog/emergency-plumber-vs-booking-ahead/">emergency plumber or book ahead</a>.</p>
+<h2>What the job looks like in your type of Birmingham home</h2>
+<h3>Victorian terraces with cellars</h3>
+<p>Many older houses in Moseley, Kings Heath and Handsworth have the stopcock and supply pipe in the cellar, sometimes still in lead or iron. Old pipe can need a new section instead of a quick joint repair, and a stopcock that hasn't been turned for years may be stuck. Say how to get into the cellar and whether there's a light.</p>
+<h3>City-centre and Jewellery Quarter flats</h3>
+<p>The valve that turns off your water may be in a locked riser cupboard, so ask the managing agent for access before the visit. If water is coming through your ceiling, tell the flat above and the agent first, because the leak may not be in your pipes.</p>
+<h3>Student and shared houses</h3>
+<p>Shared houses around Selly Oak often have extra showers and toilets, so more pipework to look through and more waste going down one drain. Tell the plumber how many bathrooms there are and which ones are affected.</p>
+<h2>Soft water, except in the north of the city</h2>
+<p>Most of Birmingham has soft water, so a dripping tap here is more often a worn washer or cartridge than limescale. That is usually a small repair: see <a href="/blog/dripping-tap-fix-or-replace/">fix or replace a dripping tap</a>. Sutton Coldfield is supplied by South Staffs Water and its water is harder, so expect more scale on taps, shower heads and cistern valves there.</p>
+<h2>Is the blocked drain yours or Severn Trent's?</h2>
+<p>The drain that serves only your home, inside your boundary, is yours to clear. Sewers shared with neighbours are usually the water company's job. On a terrace with a shared run along the back, ask next door if they're backing up too. If they are, call Severn Trent before you pay a plumber.</p>
+<h2>Parking and the Clean Air Zone</h2>
+<p>The <a href="https://www.birmingham.gov.uk/info/20076/pollution/1763/a_clean_air_zone_for_birmingham" rel="noopener">Clean Air Zone</a> covers the city centre inside the A4540 Middleway, all day, every day. Vans that don't meet its emission standards pay £8 a day (check the council's page for changes). Ask any firm whether that and paid parking are in the quote, and say where a van can stop. With Fixmet, the app shows the price before you book.</p>
+<h2>How to keep the bill down</h2>
 <ol>
-<li>If the whole street has no water, check with Severn Trent first. It may not be your pipes.</li>
-<li>If you rent, tell your landlord or agent. They are usually responsible for the pipes.</li>
-<li>Find your stopcock, often in the cellar of a terrace, so you can turn the water off if a leak gets worse.</li>
-<li>Take photos of the problem, including under the sink or inside the cistern.</li>
+<li>Turn the water off at the stopcock, so an urgent job can become a booked one.</li>
+<li>Take clear photos: under the sink, inside the cistern, and the pipes either side of the problem.</li>
+<li>List every small job at once. A dripping tap and a running toilet can often be done in one visit.</li>
+<li>If the whole street has no water, check with your water company first. It may not be your pipes.</li>
+<li>If you rent, tell your landlord or agent before you book. They are usually responsible for the pipes.</li>
 </ol>
-<p>Book a <a href="/plumber/birmingham/">plumber in Birmingham</a>, or for a leak right now, an <a href="/emergency-plumber/birmingham/">emergency plumber in Birmingham</a>.</p>
+<p>Book a <a href="/plumber/birmingham/">plumber in Birmingham</a>, a <a href="/plumber/birmingham/leak-repair/">leak repair</a> or a <a href="/plumber/birmingham/blocked-drain/">blocked drain or toilet</a>. For a leak you can't stop, see an <a href="/emergency-plumber/birmingham/">emergency plumber in Birmingham</a>.</p>
 <p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
     faqs: [
-      ['How much does it cost to fix a leak in Birmingham?', 'Fixing a leak you can see, on a pipe, tap or under the sink, is typically about {job:plumber/fix-leak/birmingham}. A hidden leak behind a wall or floor costs more because it has to be found first.'],
-      ['How much does it cost to unblock a toilet or sink in Birmingham?', 'Typically about {job:plumber/unblock-drain/birmingham}. An outside drain is usually about {job:plumber/external-drain/birmingham}.'],
-      ['Who supplies water in Birmingham?', 'Severn Trent. If your whole street has no water or several houses have blocked drains, contact them first.'],
-      ['Do I pay for parts separately?', 'Yes. Valves, fittings and pipe are added at trade prices and shown before the work goes ahead.'],
+      ['How much does a plumber charge per hour in Birmingham?', 'Fixmet\'s Birmingham prices work out at {from:plumber/birmingham} for the visit and first hour, then {rate:plumber/birmingham} an hour. You don\'t pay by the hour, though: you see one fixed price for the job before you book.'],
+      ['How much does it cost to fix a leak in Birmingham?', 'Fixing a leak you can see, on a pipe, tap or under the sink, is typically about {job:plumber/fix-leak/birmingham}. Finding a hidden leak behind a wall or floor is typically about {job:plumber/leak-detection/birmingham}, because it has to be traced first.'],
+      ['How much does it cost to unblock a toilet or sink in Birmingham?', 'Typically about {job:plumber/unblock-drain/birmingham}. An outside drain is usually about {job:plumber/external-drain/birmingham}, and a CCTV drain survey about {job:plumber/drain-cctv/birmingham}.'],
+      ['Do Birmingham plumbers cost more at the weekend?', 'With Fixmet, Saturday from 08:00 to 18:00 is the normal price. Sundays cost 20% more, evenings 35% more, and nights and bank holidays 75% more.'],
+      ['Who supplies water in Birmingham?', 'Severn Trent supplies most of the city, and South Staffs Water supplies Sutton Coldfield. If your whole street has no water, contact your supplier before you book a plumber.'],
+      ['Do I pay for parts separately?', 'Washers, olives and other small fittings are included. Valves, taps, toilets and radiators are added at trade prices and shown before the work goes ahead.'],
     ],
   },
   {
@@ -907,33 +926,58 @@ ${h.cityCompare('cleaner')}
     slug: 'cleaner-cost-london',
     cardPhoto: 'ai-tenancy-clean',
     seoTitle: 'Cleaner cost in London ({YEAR} prices) | Fixmet',
-    seoDescription: 'Cleaning prices in London: regular cleans, end of tenancy cleans by flat size, deep cleans and ovens, plus hourly rates and deposit tips.',
+    seoDescription: 'What a cleaner costs in London: hourly rates, weekly cleans, deep cleans, ovens and end of tenancy prices by flat size, and what is included.',
     title: 'How much does a cleaner cost in London? ({YEAR} prices)',
     description: 'Cleaning prices in London: regular cleans, end of tenancy cleans by flat and house size, deep cleans, ovens and sofas, plus hourly rates and what affects the price.',
     date: '2026-12-13',
+    updated: '2026-12-31',
     trade: 'cleaner',
     body: (h) => `
-<p>A regular cleaner in London typically costs about <strong>£18 to £28 an hour</strong>, and an end of tenancy clean about <strong>{job:cleaner/eot-1bed/london} for a 1-bed flat</strong> or <strong>{job:cleaner/eot-2bed/london} for a 2-bed</strong>. With Fixmet, the minimum price for a booked clean in London is ${h.from('cleaner', 'london')} (two hours), cleaners bring their own products, and you see one fixed price in the app before you book.</p>
+<p>A regular cleaner in London costs about <strong>£17 to £26 an hour</strong>, with £21 typical, and most ask for at least two hours. A three-hour regular clean with Fixmet is typically {job:cleaner/regular-clean/london}, a deep clean of a 2-bed flat {job:cleaner/deep-clean-2bed/london}, and an end of tenancy clean <strong>{job:cleaner/eot-1bed/london} for a 1-bed</strong> or <strong>{job:cleaner/eot-2bed/london} for a 2-bed</strong>. You see one fixed price in the app before you book.</p>
 <h2>Cleaning prices in London, job by job</h2>
-${h.prices('cleaner', 'london', ['regular-clean', 'deep-clean-2bed', 'eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean', 'range-cooker', 'sofa-clean'])}
-<p>Cleaning is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
+${h.prices('cleaner', 'london', ['regular-clean', 'deep-clean-2bed', 'eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean', 'oven-double', 'range-cooker', 'sofa-clean', 'mattress-clean'])}
+<p>The minimum for a booked clean in London is ${h.from('cleaner', 'london')}, for two hours. Cleaning is planned work, so evenings and weekends are the normal price. Nights (22:00 to 08:00) and bank holidays cost ${h.t.plannedNight - 100}% more.</p>
 <h2>How much is a cleaner per hour in London?</h2>
-<p>Independent London cleaners usually charge <strong>£18 to £26 an hour</strong> for regular domestic cleaning and <strong>£24 to £34 an hour</strong> for deep cleans or after-builders work, typically with a two- or three-hour minimum. With Fixmet you pay one fixed price for the job rather than watching the clock.</p>
-<h2>How do London cleaning prices compare with Cardiff?</h2>
-${h.cityCompare('cleaner')}
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">Hourly cleaning rates in London</caption><thead><tr><th scope="col">Type of clean</th><th scope="col">Local firms, per hour</th></tr></thead><tbody>
+<tr><td>Regular weekly or fortnightly clean</td><td>£17–£26</td></tr>
+<tr><td>Deep clean</td><td>£24–£42</td></tr>
+<tr><td>Clean after building work</td><td>£24–£33</td></tr>
+</tbody></table></div>
+<p>An hourly rate only tells you the cost if you know how long the clean will take, so ask how many hours a firm expects and what happens if it overruns. With Fixmet you pay one fixed price for the job rather than watching the clock.</p>
+<h2>Regular, deep or end of tenancy: which one do you need?</h2>
+<ul>
+<li><strong>Regular clean.</strong> Keeps a lived-in home on top of things: kitchen surfaces, bathrooms, dusting, hoovering and mopping. Choose it weekly or fortnightly.</li>
+<li><strong>Deep clean.</strong> For a home that needs more: descaling, degreasing, skirting, doors and the places a regular clean skips. It suits a first visit, or a home after illness or guests. See <a href="/cleaner/london/deep-cleaning/">deep cleaning in London</a>.</li>
+<li><strong>End of tenancy clean.</strong> A full clean of an empty home, including inside the cupboards, to the standard on your check-in inventory. See <a href="/cleaner/london/end-of-tenancy-cleaning/">end of tenancy cleaning in London</a>.</li>
+</ul>
+<h2>End of tenancy cleaning prices in London, by size</h2>
+<p>A studio or 1-bed is typically {job:cleaner/eot-1bed/london}, a 2-bed {job:cleaner/eot-2bed/london}, a 3-bed {job:cleaner/eot-3bed/london} and a 4–5 bed house {job:cleaner/eot-4bed/london}. The outside of the oven and fridge is part of the clean. Cleaning inside the oven, fridge-freezer and washing machine is a £45 add-on in London, so ask for it when you send your photos.</p>
+<p>Your landlord can't make you pay for a professional clean: the Tenant Fees Act bans that charge in England. They can expect the home back as clean as it was when you moved in, allowing for fair wear and tear. GOV.UK explains this in its <a href="https://www.gov.uk/guidance/tenant-fees-act-2019-guidance-for-tenants" rel="noopener">guidance for tenants</a>. Doing it yourself? Use our <a href="/blog/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a>.</p>
 <h2>What makes a London clean cost more?</h2>
 <ul>
-<li><strong>Hard water limescale.</strong> Thames Water supplies hard water across London, so heavy limescale on shower glass, chrome taps and dark tiles takes longer to clear.</li>
-<li><strong>Oven and fridge interiors.</strong> A built-up oven or un-defrosted fridge is the single most common reason for end-of-tenancy deposit deductions — add an oven clean ({job:cleaner/oven-clean/london}) if it needs deep degreasing.</li>
-<li><strong>Extra bathrooms and balconies.</strong> Count en-suites, downstairs WCs, utility rooms and internal balcony doors in your photos.</li>
-<li><strong>Access and parking.</strong> Say whether there is a concierge, key safe, lift or visitor parking bay.</li>
+<li><strong>Hard water.</strong> London's water is hard, so limescale builds up on shower glass, taps and tiles, and takes longer to shift.</li>
+<li><strong>Grease.</strong> A built-up oven, hob or extractor adds the most time in a kitchen. A single oven clean is typically {job:cleaner/oven-clean/london} on its own.</li>
+<li><strong>Extra bathrooms.</strong> Two bathrooms in a 2-bed flat are common in newer London blocks, and each one adds time. Count en-suites and downstairs toilets too.</li>
+<li><strong>Pets and clutter.</strong> Pet hair and full surfaces slow a clean down. Clear what you can before the visit.</li>
+<li><strong>Access and parking.</strong> Say if there's a concierge, key safe, small lift or no lift, and where the cleaner can park or which station is closest.</li>
 </ul>
-<p>Book a <a href="/cleaner/london/">cleaner in London</a>, an <a href="/cleaner/london/end-of-tenancy-cleaning/">end of tenancy clean in London</a>, a <a href="/cleaner/london/deep-cleaning/">deep clean in London</a> or <a href="/cleaner/london/oven-cleaning/">oven cleaning in London</a>. Moving out? See our <a href="/blog/end-of-tenancy-cleaning-checklist/">end of tenancy cleaning checklist</a>.</p>`,
+<h2>What is usually not included</h2>
+<p>Outside windows, carpet shampooing, laundry, ironing and taking rubbish away are normally separate. If you need the outside glass done, see <a href="/blog/window-cleaner-cost-london/">window cleaning prices in London</a>.</p>
+<h2>Before you book a cleaner</h2>
+<ol>
+<li>Take a photo of each room, and close-ups of the oven, shower and any marks you care about.</li>
+<li>Write down the number of bedrooms and bathrooms.</li>
+<li>For a move-out, book for after your things have gone, and have the inventory to hand.</li>
+<li>Agree how the cleaner gets in and how the keys come back.</li>
+</ol>
+<p>Book a <a href="/cleaner/london/">cleaner in London</a> or an <a href="/cleaner/london/oven-cleaning/">oven clean in London</a>. Cleaners bring their own products.</p>`,
     faqs: [
-      ['How much is an end of tenancy clean in London?', 'Typically about {job:cleaner/eot-1bed/london} for a studio or 1-bed flat, {job:cleaner/eot-2bed/london} for a 2-bed, and {job:cleaner/eot-3bed/london} for a 3-bed home.'],
-      ['How much is a cleaner per hour in London?', 'Usually about £18 to £26 an hour for regular cleaning, and £24 to £34 an hour for deep cleans, with a 2-hour minimum.'],
-      ['Can a London landlord force me to pay for a professional clean?', 'No. Under the Tenant Fees Act in England, landlords cannot require you to hire a professional cleaner, but you must return the property to the cleanliness recorded on your check-in inventory.'],
-      ['Do cleaners bring their own products in London?', 'Yes. Fixmet cleaners bring standard cleaning products and kit; anything specialist is agreed upfront in your fixed price.'],
+      ['How much does a cleaner cost per hour in London?', 'Usually about £17 to £26 an hour for regular cleaning and £24 to £42 for a deep clean. Most cleaners have a 2-hour minimum.'],
+      ['How much is a weekly cleaner in London?', 'A three-hour regular clean is typically about {job:cleaner/regular-clean/london} a visit with Fixmet. You see the fixed price in the app before you book.'],
+      ['How much is an end of tenancy clean in London?', 'Typically about {job:cleaner/eot-1bed/london} for a studio or 1-bed flat, {job:cleaner/eot-2bed/london} for a 2-bed, and {job:cleaner/eot-3bed/london} for a 3-bed home. Cleaning inside the oven, fridge-freezer and washing machine is a £45 add-on.'],
+      ['How much does a deep clean cost in London?', 'A deep clean of a 2-bed flat is typically about {job:cleaner/deep-clean-2bed/london}, and usually takes 5 to 7 hours.'],
+      ['Can a London landlord force me to pay for a professional clean?', 'No. Under the Tenant Fees Act in England, landlords cannot require you to pay for a professional cleaner, but you must return the home as clean as it was when you moved in.'],
+      ['Do cleaners bring their own products in London?', 'Fixmet cleaners bring standard cleaning products and kit. Anything specialist is agreed upfront in your fixed price.'],
     ],
   },
   {

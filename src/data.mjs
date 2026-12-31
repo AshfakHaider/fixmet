@@ -673,19 +673,32 @@ export const jobPages = [
         faqs: [['How much does an EICR certificate cost in London?', 'Typically {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed house or flat, with your exact fixed price shown in the app before booking.']],
       },
       cardiff: {
+        title: 'EICR certificate cost in Cardiff from {from} | Fixmet',
+        description: 'EICR certificates in Cardiff: {range:eicr-flat} for a studio or 1-bed flat, {range:eicr} for a 2–3 bed home. Fixed price before you book; pay when it\'s done.',
         heading: 'EICR certificate cost and rules for Cardiff landlords',
+        // Extra sections under the local advice: [heading, HTML].
+        more: [
+          ['What the report tells you', '<p>Each fault gets a code. C1 means danger now, C2 means potentially dangerous, and FI means it needs further investigation. Any one of those makes the report unsatisfactory. C3 is only a recommendation, so a report with nothing but C3s still passes.</p><p>Once repairs are done, get written confirmation from the electrician and give the contract-holder a copy within 14 days. Our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a> goes through the codes.</p>'],
+          ['Letting without a valid EICR', '<p>In Wales this is part of the fitness for human habitation rules, so a rented home without a valid report can count as unfit to live in. The report lasts five years, or less if the electrician sets an earlier date. Look for the next inspection date on your last one.</p>'],
+          ['EICR, EIC or fixed wire testing?', '<p>"Fixed wire testing" is another name for the inspection behind an EICR, used mostly by offices and shops. An EIC is different: it covers new work, such as a new fuse box. Rent Smart Wales expects a full EICR for a rented home unless it\'s a new build.</p>'],
+          ['Who can do the test', '<p>It has to be someone qualified to inspect and test. Ask which scheme the electrician is registered with, such as NICEIC or NAPIT, and look them up on that scheme\'s website before the visit.</p>'],
+        ],
         text: [
           'In Wales, the Renting Homes (Wales) Act requires landlords to have the electrics tested at least every five years and to give the contract-holder a copy of the report within 14 days. Landlords also need to be registered with Rent Smart Wales.',
           'An EICR certificate cost in Cardiff is usually {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Large shared student houses in Cathays and Roath have more circuits and take longer, so give the number of bedrooms and consumer units when you book.',
         ],
         faqs: [
-          ['How much does an EICR certificate cost in Cardiff?', 'Typically {range:eicr-flat} for a 1-bed flat and {range:eicr} for a 2–3 bed house in Cardiff. Larger HMOs in Cathays and Roath cost more depending on circuits.'],
+          ['How much does an EICR certificate cost in Cardiff?', 'Typically {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Bigger houses and HMOs in Cathays and Roath cost more, because they have more circuits. Repairs are priced separately.'],
           ['How often does a Cardiff rental need an EICR?', 'At least every five years under the Renting Homes (Wales) Act, or sooner if the last report says so. Give the contract-holder a copy of the report.'],
+          ['When do I have to give my tenant the EICR in Wales?', 'Within 14 days of the day they can move in. If the test is done during the contract, it\'s within 14 days of the inspection.'],
+          ['Is an EIC enough instead of an EICR?', 'Usually not for a rented home in Wales. An EIC covers new electrical work. Rent Smart Wales expects a full EICR unless the home is a new build.'],
         ],
       },
     },
     name: 'EICR electrical safety certificate',
     short: 'EICR certificate',
+    faqName: 'an EICR certificate',
+    noParts: true, // a test and a report, so no parts are added
     what: 'An Electrical Installation Condition Report: a full test of a home\'s wiring. Landlords in England and Wales need one at least every 5 years.',
     included: ['Inspecting and testing each circuit, the fuse box and a sample of sockets and lights', 'A written report with any faults coded C1, C2, C3 or FI', 'Advice on what needs fixing'],
     time: 'Usually 2 to 4 hours, depending on the size of the home.',

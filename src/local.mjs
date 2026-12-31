@@ -40,8 +40,16 @@ export const localGuides = {
         'In terraces in Roath, Cathays, Canton and Splott, one gutter often runs past several houses. A blockage next door can make water spill over on your side, so check with your neighbours. Clearing a few houses at once can fix the cause instead of moving it along.',
         'A small terraced house in Cardiff is usually {range:clean-terrace}. The semis in Whitchurch, Rhiwbina and Heath are usually {range:clean-semi}. Older cast-iron gutters take more care than plastic ones and can raise the price.',
       ],
+      // Extra cards under the local advice: [heading, HTML]. {range:key} works here too.
+      more: [
+        ['What a gutter clean includes', '<ul><li>Leaves, moss and debris cleared from every run you book</li><li>Downpipes cleared and the gutter flushed to test the flow</li><li>The waste taken away</li><li>Any damage they can see pointed out to you</li></ul><p>Fascias and soffits can be cleaned on the same visit, usually {range:fascia-clean}. Need the glass done too? See <a href="/window-cleaner/cardiff/">window cleaners in Cardiff</a>.</p>'],
+        ['Tall houses and awkward gutters', '<p>Three-storey houses, such as the larger Victorian ones around Pontcanna, are usually {range:clean-three-storey}. The cleaner uses a gutter vacuum on long poles, working from the ground.</p><p>A conservatory or back extension under the gutter makes it harder to reach, so show it in your photos. Scaffolding isn\'t included. If your home needs it, any new price needs your approval first.</p>'],
+        ['Does it need a clean or a repair?', '<p>Water pouring over the front edge in rain usually means a blockage, and a clean fixes it. A drip from one joint, or a length that sags, usually means a repair.</p><p>Replacing a leaking joint in Cardiff is usually {range:gutter-joint}. See <a href="/gutter-cleaning/cardiff/gutter-repair/">gutter repair in Cardiff</a>.</p>'],
+      ],
       tips: ['Send one photo of the whole front and another of the back', 'Ask next door whether their side overflows too', 'Show any plants growing in the gutter and any damp patch on the wall below'],
       faqs: [
+        ['How much does gutter cleaning cost in Cardiff?', 'It depends on the house. A small terrace is usually {range:clean-terrace}, a semi {range:clean-semi}, a four-bed detached house {range:clean-detached} and a three-storey house {range:clean-three-storey}. You see one fixed price in the app before you book.'],
+        ['How often should gutters be cleaned in Cardiff?', 'Once a year suits most homes. Go for twice a year, in late autumn and spring, if there are trees close by or moss on the roof.'],
         ['Who pays to clean a shared gutter on a Cardiff terrace?', 'Each owner usually looks after their own length, but your deeds may say something different. If the blockage is next door, speak to your neighbour first, because the contractor needs their permission to work there.'],
         ['When is the best time to clean gutters in Cardiff?', 'Late autumn, once most leaves have fallen. Homes near parks or big trees may need another clean in spring. Don\'t wait if water is already running down a wall.'],
       ],

@@ -574,6 +574,9 @@ body.menu-open { overflow: hidden; }
 .prose ul, .prose ol { padding-left: 22px; display: grid; gap: 8px; }
 .prose h2 { font-size: 1.35rem; margin: 36px 0 12px; color: var(--ink); }
 .prose a { color: var(--brand-strong); }
+.local-prose h3 { margin: 28px 0 8px; font-size: 1.12rem; }
+.local-more .card p, .local-more .card p + p { margin: 0 0 12px; }
+.local-more .card > :last-child { margin-bottom: 0; }
 .legal section { scroll-margin-top: calc(var(--header-h) + 24px); }
 .legal section:first-child h2, .prose > h2:first-child { margin-top: 0; }
 .toc { position: sticky; top: calc(var(--header-h) + 24px); }
