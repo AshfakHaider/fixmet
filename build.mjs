@@ -338,7 +338,7 @@ const localGuide = (trade, town) => {
   const guide = localGuides[trade.slug]?.[town.slug];
   if (!guide) return null;
   const fill = (text) => text.replace(/\{range:([a-z0-9-]+)\}/g, (_, key) => rangeText(trade, key, town));
-  return { heading: guide.heading, text: guide.text.map(fill), tips: guide.tips.map(fill), faqs: guide.faqs.map((qa) => qa.map(fill)) };
+  return { heading: guide.heading, text: guide.text.map(fill), more: (guide.more ?? []).map((x) => x.map(fill)), tips: guide.tips.map(fill), faqs: guide.faqs.map((qa) => qa.map(fill)) };
 };
 // The same for a live area's main page (/areas/croydon/), with example jobs.
 // Each job links to its own page, or to the trade page if it has none.
@@ -1423,6 +1423,7 @@ ${local ? `<section class="section" id="local" aria-labelledby="local-h">
       <div class="card"${reveal()}>${local.text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
       <div class="card"${reveal(1)}><h3>Before you book</h3><ul class="ticks ticks--list">${local.tips.map((x) => `<li>${icon('check', 18)}${esc(x)}</li>`).join('')}</ul></div>
     </div>
+    ${local.more.length ? `<div class="guide-grid local-more">${local.more.map(([h, html], i) => `<div class="card prose"${reveal(i)}><h3>${esc(h)}</h3>${html}</div>`).join('')}</div>` : ''}
   </div>
 </section>` : ''}
 ${town.parent ? `${boroughBookingStrip(trade, town)}\n${requestForm(trade, town)}` : `${howItWorks(trade, town)}\n${requestForm(trade, town)}\n${whySection(trade, town)}`}
@@ -1796,6 +1797,7 @@ function jobPage(job, trade, town) {
   // keeps the price inside the job's range, so the lowest real price is the
   // minimum held inside the range.
   const minFor = (r) => Math.min(Math.max(r.low, fromPrice(trade, town)), r.high);
+  const parts = job.noParts ? '' : plusParts(trade);
   const from = minFor(ranges[0].r);
   const typical = Math.max(ranges[0].r.typical, from);
   // Per-metre prices show in the table, but aren't a whole-job price.
@@ -1813,7 +1815,7 @@ function jobPage(job, trade, town) {
     .filter((a) => a.forJobs.some((k) => job.jobKeys.includes(k)))
     .map((a) => ({ ...a, cost: a.price[cityOf(town) ?? 'london'] }));
   const addOnWhat = (a) => a.name.replace(/^[^:]*:\s*/, '');
-  const jobLocal = job.local?.[town.slug] && { heading: job.local[town.slug].heading, text: job.local[town.slug].text.map(fillRange), faqs: (job.local[town.slug].faqs ?? []).map((qa) => qa.map(fillRange)) };
+  const jobLocal = job.local?.[town.slug] && { heading: job.local[town.slug].heading, text: job.local[town.slug].text.map(fillRange), more: (job.local[town.slug].more ?? []).map((x) => x.map(fillRange)), faqs: (job.local[town.slug].faqs ?? []).map((qa) => qa.map(fillRange)) };
   const costGuide = posts.find((p) => p.slug === `${trade.slug}-cost-${town.slug}`) ?? (cityOf(town) ? posts.find((p) => p.slug === `${trade.slug}-cost-${cityOf(town)}`) : undefined);
   const jobGuides = (job.guides ?? []).map((slug) => {
     const g = posts.find((p) => p.slug === slug);
@@ -1827,22 +1829,29 @@ function jobPage(job, trade, town) {
     { name: job.name, path },
   ]);
   const fixedOrGuide = trade.guidePrice ? 'a guide price' : 'a fixed price';
-  const title = [
+  const own = job.local?.[town.slug] ?? {};
+  const fillOwn = (text) => fillRange(text).replace('{from}', gbp(from));
+  if (own.title && (fillOwn(own.title).length > 60 || fillOwn(own.description).length > 160)) throw new Error(`Title or description too long: ${path}`);
+  const title = own.title ? fillOwn(own.title) : [
     ...(job.titleName ? [`${job.titleName} in ${town.name} | From ${gbp(from)} | Fixmet`, `${job.titleName} ${town.name} | From ${gbp(from)} | Fixmet`, `${job.titleName} ${town.name} | From ${gbp(from)}`] : []),
     `${job.name} in ${town.name} | From ${gbp(from)} | Fixmet`,
     `${job.name} ${town.name} | From ${gbp(from)} | Fixmet`,
     `${job.short ?? job.name} in ${town.name} | From ${gbp(from)} | Fixmet`,
     `${job.name} in ${town.name} | Fixmet`,
   ].find((x) => x.length <= 60) ?? `${job.name} | Fixmet`;
-  const description = [
+  const description = own.description ? fillOwn(own.description) : [
     `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. A local ${who(trade)}, ${fixedOrGuide} from your photos in about a minute, and you pay when it's done.`,
     `${job.name} in ${town.name} from ${gbp(from)}, typically ${gbp(typical)}. ${cap(fixedOrGuide)} from your photos in about a minute; pay when it's done.`,
   ].find((d) => d.length <= 160) ?? `${job.name} in ${town.name} from ${gbp(from)}. Pay when it's done.`;
+  const faqName = job.faqName ?? job.name.toLowerCase();
+  const costQuestion = `How much does ${faqName} cost in ${town.name}?`;
+  const localCost = jobLocal?.faqs.find(([x]) => x === costQuestion);
   const faqs = [
-    [
-      `How much does ${job.name.toLowerCase()} cost in ${town.name}?`,
-      `With Fixmet, ${job.name.toLowerCase()} in ${town.name} costs from ${gbp(from)}, typically ${gbp(typical)}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}. Local firms charge ${gbp(ranges[0].r.low)}–${gbp(ranges[0].r.high)}. ${trade.guidePrice ? 'Your photos give a guide price, and the contractor confirms it when they see the job.' : 'Your exact price is fixed from your photos before you book.'}`,
-    ],
+    // A city's own answer to the cost question replaces the general one.
+    ...(localCost ? [localCost] : [[
+      costQuestion,
+      `With Fixmet, ${faqName} in ${town.name} costs from ${gbp(from)}, typically ${gbp(typical)}${parts ? `, ${parts}` : ''}. Local firms charge ${gbp(ranges[0].r.low)}–${gbp(ranges[0].r.high)}. ${trade.guidePrice ? 'Your photos give a guide price, and the contractor confirms it when they see the job.' : 'Your exact price is fixed from your photos before you book.'}`,
+    ]]),
     [
       'Can someone come today?',
       `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}. ${instantSentence(trade, town).replace(/^i/, 'I')}. Or book a time from 2 hours ahead.`,
@@ -1852,7 +1861,7 @@ function jobPage(job, trade, town) {
       `Yes. Add ${addOnWhat(a)} for ${gbp(a.cost)} on top of the clean. Ask for it when you send your photos and it's included in your fixed price.`,
     ]),
     ...job.faqs,
-    ...(jobLocal?.faqs ?? []),
+    ...(jobLocal?.faqs ?? []).filter((x) => x !== localCost),
   ];
   const service = {
     '@type': 'Service',
@@ -1874,10 +1883,10 @@ function jobPage(job, trade, town) {
     ${crumbs.html}
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="dot">${icon(trade.slug, 14)}</span>${esc(cap(trade.plural))} in ${esc(town.name)}</span>
+        <span class="pill"><span class="dot">${icon(trade.slug, 14)}</span>${job.slug === 'gutter-repair' ? 'Gutter repairs' : esc(cap(trade.plural))} in ${esc(town.name)}</span>
         <h1>${esc(job.name)} in <span class="accent">${esc(town.name)}</span></h1>
         <p class="lead">${esc(job.what)} Send a few photos, get ${fixedOrGuide} in about a minute, then book a local ${esc(who(trade))} for a time that suits you, or today if one is free nearby.</p>
-        <p class="from">From <strong>${gbp(from)}</strong><small>typically ${gbp(typical)}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}</small></p>
+        <p class="from">From <strong>${gbp(from)}</strong><small>typically ${gbp(typical)}${parts ? `, ${parts}` : ''}</small></p>
         <div class="cta-row" data-hero-cta>${storeButtons()}</div>
       </div>
       ${mockCard(trade, town, jobs[0])}
@@ -1901,7 +1910,7 @@ ${trustBar(trade)}
         }).join('')}</tbody>
       </table>
     </div>
-    <p class="note">${trade.guideData.timePricingGroup === 'emergency' ? `Prices for weekdays and Saturdays, 08:00 to 18:00. Evenings cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}%, and nights and bank holidays ${t.night - 100}%.` : `Evenings and weekends are the normal price; nights and bank holidays cost ${t.plannedNight - 100}% more.`} ${plusParts(trade) ? 'Parts and materials are added at trade prices.' : 'Cleaners bring their own products; anything special is added to the price before you book.'} There's no booking fee.</p>
+    <p class="note">${trade.guideData.timePricingGroup === 'emergency' ? `Prices for weekdays and Saturdays, 08:00 to 18:00. Evenings cost ${t.evening - 100}% more, Sundays ${t.sunday - 100}%, and nights and bank holidays ${t.night - 100}%.` : `Evenings and weekends are the normal price; nights and bank holidays cost ${t.plannedNight - 100}% more.`} ${parts ? 'Parts and materials are added at trade prices.' : job.noParts ? 'Repairs found during the test are priced separately.' : 'Cleaners bring their own products; anything special is added to the price before you book.'} There's no booking fee.</p>
   </div>
 </section>
 
@@ -1922,7 +1931,8 @@ ${trustBar(trade)}
 ${jobLocal ? `<section class="section" id="local" aria-labelledby="local-h">
   <div class="wrap prose-wrap">
     <div class="section-head"${reveal()}><span class="eyebrow">Local advice</span><h2 id="local-h">${esc(jobLocal.heading)}</h2></div>
-    ${jobLocal.text.map((x) => `<p>${esc(x)}</p>`).join('')}
+    ${jobLocal.more.length ? `<div class="prose local-prose">` : ''}${jobLocal.text.map((x) => `<p>${esc(x)}</p>`).join('')}
+    ${jobLocal.more.length ? `${jobLocal.more.map(([h, html]) => `<h3>${esc(h)}</h3>${html}`).join('')}</div>` : ''}
     ${costGuide ? `<p class="callout">${icon('tag', 20)}<span>Price guide: <a href="/blog/${costGuide.slug}/">${esc(withYear(costGuide.title))}</a>.</span></p>` : ''}
   </div>
 </section>` : ''}
@@ -3114,8 +3124,13 @@ const blogHelpers = {
 // {instant:...} is the same job booked as instant. A wrong
 // trade, job or town stops the build, so a blog price can't drift from
 // the app's.
+// {from:plumber/birmingham}, {rate:...} and {day:...} are the minimum, hourly
+// and 8-hour day prices, for FAQs, which can't call the h helpers.
 const fillJobPrices = (text) =>
-  text.replace(/\{job:([a-z-]+)\/([a-z0-9-]+)\/([a-z-]+)(?:\/(low|typical|high))?\}/g, (token, tradeSlug, key, townSlug, field = 'typical') => {
+  text.replace(/\{(from|rate|day):([a-z-]+)\/([a-z-]+)\}/g, (token, kind, tradeSlug, townSlug) => {
+    if (!trades.some((t) => t.slug === tradeSlug) || !townBySlug[townSlug]) throw new Error(`Blog: unknown rate ${token}`);
+    return blogHelpers[kind](tradeSlug, townSlug);
+  }).replace(/\{job:([a-z-]+)\/([a-z0-9-]+)\/([a-z-]+)(?:\/(low|typical|high))?\}/g, (token, tradeSlug, key, townSlug, field = 'typical') => {
     const trade = trades.find((t) => t.slug === tradeSlug);
     const job = trade?.guideData.jobs.find((j) => j.key === key);
     const town = townBySlug[townSlug];
