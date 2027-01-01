@@ -638,14 +638,17 @@
   }
 
   /* ---------- /app-guide/: play the video from a step ---------- */
-  const guideVideo = $('#guide-video');
-  if (guideVideo) {
-    document.querySelectorAll('[data-seek]').forEach((b) => b.addEventListener('click', () => {
-      guideVideo.currentTime = Number(b.dataset.seek);
-      guideVideo.play().catch(() => {});
-      guideVideo.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-    }));
-  }
+  const guideVideos = [...document.querySelectorAll('.app-guide__video')];
+  document.querySelectorAll('[data-seek]').forEach((b) => b.addEventListener('click', () => {
+    const v = guideVideos.find((x) => x.offsetParent);
+    if (!v) return;
+    const go = () => { v.currentTime = Number(b.dataset.seek); };
+    if (v.readyState) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+    v.play().catch(() => {});
+    v.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }));
+  // Turning a phone or resizing the window swaps the video: stop the hidden one.
+  if (guideVideos.length) addEventListener('resize', () => guideVideos.forEach((v) => { if (!v.offsetParent) v.pause(); }));
 
   /* ---------- /request-sent/ server error state ---------- */
   if (location.pathname === '/request-sent/' || location.pathname === '/request-sent') {

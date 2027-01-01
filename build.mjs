@@ -3434,6 +3434,13 @@ function appGuidePage() {
   const path = '/app-guide/';
   const title = 'How the Fixmet Contractors app works | Fixmet';
   const description = 'A 76-second video guide to the Fixmet Contractors app, from going online to finishing your first job.';
+  // Tall on phones, wide on bigger screens: CSS shows one, and the hidden one
+  // downloads nothing but its cover picture.
+  const video = (shape, file, w, h) => `<video class="app-guide__video app-guide__video--${shape}" controls playsinline preload="none" width="${w}" height="${h}" poster="${file}.jpg" aria-label="How the Fixmet app works, in 10 steps">
+      <source src="${file}.mp4" type="video/mp4">
+      <track kind="captions" src="${GUIDE_VIDEO}.vtt" srclang="en-GB" label="English">
+      <a href="${file}.mp4">Watch the video</a>
+    </video>`;
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const body = `
 <section class="section app-guide">
@@ -3442,11 +3449,8 @@ function appGuidePage() {
       <h1>How the Fixmet app works</h1>
       <p class="lead">Your first job, step by step, in 76 seconds.</p>
     </div>
-    <video class="app-guide__video" id="guide-video" controls playsinline preload="metadata" width="720" height="1280" poster="${GUIDE_VIDEO}.jpg" aria-label="How the Fixmet app works, in 10 steps">
-      <source src="${GUIDE_VIDEO}.mp4" type="video/mp4">
-      <track kind="captions" src="${GUIDE_VIDEO}.vtt" srclang="en-GB" label="English">
-      <a href="${GUIDE_VIDEO}.mp4">Watch the video</a>
-    </video>
+    ${video('tall', GUIDE_VIDEO, 720, 1280)}
+    ${video('wide', `${GUIDE_VIDEO.replace('-v1', '')}-wide-v1`, 1280, 720)}
     <div class="app-guide__steps">
       <ol>${GUIDE_STEPS.map(([at, h, p]) => `<li><h2>${h}</h2><p>${p}</p><button type="button" class="app-guide__seek" data-seek="${at}" aria-label="Play from ${clock(at)}: ${h}">${clock(at)}</button></li>`).join('')}</ol>
       <p class="app-guide__note">The job in the video is an example. Questions? Email <a href="mailto:info@fixmet.co.uk">info@fixmet.co.uk</a>.</p>
