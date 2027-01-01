@@ -637,6 +637,16 @@
     }
   }
 
+  /* ---------- /app-guide/: play the video from a step ---------- */
+  const guideVideo = $('#guide-video');
+  if (guideVideo) {
+    document.querySelectorAll('[data-seek]').forEach((b) => b.addEventListener('click', () => {
+      guideVideo.currentTime = Number(b.dataset.seek);
+      guideVideo.play().catch(() => {});
+      guideVideo.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    }));
+  }
+
   /* ---------- /request-sent/ server error state ---------- */
   if (location.pathname === '/request-sent/' || location.pathname === '/request-sent') {
     if (new URLSearchParams(location.search).get('error') === 'server') {

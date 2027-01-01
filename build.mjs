@@ -3414,6 +3414,50 @@ function appPage() {
   return path;
 }
 
+// The video guide for approved contractors, linked from their welcome email.
+// Files in assets/ are cached for a year: a new video needs a new file name.
+const GUIDE_VIDEO = '/assets/guide/contractor-app-v1';
+const GUIDE_STEPS = [
+  [4.2, 'Go online', 'Flip the switch when you’re free to work. Open the app at least once a day, so offers keep reaching you.'],
+  [10.6, 'Check the offer', 'See the pay, the distance and the problem. Tap Accept before the timer runs out.'],
+  [19.2, 'Head over', 'You now see the full address. Tap “I’m on my way” and the customer is told.'],
+  [25.6, 'Tap “I’ve arrived”', 'Nobody there when the waiting timer ends? You can report a no-show.'],
+  [32, 'Enter the start code', 'Ask the customer for the 4-digit code in their app, then tap Start work.'],
+  [38.4, 'Found extra work?', 'Add the amount and the reason. The customer must approve it first.'],
+  [44.8, 'Add a photo, then Finish', 'Add at least one photo of the finished work.'],
+  [51.2, 'The customer confirms', 'No reply? It’s normally confirmed after 24 hours.'],
+  [57.6, 'Add your bank details', 'You’ll find this in Wallet. Your earnings go to your bank after each job.'],
+  [64, 'Need help?', 'Open Settings, then Help &amp; support.'],
+];
+
+function appGuidePage() {
+  const path = '/app-guide/';
+  const title = 'How the Fixmet Contractors app works | Fixmet';
+  const description = 'A 76-second video guide to the Fixmet Contractors app, from going online to finishing your first job.';
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const body = `
+<section class="section app-guide">
+  <div class="wrap app-guide__grid">
+    <div class="app-guide__intro">
+      <h1>How the Fixmet app works</h1>
+      <p class="lead">Your first job, step by step, in 76 seconds.</p>
+    </div>
+    <video class="app-guide__video" id="guide-video" controls playsinline preload="metadata" width="720" height="1280" poster="${GUIDE_VIDEO}.jpg" aria-label="How the Fixmet app works, in 10 steps">
+      <source src="${GUIDE_VIDEO}.mp4" type="video/mp4">
+      <track kind="captions" src="${GUIDE_VIDEO}.vtt" srclang="en-GB" label="English">
+      <a href="${GUIDE_VIDEO}.mp4">Watch the video</a>
+    </video>
+    <div class="app-guide__steps">
+      <ol>${GUIDE_STEPS.map(([at, h, p]) => `<li><h2>${h}</h2><p>${p}</p><button type="button" class="app-guide__seek" data-seek="${at}" aria-label="Play from ${clock(at)}: ${h}">${clock(at)}</button></li>`).join('')}</ol>
+      <p class="app-guide__note">The job in the video is an example. Questions? Email <a href="mailto:info@fixmet.co.uk">info@fixmet.co.uk</a>.</p>
+      ${contractorAppButton('Open Fixmet Contractors')}
+    </div>
+  </div>
+</section>`;
+  write('app-guide/index.html', layout({ title, description, path, body, cta: '', contractor: true, noindex: true, graph: [webPageLd({ path, title, description })] }));
+  return path;
+}
+
 function requestSentPage() {
   const path = '/request-sent/';
   const title = 'Request sent | Fixmet';
@@ -3463,6 +3507,7 @@ copyFileSync(join(root, 'assets/fixmet-og.png'), join(out, 'assets/fixmet-og.png
 copyFileSync(join(root, 'assets/fixmet-logo.png'), join(out, 'assets/fixmet-logo.png'));
 copyFileSync(join(root, 'assets/app-qr.svg'), join(out, 'assets/app-qr.svg'));
 cpSync(join(root, 'assets/contractors'), join(out, 'assets/contractors'), { recursive: true });
+cpSync(join(root, 'assets/guide'), join(out, 'assets/guide'), { recursive: true });
 // Fonts are served from our own domain (faster first paint, and no visitor
 // IP addresses sent to Google). Inter and Sora: SIL Open Font License 1.1.
 mkdirSync(join(out, 'assets/fonts'), { recursive: true });
@@ -3490,6 +3535,7 @@ const paths = [
   legalPage({ slug: 'cookies', name: 'Cookie policy', h1: 'Cookie <span class="accent">policy</span>', lead: 'Short version: Google Analytics and Microsoft Clarity run only if you accept them.', description: 'Fixmet\'s cookie policy: Google Analytics and Microsoft Clarity cookies only with your consent. How our apps store data on your phone.', sections: cookies(site), updated: '31 December 2026' }),
   deleteAccountPage(),
   appPage(),
+  appGuidePage(),
   requestSentPage(),
   servicesPage(), areasPage(),
   blogIndexPage(), ...posts.map(blogPostPage),
