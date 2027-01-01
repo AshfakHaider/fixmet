@@ -44,7 +44,7 @@ export const localGuides = {
       more: [
         ['What a gutter clean includes', '<ul><li>Leaves, moss and debris cleared from every run you book</li><li>Downpipes cleared and the gutter flushed to test the flow</li><li>The waste taken away</li><li>Any damage they can see pointed out to you</li></ul><p>Fascias and soffits can be cleaned on the same visit, usually {range:fascia-clean}. Need the glass done too? See <a href="/window-cleaner/cardiff/">window cleaners in Cardiff</a>.</p>'],
         ['Tall houses and awkward gutters', '<p>Three-storey houses, such as the larger Victorian ones around Pontcanna, are usually {range:clean-three-storey}. The cleaner uses a gutter vacuum on long poles, working from the ground.</p><p>A conservatory or back extension under the gutter makes it harder to reach, so show it in your photos. Scaffolding isn\'t included. If your home needs it, any new price needs your approval first.</p>'],
-        ['Does it need a clean or a repair?', '<p>Water pouring over the front edge in rain usually means a blockage, and a clean fixes it. A drip from one joint, or a length that sags, usually means a repair.</p><p>Replacing a leaking joint in Cardiff is usually {range:gutter-joint}. See <a href="/gutter-cleaning/cardiff/gutter-repair/">gutter repair in Cardiff</a>.</p>'],
+        ['What makes gutter cleaning cost more?', '<ul><li>Height: a three-storey house needs a gutter vacuum or tower, which costs more than a ladder job</li><li>Cast iron, which takes more care than plastic</li><li>Plants and moss: gutters left for years can be packed solid</li></ul><p>It\'s priced per house and number of storeys. Where firms charge by the hour, it\'s about £20 to £35. Evenings and weekends are the normal price. Repairs are priced separately and need your approval first: see <a href="#gutter-repair">gutter repair</a>.</p>'],
       ],
       tips: ['Send one photo of the whole front and another of the back', 'Ask next door whether their side overflows too', 'Show any plants growing in the gutter and any damp patch on the wall below'],
       faqs: [
@@ -98,8 +98,15 @@ export const localGuides = {
         'In Cardiff Bay apartment blocks, the managing agent may already arrange outside cleaning, so check before you book. In terraces in Cathays, Roath and Canton, the question is usually how to reach the back, through a rear lane or the house itself.',
         'Outside cleaning for a terraced house is usually {range:outside-terrace}, or {range:outside-semi} for a semi. For a three-bed house cleaned inside and out, it\'s usually {range:inside-outside-3bed}. These are prices per visit. A one-off clean can cost up to twice as much as one on a regular round.',
       ],
+      more: [
+        ['Regular round or one-off clean?', '<p>Window cleaners price per house, not per hour. Regular customers on a 4 to 8 week round pay less per visit. A one-off clean, or the first clean after a long gap, can cost up to twice as much.</p>'],
+        ['What makes window cleaning cost more?', '<ul><li>Height: send a photo of the highest window you want cleaned</li><li>Inside and out: cleaning inside too roughly doubles the time</li><li>Conservatories: roof panels take longer than windows and are priced separately</li></ul>'],
+        ['When you can book', '<p>Window cleaning is planned work, so evenings and weekends are the normal price. You can add <a href="/gutter-cleaning/cardiff/">gutter cleaning in Cardiff</a> at the same time.</p>'],
+      ],
       tips: ['Tell us if there is a rear lane and whether its gate is locked', 'Send a photo of the highest window you want cleaned', 'For a rental, say if you need the inside cleaned between tenants'],
       faqs: [
+        ['How much does window cleaning cost in Cardiff?', 'The outside of a terraced house is usually {range:outside-terrace} a visit, a semi {range:outside-semi} and a detached house {range:outside-detached}. Inside and outside for a 3-bed house is usually {range:inside-outside-3bed}.'],
+        ['How often should windows be cleaned?', 'Most homes are on a 4 to 8 week round. Regular cleans cost less per visit than one-off cleans.'],
         ['Who cleans the outside windows of a Cardiff Bay apartment?', 'Often the managing agent, through the service charge. Check with them first. You can still book an inside clean.'],
         ['Do you clean conservatory windows in Cardiff?', 'Yes. A conservatory clean is usually {range:conservatory}. Its roof isn\'t part of a normal window clean, so describe that separately.'],
       ],
@@ -1394,7 +1401,7 @@ export const areaGuides = {
     jobs: [['plumber', 'unblock-drain', 'blocked-drain'], ['plumber', 'replace-tap', 'tap-replacement'], ['electrician', 'socket-switch', 'socket-installation'], ['handyman', 'flat-pack', 'flat-pack-assembly'], ['cleaner', 'eot-1bed', 'end-of-tenancy-cleaning', 'End of tenancy clean, 1-bed']],
     faqs: [
       ['Can I book trades on Arsenal matchdays in N5 and N7?', 'Yes, though parking around Emirates Stadium is tightly restricted on matchdays. Mention it in your booking notes or pick a morning slot.'],
-      ['Does Fixmet cover all trades in Islington?', 'Yes — plumbers, electricians, handymen and cleaners have dedicated Islington pages, and you can book all 11 live trades at London prices through the app.'],
+      ['Does Fixmet cover all trades in Islington?', 'Yes — this page covers plumbers, electricians, handymen and cleaners, and you can book all 11 live trades at London prices through the app.'],
     ],
   },
   hackney: {

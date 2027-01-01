@@ -379,11 +379,12 @@ export const towns = [
 ];
 
 /**
- * London boroughs with their own pages for the most-booked trades
- * (/plumber/camden/, /areas/camden/). Each needs real local detail (its
+ * London boroughs, each with one page covering the most-booked trades
+ * (/areas/camden/). Each needs real local detail (its
  * postcodes, neighbourhoods and homes), never just a swapped place name:
  * Google treats copy-and-paste place pages as spam. Prices are London prices.
- * trades: the trade pages built for the borough. near: neighbouring boroughs.
+ * There are no separate trade pages per borough: they were merged into the
+ * area page in January 2027. near: neighbouring boroughs.
  */
 export const boroughs = [
   {
@@ -451,7 +452,7 @@ export const boroughs = [
     note: 'Westminster is largely mansion blocks, period houses and listed buildings in Marylebone, Maida Vale, Pimlico and St John\'s Wood. Parking is tight and blocks often have porters or set working hours, so put parking and access details in the app\'s access notes when you book.',
   },
 ];
-/** Trades with a page in every borough above. */
+/** Trades covered on every borough and district page. */
 export const boroughTrades = ['plumber', 'electrician', 'handyman', 'cleaner'];
 
 /**
@@ -492,8 +493,8 @@ export const emergencies = [
 ];
 
 /**
- * Cardiff districts, built like the London boroughs (/plumber/roath/,
- * /areas/roath/) at Cardiff prices, for the same trades (boroughTrades).
+ * Cardiff districts, built like the London boroughs
+ * (/areas/roath/) at Cardiff prices, for the same trades (boroughTrades).
  * Each needs its own postcodes, neighbourhoods and a note on local homes.
  */
 export const cardiffDistricts = [
@@ -762,7 +763,7 @@ export const jobPages = [
     faqs: [['Is a consumer unit the same as a fuse box?', 'Yes. Consumer unit is the electricians\' name for a fuse box. Modern ones have circuit breakers and RCD protection instead of rewireable fuses.'], ['Is my old fuse box dangerous?', 'Not always, but boxes without RCD protection don\'t meet today\'s standards. An EICR will show whether it needs replacing.']],
   },
   {
-    slug: 'end-of-tenancy-cleaning', trade: 'cleaner', guides: ['end-of-tenancy-cleaning-checklist', 'landlord-checklist-between-tenants'], towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
+    slug: 'end-of-tenancy-cleaning', trade: 'cleaner', guides: ['end-of-tenancy-cleaning-checklist', 'landlord-checklist-between-tenants'], towns: ['london', 'cardiff', 'birmingham'], onTradePage: ['croydon'], jobKeys: ['eot-1bed', 'eot-2bed', 'eot-3bed', 'eot-4bed', 'oven-clean'],
     name: 'End of tenancy cleaning',
     what: 'A full clean when you move out, to the standard letting agents check against the inventory.',
     included: ['Kitchen, including inside cupboards, the hob and the outside of appliances', 'Bathrooms descaled', 'Skirting, doors, switches and inside windows', 'Floors vacuumed and mopped'],
@@ -832,7 +833,7 @@ export const jobPages = [
     faqs: [['Do you supply the door?', 'For a new softwood door the price includes it; for other doors you supply it and the carpenter fits it.']],
   },
   {
-    slug: 'gutter-repair', trade: 'gutter-cleaning', guides: ['gutter-leaking-at-the-joint', 'blocked-gutters-signs-and-risks'], towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'],
+    slug: 'gutter-repair', trade: 'gutter-cleaning', guides: ['gutter-leaking-at-the-joint', 'blocked-gutters-signs-and-risks'], towns: [], onTradePage: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'],
     name: 'Gutter repair',
     what: 'A gutter that drips at a join, sags or has come loose, or a cracked downpipe.',
     included: ['Labour for the repair in your booking', 'Work on the joint, gutter or downpipe you describe', 'Advice if more of the gutter needs replacing'],
@@ -878,7 +879,7 @@ export const jobPages = [
     faqs: [['Is the price fixed for a flat roof repair?', 'Roofing prices are guides. Your photos give a guide price, and the roofer confirms it on site before any work starts.']],
   },
   {
-    slug: 'man-and-van', trade: 'removals', towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['few-items', 'move-1bed', 'move-2bed'],
+    slug: 'man-and-van', trade: 'removals', towns: ['london', 'cardiff', 'birmingham'], onTradePage: ['croydon'], jobKeys: ['few-items', 'move-1bed', 'move-2bed'],
     name: 'Man and van',
     what: 'A van and removal help for moving a few items, a studio or flat move, furniture collection or a student move.',
     included: ['Loading, transport and unloading for the items you list', 'Blankets and straps to protect furniture in transit', 'One or two people depending on the size of your move'],
@@ -919,7 +920,7 @@ export const jobPages = [
     ],
   },
   {
-    slug: 'garden-clearance', trade: 'gardener', towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['overgrown', 'garden-tidy', 'mow-lawn'],
+    slug: 'garden-clearance', trade: 'gardener', towns: ['london', 'cardiff', 'birmingham'], onTradePage: ['croydon'], jobKeys: ['overgrown', 'garden-tidy', 'mow-lawn'],
     name: 'Garden clearance',
     what: 'Cutting back an overgrown garden, clearing brambles and weeds, strimming long grass and tidying beds before a tenancy check or sale.',
     included: ['Strimming, cutting back overgrowth, weeding and edging', 'Bagging up green waste ready for your council bin or agreed removal', 'Leaving paths and patios swept clean'],
