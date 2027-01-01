@@ -231,6 +231,7 @@ ${h.prices('plumber', 'sheffield', ['fix-leak', 'burst-pipe', 'unblock-drain', '
     title: 'How much does an electrician cost in Birmingham? ({YEAR} prices)',
     description: 'Electrician prices in Birmingham job by job: sockets, lights, tripping fuses, EICRs and fuse boxes, plus the hourly and day rate and what makes a job cost more.',
     date: '2026-12-11',
+    updated: '2027-01-01',
     trade: 'electrician',
     image: { eyebrow: 'Prices · Birmingham', icons: ['electrician', 'tag', 'pin'], alt: 'Fixmet guide: electrician prices in Birmingham' },
     body: (h) => `
@@ -247,8 +248,18 @@ ${h.prices('electrician', 'birmingham', ['socket-switch', 'light-fitting', 'trip
 <li><strong>Certificates.</strong> A new circuit or fuse box is notifiable under Part P of the Building Regulations and must be certified.</li>
 <li><strong>Shared houses.</strong> Larger HMOs around Selly Oak have more circuits and rooms, so an EICR takes longer.</li>
 </ul>
+<h2>Three common jobs, and how to keep the price down</h2>
+<ul>
+<li><strong>The power keeps going off.</strong> Finding and fixing a tripping fuse is typically about {job:electrician/tripping-fuse/birmingham}. Unplug everything on that circuit and plug things back in one at a time. If you can name the appliance that trips it, you may not need an electrician at all.</li>
+<li><strong>Not enough sockets.</strong> Adding one is typically about {job:electrician/new-socket/birmingham}. It costs least when there is a socket on the other side of the same wall. Solid brick walls in older terraces take longer to cut into than plasterboard.</li>
+<li><strong>Somewhere to charge a car.</strong> An EV charger, with the charger included, is typically about {job:electrician/ev-charger/birmingham}. A long cable run from the fuse box to the drive costs more, so measure the distance first. Terraces with no off-street parking usually can't have one.</li>
+</ul>
+<h2>New fuse box, or just a repair?</h2>
+<p>A new fuse box is typically about {job:electrician/fuse-box/birmingham}, so find out whether you need one first. One circuit that keeps tripping usually points to an appliance or a cable, not the box. Hand-wired fuses, scorch marks or a report that says RCD protection is missing are better reasons to replace it. Read more about <a href="/electrician/birmingham/fuse-box-replacement/">fuse box replacement in Birmingham</a>.</p>
+<h2>Jobs that don't need an electrician</h2>
+<p>Hanging a TV on a bracket, putting up curtain poles and building furniture don't need an electrician. A <a href="/handyman/birmingham/">handyman in Birmingham</a> starts from ${h.from('handyman', 'birmingham')}. New wiring, fuse boxes and work near a bath or shower do need one.</p>
 <h2>Landlords: EICRs in Birmingham</h2>
-<p>In England, private landlords must have the electrics inspected and tested at least every 5 years and give tenants a copy of the report. If the report finds faults that must be fixed, the repairs are priced separately. See <a href="/electrician/birmingham/eicr/">EICR in Birmingham</a>.</p>
+<p>In England, private landlords must have the electrics inspected and tested at least every 5 years and give tenants a copy of the report. Urgent repairs must be finished within 28 days, or sooner if the report says so, and they are priced separately. Parts of Birmingham also have selective licensing, which covers 25 of the city's 69 wards, so check whether your rental needs a licence too. See <a href="/electrician/birmingham/eicr/">EICR in Birmingham</a>.</p>
 <p>Book an <a href="/electrician/birmingham/">electrician in Birmingham</a>, or for something urgent, an <a href="/emergency-electrician/birmingham/">emergency electrician in Birmingham</a>. Ask whether the electrician is registered with a scheme such as NICEIC or NAPIT for notifiable work, and about insurance.</p>`,
     faqs: [
       ['How much is an EICR in Birmingham?', 'Typically about {job:electrician/eicr-flat/birmingham} for a studio or 1-bed flat and {job:electrician/eicr/birmingham} for a 2–3 bed home. Repairs found during the test are priced separately, and with Fixmet they need your approval first.'],
@@ -259,17 +270,38 @@ ${h.prices('electrician', 'birmingham', ['socket-switch', 'light-fitting', 'trip
   },
   {
     slug: 'plumber-cost-london',
+    seoTitle: 'Plumber cost in London ({YEAR} prices) | Fixmet',
+    seoDescription: 'What a plumber costs in London, job by job, plus the hourly and day rate, night and weekend prices, and what changes in a flat, terrace or new build.',
     cardPhoto: 'ai-plumber-sink',
     image: { eyebrow: 'Prices · London', icons: ['plumber', 'tag', 'pin'], alt: 'Fixmet guide: plumber prices in London' },
     title: 'How much does a plumber cost in London? ({YEAR} prices)',
     description: 'Real {YEAR} plumber prices in London and Cardiff, job by job: leaks, blocked drains, toilets, taps and radiators, plus what makes a price go up.',
     date: '2026-11-30',
+    updated: '2027-01-01',
     trade: 'plumber',
     body: (h) => `
 <p>Most small plumbing jobs in London cost about <strong>£95 to £140</strong>, done in one visit. Fixmet's minimum price for a booked job in London is ${h.from('plumber', 'london')} (the visit and first hour), and every Fixmet price sits inside the ranges below, which show what London firms charge.</p>
 <h2>Plumber prices in London, job by job</h2>
 ${h.prices('plumber', 'london')}
 <p>Prices are for weekdays and Saturdays, 08:00 to 18:00, before parts. Evenings cost ${h.t.evening - 100}% more, Sundays ${h.t.sunday - 100}% more, and nights and bank holidays ${h.t.night - 100}% more. If you need someone straight away, an instant job costs ${h.instantIn('plumbing', 'london') - 100}% more than booking a time.</p>
+<h2>How much is a plumber per hour and per day in London?</h2>
+<p>Fixmet's London plumbing rate is ${h.rate('plumber', 'london')} an hour, and a full 8-hour day works out at ${h.day('plumber', 'london')}. You don't pay by the hour, though. Each job has one fixed price, and the first hour is part of the ${h.from('plumber', 'london')} minimum. That is why it's worth asking for two small jobs in one visit, such as a dripping tap and a running toilet.</p>
+<h2>What changes with the type of London home?</h2>
+<ul>
+<li><strong>Victorian terraces.</strong> Pipes often run under floorboards to a bathroom at the back, so a leak can show up metres from where it started. Older homes may still have a lead supply pipe.</li>
+<li><strong>Converted flats.</strong> One stopcock may serve several homes. The plumber can't start until everyone has been told, so sort that out before the visit.</li>
+<li><strong>Mansion blocks.</strong> Porters may only let contractors work at set hours. A job booked for the evening might not be allowed.</li>
+<li><strong>New-build flats.</strong> Cisterns and pipes sit behind panels, and some blocks have shared heating that only the building's own contractor can touch.</li>
+</ul>
+<h2>Hard water: the cost you can avoid</h2>
+<p>Most of London has hard water, and limescale is behind many dripping taps and running toilets. Fixing a leaking tap is typically about {job:plumber/fix-leak/london}, and a running toilet {job:plumber/toilet-repair/london}. Get them repaired early: a small drip wears the metal around it, and then you need a new tap as well.</p>
+<h2>When you shouldn't be paying a plumber</h2>
+<ul>
+<li><strong>The leak is in the street.</strong> The water company looks after the pipe up to your boundary. After that, it's the owner's.</li>
+<li><strong>Several homes have blocked drains.</strong> Call Thames Water first, because the shared sewer may be blocked.</li>
+<li><strong>You rent.</strong> Your landlord arranges and pays for most plumbing repairs, so report it in writing before you book.</li>
+<li><strong>The pipe serves the whole building.</strong> Tell the managing agent. It's usually paid for through the service charge.</li>
+</ul>
 <h2>How do London prices compare with Cardiff?</h2>
 ${h.cityCompare('plumber')}
 <p>For full Cardiff price ranges, see <a href="/blog/plumber-cost-cardiff/">plumber prices in Cardiff</a>.</p>
@@ -290,6 +322,13 @@ ${h.cityCompare('plumber')}
 </ol>
 <p>That is how Fixmet works: you get a fixed price from your photos in about a minute, the plumber can't change it without your approval, and your card is only charged when the job is done. See <a href="/plumber/london/">plumbers in London</a> or <a href="/plumber/cardiff/">plumbers in Cardiff</a>, or for a leak right now, <a href="/emergency-plumber/london/">emergency plumbers in London</a>.</p>
 <p>Fixmet doesn't do gas or boiler work. For a boiler, use a Gas Safe registered engineer.</p>`,
+    faqs: [
+      ['How much does a plumber charge to fix a leak in London?', 'Typically about {job:plumber/fix-leak/london} for a leak you can see, plus parts. Finding a hidden leak is typically about {job:plumber/leak-detection/london}, because it can need tracing equipment and lifted floors.'],
+      ['How much does it cost to unblock a toilet or sink in London?', 'Typically about {job:plumber/unblock-drain/london} for a sink, bath, shower or toilet, and {job:plumber/external-drain/london} for an outside drain.'],
+      ['How much does it cost to replace a tap in London?', 'Typically about {job:plumber/replace-tap/london} for the labour. You supply the tap.'],
+      ['Do London plumbers charge a call-out fee?', 'Some charge one on top of their hourly rate, so ask before you agree. With Fixmet, the visit is already part of the price you see.'],
+      ['Is it cheaper to book a plumber in advance?', 'Yes, usually. A weekday or Saturday daytime slot is the lowest price. Evenings, Sundays, nights and bank holidays cost more, and so does asking for someone straight away.'],
+    ],
   },
   {
     slug: 'does-my-fuse-box-need-replacing',

@@ -16,10 +16,18 @@ export const localGuides = {
         'London terraces often have two sets of gutters: one at the front, sometimes hidden behind a low parapet wall, and one at the back above a kitchen extension. The back one is easy to forget and harder to reach. Count both when you send photos.',
         'Height matters most. A small terraced house is usually {range:clean-terrace}. A three-storey house, common in inner London, is {range:clean-three-storey} with a gutter vacuum, which clears leaves from the ground through long poles.',
       ],
+      more: [
+        ['Gutter cleaning prices by type of London home', '<ul><li><strong>Small terrace:</strong> {range:clean-terrace}</li><li><strong>Semi:</strong> {range:clean-semi}</li><li><strong>Four-bed detached:</strong> {range:clean-detached}</li><li><strong>Three-storey house:</strong> {range:clean-three-storey}</li></ul><p>These prices include clearing the downpipes and taking the waste away.</p>'],
+        ['Gutters behind a parapet', '<p>A parapet gutter sits behind the front wall, so you can\'t see it from the street. It often has to be reached from a loft hatch, a top-floor window or the roof itself. Say how you get up there, and mention any damp patch on the top-floor ceiling near the front wall. That is often the first sign of a blockage.</p>'],
+        ['The best time to book', '<p>Many London streets are lined with plane trees, which have large, tough leaves that are slow to rot. Book for late November or December, once they have dropped. If you can only do it once a year, choose then rather than spring.</p>'],
+        ['Cast iron on older houses', '<p>Period homes may still have cast-iron gutters. They are heavy and can crack at the joints, and a repair is usually {range:repair-cast-iron-m} per metre, compared with {range:repair-upvc-m} for plastic. In a conservation area, check with the borough council before swapping iron for plastic.</p>'],
+      ],
       tips: ['Photograph the front and back gutters, from far enough away to show every storey', 'Say if the only way to the back is through the house', 'Tell us about a parapet, a glass roof or a conservatory below the gutter'],
       faqs: [
         ['Who cleans the gutters on a London block or converted flat?', 'It depends on your lease. The freeholder or managing agent usually looks after shared gutters, so ask them before you book.'],
         ['Can gutters be cleaned without scaffolding on a three-storey house?', 'Often, yes, with a gutter vacuum used from the ground. Scaffolding or a cherry picker isn\'t included in the price. If one is needed, any new price needs your approval.'],
+        ['How much does it cost to clean gutters on a three-storey London house?', 'Usually {range:clean-three-storey} with a gutter vacuum. If the gutter is behind a parapet and can\'t be reached that way, the price may change, and you approve any new price first.'],
+        ['How often should gutters be cleaned in London?', 'Once a year suits most homes. Go for twice if trees overhang the roof or you have a parapet or valley gutter, because a blockage there leaks into the house instead of over the edge.'],
       ],
     },
     croydon: {
@@ -28,10 +36,18 @@ export const localGuides = {
         'Homes near mature trees need the most attention, because leaves and seeds wash into the gutter and settle at the outlet above the downpipe. If water spills over at one spot in heavy rain, that outlet is the first place to check, whether you\'re in Purley, Selsdon, Addiscombe or South Croydon.',
         'Cleaning a semi-detached house is usually {range:clean-semi}, and a four-bed detached house {range:clean-detached}. If the gutter still drips once it\'s clear, the joint is the likely cause: replacing one is usually {range:gutter-joint}. Cleaning and repairs are priced separately, so show both in your photos.',
       ],
+      more: [
+        ['Gutter cleaning prices by type of Croydon home', '<ul><li><strong>Small terrace</strong>, such as those in Thornton Heath and Norbury: {range:clean-terrace}</li><li><strong>Semi</strong>, common in Addiscombe and Shirley: {range:clean-semi}</li><li><strong>Four-bed detached house</strong>, common in Purley and Sanderstead: {range:clean-detached}</li><li><strong>Three storeys</strong>, cleaned with a gutter vacuum: {range:clean-three-storey}</li></ul>'],
+        ['How often to clear them', '<p>If no trees hang over the roof, once a year is usually enough. Late autumn works best, after the leaves have dropped. Under mature trees, plan a second clean in spring to clear seeds and blossom before summer storms.</p>'],
+        ['Homes on a slope', '<p>On the hills around Purley, Coulsdon and Selsdon, the back of a house can be a storey taller than the front. Photograph both sides. A ladder also needs firm, level ground, so mention steep drives, terraced gardens and decking.</p>'],
+        ['When the gutter is clear but still overflows', '<p>The blockage may be lower down. If water backs up from the bottom of the downpipe, the drain below it could be blocked, which is a job for a <a href="/plumber/croydon/">plumber in Croydon</a>. Our guide to <a href="/blog/blocked-gutters-signs-and-risks/">blocked gutters</a> shows the signs.</p>'],
+      ],
       tips: ['Look from a window or the ground while it rains, and note where the water comes out', 'Photograph the joint, the bracket and the downpipe below it', 'Say if the gutter is plastic or cast iron, and if there are trees close by'],
       faqs: [
         ['Is my Croydon gutter blocked or leaking?', 'Water coming over the front edge usually means a blockage. Water dripping from underneath, at a join, usually means a worn seal or a cracked joint. A sagging length may need new brackets.'],
         ['Do you clear blocked downpipes in Croydon?', 'Yes. Clearing downpipes and checking the flow is part of a gutter clean. A badly blocked downpipe that needs rodding can raise the price, so mention it when you book.'],
+        ['How much is gutter cleaning for a semi in Croydon?', 'Usually {range:clean-semi}. Heavy blockages, plants growing in the gutter and a conservatory underneath can take it towards the top of that range.'],
+        ['Can fascias and soffits be cleaned at the same visit?', 'Yes. Cleaning fascias and soffits is usually {range:fascia-clean}, and it makes sense to do it while the ladder is up. Add it to your request so it\'s in the price.'],
       ],
     },
     cardiff: {
@@ -102,6 +118,9 @@ export const localGuides = {
         ['Regular round or one-off clean?', '<p>Window cleaners price per house, not per hour. Regular customers on a 4 to 8 week round pay less per visit. A one-off clean, or the first clean after a long gap, can cost up to twice as much.</p>'],
         ['What makes window cleaning cost more?', '<ul><li>Height: send a photo of the highest window you want cleaned</li><li>Inside and out: cleaning inside too roughly doubles the time</li><li>Conservatories: roof panels take longer than windows and are priced separately</li></ul>'],
         ['When you can book', '<p>Window cleaning is planned work, so evenings and weekends are the normal price. You can add <a href="/gutter-cleaning/cardiff/">gutter cleaning in Cardiff</a> at the same time.</p>'],
+        ['Reaching the back of a terrace', '<p>Most back windows are cleaned with a long pole and a hose, fed with water from a tank in the van. The hose can come up the rear lane if the gate is open, or through the house if it isn\'t. If you won\'t be at home, leave the gate unlocked and tell the cleaner which windows are over a neighbour\'s yard or extension.</p>'],
+        ['Sash windows and small panes', '<p>Houses around Roath Park, Pontcanna and Llandaff often have sash windows or small leaded panes. They take longer, because every pane has its own edges, so include a close-up photo. Say if the paint is flaking or a pane is loose, as a brush can make either worse.</p>'],
+        ['After building work', '<p>Paint spots, plaster dust and cement need scraping and softening first, so a clean after an extension or loft conversion costs more than a normal one. Wait until the dusty work has finished, and ask the builder to take stickers and protective film off new glass.</p>'],
       ],
       tips: ['Tell us if there is a rear lane and whether its gate is locked', 'Send a photo of the highest window you want cleaned', 'For a rental, say if you need the inside cleaned between tenants'],
       faqs: [
@@ -109,6 +128,7 @@ export const localGuides = {
         ['How often should windows be cleaned?', 'Most homes are on a 4 to 8 week round. Regular cleans cost less per visit than one-off cleans.'],
         ['Who cleans the outside windows of a Cardiff Bay apartment?', 'Often the managing agent, through the service charge. Check with them first. You can still book an inside clean.'],
         ['Do you clean conservatory windows in Cardiff?', 'Yes. A conservatory clean is usually {range:conservatory}. Its roof isn\'t part of a normal window clean, so describe that separately.'],
+        ['Do I need to be home for a window clean in Cardiff?', 'Not for the outside, as long as the back gate is unlocked and the windows are shut. You do for the inside, or if the only way to the back is through your house.'],
       ],
     },
     birmingham: {
@@ -131,10 +151,17 @@ export const localGuides = {
         'Many London terraces have a pitched roof at the front and a flat roof over the back extension. A stain near the join doesn\'t show which one is leaking: the problem could be a slipped slate, the lead flashing or the flat roof. Water can also travel along the timbers, so the leak may not be directly above the stain.',
         'Replacing a few slipped tiles from a ladder is usually {range:slipped-tiles}. Finding and fixing a leak is usually {range:roof-leak}. Scaffolding is extra, and a three-storey house is more likely to need it. All roofing prices are guide prices until the roofer sees the job.',
       ],
+      more: [
+        ['Work out which roof is leaking', '<p>On a London terrace, where the stain is gives the best clue:</p><ul><li><strong>Top-floor ceiling, near the middle of the house:</strong> often the gutter between the two slopes of a valley roof</li><li><strong>Beside a chimney breast:</strong> often the lead flashing, which is usually {range:lead-flashing-m} per metre to replace</li><li><strong>Kitchen or bathroom at the back:</strong> often the flat extension roof, or the join where it meets the house wall</li><li><strong>Next to a party wall:</strong> check with your neighbour, as the fault may be on their side</li></ul><p>Our guide to a <a href="/blog/roof-leaking-in-rain/">roof leaking in the rain</a> covers what to check from inside.</p>'],
+        ['Getting a roofer up there', '<p>In a terrace with no side passage, ladders for the back roof have to come through the house. Scaffolding at the front often stands on the pavement, which needs a licence from the borough council. Ask who arranges the licence, how long it takes and whether it\'s in the scaffolding price.</p>'],
+        ['Repair, or a whole new roof?', '<p>Ask for an inspection if you\'ve had more than one leak. A roof inspection and report is usually {range:roof-inspection}, and it gives flat owners something to share before they split the cost. Re-covering half the roof or more usually needs building regulations approval.</p>'],
+      ],
       tips: ['Never climb onto the roof: take photos from the ground or a window', 'Photograph the damp patch inside and the roof above it', 'Say how many storeys there are and how to reach the back'],
       faqs: [
         ['Who pays for a roof repair on a converted London house?', 'Your lease decides. The freeholder often arranges roof repairs, with the cost shared between the flats. Tell them or the managing agent before you book.'],
         ['Do I need permission for a roof repair in a London conservation area?', 'Like-for-like repairs often don\'t need planning permission, but different materials might. Listed buildings have stricter rules and may need consent. Check with your borough council first.'],
+        ['How much does it cost to fix a leaking roof in London?', 'Finding and repairing a leak is usually {range:roof-leak}. A few slipped tiles reached from a ladder are usually {range:slipped-tiles}. Scaffolding is extra, and the roofer confirms the guide price on site.'],
+        ['Do I need a licence for scaffolding in London?', 'If it stands on the pavement or road, yes. The borough council issues it, and the scaffolding firm usually applies. Scaffolding that stays inside your own garden doesn\'t need one.'],
       ],
     },
     croydon: {
@@ -143,10 +170,18 @@ export const localGuides = {
         'A leaking garage roof needs different checks from a house roof. On a flat garage roof, look for standing water, splits in the felt, and lifted edges where the garage meets the house. On a tiled roof, a tile out of line or pieces in the garden are common signs of damage.',
         'A patch on a felt, rubber or GRP (fibreglass) flat roof is usually {range:flat-roof-m2} per m². Finding and fixing a leak on a house roof is usually {range:roof-leak}. If much of the covering has failed, a patch may not last and you may need a new roof, which these repair prices don\'t cover.',
       ],
+      more: [
+        ['Garage roof: patch it or replace it?', '<p>Measure the garage first. Repairs to a flat roof are priced per m², so the size of the damaged area matters more than the size of the garage.</p><ul><li><strong>A patch is usually enough</strong> when there is one split or lifted edge and the boards feel firm from inside</li><li><strong>A new covering is more likely</strong> when the boards are soft, water comes in at several places, or an earlier patch has failed</li></ul><p>Our guide to a <a href="/blog/leaking-garage-roof/">leaking garage roof</a> shows what to look for before you send photos.</p>'],
+        ['If the garage roof is corrugated cement', '<p>Older sheets can contain asbestos. <a href="https://www.croydon.gov.uk/environment/pollution/asbestos" rel="noopener">Croydon Council\'s advice</a> is to leave a sheet roof in good condition alone, because moving it can release dust. The sheets can\'t go in your household bins, and the council\'s page explains how residents can get rid of them.</p>'],
+        ['Storm damage: what to do first', '<ul><li>Keep away from the wall below loose tiles, and don\'t climb up to look</li><li>Take photos from the ground and from an upstairs window</li><li>Tell your insurer before permanent repairs start, and keep every receipt</li><li>If rain is getting in, ask for a temporary make-safe, such as a tarp. It\'s usually {range:make-safe} in Croydon</li></ul>'],
+        ['Tiled roofs on interwar houses', '<p>Many 1930s semis in Purley, Coulsdon and Selsdon have hipped roofs, with tiles bedded in mortar along every ridge and hip. That mortar cracks with age, and a loose ridge tile can let in water even when the main tiles look fine. Repairs to clay tiles are usually {range:clay-tiles-m2} per m², and concrete tiles {range:concrete-tiles-m2} per m². A dry ridge, which is clipped on instead of mortared, is usually {range:dry-ridge-m} per metre.</p>'],
+      ],
       tips: ['Measure the garage inside and send its length and width', 'Photograph the leak, the roof edges and any join with the house', 'Put a container under the leak, but don\'t walk on the roof'],
       faqs: [
         ['Can a leaking garage roof be patched?', 'Often, if the damage is small and the boards underneath are sound. Soft boards, or splits across most of the roof, usually mean it needs replacing. The roofer checks before work starts.'],
         ['What if my Croydon garage roof might contain asbestos?', 'Older corrugated cement garage roofs can contain asbestos. Don\'t drill, scrape or break it, and say so in your request. Our guide prices don\'t cover asbestos work, so you may need a specialist.'],
+        ['How much does a garage roof repair cost in Croydon?', 'A patch on a felt, rubber or GRP garage roof is usually {range:flat-roof-m2} per m². Finding and repairing a leak is usually {range:roof-leak}. These are guide prices, and the roofer confirms yours when they see the roof.'],
+        ['Does a new roof in Croydon need building regulations approval?', 'Small repairs usually don\'t. Approval is usually needed when half or more of the roof is re-covered, or when the new covering is much heavier than the old one. Ask the roofer who will arrange it before you agree to the work.'],
       ],
     },
     cardiff: {
@@ -155,10 +190,18 @@ export const localGuides = {
         'Many of Cardiff\'s older terraces have slate roofs, while later houses are more likely to have clay or concrete tiles. It\'s worth checking which you have, because natural slate is thinner and costs more to repair. In a terrace, also look where your roof meets next door\'s and around any shared chimney.',
         'Repairing natural slate is usually {range:slate-m2} per m², compared with {range:concrete-tiles-m2} per m² for concrete tiles. If you only need a few slipped tiles replaced from a ladder, it\'s usually {range:slipped-tiles}. Slates that are hard to match, scaffolding and rotten timber underneath can raise the price.',
       ],
+      more: [
+        ['Repair prices by type of roof', '<ul><li><strong>Natural slate:</strong> {range:slate-m2} per m²</li><li><strong>Clay tiles:</strong> {range:clay-tiles-m2} per m²</li><li><strong>Concrete tiles:</strong> {range:concrete-tiles-m2} per m²</li><li><strong>Flat roof in felt, rubber or GRP:</strong> {range:flat-roof-m2} per m²</li></ul><p>All of these are guide prices. See <a href="/blog/roofer-cost-cardiff/">what a roofer costs in Cardiff</a> for the full list.</p>'],
+        ['Chimneys and lead', '<p>In a slate terrace, a leak near the chimney is often the lead, not the slates. Lead flashing is usually {range:lead-flashing-m} per metre to replace. Stepped flashing, which follows the brick courses up the side of a chimney or wall, is usually {range:stepped-flashing-m} per metre. If the chimney is shared, speak to next door before you book.</p>'],
+        ['Getting to a roof in a Cardiff terrace', '<p>The back slope may be easier to reach from the lane than through the house, so say how wide the lane is and whether it has a gate. Scaffolding that stands on the pavement needs a licence from Cardiff Council, which the scaffolding firm usually arranges.</p>'],
+        ['If rain is coming in now', '<p>A temporary make-safe, such as a tarp, is usually {range:make-safe}. It buys time until the roof is dry enough for a lasting repair. Put a bucket under the drip, move what you can, and photograph the stain as it spreads.</p>'],
+      ],
       tips: ['Photograph the roof from across the street, including the houses on each side', 'Keep any fallen slate, so its size and colour can be matched', 'After a storm, stay away from the house until loose slates are safe'],
       faqs: [
         ['Can one slipped slate be replaced on a Cardiff terrace?', 'Often, yes, without replacing the whole roof. The roofer also checks the nearby slates, because several slipping together can mean their fixings are failing.'],
         ['Who pays if the leak is where two Cardiff terraces join?', 'It depends on where the damage is and what your deeds say. Talk to your neighbour and share photos before work starts. Any new price still needs your approval.'],
+        ['How much does a roof leak repair cost in Cardiff?', 'Finding and repairing a leak is usually {range:roof-leak}, and replacing a few slipped tiles from a ladder {range:slipped-tiles}. Scaffolding is extra.'],
+        ['Can a roof be repaired in the rain?', 'Often not safely. Wet slate is slippery, and sealants and felt need a dry surface. The roofer may fit a temporary cover first, then come back for the full repair.'],
       ],
     },
     birmingham: {
@@ -387,10 +430,19 @@ export const localGuides = {
         'Victorian terraces in Birmingham often have lath and plaster or solid brick walls, while newer city-centre flats have plasterboard. Each needs different fixings for TVs, shelves and curtain poles, so add a photo of the wall and say what it sounds like when you tap it.',
         'Mounting a TV in Birmingham is usually {range:tv-mount}, and building flat-pack furniture {range:flat-pack}. A half day of odd jobs is usually {range:half-day}, which suits a list of small repairs before a tenancy starts.',
       ],
+      more: [
+        ['What a handyman costs in Birmingham, job by job', '<ul><li><strong>Hang pictures or a mirror:</strong> {range:hang-pictures}</li><li><strong>Put up a curtain pole or blind:</strong> {range:curtain-pole}</li><li><strong>Put up a few shelves:</strong> {range:shelves-few}</li><li><strong>Change a door lock:</strong> {range:lock-change}</li><li><strong>Reseal a bath or shower:</strong> {range:reseal}</li><li><strong>Mount a TV with the cables hidden:</strong> {range:tv-mount-hidden}</li></ul><p>Have a bigger job in mind? See <a href="/handyman/birmingham/tv-mounting/">TV mounting</a> or <a href="/handyman/birmingham/flat-pack-assembly/">flat-pack assembly in Birmingham</a>.</p>'],
+        ['One job or half a day?', '<p>For a single small job, book just that job. Once you have three or four, half a day at {range:half-day} is often better value, because you pay for one visit instead of several. Put the jobs in order of importance, so the ones that matter most get done first.</p>'],
+        ['Getting a Selly Oak or Edgbaston let ready', '<p>Walk round with the check-out report and list everything in one go: loose handles, blown sealant, missing curtain poles, sticking doors, a lost key. Send a photo of each. If a lock needs changing, say whether the front door is shared, because other tenants will need keys too.</p>'],
+        ['Jobs that need another trade', '<ul><li>New circuits, fuse boxes and anything in a bathroom\'s wet area: an <a href="/electrician/birmingham/">electrician</a></li><li>Hidden leaks and pipework: a <a href="/plumber/birmingham/">plumber</a></li><li>New doors, skirting or rotten timber: a <a href="/carpenter/birmingham/">carpenter</a></li><li>Gas: a Gas Safe registered engineer, which Fixmet doesn\'t offer</li></ul>'],
+      ],
       tips: ['Write a list of every job, with a photo of each', 'Say whether you have the fixings, or need them supplied', 'In a flat, check the building\'s rules on drilling hours'],
       faqs: [
         ['Can a handyman fix things before a tenancy check in Birmingham?', 'Yes. Small repairs such as loose handles, sticking doors, sealant and shelves suit a half-day booking. Anything involving gas, wiring or plumbing needs the right trade.'],
         ['Can you mount a TV on a Victorian wall?', 'Usually, with the right fixings. Lath and plaster needs fixing into the timber studs or through to the brick behind, so photos of the wall help.'],
+        ['How much is a handyman for half a day in Birmingham?', 'Usually {range:half-day}, not counting materials. Send the full list with photos, so the price covers every job on it.'],
+        ['Can a handyman change a lock in Birmingham?', 'Yes, usually for {range:lock-change}. Photograph the lock from both sides and the edge of the door. In a rented home, ask your landlord first.'],
+        ['Do I need to buy the materials?', 'Supply the item being fitted, such as the TV bracket, shelves or blind. Standard screws, plugs and fixings are included.'],
       ],
     },
   },
@@ -813,10 +865,18 @@ export const localGuides = {
         'First, work out if the problem is in one circuit, your whole home or the street. If your neighbours have no power either, call 105. If only your garage or extension is off, tell the electrician when it was added and which switch controls it. That helps narrow the search.',
         'Finding out why a circuit keeps tripping is usually {range:tripping-fuse}, and fitting a light is usually {range:light-fitting}. If the fuse box needs replacing, that is usually {range:fuse-box}. An old fuse box doesn\'t always need replacing, so ask what the tests show first.',
       ],
+      more: [
+        ['EICRs for Croydon landlords', '<p>An electrical safety report (EICR) is usually {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Give a new tenant a copy before they move in, and finish any urgent repairs within 28 days, or sooner if the report says so. Our <a href="/blog/eicr-landlords-guide/">EICR guide for landlords</a> explains the codes.</p>'],
+        ['Charging an electric car at home', '<p>Houses in Purley, Coulsdon and Shirley often have a drive close to the fuse box, which keeps the cable short. Installing an EV charger, with the charger included, is usually {range:ev-charger}. Photograph the fuse box, the meter and the place you want the charger, and say how far apart they are. The electrician also has to tell the local network operator about the new charger.</p>'],
+        ['Power in garages, sheds and garden rooms', '<p>Garages are often fed by one old cable from the house. If you want to run a freezer, power tools or a heater out there, say so, because the circuit may need upgrading. Adding a new socket is usually {range:new-socket}, but a long run or a new outdoor circuit costs more.</p>'],
+        ['Converted houses', '<p>In a Victorian house split into flats, the meters may be together in the hallway while your fuse box is inside your flat. Photograph both, and check you can get into the meter cupboard on the day. Wiring in the shared hallway is normally the freeholder\'s job.</p>'],
+      ],
       tips: ['Check whether your neighbours and the street lights still have power', 'Say which extension, garage or outdoor circuit is affected', 'Find any certificates for earlier electrical work'],
       faqs: [
         ['Should I call an electrician or 105 in Croydon?', 'Call 105, free, if the whole street has no power. If your neighbours have power and yours is off, look for a tripped switch if it\'s safe. If it trips again, leave it off and book an electrician. Call 999 if there is a fire.'],
         ['Can an electrician check my Croydon garage or extension?', 'Yes. Send photos of its sockets, lights and any separate fuse box, and say what isn\'t working. Keep away from damaged cables, and don\'t touch anything that is wet.'],
+        ['How much does an EICR cost in Croydon?', 'Usually {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Any repairs it finds are priced separately.'],
+        ['What paperwork should I get after electrical work in Croydon?', 'For a new circuit or fuse box, an Electrical Installation Certificate, plus a building regulations certificate within 30 days. For smaller work, such as adding a socket to an existing circuit, a Minor Works Certificate.'],
       ],
     },
     cardiff: {
@@ -1145,10 +1205,18 @@ export const localGuides = {
         'Original wooden doors in Roath, Canton and Pontcanna can often be repaired and kept. First check whether it\'s the door, hinge or frame that has moved. In newer homes, doors may be lighter or hollow inside, so a heavy handle, hook or closer needs suitable fixings.',
         'Easing a sticking or dropped door in Cardiff is usually {range:ease-door}. Hanging an internal door is usually {range:hang-door-softwood}, including a softwood door. Fitting new skirting in one room is usually {range:skirting-room}. Matching old mouldings can take longer and cost more.',
       ],
+      more: [
+        ['What carpentry jobs cost in Cardiff', '<ul><li><strong>Hanging an internal door, softwood door included:</strong> {range:hang-door-softwood}</li><li><strong>Hanging an internal door, hardwood door included:</strong> {range:hang-door-hardwood}</li><li><strong>Fitting an external door:</strong> {range:external-door}</li><li><strong>Repairing a section of decking:</strong> {range:decking-repair}</li></ul><p>If your job isn\'t here, describe it and send photos. You still see a price before you book.</p>'],
+        ['Doors that only stick in winter', '<p>Wood takes in moisture, so a door that closes well in July can jam in January. Mark where it rubs while it\'s sticking. Don\'t plane off too much, or it will rattle and let in draughts once it dries out. Bare wood on the top and bottom edges lets damp in, so paint or seal those edges after the door is eased.</p>'],
+        ['Doors in shared houses', '<p>In a licensed shared house in Cathays or Plasnewydd, bedroom and kitchen doors may need to be fire doors with a closer. A fire door has to be fitted in a certain way, with the right gaps, seals and hinges, so it costs more than an ordinary door. Say what your licence or inspection report asks for, and check whether the door has a label on its top edge.</p>'],
+        ['Decking in a wet climate', '<p>Soft or springy boards usually mean rot, and it often starts where boards touch the ground or sit against a wall. Lift or look under one edge if you can, and photograph the frame below. Replacing a few boards won\'t last if the frame has gone.</p>'],
+      ],
       tips: ['Say if you want to keep the original door, hinges and handle', 'Photograph the edge of the door to show its thickness and hinges', 'For old skirting, send a photo of its shape with a ruler beside it'],
       faqs: [
         ['Can you repair an original wooden door in Cardiff?', 'Often, yes. Loose hinges and small damaged areas can usually be repaired. If there is widespread rot or the frame has moved, it may be a bigger job.'],
         ['Can old skirting be matched in a Cardiff terrace?', 'Sometimes a standard shape is close enough. Others need to be made to match, which costs more and takes longer. Keep a piece of the old skirting as a guide.'],
+        ['How much does it cost to hang a door in Cardiff?', 'An internal door is usually {range:hang-door-softwood} with a softwood door included, or {range:hang-door-hardwood} with a hardwood one. An external door is usually {range:external-door} to fit.'],
+        ['Can a carpenter trim doors after new flooring goes in?', 'Yes. Easing one door is usually {range:ease-door}. If several need trimming, list them all in one request. Don\'t let anyone trim a fire door without checking how much the maker allows.'],
       ],
     },
     birmingham: {

@@ -1472,7 +1472,7 @@ ${local ? `<section class="section" id="local" aria-labelledby="local-h">
       <div class="card"${reveal()}>${local.text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
       <div class="card"${reveal(1)}><h3>Before you book</h3><ul class="ticks ticks--list">${local.tips.map((x) => `<li>${icon('check', 18)}${esc(x)}</li>`).join('')}</ul></div>
     </div>
-    ${local.more.length ? `<div class="guide-grid local-more">${local.more.map(([h, html], i) => `<div class="card prose"${reveal(i)}><h3>${esc(h)}</h3>${html}</div>`).join('')}</div>` : ''}
+    ${local.more.length ? `<div class="guide-grid${local.more.length === 4 ? ' guide-grid--two' : ''} local-more">${local.more.map(([h, html], i) => `<div class="card prose"${reveal(i)}><h3>${esc(h)}</h3>${html}</div>`).join('')}</div>` : ''}
   </div>
 </section>` : ''}
 ${jobSections.map((j) => jobSection(j, trade, town)).join('\n')}
@@ -1754,6 +1754,10 @@ function emergencyPage(e, town) {
     `Emergency ${person} ${town.name} | From ${gbp(instantFrom)} | Fixmet`,
   ].find((x) => x.length <= 60) ?? `Emergency ${person} in ${town.name} | Fixmet`;
   const description = `Need an emergency ${person} in ${town.name}? Choose Instant and we offer your job to ${trade.plural} free nearby. Fixed price first, from ${gbp(instantFrom)}; pay when it's fixed.`;
+  // Local advice for this city (e.local[city]), written like job.local.
+  const fill = (text) => text.replace(/\{range:([a-z0-9-]+)\}/g, (_, key) => rangeText(trade, key, town));
+  const own = e.local?.[town.slug];
+  const local = own && { heading: own.heading, text: own.text.map(fill), more: own.more.map((x) => x.map(fill)), faqs: own.faqs.map((qa) => qa.map(fill)) };
   const other = e.towns.filter((s) => s !== town.slug).map((s) => townBySlug[s]);
   const faqs = [
     [
@@ -1775,6 +1779,7 @@ function emergencyPage(e, town) {
     ...(e.trade === 'plumber'
       ? [['Do you fix boilers or gas leaks?', 'No. Gas work must be done by a Gas Safe registered engineer, and Fixmet doesn\'t offer it. If you smell gas, call the National Gas Emergency Service on 0800 111 999.']]
       : [['Are your electricians qualified?', 'Fixmet checks each electrician\'s documents and approves their account before they can take jobs. For work that must be certified, you can also look them up on the website of their scheme, such as NICEIC or NAPIT, and ask to see their insurance.']]),
+    ...(local?.faqs ?? []),
   ];
   const service = {
     '@type': 'Service',
@@ -1830,7 +1835,13 @@ ${trustBar(trade)}
   </div>
 </section>
 
-${knowHowSection(town, trade, false)}
+${local ? `<section class="section" id="local" aria-labelledby="local-h">
+  <div class="wrap prose-wrap">
+    <div class="section-head"${reveal()}><span class="eyebrow">Local advice</span><h2 id="local-h">${esc(local.heading)}</h2></div>
+    <div class="prose local-prose">${local.text.map((x) => `<p>${esc(x)}</p>`).join('')}${local.more.map(([h, html]) => `<h3>${esc(h)}</h3>${html}`).join('')}</div>
+  </div>
+</section>
+` : ''}${knowHowSection(town, trade, false)}
 ${howItWorks(trade)}
 ${faqSection(faqs, `Emergency ${person} in ${town.name}: your questions`)}
 

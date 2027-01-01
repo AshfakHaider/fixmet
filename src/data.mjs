@@ -469,6 +469,24 @@ export const emergencies = [
     towns: ['london', 'croydon', 'cardiff', 'birmingham', 'sheffield'],
     problems: 'a burst pipe, a leak through the ceiling, a blocked or overflowing toilet, or no water to a tap',
     jobKeys: ['burst-pipe', 'fix-leak', 'unblock-drain', 'toilet-repair', 'leak-detection', 'stopcock'],
+    local: {
+      london: {
+        heading: 'Emergency plumbing in a London home: who to call first',
+        text: [
+          'It isn\'t always a plumber. In London the fault can belong to the water company, the building or your neighbour, and calling the right one first can save you a bill.',
+        ],
+        more: [
+          ['Call someone else first if…', '<ul><li><strong>Water is coming up through the road or pavement:</strong> Thames Water, or your own water company if it\'s a different one</li><li><strong>Your neighbours\' toilets are backing up too:</strong> Thames Water, because the shared sewer may be blocked</li><li><strong>Water is coming from the flat above or a shared pipe:</strong> that neighbour, and the managing agent or concierge</li><li><strong>You rent, including from a council or housing association:</strong> your landlord\'s emergency repairs line</li></ul><p>If the water is inside your own home, turn it off and book a plumber.</p>'],
+          ['Where to find the stopcock', '<ul><li><strong>Victorian or Edwardian terrace:</strong> under the kitchen sink, under the stairs, or in the cellar at the front</li><li><strong>Converted flat:</strong> in your kitchen or bathroom, or in a shared hallway where one valve may serve several flats</li><li><strong>New-build flat:</strong> often in the cupboard with the heating unit, or in a riser cupboard outside your door</li><li><strong>Mansion block:</strong> ask the porter, who usually knows where each flat turns off</li></ul><p>If it won\'t turn, don\'t force it. There may be another valve under a small cover in the pavement outside.</p>'],
+          ['Do you need someone tonight?', '<p>Once the water is off and nothing is near the electrics, many leaks can wait until morning, when the price is lower. A burst pipe you can\'t isolate, sewage coming up indoors, or your only toilet out of action can\'t. Repairing a burst pipe in London is usually {range:burst-pipe} when booked for a time. See <a href="/plumber/london/leak-repair/">leak repair in London</a> for a job that can wait.</p>'],
+          ['Help the plumber reach you faster', '<p>Give the flat number, entry code and floor, and say where a van can stop, especially in a red route or permit zone. Say who can open the riser cupboard. If water has reached the flat below, knock and warn them now.</p>'],
+        ],
+        faqs: [
+          ['Who do I call for a burst water main in London?', 'Thames Water for most of London, or the company named on your water bill. The main in the street belongs to them, and there\'s no charge to report it. If the burst is inside your home, close the stopcock and call a plumber.'],
+          ['What if water is leaking into the flat below?', 'Close your stopcock or the valve nearest the leak, then warn your neighbour and the managing agent. Take photos of both sides if you can. Tell your insurer the same day.'],
+        ],
+      },
+    },
     steps: [
       'Turn off the water at the stopcock. It is usually under the kitchen sink, or where the water pipe comes into your home.',
       'If water is near sockets, lights or the fuse box, switch the electricity off at the fuse box, but only if you can reach it without standing in water.',
@@ -590,6 +608,24 @@ export const jobPages = [
   {
     slug: 'leak-repair', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['hidden-water-leak', 'burst-pipe-what-to-do', 'frozen-pipes-prevent-and-thaw'], jobKeys: ['fix-leak', 'burst-pipe', 'leak-detection'],
     local: {
+      london: {
+        heading: 'Finding and fixing a leak in a London home',
+        text: [
+          'Fixing a leak you can see in London is usually {range:fix-leak}. Repairing a burst pipe is usually {range:burst-pipe}, and finding a hidden leak {range:leak-detection}, because it can mean lifting floors or using tracing equipment.',
+          'In a flat, work out whose water it is before you pay anyone. If it\'s coming from above, tell that neighbour and the managing agent straight away, and photograph the ceiling as the stain grows.',
+        ],
+        more: [
+          ['Whose pipe is it?', '<ul><li><strong>Under the street, up to your boundary:</strong> Thames Water\'s</li><li><strong>From your boundary into your home:</strong> the owner\'s, even under a front garden or drive</li><li><strong>One supply pipe shared by a terrace:</strong> shared between the owners, including the cost</li><li><strong>Pipes serving a whole block:</strong> usually the freeholder or managing agent</li></ul><p><a href="https://www.thameswater.co.uk/help/water-and-waste-help/leaks/pipe-responsibility" rel="noopener">Thames Water\'s page on pipes</a> explains the split. If you rent, your landlord arranges the repair. Parts of outer London have a different water company, so check your bill.</p>'],
+          ['Use your water meter to check', '<ol><li>Turn off every tap and appliance, then close the stop valve inside your home</li><li>Write down the meter reading</li><li>Wait 30 minutes and read it again</li></ol><p>If the number has moved, water is escaping between the meter and your stop valve. If it hasn\'t, open the stop valve, leave everything off and repeat the test. Movement now means the leak is inside.</p>'],
+          ['Check your insurance first', '<p>Many home policies cover damage from a leak, and some include "trace and access", which pays to find the leak and put back what had to be opened. They usually don\'t pay for the pipe itself. Ask for a short written note of the cause, and keep photos of the damage.</p>'],
+          ['Signs of a leak you can\'t see', '<p>Look for a warm patch on the floor, a hissing sound when everything is off, falling pressure, or paint that bubbles. In a house with a basement flat, damp may show up there first. Read <a href="/blog/hidden-water-leak/">how to find a hidden water leak</a> for the next steps.</p>'],
+        ],
+        faqs: [
+          ['How much does it cost to fix a leak in London?', 'Usually {range:fix-leak} for a leak you can see, plus parts. A burst pipe is usually {range:burst-pipe}, and tracing a hidden leak {range:leak-detection}.'],
+          ['How long do I have to fix a leak on my own pipe?', 'Thames Water asks owners to arrange the repair within four weeks. If you don\'t, it can serve a notice, do the work and charge you for it.'],
+          ['My London neighbour won\'t deal with a leak. What can I do?', 'Write to them and to the freeholder or managing agent, with dated photos. Tell your own insurer early. If water is near lights or sockets, turn the power off at the fuse box if it\'s safe to reach.'],
+        ],
+      },
       cardiff: {
         heading: 'Leaks in Cardiff terraces and flats',
         text: [
@@ -626,13 +662,41 @@ export const jobPages = [
   {
     slug: 'toilet-repair', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['toilet-running-leaking-or-blocked'], jobKeys: ['toilet-repair', 'toilet-fit'],
     local: {
+      london: {
+        heading: 'Running and leaking toilets in London homes',
+        text: [
+          'Fixing a running or leaking toilet in London is usually {range:toilet-repair}. Fitting a new one is usually {range:toilet-fit} for the labour. Most running toilets only need a new valve or seal, so ask for a repair price first.',
+          'London\'s hard water is tough on toilets. Limescale builds up on the seal at the bottom of the cistern and stops it closing, so water trickles into the pan all day without a sound.',
+        ],
+        more: [
+          ['Test for a hidden leak with toilet paper', '<ol><li>Wait half an hour after a flush, then dry the back of the pan</li><li>Lay a dry sheet of toilet paper across it</li><li>Leave it for three hours without flushing, or overnight</li></ol><p>If the paper is wet or torn, the toilet is leaking. <a href="https://www.watersafe.org.uk/leakyloo" rel="noopener">WaterSafe</a> says one can waste up to 400 litres a day, which soon shows on a metered bill. Thames Water asks customers to get a leak repaired within four weeks.</p>'],
+          ['What the symptom usually means', '<ul><li><strong>Trickling into the pan:</strong> the flush valve or its seal, very common on dual-flush toilets</li><li><strong>Hissing, or the cistern never fills:</strong> the fill valve</li><li><strong>Water on the floor after a flush:</strong> the pan connector or the seal under the cistern</li><li><strong>Weak flush:</strong> a low water level, or limescale under the rim</li></ul>'],
+          ['Hidden cisterns and macerators', '<p>New-build flats often hide the cistern behind a tiled wall. Find the panel or flush plate that comes off and photograph it. In converted houses, a bathroom far from the main soil pipe may have a macerator, a box behind the toilet that pumps the waste away. It needs different parts, so say if you hear a motor when you flush.</p>'],
+          ['If it won\'t drain at all', '<p>That\'s a blockage, not a repair. See <a href="/plumber/london/blocked-drain/">blocked drains in London</a>. If your neighbours have the same trouble, call Thames Water first, because the shared sewer may be blocked.</p>'],
+        ],
+        faqs: [
+          ['How much does toilet repair cost in London?', 'Usually {range:toilet-repair}, plus parts such as a valve or seal. Your exact price is fixed from your photos before you book.'],
+          ['Who fixes a leaking toilet in a rented London flat?', 'Your landlord, in most cases. Tell them or the agent in writing and send a photo. If water is reaching the flat below, turn off the small valve on the pipe to the cistern straight away.'],
+          ['Is it cheaper to repair or replace a toilet?', 'Usually to repair it. A new valve or seal solves most faults. Replacing the toilet, usually {range:toilet-fit} for labour, makes sense if the pan or cistern is cracked or parts are no longer made.'],
+        ],
+      },
       cardiff: {
         heading: 'Toilet repairs in Cardiff homes and student lets',
         text: [
-          'Many Cardiff terraces have the toilet in a back extension or a downstairs bathroom, and shared student houses in Cathays and Roath often have two or three toilets in heavy use. A cistern that keeps running wastes water and can raise a metered bill.',
-          'Fixing a running or leaking toilet in Cardiff is usually {range:toilet-repair}. If you rent, tell your landlord or agent first: toilet repairs are usually theirs to arrange.',
+          'Fixing a running or leaking toilet in Cardiff is usually {range:toilet-repair}. Cardiff\'s soft water means limescale is rarely to blame. It\'s more often a worn rubber seal, a stuck float or a fill valve that has reached the end of its life.',
+          'Many Cardiff terraces have the bathroom in a back extension on the ground floor. It\'s often the coldest part of the house, so check the pipe to the cistern after a hard frost.',
         ],
-        faqs: [['Should a student or the landlord book a toilet repair in Cardiff?', 'Usually the landlord or agent, as they are responsible for the plumbing. Tell them in writing, with photos. If it is leaking, turn off the isolating valve on the pipe to the cistern.']],
+        more: [
+          ['Three checks before you book', '<ol><li>Take the lid off the cistern and lift the float. If the water stops, the fill valve needs adjusting or replacing</li><li>Look at the overflow. If water is running into it, the level is set too high</li><li>Put some food colouring in the cistern and wait without flushing. Colour in the pan means the flush valve is leaking</li></ol><p>Our guide to a <a href="/blog/toilet-running-leaking-or-blocked/">running, leaking or blocked toilet</a> has more detail.</p>'],
+          ['Shared student houses', '<p>With five or six people using one or two toilets, report a fault early. Tell the landlord or agent in writing and say how many working toilets are left, because that decides how urgent it is. Under Welsh law, your landlord has to keep the water and sanitary fittings in repair.</p>'],
+          ['Repair or a new toilet?', '<p>Fitting a new toilet in Cardiff is usually {range:toilet-fit} for labour. It\'s worth it if the pan is cracked, it rocks on a rotten floor, or you can\'t get parts. If it only keeps running, a repair is nearly always the better buy.</p>'],
+          ['Water on the floor', '<p>Dry it, then flush once and watch. A leak only when you flush points to the pan connector or the seal below the cistern. A steady drip points to the supply pipe. In an old terrace, press the floorboards around the toilet: soft boards mean it has been leaking for a while.</p>'],
+        ],
+        faqs: [
+          ['How much does toilet repair cost in Cardiff?', 'Usually {range:toilet-repair}, plus parts. You see a fixed price from your photos before you book.'],
+          ['Should a student or the landlord book a toilet repair in Cardiff?', 'Usually the landlord or agent, as they are responsible for the plumbing. Tell them in writing, with photos. If it is leaking, turn off the isolating valve on the pipe to the cistern.'],
+          ['Will a running toilet put up my water bill in Cardiff?', 'Only if you have a water meter. Look for one in the pavement outside or under the kitchen sink. Without a meter your bill stays the same, but the leak can still damage the floor.'],
+        ],
       },
     },
     name: 'Toilet repair',
@@ -652,7 +716,17 @@ export const jobPages = [
           'Most of London has hard water, and limescale wears out the washer or cartridge inside a tap. A drip from the spout is often a repair, not a new tap. Repairing a leaking tap in London is usually {range:fix-leak}, and fitting a new one that you supply is usually {range:replace-tap}.',
           'Send a photo of the whole tap and one of the pipes underneath to see a fixed price in about a minute. In a flat, find out whether your stopcock or isolating valves turn off only your home.',
         ],
-        faqs: [['How much does it cost to fix a leaking tap in London?', 'Usually {range:fix-leak} with Fixmet, plus any parts such as a cartridge. Replacing the tap is usually {range:replace-tap} for labour, and you supply the tap.']],
+        more: [
+          ['Repair it or replace it?', '<ul><li><strong>Drips from the spout:</strong> usually a washer or cartridge, so repair it</li><li><strong>Leaks around the base or handle:</strong> usually a worn seal, often repairable</li><li><strong>Stiff, corroded or loose:</strong> a new tap is often better value than a second repair</li></ul><p>See our guide, <a href="/blog/dripping-tap-fix-or-replace/">dripping tap: fix or replace</a>.</p>'],
+          ['Check before you buy a tap', '<ul><li><strong>Holes:</strong> count them. A mixer needs one and pillar taps need two</li><li><strong>Pressure:</strong> flats fed from a tank can have low pressure, so check the minimum the tap needs, shown in bar</li><li><strong>Reach:</strong> the spout should land near the middle of the sink, not on its edge</li><li><strong>Finish:</strong> limescale shows up quickly on matt black and dark taps</li></ul>'],
+          ['Turning the water off in a flat', '<p>Look for a small valve with a screw slot on each pipe under the sink. A quarter turn closes it. If there are none, the plumber needs your stopcock, and in some older conversions one valve serves several flats. Tell your neighbours or the managing agent before it\'s turned off. Ask for isolating valves to be fitted with the new tap, and the next job will be easier.</p>'],
+          ['Keep a new tap working longer', '<p>Unscrew the tip of the spout every few months and soak it in white vinegar to clear the scale. Don\'t leave vinegar on coloured or plated finishes, as it can mark them. Close the tap gently: forcing it wears the cartridge.</p>'],
+        ],
+        faqs: [
+          ['How much does it cost to fix a leaking tap in London?', 'Usually {range:fix-leak} with Fixmet, plus any parts such as a cartridge. Replacing the tap is usually {range:replace-tap} for labour, and you supply the tap.'],
+          ['Does a kitchen tap cost more to replace than a bathroom tap?', 'It can. A kitchen tap is harder to reach behind the sink bowl, and a pull-out hose or filter takes longer to connect. Clear the cupboard first and photograph the pipes.'],
+          ['Can you fit a boiling water tap in London?', 'Describe it in your request and include the model. It needs a socket and space under the sink for the tank, so it takes longer than an ordinary tap and may need an electrician as well.'],
+        ],
       },
     },
     name: 'Tap replacement',
@@ -677,12 +751,25 @@ export const jobPages = [
     slug: 'eicr', trade: 'electrician', guides: ['eicr-landlords-guide'], jobKeys: ['eicr-flat', 'eicr'],
     local: {
       london: {
+        title: 'EICR certificate cost in London from {from} | Fixmet',
+        description: 'EICR certificates in London: {range:eicr-flat} for a studio or 1-bed flat, {range:eicr} for a 2–3 bed home. Fixed price before you book; pay when it\'s done.',
         heading: 'EICR certificate cost and rules for London landlords',
         text: [
-          'Private landlords across London must hold a satisfactory Electrical Installation Condition Report (EICR) at least every five years under the Electrical Safety Standards in the Private Rented Sector (England) Regulations 2020, and give new tenants a copy before they move in.',
-          'An EICR certificate cost in London is typically {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Any C1 or C2 faults found must be repaired within 28 days, priced separately with your approval.',
+          'An EICR certificate in London usually costs {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. Larger houses, and homes with more than one fuse box, take longer and cost more.',
+          'In England, rented homes must have the electrics inspected and tested at least every five years. The rules began with private landlords in 2020 and now cover council and housing association homes too.',
         ],
-        faqs: [['How much does an EICR certificate cost in London?', 'Typically {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed house or flat, with your exact fixed price shown in the app before booking.']],
+        more: [
+          ['Deadlines every London landlord should know', '<ul><li><strong>New tenant:</strong> a copy of the report before they move in</li><li><strong>Existing tenant:</strong> a copy within 28 days of the test</li><li><strong>The borough council:</strong> a copy within 7 days if it asks</li><li><strong>Repairs:</strong> finished within 28 days, or sooner if the report says so, with written proof sent to the tenant and the council</li></ul><p>A council can fine a landlord up to £40,000 for breaking these rules. The <a href="https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance" rel="noopener">government guidance</a> has the details.</p>'],
+          ['What changes the price in a London home', '<ul><li>The number of circuits, more than the number of bedrooms</li><li>A second fuse box, often added with a loft conversion or extension</li><li>Electric heating and hot water, common in newer flats, which add circuits</li><li>Repairs, which are priced separately and need your approval</li></ul>'],
+          ['Getting the test done in a flat', '<p>The power goes off for part of the visit, so warn your tenant and agree a time. In a converted house or mansion block, the meter may be in a locked cupboard, so ask the managing agent for the key. Your report covers the wiring in your flat. Lighting in the shared hallway is on the building\'s own supply, and the freeholder arranges that test.</p>'],
+          ['Is it an EICR, an EIC or an electrical safety certificate?', '<p>People use all three names. For a rented home, the report you need is the EICR, often called a landlord electrical safety certificate. An EIC is the certificate for new work, such as a full rewire or new fuse box.</p>'],
+        ],
+        faqs: [
+          ['How much does an EICR certificate cost in London?', 'Usually {range:eicr-flat} for a studio or 1-bed flat and {range:eicr} for a 2–3 bed home. You see your exact fixed price in the app before you book. Repairs are priced separately.'],
+          ['Does a new-build flat in London need an EICR?', 'Not straight away. If it came with an Electrical Installation Certificate (EIC), the landlord can give tenants a copy of that for the first five years. After that, it needs an EICR.'],
+          ['What happens if my London rental fails its EICR?', 'A C1, C2 or FI code makes the report unsatisfactory. The work must be done within 28 days, or sooner if the report says so. Then send written proof to your tenant and the council within 28 days of finishing.'],
+          ['Who can carry out an EICR in London?', 'Someone qualified to inspect and test, not just to fit sockets. Ask which scheme they belong to, such as NICEIC or NAPIT, and search for them on that scheme\'s website.'],
+        ],
       },
       cardiff: {
         title: 'EICR certificate cost in Cardiff from {from} | Fixmet',
@@ -748,6 +835,24 @@ export const jobPages = [
   {
     slug: 'fuse-box-replacement', trade: 'electrician', guides: ['electricity-keeps-tripping'], jobKeys: ['fuse-box', 'tripping-fuse'],
     local: {
+      birmingham: {
+        heading: 'Fuse box replacement in Birmingham houses',
+        text: [
+          'A new fuse box in Birmingham is usually {range:fuse-box}, including testing every circuit and the certificate. If you only need to find out why the power keeps tripping, that is usually {range:tripping-fuse}.',
+          'In older terraces the fuse box is often under the stairs, above the front door or down in the cellar. A damp cellar is a poor place for one, so ask what it would cost to move it while the work is being done.',
+        ],
+        more: [
+          ['Repair it or replace it?', '<ul><li><strong>One switch keeps tripping:</strong> usually a faulty appliance or circuit, not the box</li><li><strong>Fuses you rewire by hand:</strong> the box is decades old and has no modern shock protection, so replacing it is worth pricing</li><li><strong>Scorch marks, heat or buzzing:</strong> stop using it and get it looked at straight away</li></ul><p>Read <a href="/blog/electricity-keeps-tripping/">why your electricity keeps tripping</a> before you pay for a new box.</p>'],
+          ['Rented homes and licences', '<p>Birmingham has selective licensing in 25 of its 69 wards, as well as licences for shared houses, so many landlords have paperwork to keep up to date. A fuse box without RCD protection is often picked up in the five-yearly electrical report. If that\'s why you\'re booking, attach the page of your <a href="/electrician/birmingham/eicr/">EICR</a> that lists the faults, so they can be priced together.</p>'],
+          ['Before the electrician arrives', '<ul><li>Clear the cupboard under the stairs or the way down to the cellar</li><li>Photograph the box with its cover open and any labels showing</li><li>List anything added since it was fitted, such as an electric shower, an extension or a car charger</li></ul>'],
+          ['After the work', '<p>You should be given an Electrical Installation Certificate showing the test results, and a building regulations certificate within 30 days. Ask for each switch to be labelled clearly. It makes the next fault much quicker to find.</p>'],
+        ],
+        faqs: [
+          ['How much does it cost to replace a fuse box in Birmingham?', 'Usually {range:fuse-box}. Most of the difference comes from the number of circuits and whether testing finds faults in older wiring.'],
+          ['Can a fuse box be changed without rewiring the house?', 'Often, yes, if the existing cables pass their tests. If a circuit fails, it may need repair before it can be connected to the new box. You approve any extra cost first.'],
+          ['Is fuse box replacement a full day\'s work?', 'Usually. The power is off for most of it, so plan around the freezer, heating controls and broadband.'],
+        ],
+      },
       cardiff: {
         heading: 'Consumer unit replacement in Cardiff',
         text: [
@@ -757,10 +862,21 @@ export const jobPages = [
         faqs: [['How much does a consumer unit replacement cost in Cardiff?', 'Typically {range:fuse-box} in Cardiff, including fitting the new board, testing every circuit and certification, before any extra remedial repairs found on old circuits.']],
       },
       london: {
-        heading: 'Consumer unit replacement in London',
+        heading: 'Fuse box replacement in London flats and houses',
         text: [
-          'Replacing a fuse box with a modern consumer unit in London is usually {range:fuse-box}. In converted Victorian flats across Camden, Islington, Lambeth and Southwark, the main switch and meter are sometimes in a shared hallway — include photos of both your consumer unit and meter cupboard when booking.',
-          'Full replacements are notifiable under Part P of the Building Regulations; confirm your electrician\'s NICEIC or NAPIT registration before work starts.',
+          'Replacing a fuse box with a modern consumer unit in London is usually {range:fuse-box}. If the real problem is a circuit that keeps tripping, start there: finding and fixing that fault is usually {range:tripping-fuse}, and it may mean you don\'t need a new box.',
+          'In converted houses in areas such as Camden, Islington and Hackney, the meter and main switch are sometimes in a shared hallway while the fuse box is inside the flat. Send photos of both, and make sure you can open the meter cupboard on the day.',
+        ],
+        more: [
+          ['What puts the price up in London homes', '<ul><li><strong>More circuits.</strong> A loft conversion, electric shower or electric heating each adds to the count</li><li><strong>Faults on old wiring.</strong> Every circuit is tested, and a new box may trip on a fault the old one never noticed</li><li><strong>Earthing.</strong> Water and gas pipes may need earth bonding added or upgraded</li><li><strong>Moving the box.</strong> A new position means longer cables and making good the wall</li></ul>'],
+          ['Certificates to keep', '<p>Replacing a fuse box has to be reported under the building regulations. You should get an Electrical Installation Certificate, and a building regulations certificate within 30 days. Keep both, because a buyer\'s solicitor will ask for them. Check your electrician is registered with a scheme such as NICEIC or NAPIT, or you may have to apply to the council\'s building control team yourself.</p>'],
+          ['Does an old or plastic box have to go?', '<p>Not because of its age alone. New boxes in homes are metal, but that rule doesn\'t force you to replace a plastic one in good condition. Scorch marks, buzzing, a burning smell or rewireable fuses are better reasons. Our guide, <a href="/blog/does-my-fuse-box-need-replacing/">does my fuse box need replacing?</a>, goes through the signs.</p>'],
+          ['If you own a flat', '<p>Your lease may ask you to tell the freeholder before changing the electrics. If the main supply has to be isolated before the meter, the network operator or your supplier does that, and it can take time to arrange.</p>'],
+        ],
+        faqs: [
+          ['How much does fuse box replacement cost in London?', 'Usually {range:fuse-box}, including fitting the new consumer unit, testing each circuit and the certificate. Repairs to faulty circuits are priced separately and need your approval.'],
+          ['How long will my power be off?', 'Plan for most of the day. Empty the freezer or keep it shut, charge your phone, and tell anyone in the home who relies on medical equipment or works from home.'],
+          ['Can a landlord replace a fuse box after an EICR in London?', 'Yes, and it\'s a common way to fix missing RCD protection. Ask whether adding protection to the existing box would be enough first. Repairs the report marks as urgent must be finished within 28 days, or sooner if it says so.'],
         ],
       },
     },
@@ -786,6 +902,24 @@ export const jobPages = [
   {
     slug: 'oven-cleaning', trade: 'cleaner', jobKeys: ['oven-clean', 'oven-double', 'range-cooker'],
     local: {
+      london: {
+        heading: 'Oven cleaning in London flats and rentals',
+        text: [
+          'Cleaning a single oven in London is usually {range:oven-clean}, a double oven {range:oven-double} and a range cooker {range:range-cooker}. Racks, trays and the door glass are included. Ask for the hob and extractor filters when you book if you want them done too.',
+          'If you\'re moving out, look at your check-in inventory first. It says how clean the oven was when you arrived, and that is the standard you\'re normally asked to return it to.',
+        ],
+        more: [
+          ['On its own, or with an end of tenancy clean?', '<p>Book the oven on its own if the rest of the kitchen is in good order. If the whole home needs doing, an <a href="/cleaner/london/end-of-tenancy-cleaning/">end of tenancy clean in London</a> has an add-on for the inside of the oven, fridge-freezer and washing machine, so check you aren\'t paying for the oven twice.</p>'],
+          ['Check what kind of lining you have', '<p>Some ovens have rough, matt panels at the back or sides. These are catalytic liners, which burn off grease when the oven is hot, and oven cleaner or scrubbing can ruin them. Others have a pyrolytic setting, which heats the oven until the dirt turns to ash. Send the model number if you can, often found on a label inside the door frame, so the cleaner knows what to avoid.</p>'],
+          ['Small kitchens and parking', '<p>Racks and trays need somewhere to soak, usually the sink, a bath or a tub the cleaner brings. Clear the worktop beside the oven before they arrive. The visit takes 1.5 to 3 hours, so check how long a visitor permit or parking bay near you lasts.</p>'],
+          ['What a clean can\'t fix', '<p>Chipped enamel, scratched glass and a worn door seal will still show. Grease trapped between two panes of door glass only comes out if the door can be taken apart. Take a photo beforehand, so nobody blames the clean for old damage.</p>'],
+        ],
+        faqs: [
+          ['How much does oven cleaning cost in London?', 'Usually {range:oven-clean} for a single oven, {range:oven-double} for a double and {range:range-cooker} for a range cooker. Heavy, burnt-on grease takes longer and costs more.'],
+          ['Should the oven be cleaned before or after I move out of a London rental?', 'After your last meal there and before the check-out visit. Book it for the same day as the rest of the clean if you can, and take dated photos once it\'s done.'],
+          ['Can I use the oven straight after it\'s cleaned?', 'Ask the cleaner before they leave. It usually needs to be dry and wiped free of any product first, and running it empty for a few minutes with a window open clears any smell.'],
+        ],
+      },
       cardiff: {
         heading: 'Oven cleaning in Cardiff homes and rentals',
         text: [
@@ -825,6 +959,26 @@ export const jobPages = [
   },
   {
     slug: 'flat-pack-assembly', trade: 'handyman', jobKeys: ['flat-pack', 'half-day'],
+    local: {
+      london: {
+        heading: 'Flat-pack assembly in London flats',
+        text: [
+          'Building one piece of flat-pack furniture in London is usually {range:flat-pack}. If you\'ve just moved and have several boxes, half a day of odd jobs is usually {range:half-day}. List each item by name, or send the product link, because a bedside table and a sliding wardrobe are very different jobs.',
+          'Before you book, check that the boxes are in the room where the furniture will stand. Built wardrobes and beds rarely fit round the turn of a narrow Victorian staircase or into a small lift.',
+        ],
+        more: [
+          ['Will a tall wardrobe fit?', '<p>Many wardrobes are built flat on the floor and then tipped upright, so they need more height than their finished size. Measure from floor to ceiling, and look up the minimum ceiling height in the instructions. Loft rooms, basement flats and homes with deep cornices are where this goes wrong.</p>'],
+          ['Fixing it to the wall', '<p>IKEA says its chests of drawers must be fixed to the wall, because they can tip if a child climbs on them. The right fixing depends on the wall: brick needs a plug and screw, and plasterboard needs a fixing into the timber stud or one made for hollow walls. If you rent, ask your landlord before anyone drills.</p>'],
+          ['Save time on the day', '<ul><li>Count the boxes, since large items often come in two or three</li><li>Open them and check for damage before the handyman arrives</li><li>Keep the bag of fittings and the instructions together</li><li>Book the lift or loading bay if your building asks for it</li></ul>'],
+          ['Taking furniture apart for a move', '<p>You can ask for this too. Say what needs taking down and what needs rebuilding, and whether it\'s at the same address. Chipboard furniture gets weaker each time it is rebuilt, so old wardrobes don\'t always survive the trip.</p>'],
+        ],
+        faqs: [
+          ['How much does flat-pack assembly cost in London?', 'Usually {range:flat-pack} for one item, depending on its size. For several items, half a day at {range:half-day} often works out cheaper than pricing each one.'],
+          ['Can you build IKEA PAX wardrobes?', 'Yes. Say how many frames there are, whether the doors slide or swing, and how high your ceiling is. Sliding doors and extra frames take longer.'],
+          ['What if a part is missing?', 'Contact the shop first, as most send replacement parts. The handyman can often build the rest, but may need a second visit to finish, so check the contents before the booking.'],
+        ],
+      },
+    },
     name: 'Flat-pack furniture assembly',
     what: 'Building wardrobes, beds, desks and drawers from IKEA and other flat-pack brands.',
     included: ['Assembling the furniture', 'Fixing tall units to the wall', 'Taking the packaging to your bins'],
@@ -835,6 +989,26 @@ export const jobPages = [
   },
   {
     slug: 'door-repair', trade: 'carpenter', jobKeys: ['ease-door', 'hang-door-softwood'],
+    local: {
+      london: {
+        heading: 'Door repairs in London flats and houses',
+        text: [
+          'Easing a door that sticks or has dropped is usually {range:ease-door} in London. Hanging a new internal door is usually {range:hang-door-softwood}, with a softwood door included.',
+          'Old London houses move with the seasons, and few door frames in a Victorian terrace are still square. Look at the gap around the door when it\'s shut. An even gap that is too tight means the door has swollen. A gap that gets wider towards one corner means the hinges or frame have moved.',
+        ],
+        more: [
+          ['Is it your flat\'s front door? Check before you touch it', '<p>A flat door that opens onto a shared hallway normally has to be a fire door that closes by itself. Don\'t remove the closer, trim the door or fit a new letterbox without asking the freeholder or managing agent. The <a href="https://www.london-fire.gov.uk/safety/property-management/fire-doors" rel="noopener">London Fire Brigade</a> says these doors should be fitted by accredited professionals. In residential buildings over 11 metres tall, they must also be checked every year.</p>'],
+          ['What the problem usually is', '<ul><li><strong>Catches at the top corner:</strong> loose or worn top hinge</li><li><strong>Scrapes the floor:</strong> dropped hinges, or new carpet or flooring</li><li><strong>Won\'t latch:</strong> the latch and the plate on the frame no longer line up</li><li><strong>Sticks only in winter:</strong> damp has swollen the wood</li></ul>'],
+          ['Keeping a period door', '<p>Original panelled doors are often solid pine and worth saving. Splits can be filled and glued, and screw holes that no longer grip can be plugged. New doors come in standard sizes, which many Victorian openings don\'t match, so a replacement may need cutting down or making to measure.</p>'],
+          ['Front doors on houses', '<p>In a conservation area, changing the style or material of a front door can need permission, while repairing the one you have usually doesn\'t. Ask your borough council before you order. If the door won\'t lock tonight, say so in your request, as that changes how soon you need someone.</p>'],
+        ],
+        faqs: [
+          ['How much does it cost to fix a door in London?', 'Easing or rehanging a sticking door is usually {range:ease-door}. A new internal door is usually {range:hang-door-softwood}, with a softwood door and the fitting included.'],
+          ['Can a broken door frame be repaired?', 'Often. A split can be glued and screwed, and a rotten section cut out and replaced with new timber. If the frame has pulled away from the wall, it may need refixing or replacing.'],
+          ['Can I book several doors at once?', 'Yes. Put them all in one request with a photo of each. It\'s common after new flooring, when every door in the flat needs a little taken off the bottom.'],
+        ],
+      },
+    },
     name: 'Door repair and hanging',
     what: 'Fixing a door that sticks, drops or won\'t close, or hanging a new internal door.',
     included: ['Easing, planing or rehanging the door', 'Adjusting or replacing hinges', 'Fitting a new door with hinges and handle for a new hang'],
@@ -858,6 +1032,27 @@ export const jobPages = [
   },
   {
     slug: 'roof-leak-repair', trade: 'roofer', towns: ['london', 'croydon', 'cardiff', 'birmingham'], jobKeys: ['roof-leak', 'slipped-tiles', 'make-safe', 'roof-inspection'],
+    local: {
+      birmingham: {
+        heading: 'Roof leaks on Birmingham houses',
+        text: [
+          'Finding and repairing a roof leak in Birmingham is usually {range:roof-leak}. If you can see that a few tiles have slipped and a ladder will reach them, it\'s usually {range:slipped-tiles}. Scaffolding is extra, and the roofer confirms the guide price once they\'ve seen the roof.',
+          'On a long terrace, the roof runs across several houses without a break. Water can get in above next door and come through your ceiling, so ask your neighbours if they have a stain too. Sharing one visit can save you both money.',
+        ],
+        more: [
+          ['Where Birmingham roofs tend to leak', '<ul><li><strong>Chimneys:</strong> cracked mortar or lifted lead where the stack meets the roof</li><li><strong>Ridge tiles:</strong> mortar that has worked loose along the top</li><li><strong>Back additions:</strong> the join between the lower kitchen roof and the main wall</li><li><strong>Bay windows:</strong> small roofs over the bay, often lead or felt, that are easy to forget</li></ul>'],
+          ['Check what the roof is made of', '<p>Many older terraces were built with slate and later re-covered in concrete tiles, which weigh more. Stand across the road and look along the ridge. If it dips in the middle, mention it, because the timbers may need looking at before anyone replaces tiles.</p>'],
+          ['Reaching the back of the house', '<p>Photograph the entry between the houses, and say how wide it is and whether the gate is locked. A roofer needs to carry a long ladder round. If the only way is through the house, clear the hallway and protect the floor.</p>'],
+          ['If water is coming in now', '<p>A temporary make-safe is usually {range:make-safe}. Put a bucket under the drip and switch off any light the water is near. Then read our guide to a <a href="/blog/roof-leaking-in-rain/">roof leaking in the rain</a>. Photograph everything before it\'s covered up, in case your insurer asks.</p>'],
+          ['Not sure where it\'s coming from?', '<p>A roof inspection and report is usually {range:roof-inspection}. It\'s worth it if an earlier repair didn\'t work, or you\'re buying the house. If the leak is over an extension or garage, see <a href="/roofer/birmingham/flat-roof-repair/">flat roof repair in Birmingham</a>.</p>'],
+        ],
+        faqs: [
+          ['How much does a roof leak repair cost in Birmingham?', 'Usually {range:roof-leak} to find and repair a leak, or {range:slipped-tiles} for a few slipped tiles. These are guide prices, and scaffolding is extra.'],
+          ['Will home insurance pay for a roof leak?', 'It may if a storm caused the damage. Most policies don\'t cover wear and tear, such as old mortar or felt. Call your insurer before permanent repairs start, and keep your photos and receipts.'],
+          ['Do I need permission to repair a roof in Bournville?', 'A like-for-like repair is usually simpler than a change of material, but Bournville has its own rules on outside changes. Check before you order different tiles or slates.'],
+        ],
+      },
+    },
     name: 'Roof leak repair',
     what: 'Water coming through a ceiling or into the loft, slipped or broken tiles, or a leak you need made safe before a full repair.',
     included: ['Finding where the water gets in, from the loft and the roof', 'Replacing slipped or broken tiles, or repairing the flashing or valley at fault', 'A temporary make-safe if a full repair has to wait'],
