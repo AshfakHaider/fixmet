@@ -867,6 +867,7 @@ html:not(.js) .b-tools { display: none; }
 .vsteps b { color: var(--ink); }
 .vsteps span:last-child { font-size: .92rem; line-height: 1.5; }
 .guide-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.local-more { margin-top: 24px; }
 .checklist-items { list-style: none; padding: 0 !important; display: grid !important; gap: 8px !important; margin: 0 !important; }
 .checklist-items li { display: flex; gap: 10px; align-items: flex-start; }
 .checklist .box { flex: none; width: 18px; height: 18px; margin-top: 4px; border: 2px solid var(--brand); border-radius: 4px; }
