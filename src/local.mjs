@@ -352,10 +352,12 @@ export const localGuides = {
       heading: 'Handyman and home maintenance in Croydon',
       text: [
         'Home maintenance in Croydon is often a list of small jobs: a lock that sticks, sealant that has gone black, a loose shelf and curtains still to go up. Book them together, unless one needs a specialist trade.',
-        'Resealing a bath or shower is usually {range:reseal}, changing a door lock {range:lock-change}, and half a day of odd jobs {range:half-day}. If the handyman finds something that legally needs a qualified electrician or a Gas Safe engineer, they can\'t include it.',
+        'Resealing a bath or shower is usually {range:reseal}, changing a door lock {range:lock-change}, putting up a few shelves {range:shelves-few}, and half a day of odd jobs {range:half-day}. If the handyman finds something that legally needs a qualified electrician or a Gas Safe engineer, they can\'t include it.',
       ],
       tips: ['Walk through the home and put all the jobs on one list', 'Send a close photo and one of the whole area for each job', 'Have locks, blinds or other items ready, and check that they fit'],
       faqs: [
+        ['How much does TV mounting cost in Croydon?', 'Mounting a TV on a bracket you supply is usually {range:tv-mount} in Croydon, or {range:tv-mount-hidden} with the cables hidden. Send a photo of the wall and the TV size to see a fixed price before you book.'],
+        ['How much does flat-pack furniture assembly cost in Croydon?', 'Usually {range:flat-pack}, depending on how many pieces there are and their size. If you have several small jobs, half a day of a handyman\'s time is usually {range:half-day}, which can work out cheaper than booking each one.'],
         ['Can one person do all my home maintenance in Croydon?', 'A handyman can do many small jobs in one visit. Wiring, roof repairs, gas work and bigger plumbing jobs need the right trade. Fixmet doesn\'t do gas work, but you can book the other trades separately.'],
         ['Can I book a handyman for a Croydon rental?', 'Yes. If you can\'t be there, agree a time with your tenant and put their access details in the booking. Photos from the tenant help you get the right price.'],
       ],

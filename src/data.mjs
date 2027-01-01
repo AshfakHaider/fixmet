@@ -643,6 +643,16 @@ export const jobPages = [
   },
   {
     slug: 'tap-replacement', trade: 'plumber', towns: ['london', 'cardiff', 'birmingham', 'sheffield'], guides: ['dripping-tap-fix-or-replace'], jobKeys: ['replace-tap', 'outside-tap'],
+    local: {
+      london: {
+        heading: 'Leaking and dripping taps in London',
+        text: [
+          'Most of London has hard water, and limescale wears out the washer or cartridge inside a tap. A drip from the spout is often a repair, not a new tap. Repairing a leaking tap in London is usually {range:fix-leak}, and fitting a new one that you supply is usually {range:replace-tap}.',
+          'Send a photo of the whole tap and one of the pipes underneath to see a fixed price in about a minute. In a flat, find out whether your stopcock or isolating valves turn off only your home.',
+        ],
+        faqs: [['How much does it cost to fix a leaking tap in London?', 'Usually {range:fix-leak} with Fixmet, plus any parts such as a cartridge. Replacing the tap is usually {range:replace-tap} for labour, and you supply the tap.']],
+      },
+    },
     name: 'Tap replacement',
     what: 'Swapping a kitchen or bathroom tap, or fitting a new outside tap.',
     included: ['Removing the old tap', 'Fitting your new tap and connecting it', 'Checking for leaks'],

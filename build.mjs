@@ -1121,10 +1121,14 @@ function soonFaqs(trade, town) {
 
 // Questions people ask AI assistants and search engines, answered plainly
 // (AI visibility baseline, 6 Dec 2026). Only for trades and areas where
-// Fixmet takes bookings. Never promise "today" or claim pros are checked.
+// Fixmet takes bookings. Never promise "today". On checks, say only that we
+// check contractors' documents (owner, 1 Jan 2027): never vetted or verified,
+// and never that insurance is checked, because it's optional for contractors.
 function answerFaqs(trade, town) {
   const where = town ? `in ${town.name}` : `in ${joinNames(liveTowns().filter((t) => !isSoon(t, trade)))}`;
   const person = who(trade);
+  // The set for every trade is built each time, so look prices up only for this one.
+  const priceOf = (slug, key) => (trade.slug === slug ? rangeText(trade, key, town) : '');
   const book = [
     `Can I book ${an(person)} for a time that suits me?`,
     `Yes. In the Fixmet app you choose a date and time, from 2 hours ahead, and we offer the job to local ${trade.plural} who cover your area. If you need someone sooner, choose Instant: the job goes to the nearest available ${person}, and ${instantSentence(trade, town)}.`,
@@ -1133,7 +1137,7 @@ function answerFaqs(trade, town) {
     plumber: [
       [
         `Which plumbers offer fixed prices for common household repairs ${where}?`,
-        `Fixmet does, ${where}. Add a few photos and a short description of the job, such as a leaking tap, a leak under the sink, a blocked drain or a toilet that won't stop running, and the app shows a fixed price in about a minute, before you book. If the job turns out to be different on the day, the plumber has to send you a new price to approve, and if you decline, the agreed price stays.`,
+        `Fixmet does, ${where}.${town ? ` Fixing a leaking tap or a leak under the sink is usually ${priceOf('plumber', 'fix-leak')}, and unblocking a sink or toilet ${priceOf('plumber', 'unblock-drain')}, plus parts.` : ''} Add a few photos and a short description of the job, such as a leaking tap, a leak under the sink, a blocked drain or a toilet that won't stop running, and the app shows a fixed price in about a minute, before you book. If the job turns out to be different on the day, the plumber has to send you a new price to approve, and if you decline, the agreed price stays.`,
       ],
       [
         'Can a plumber price a job from photos?',
@@ -1152,11 +1156,11 @@ function answerFaqs(trade, town) {
       ],
       [
         `Can I get a fixed price to replace a socket or light switch ${where}?`,
-        `Yes. Add a photo of the socket or switch and the app shows a fixed price in about a minute, before you book. If the electrician finds a different problem on the day, they have to send you a new price to approve, and if you decline, the agreed price stays.`,
+        `Yes.${town ? ` Replacing a socket or light switch in ${town.name} is usually ${priceOf('electrician', 'socket-switch')}, and adding a new socket ${priceOf('electrician', 'new-socket')}, plus parts.` : ''} Add a photo of the socket or switch and the app shows a fixed price in about a minute, before you book. If the electrician finds a different problem on the day, they have to send you a new price to approve, and if you decline, the agreed price stays.`,
       ],
       [
         'How do I compare electricians by qualifications, reviews and price?',
-        'Ask whether the electrician is registered with a Part P scheme such as NICEIC or NAPIT if the work is notifiable, and check the register yourself. With Fixmet you see one fixed price before you book and the electrician\u2019s rating and any reviews before they arrive. Fixmet doesn\u2019t confirm qualifications, so ask about them and about insurance before work starts.',
+        'Ask whether the electrician is registered with a Part P scheme such as NICEIC or NAPIT if the work is notifiable, and check the register yourself. With Fixmet you see one fixed price before you book and the electrician\u2019s rating and any reviews before they arrive. Fixmet also checks each contractor\u2019s documents before they can take jobs.',
       ],
       book,
     ],
@@ -1211,14 +1215,14 @@ function commonFaqs(trade, town) {
           ],
           [
             `Can I get ${an(who(trade))} today in ${town.name}?`,
-            `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}; ${instantSentence(trade, town)}. Or book a time from 2 hours ahead.`,
+            `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}; ${instantSentence(trade, town)}, so they start from ${gbp(round((from * instantPctFor(trade, town)) / 100))}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}. You see the price before anyone is sent. Or book a time from 2 hours ahead.`,
           ],
         ]
       : []),
     ['When do I pay?', `Your card is held when you book and only charged when the work is finished. ${instantSentence(trade, town).replace(/^i/, 'I')}${instantExtraFor(trade, town) > 0 ? ' than booking a time' : ''}.`],
     [
       `Are your ${trade.plural} checked?`,
-      `We approve each contractor's account before they can take jobs, but that doesn't confirm their qualifications or insurance. The app shows their rating and any reviews. Before work starts, ask about insurance, and any registration or certificates the job needs.`,
+      `Yes. Fixmet checks each contractor's documents and approves their account before they can take jobs. The app shows their rating and any reviews before they arrive. You can also ask to see their insurance, and any registration or certificates the job needs.`,
     ],
     ...trade.faqs,
   ].filter(keep);
@@ -1704,7 +1708,7 @@ function emergencyPage(e, town) {
     ],
     ...(e.trade === 'plumber'
       ? [['Do you fix boilers or gas leaks?', 'No. Gas work must be done by a Gas Safe registered engineer, and Fixmet doesn\'t offer it. If you smell gas, call the National Gas Emergency Service on 0800 111 999.']]
-      : [['Are your electricians qualified?', 'A Fixmet account doesn\'t confirm an electrician\'s qualifications. Before work starts, ask if they are registered with a scheme such as NICEIC or NAPIT, check it on the scheme\'s website, and ask to see proof of insurance.']]),
+      : [['Are your electricians qualified?', 'Fixmet checks each electrician\'s documents and approves their account before they can take jobs. For work that must be certified, you can also look them up on the website of their scheme, such as NICEIC or NAPIT, and ask to see their insurance.']]),
   ];
   const service = {
     '@type': 'Service',
@@ -2062,7 +2066,7 @@ function contractorStoreButtons({ light = false } = {}) {
 const generalFaqs = [
   ['How does Fixmet work out the price?', `Each trade has a rate card: an hourly rate, a call-out fee and a minimum time. When you send photos and a description, our system estimates the hours and parts, and the rate card turns that into a price. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Each price is then checked against a price guide of typical UK prices for the job, so it's never below or above the usual range unless your photos show a clear reason, which you're told. ${instantNote} Prices in each city follow what local firms there charge for each trade.`],
   ['When am I charged?', 'Your card is held when you book and only charged the final price after the job is finished. If the contractor needs to change the price on the day, you have to approve it first.'],
-  ['Are the tradespeople checked?', 'We approve each contractor\'s account before they can take jobs, but that doesn\'t confirm their qualifications, insurance or DBS status. The app shows their rating and any reviews. Before work starts, ask about insurance, and any registration or certificates the job needs.'],
+  ['Are the tradespeople checked?', 'Yes. Fixmet checks each contractor\'s documents and approves their account before they can take jobs. The app shows their rating and any reviews before they arrive. You can also ask to see their insurance, and any registration or certificates the job needs.'],
   ['Can someone come today?', 'Choose Instant and we offer your job to available tradespeople near you straight away. Someone can come today if one of them is free and accepts. You can also pick a time that suits you.'],
   ['What if I need to cancel?', 'Cancelling is free until a contractor accepts and for 3 minutes after. After that a small fee applies, most of which goes to the contractor who set off.'],
   ['Do you do gas work?', 'No. By law, work on gas appliances and pipes must be done by a Gas Safe registered engineer, so Fixmet does not offer it.'],
@@ -2468,8 +2472,8 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'Getting things fixed at home <spa
     <div class="prose"${reveal()}>
       <h3>Public rate cards and local price guides</h3>
       <p>Every trade on Fixmet has a published <a href="/pricing/">rate card</a> — hourly rate, call-out fee and minimum time — paired with city-level price guides checked against what local firms charge (${esc(GUIDES_MONTH)}). Quotes sit inside those local ranges unless your photos show a clear reason for extra work, which the app explains upfront. There is no booking fee and no surprise VAT added at the end.</p>
-      <h3>Contractor accounts and safety boundaries</h3>
-      <p>Tradespeople using <a href="/contractors/">Fixmet Contractors</a> are independent professionals. We review proof of ID and proof of address and approve each account before anyone can take jobs, and customers see a contractor's rating and any reviews before they arrive. Approving an account does not confirm qualifications, public liability insurance or DBS status, so we always remind customers to ask about insurance and any required registration — such as NICEIC or NAPIT for notifiable Part P electrical work — before work begins.</p>
+      <h3>How we check contractors</h3>
+      <p>Tradespeople using <a href="/contractors/">Fixmet Contractors</a> are independent professionals. We check each contractor's documents and approve their account before they can take jobs. Customers see a contractor's rating and any reviews before they arrive. For work that must be certified, such as notifiable Part P electrical work, you can also look up the contractor's registration with a scheme such as NICEIC or NAPIT, and ask to see their insurance, before work begins.</p>
       <p>Fixmet does not offer gas or boiler work: by UK law, gas appliances and pipework must only be worked on by a Gas Safe registered engineer. Every completed booking is covered by the 7-day Fixmet guarantee: if the work isn't right, tell us within 7 days and we'll send someone back to put it right or refund you.</p>
     </div>
   </div>
@@ -3473,7 +3477,7 @@ Fixmet is run by ${site.company.legalName} (company ${site.company.number}, regi
 
 - Where bookings are taken: ${fullyLive.map((t) => t.name).join(', ')}${partLive.map((t) => `; ${t.name} (${t.liveTrades.map((s) => trades.find((x) => x.slug === s).plural).join(', ')} only)`).join('')}. Other UK towns have "coming soon" pages.
 - Guarantee: ${site.guarantee}
-- Contractors: Fixmet approves each contractor's account before they take jobs, but this doesn't confirm qualifications or insurance; customers should ask about these.
+- Contractors: Fixmet checks each contractor's documents and approves their account before they can take jobs. Customers see their rating and any reviews before they arrive, and can ask to see insurance and any registration the job needs.
 - Phone: ${site.phone}. Contact page: ${url('/contact/')}
 - Apps: [iPhone](${site.appStoreUrl}), [Android](${site.playStoreUrl})
 
