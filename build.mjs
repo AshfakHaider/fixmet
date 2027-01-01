@@ -105,17 +105,9 @@ const isSoon = (town, trade) =>
   (Boolean(town) && (!town.live || Boolean(trade && town.liveTrades && !town.liveTrades.includes(trade.slug))));
 const soonBadge = '<span class="badge badge--amber">Coming soon</span>';
 const liveTowns = () => towns.filter((t) => t.live);
-const joinNames = (list) => list.map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
-const liveNames = () => joinNames(liveTowns());
-// Towns open for every trade (Sheffield is plumbing only, so it's left out).
-const fullNames = (except) => joinNames(liveTowns().filter((t) => t !== except && !t.liveTrades));
-// "London, Croydon, Cardiff and Birmingham, plus plumbing in Sheffield":
-// towns open for only some trades are named with those trades.
-const liveAreasText = () => {
-  const partial = liveTowns().filter((t) => t.liveTrades);
-  const extra = partial.map((t) => `${t.liveTrades.map((s) => trades.find((x) => x.slug === s)?.service).filter(Boolean).join(' and ')} in ${t.name}`);
-  return fullNames() + (extra.length ? `, plus ${extra.join(' and ')}` : '');
-};
+// General wording never lists the live cities, because more keep opening
+// (owner, 1 Jan 2027). Say this and link to /areas/, which is always current.
+const areasLink = (text) => `<a href="/areas/">${text}</a>`;
 // Paths of pages written with noindex, so the sitemap can leave them out.
 const noindexPaths = new Set();
 // A city may set the call-out apart from the hourly level (Cardiff plumbers
@@ -644,7 +636,7 @@ function footer(town) {
     <div class="footer-grid">
       <div class="footer-about">
         ${lockup({ size: 32, variant: 'white' })}
-        <p>${isSoon(town) ? `Book home repairs in ${liveAreasText()}. More UK cities are coming soon.` : "See a price for your home job in about a minute. Local tradespeople, and you're only charged when the job is done."}</p>
+        <p>${isSoon(town) ? `Book home repairs in ${areasLink(site.areaLine)}.` : "See a price for your home job in about a minute. Local tradespeople, and you're only charged when the job is done."}</p>
         ${isSoon(town) ? '' : `<div class="cta-row">${storeButtons({ light: true })}</div>`}
         <p style="margin-top:14px;font-size:.86rem">${site.socials.map((s) => `<a href="${s.url}" rel="noopener" style="color:inherit;margin-right:14px">${esc(s.name)}</a>`).join('')}</p>
         <p style="margin-top:8px;font-size:.86rem">Read and leave reviews on ${(site.profiles ?? []).map((p) => `<a href="${p.url}" rel="noopener" style="color:inherit;text-decoration:underline">${esc(p.name)}</a>`).join(' and ')}.</p>
@@ -814,7 +806,7 @@ function howItWorks(trade, town) {
     <div class="section-head section-head--center"${reveal()}>
       <span class="eyebrow">How it works</span>
       <h2 id="how-h">${soon ? "How Fixmet works where we're live" : `A ${priceWord(trade)} price before anyone comes round`}</h2>
-      <p class="lead">${soon ? (trade?.soon ? `We're not taking ${esc(trade.service)} bookings yet. You can book other trades in ${liveAreasText()}.` : (town?.liveTrades ? `Fixmet isn't open for ${esc(trade ? trade.service.replace(/ bookings$/, '') : 'these jobs')} in ${esc(town.name)} yet. You can book ${esc(town.liveTrades.map((s) => trades.find((x) => x.slug === s)?.service).filter(Boolean).join(' and '))} there, or any trade in ${fullNames(town)}.` : `You can book in ${liveAreasText()}. Fixmet isn't open in ${esc(town.name)} yet.`)) : 'Three steps, all in the app. Most people have a price in about a minute.'}</p>
+      <p class="lead">${soon ? (trade?.soon ? `We're not taking ${esc(trade.service)} bookings yet. You can book other trades in ${areasLink(site.areaLine)}.` : (town?.liveTrades ? `Fixmet isn't open for ${esc(trade ? trade.service.replace(/ bookings$/, '') : 'these jobs')} in ${esc(town.name)} yet. You can book ${esc(town.liveTrades.map((s) => trades.find((x) => x.slug === s)?.service).filter(Boolean).join(' and '))} there, or any trade in ${areasLink('our other live cities')}.` : `Fixmet isn't open in ${esc(town.name)} yet. See ${areasLink('where you can book now')}.`)) : 'Three steps, all in the app. Most people have a price in about a minute.'}</p>
     </div>
     <ol class="grid-3 steps" style="list-style:none;padding:0">${steps
       .map(([i, h, p], n) => `<li class="card step"${reveal(n)}><div class="step-n">${n + 1}</div><h3>${h}</h3><p>${esc(p)}</p></li>`)
@@ -978,7 +970,7 @@ function finalCta(trade, town) {
     <div class="band cta-final"${reveal()}>
       <span class="mark-badge">${markSvg({ size: 44, title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</span>
       <h2 id="cta-h">${tradeSoon ? `${esc(cap(trade.service))} is coming soon` : partialTown ? `${esc(cap(trade.service))} isn't in ${esc(town.name)} yet` : soon ? `Fixmet isn't in ${esc(town.name)} yet` : `Get a ${priceWord(trade)} price in about a minute`}</h2>
-      <p>${tradeSoon ? `We're not taking ${esc(trade.service)} bookings yet. See our live services or ask us when ${esc(trade.service)} opens.` : partialTown ? `We're only taking ${esc(partialServices)} bookings in ${esc(town.name)} so far. You can book ${esc(an(who(trade)))} in ${fullNames(town)}, or ask us when ${esc(trade.service)} opens in ${esc(town.name)}.` : soon ? `We're not taking bookings here yet. You can book in ${liveAreasText()}, or ask us to open in ${esc(town.name)}.` : 'Download Fixmet, take a few photos of the job and see your price straight away. No call-backs and no obligation.'}</p>
+      <p>${tradeSoon ? `We're not taking ${esc(trade.service)} bookings yet. See our live services or ask us when ${esc(trade.service)} opens.` : partialTown ? `We're only taking ${esc(partialServices)} bookings in ${esc(town.name)} so far. You can book ${esc(an(who(trade)))} in <a href="/areas/" style="color:inherit;text-decoration:underline">our other live cities</a>, or ask us when ${esc(trade.service)} opens in ${esc(town.name)}.` : soon ? `We're not taking bookings here yet. See <a href="/areas/" style="color:inherit;text-decoration:underline">where you can book now</a>, or ask us to open in ${esc(town.name)}.` : 'Download Fixmet, take a few photos of the job and see your price straight away. No call-backs and no obligation.'}</p>
       <div class="cta-row" style="justify-content:center">${tradeSoon ? '<a class="btn btn--light" href="/services/">See live services</a>' : soon ? '<a class="btn btn--light" href="/contact/">Ask us to open here</a>' : storeButtons({ light: true })}</div>
       <div class="band-mark">${markSvg({ size: 320, variant: 'white', title: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}</div>
     </div>
@@ -1101,7 +1093,7 @@ function soonFaqs(trade, town) {
       ],
       [
         `When will Fixmet open ${trade.service} bookings${place}?`,
-        `We're onboarding local contractors in ${liveNames()}. You can book other home services across ${liveAreasText()} now, or message us on our contact page if you need ${trade.service}.`,
+        `We're onboarding local contractors now. You can already book other home services in ${site.areaLine}, or message us on our contact page if you need ${trade.service}.`,
       ],
       ...trade.faqs.filter(([q]) => !/\btoday\b/i.test(q)),
     ];
@@ -1113,8 +1105,8 @@ function soonFaqs(trade, town) {
     [
       `Can I book ${an(who(trade))} in ${town.name} with Fixmet?`,
       partialServices
-        ? `Not yet. Fixmet only takes ${partialServices} bookings in ${town.name} so far. You can book ${an(who(trade))} in ${fullNames(town)}. The prices on this page are what we expect jobs to cost in ${town.name}.`
-        : `Not yet. We aren't taking bookings in ${town.name}. Fixmet is live in ${liveAreasText()} and is coming to ${town.name} soon. The prices on this page are what we expect jobs to cost here.`,
+        ? `Not yet. Fixmet only takes ${partialServices} bookings in ${town.name} so far. You can book ${an(who(trade))} in our other live cities. The prices on this page are what we expect jobs to cost in ${town.name}.`
+        : `Not yet. We aren't taking bookings in ${town.name}. Fixmet is live in ${site.areaLine} and is coming to ${town.name} soon. The prices on this page are what we expect jobs to cost here.`,
     ],
     [
       `How much is ${an(who(trade))} expected to cost in ${town.name}?`,
@@ -1132,10 +1124,14 @@ function soonFaqs(trade, town) {
 
 // Questions people ask AI assistants and search engines, answered plainly
 // (AI visibility baseline, 6 Dec 2026). Only for trades and areas where
-// Fixmet takes bookings. Never promise "today" or claim pros are checked.
+// Fixmet takes bookings. Never promise "today". On checks, say only that we
+// check contractors' documents (owner, 1 Jan 2027): never vetted or verified,
+// and never that insurance is checked, because it's optional for contractors.
 function answerFaqs(trade, town) {
-  const where = town ? `in ${town.name}` : `in ${joinNames(liveTowns().filter((t) => !isSoon(t, trade)))}`;
+  const where = town ? ` in ${town.name}` : '';
   const person = who(trade);
+  // The set for every trade is built each time, so look prices up only for this one.
+  const priceOf = (slug, key) => (trade.slug === slug ? rangeText(trade, key, town) : '');
   const book = [
     `Can I book ${an(person)} for a time that suits me?`,
     `Yes. In the Fixmet app you choose a date and time, from 2 hours ahead, and we offer the job to local ${trade.plural} who cover your area. If you need someone sooner, choose Instant: the job goes to the nearest available ${person}, and ${instantSentence(trade, town)}.`,
@@ -1143,8 +1139,8 @@ function answerFaqs(trade, town) {
   const sets = {
     plumber: [
       [
-        `Which plumbers offer fixed prices for common household repairs ${where}?`,
-        `Fixmet does, ${where}. Add a few photos and a short description of the job, such as a leaking tap, a leak under the sink, a blocked drain or a toilet that won't stop running, and the app shows a fixed price in about a minute, before you book. If the job turns out to be different on the day, the plumber has to send you a new price to approve, and if you decline, the agreed price stays.`,
+        `Which plumbers offer fixed prices for common household repairs${where}?`,
+        `Fixmet does${where || `, in ${site.areaLine}`}.${town ? ` Fixing a leaking tap or a leak under the sink is usually ${priceOf('plumber', 'fix-leak')}, and unblocking a sink or toilet ${priceOf('plumber', 'unblock-drain')}, plus parts.` : ''} Add a few photos and a short description of the job, such as a leaking tap, a leak under the sink, a blocked drain or a toilet that won't stop running, and the app shows a fixed price in about a minute, before you book. If the job turns out to be different on the day, the plumber has to send you a new price to approve, and if you decline, the agreed price stays.`,
       ],
       [
         'Can a plumber price a job from photos?',
@@ -1162,18 +1158,18 @@ function answerFaqs(trade, town) {
         'Small jobs you can see, such as replacing a socket or light switch, fitting a new light or a ceiling fan, or a light that has stopped working. Add photos of the fitting and the area around it. New circuits, a new fuse box (consumer unit) and most work in bathrooms are notifiable under Part P of the Building Regulations and must be certified, so describe these fully and ask the electrician how the work will be certified.',
       ],
       [
-        `Can I get a fixed price to replace a socket or light switch ${where}?`,
-        `Yes. Add a photo of the socket or switch and the app shows a fixed price in about a minute, before you book. If the electrician finds a different problem on the day, they have to send you a new price to approve, and if you decline, the agreed price stays.`,
+        `Can I get a fixed price to replace a socket or light switch${where}?`,
+        `Yes.${town ? ` Replacing a socket or light switch in ${town.name} is usually ${priceOf('electrician', 'socket-switch')}, and adding a new socket ${priceOf('electrician', 'new-socket')}, plus parts.` : ''} Add a photo of the socket or switch and the app shows a fixed price in about a minute, before you book. If the electrician finds a different problem on the day, they have to send you a new price to approve, and if you decline, the agreed price stays.`,
       ],
       [
         'How do I compare electricians by qualifications, reviews and price?',
-        'Ask whether the electrician is registered with a Part P scheme such as NICEIC or NAPIT if the work is notifiable, and check the register yourself. With Fixmet you see one fixed price before you book and the electrician\u2019s rating and any reviews before they arrive. Fixmet doesn\u2019t confirm qualifications, so ask about them and about insurance before work starts.',
+        'Ask whether the electrician is registered with a Part P scheme such as NICEIC or NAPIT if the work is notifiable, and check the register yourself. With Fixmet you see one fixed price before you book and the electrician\u2019s rating and any reviews before they arrive. Fixmet also checks each contractor\u2019s documents before they can take jobs.',
       ],
       book,
     ],
     cleaner: [
       [
-        `Can I book a home clean at a fixed price ${where}?`,
+        `Can I book a home clean at a fixed price${where}?`,
         `Yes. Tell us the rooms and the kind of clean (regular, deep or end of tenancy) and add a few photos. The app works out the time needed and shows a fixed price before you book, with a minimum of ${hours(trade.minHours)}. If the cleaner finds much more to do on the day, they have to send you a new price to approve.`,
       ],
       [
@@ -1222,14 +1218,14 @@ function commonFaqs(trade, town) {
           ],
           [
             `Can I get ${an(who(trade))} today in ${town.name}?`,
-            `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}; ${instantSentence(trade, town)}. Or book a time from 2 hours ahead.`,
+            `Yes, if one is free nearby. Choose Instant and the job goes to the nearest available ${who(trade)}; ${instantSentence(trade, town)}, so they start from ${gbp(round((from * instantPctFor(trade, town)) / 100))}${plusParts(trade) ? `, ${plusParts(trade)}` : ''}. You see the price before anyone is sent. Or book a time from 2 hours ahead.`,
           ],
         ]
       : []),
     ['When do I pay?', `Your card is held when you book and only charged when the work is finished. ${instantSentence(trade, town).replace(/^i/, 'I')}${instantExtraFor(trade, town) > 0 ? ' than booking a time' : ''}.`],
     [
       `Are your ${trade.plural} checked?`,
-      `We approve each contractor's account before they can take jobs, but that doesn't confirm their qualifications or insurance. The app shows their rating and any reviews. Before work starts, ask about insurance, and any registration or certificates the job needs.`,
+      `Yes. Fixmet checks each contractor's documents and approves their account before they can take jobs. The app shows their rating and any reviews before they arrive. You can also ask to see their insurance, and any registration or certificates the job needs.`,
     ],
     ...trade.faqs,
   ].filter(keep);
@@ -1256,7 +1252,7 @@ function simpleHero({ crumbs, eyebrow, h1, lead, extra = '' }) {
 
 // ---------- pages ----------
 
-// What a coming-soon page offers instead of "book now": the live cities,
+// What a coming-soon page offers instead of "book now": where you can book,
 // and a way to ask for Fixmet here (which tells us where demand is).
 function soonCta(trade, town) {
   if (trade?.soon) {
@@ -1264,9 +1260,8 @@ function soonCta(trade, town) {
           <p>${esc(cap(trade.service))} isn't open for bookings yet${town ? ` in ${esc(town.name)}` : ''}. <a href="/services/">See live services</a> or <a href="/contact/">ask us when ${esc(trade.service)} opens</a>.</p>
         </div>`;
   }
-  const live = liveTowns().filter((t) => !isSoon(t, trade));
   return `<div class="soon-cta">
-          <p>Live now in ${live.map((t) => `<a href="/${trade ? `${trade.slug}/` : 'areas/'}${t.slug}/">${esc(t.name)}</a>`).join(', ').replace(/, ([^,]*)$/, ' and $1')}. <a href="/contact/">Ask us to open in ${esc(town.name)}</a>.</p>
+          <p><a href="${trade ? `/${trade.slug}/#areas` : '/areas/'}">See where you can book${trade ? ` ${esc(an(who(trade)))}` : ''} now</a>, or <a href="/contact/">ask us to open in ${esc(town.name)}</a>.</p>
         </div>`;
 }
 
@@ -1779,7 +1774,7 @@ function emergencyPage(e, town) {
     ],
     ...(e.trade === 'plumber'
       ? [['Do you fix boilers or gas leaks?', 'No. Gas work must be done by a Gas Safe registered engineer, and Fixmet doesn\'t offer it. If you smell gas, call the National Gas Emergency Service on 0800 111 999.']]
-      : [['Are your electricians qualified?', 'A Fixmet account doesn\'t confirm an electrician\'s qualifications. Before work starts, ask if they are registered with a scheme such as NICEIC or NAPIT, check it on the scheme\'s website, and ask to see proof of insurance.']]),
+      : [['Are your electricians qualified?', 'Fixmet checks each electrician\'s documents and approves their account before they can take jobs. For work that must be certified, you can also look them up on the website of their scheme, such as NICEIC or NAPIT, and ask to see their insurance.']]),
   ];
   const service = {
     '@type': 'Service',
@@ -2034,10 +2029,7 @@ function areasPage() {
   const title = 'Areas we cover | Local tradespeople and prices | Fixmet';
   const live = liveTowns();
   const soon = towns.filter(isSoon);
-  const description = [
-    `Fixmet tradespeople in ${live.map((t) => t.name).join(', ')}, with more UK cities coming soon. Find your town and see local prices.`,
-    `Fixmet tradespeople in ${live.slice(0, 4).map((t) => t.name).join(', ')} and more UK cities. Find your town and see local prices.`,
-  ].find((d) => d.length <= 155) ?? 'Find Fixmet tradespeople across the UK and see local prices for every home repair service.';
+  const description = `Fixmet works in ${site.areaLine}. Find your town or postcode to see which trades you can book and what jobs cost there.`;
   const body = `
 ${simpleHero({
   crumbs,
@@ -2124,7 +2116,7 @@ function contractorStoreButtons({ light = false } = {}) {
 const generalFaqs = [
   ['How does Fixmet work out the price?', `Each trade has a rate card: an hourly rate, a call-out fee and a minimum time. When you send photos and a description, our system estimates the hours and parts, and the rate card turns that into a price. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Each price is then checked against a price guide of typical UK prices for the job, so it's never below or above the usual range unless your photos show a clear reason, which you're told. ${instantNote} Prices in each city follow what local firms there charge for each trade.`],
   ['When am I charged?', 'Your card is held when you book and only charged the final price after the job is finished. If the contractor needs to change the price on the day, you have to approve it first.'],
-  ['Are the tradespeople checked?', 'We approve each contractor\'s account before they can take jobs, but that doesn\'t confirm their qualifications, insurance or DBS status. The app shows their rating and any reviews. Before work starts, ask about insurance, and any registration or certificates the job needs.'],
+  ['Are the tradespeople checked?', 'Yes. Fixmet checks each contractor\'s documents and approves their account before they can take jobs. The app shows their rating and any reviews before they arrive. You can also ask to see their insurance, and any registration or certificates the job needs.'],
   ['Can someone come today?', 'Choose Instant and we offer your job to available tradespeople near you straight away. Someone can come today if one of them is free and accepts. You can also pick a time that suits you.'],
   ['What if I need to cancel?', 'Cancelling is free until a contractor accepts and for 3 minutes after. After that a small fee applies, most of which goes to the contractor who set off.'],
   ['Do you do gas work?', 'No. By law, work on gas appliances and pipes must be done by a Gas Safe registered engineer, so Fixmet does not offer it.'],
@@ -2132,8 +2124,7 @@ const generalFaqs = [
 
 function homePage() {
   const path = '/';
-  // All five live cities don't fit in a title, so it names the two biggest.
-  const title = 'Plumbers & Electricians in London, Cardiff & More | Fixmet';
+  const title = 'Local Plumbers, Electricians & More Near You | Fixmet';
   const description = 'Send a photo, get a price in about a minute and book a local tradesperson: plumbers, electricians, cleaners and more. Pay when it\'s done.';
   const plumber = trades.find((t) => t.slug === 'plumber') ?? trades[0];
   const body = `
@@ -2141,7 +2132,7 @@ function homePage() {
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="dot">${icon('check', 14)}</span>Local tradespeople in ${esc(liveAreasText())}</span>
+        <span class="pill"><span class="dot">${icon('check', 14)}</span>Local tradespeople in ${esc(site.areaLine)}</span>
         <h1>Local tradespeople for your <span class="accent">home jobs</span></h1>
         <p class="lead">Snap a photo and see your price in about a minute. Most prices are fixed. Book a local pro and pay when it's done.</p>
         <div data-hero-cta>${finder({ heading: 'Find a tradesperson' })}</div>
@@ -2170,7 +2161,7 @@ ${howItWorks(null)}
       <a class="btn btn--outline btn--sm" href="/areas/">All areas ${icon('arrow', 16).replace('<svg', '<svg class="i-arrow"')}</a>
     </div>
     <div class="tiles">${liveTowns().map((t) => townTile(t)).join('')}</div>
-    <p class="note">Coming soon to ${towns.filter(isSoon).slice(0, 3).map((t) => esc(t.name)).join(', ')} and more. <a href="/areas/">See all areas</a>.</p>
+    <p class="note">More UK cities are coming soon. <a href="/areas/">See all areas</a>.</p>
     <details class="home-links">
       <summary>Popular services and jobs near you</summary>
       <div class="grid-3" style="margin-top:20px">${liveTowns().map((t) => `<div><h3>Services in ${esc(t.name)}</h3><ul class="chips">${Object.keys(localGuides).map((slug) => trades.find((x) => x.slug === slug)).filter((x) => x && !isSoon(t, x)).map((x) => `<li><a href="/${x.slug}/${t.slug}/">${esc(x.name)} in ${esc(t.name)}</a></li>`).join('')}</ul></div>`).join('')}</div>
@@ -2361,7 +2352,7 @@ function contractorsPage() {
 </section>
 <section class="section section--tint" aria-labelledby="trades-h">
   <div class="wrap">
-    <div class="section-head"${reveal()}><span class="eyebrow">Trades</span><h2 id="trades-h">Trades we need</h2><p class="lead">Fixmet is live in ${liveAreasText()}, and we plan to open in more UK cities.</p></div>
+    <div class="section-head"${reveal()}><span class="eyebrow">Trades</span><h2 id="trades-h">Trades we need</h2><p class="lead">Fixmet is live in ${areasLink(site.areaLine)}, and we plan to open in more.</p></div>
     <ul class="chips">${trades.filter((t) => !t.soon).map((t) => `<li><span>${esc(t.name)}</span></li>`).join('')}</ul>
   </div>
 </section>
@@ -2514,7 +2505,7 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'Getting things fixed at home <spa
     <div class="prose"${reveal()}>
       <p>Most people don't know what a fair price is for a leaking tap or a broken socket, and good tradespeople spend hours driving out to quote for jobs they never get. Fixmet was built to solve both sides of that problem.</p>
       <p>You show us the job with a few photos and a short description in the app. Our pricing system estimates the time and parts from typical UK trade rates, and offers the job to independent local tradespeople who can see the pay before they accept. You see the price before you book and who is coming before they arrive. Most jobs have a fixed price; roofing and building prices are guides confirmed on site. Any change on the day needs your approval in the app, and your card is only charged once the work is done.</p>
-      <p>Fixmet is run by ${esc(site.company.legalName)} (company number ${site.company.number}), registered in England &amp; Wales and based in Cardiff. We open city by city — currently live in ${esc(liveAreasText())} — checking local trade rates before launching each area rather than guessing from London averages.</p>
+      <p>Fixmet is run by ${esc(site.company.legalName)} (company number ${site.company.number}), registered in England &amp; Wales and based in Cardiff. We open city by city and are live in ${areasLink(esc(site.areaLine))}. We check local trade rates before launching each area rather than guessing from London averages.</p>
     </div>
   </div>
 </section>
@@ -2530,8 +2521,8 @@ ${pageHero({ crumbs, eyebrow: 'About us', h1: 'Getting things fixed at home <spa
     <div class="prose"${reveal()}>
       <h3>Public rate cards and local price guides</h3>
       <p>Every trade on Fixmet has a published <a href="/pricing/">rate card</a> — hourly rate, call-out fee and minimum time — paired with city-level price guides checked against what local firms charge (${esc(GUIDES_MONTH)}). Quotes sit inside those local ranges unless your photos show a clear reason for extra work, which the app explains upfront. There is no booking fee and no surprise VAT added at the end.</p>
-      <h3>Contractor accounts and safety boundaries</h3>
-      <p>Tradespeople using <a href="/contractors/">Fixmet Contractors</a> are independent professionals. We review proof of ID and proof of address and approve each account before anyone can take jobs, and customers see a contractor's rating and any reviews before they arrive. Approving an account does not confirm qualifications, public liability insurance or DBS status, so we always remind customers to ask about insurance and any required registration — such as NICEIC or NAPIT for notifiable Part P electrical work — before work begins.</p>
+      <h3>How we check contractors</h3>
+      <p>Tradespeople using <a href="/contractors/">Fixmet Contractors</a> are independent professionals. We check each contractor's documents and approve their account before they can take jobs. Customers see a contractor's rating and any reviews before they arrive. For work that must be certified, such as notifiable Part P electrical work, you can also look up the contractor's registration with a scheme such as NICEIC or NAPIT, and ask to see their insurance, before work begins.</p>
       <p>Fixmet does not offer gas or boiler work: by UK law, gas appliances and pipework must only be worked on by a Gas Safe registered engineer. Every completed booking is covered by the 7-day Fixmet guarantee: if the work isn't right, tell us within 7 days and we'll send someone back to put it right or refund you.</p>
     </div>
   </div>
@@ -3294,7 +3285,7 @@ function blogIndexPage() {
   const path = '/blog/';
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path }]);
   const title = 'Home repair guides and prices | Fixmet blog';
-  const description = 'Plain guides to home repairs across London, Croydon, Cardiff, Birmingham and Sheffield: job prices, emergency advice and landlord checklists.';
+  const description = 'Plain guides to home repairs for UK homes: job prices, emergency advice and landlord checklists.';
   const sorted = guidesNewestFirst();
   const latest = sorted[0];
   const side = sorted.filter((p) => p !== latest && !isPriceGuide(p)).slice(0, 2);
@@ -3522,8 +3513,6 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\
 // from the same data as the pages so prices and areas never drift apart.
 // No email address here (see hideEmails): the contact page has it.
 {
-  const fullyLive = towns.filter((t) => t.live && !t.liveTrades);
-  const partLive = towns.filter((t) => t.live && t.liveTrades);
   const fromLine = (t) => `- [${t.name}](${url(`/${t.slug}/`)}): ${t.soon ? 'coming soon' : `from ${towns.filter((x) => x.live && !isSoon(x, t)).map((x) => `${gbp(fromPrice(t, x))} in ${x.name}`).join(', ')}`}. ${t.intro}`;
   write('llms.txt', `# Fixmet
 
@@ -3531,9 +3520,9 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\
 
 Fixmet is run by ${site.company.legalName} (company ${site.company.number}, registered in England and Wales), ${site.company.address}. Customers send photos of a job in the Fixmet app and see a price in about a minute: a fixed price for most trades, and a guide price for roofing and building work that the contractor confirms on site. The card is held when booking and charged only when the job is done. Any change to the price on the day needs the customer's approval. Fixmet does not do gas or boiler work.
 
-- Where bookings are taken: ${fullyLive.map((t) => t.name).join(', ')}${partLive.map((t) => `; ${t.name} (${t.liveTrades.map((s) => trades.find((x) => x.slug === s).plural).join(', ')} only)`).join('')}. Other UK towns have "coming soon" pages.
+- Where bookings are taken: ${site.areaLine}, with more opening. In some cities only certain trades are open. The Areas list below and ${url('/areas/')} are always current. Other UK towns have "coming soon" pages.
 - Guarantee: ${site.guarantee}
-- Contractors: Fixmet approves each contractor's account before they take jobs, but this doesn't confirm qualifications or insurance; customers should ask about these.
+- Contractors: Fixmet checks each contractor's documents and approves their account before they can take jobs. Customers see their rating and any reviews before they arrive, and can ask to see insurance and any registration the job needs.
 - Phone: ${site.phone}. Contact page: ${url('/contact/')}
 - Apps: [iPhone](${site.appStoreUrl}), [Android](${site.playStoreUrl})
 

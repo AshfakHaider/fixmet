@@ -1113,6 +1113,76 @@ ${h.compare([['cleaner', 'eot-2bed'], ['electrician', 'eicr'], ['plumber', 'toil
     ],
   },
   {
+    slug: 'checkatrade-alternatives',
+    cardPhoto: 'handyman-toolbox',
+    seoTitle: 'Checkatrade alternatives: 8 UK options compared',
+    seoDescription: 'Eight alternatives to Checkatrade in the UK: how each one works, what it costs you, what it checks, and which suits a small repair or a big project.',
+    title: 'Checkatrade alternatives: 8 ways to find a tradesperson in the UK',
+    description: 'How Fixmet, TrustATrader, MyBuilder, MyJobQuote, Bark, Which? Trusted Traders, Taskrabbit and Airtasker work, what they cost you, and which one suits your job.',
+    date: '2027-01-01',
+    // General guide: no trade, so it shows under every trade filter.
+    trade: null,
+    image: { eyebrow: 'Guide · Hiring', icons: ['search', 'check', 'star'], alt: 'Fixmet guide: Checkatrade alternatives in the UK' },
+    body: (h) => `
+<p><strong>The main alternatives to Checkatrade in the UK are TrustATrader, MyBuilder, MyJobQuote, Bark, Which? Trusted Traders, Taskrabbit, Airtasker and Fixmet.</strong> They work in different ways. Use a directory or a quote site for a big project, and an app that shows a price before you book for a small repair.</p>
+<p>Fixmet is our own app, so we have an interest here. We've listed what each service does best, including where the others suit you better than we do. The details come from each company's own website, checked in December 2026 and January 2027.</p>
+<h2>The 8 alternatives at a glance</h2>
+<div class="panel"><table class="prices prices--text"><caption class="sr-only">Checkatrade alternatives compared</caption><thead><tr><th scope="col">Service</th><th scope="col">How it works, and what it suits</th></tr></thead><tbody>
+<tr><td><a href="#fixmet">Fixmet</a> (our app)</td><td>You send photos, see a price and book. Suits small repairs in our live cities.</td></tr>
+<tr><td><a href="#directories">TrustATrader</a></td><td>You search a directory and contact traders. Suits choosing a local firm yourself.</td></tr>
+<tr><td><a href="#directories">Which? Trusted Traders</a></td><td>You search traders that Which? has assessed. Suits bigger jobs where background checks matter most.</td></tr>
+<tr><td><a href="#quotes">MyBuilder</a></td><td>You post a job and choose who gets your details. Suits comparing quotes.</td></tr>
+<tr><td><a href="#quotes">MyJobQuote</a></td><td>You post a job and get up to 3 quotes. Suits comparing a few quotes quickly.</td></tr>
+<tr><td><a href="#quotes">Bark</a></td><td>You post a request and professionals contact you. Suits less common services.</td></tr>
+<tr><td><a href="#tasks">Taskrabbit</a></td><td>You pick a person by hourly rate. Suits furniture assembly and odd jobs.</td></tr>
+<tr><td><a href="#tasks">Airtasker</a></td><td>You set a budget and people make offers. Suits one-off tasks on a budget.</td></tr>
+</tbody></table></div>
+<h2 id="fixmet">Fixmet: a price from your photos before you book</h2>
+${h.appCard('plumber', 'london')}
+<p>With Fixmet you don't collect quotes. You add a few photos and a short description, and the app shows a price in about a minute. Most jobs have a fixed price. Roofing and building prices are guides, confirmed on site. Your card is held when you book and charged when the work is finished, and any change on the day needs your approval. If the work isn't right, tell us within 7 days and we'll send someone back to fix it or refund you.</p>
+<p>We check each contractor's documents, and you see their rating and any reviews before they arrive.</p>
+<p>These are typical handyman prices in London and Croydon:</p>
+${h.prices('handyman', 'london', ['tv-mount', 'flat-pack', 'shelves-few'])}
+<p><strong>Where it falls short:</strong> Fixmet is new, so there are far fewer reviews than on the older sites. We take bookings in a growing number of UK cities, not the whole country, and some cities don't have every trade yet. <a href="/areas/">Check your area</a> first. We don't do gas or boiler work. If you want to meet several firms before you choose, such as for an extension, use one of the services below.</p>
+<h2 id="directories">TrustATrader and Which? Trusted Traders: pick from a directory</h2>
+<p>These are the closest to Checkatrade. You search by trade and place, read reviews and contact the firms you like. You agree the price with them.</p>
+<ul>
+<li><strong><a href="https://www.trustatrader.com/" rel="noopener">TrustATrader</a></strong> says it checks traders' qualifications, references and experience before they join. Its free guarantee covers up to £1,000 a claim, but you must register the job on or before the day it starts, and some trades and rented-out homes aren't covered.</li>
+<li><strong><a href="https://trustedtraders.which.co.uk/" rel="noopener">Which? Trusted Traders</a></strong> is free for everyone to search. Its assessment includes a credit check, contact with recent customers and an interview, and it checks for up-to-date insurance. You can use an independent dispute service if a complaint can't be settled.</li>
+</ul>
+<h2 id="quotes">MyBuilder, MyJobQuote and Bark: post a job and compare quotes</h2>
+<p>You describe the job once and tradespeople come to you. Posting is free on all three. This suits bigger or unusual jobs, where prices vary and it's worth comparing.</p>
+<ul>
+<li><strong><a href="https://www.mybuilder.com/" rel="noopener">MyBuilder</a></strong> shares your contact details only with the tradespeople you choose. They pay a fee each time. It checks their identity, and its terms tell customers to check insurance and qualifications themselves.</li>
+<li><strong><a href="https://www.myjobquote.co.uk/" rel="noopener">MyJobQuote</a></strong> puts you in touch with up to 3 local tradespeople.</li>
+<li><strong><a href="https://www.bark.com/en/gb/" rel="noopener">Bark</a></strong> covers far more than home repairs. Professionals pay to see your details and then contact you, so be ready for calls and messages.</li>
+</ul>
+<h2 id="tasks">Taskrabbit and Airtasker: book a person for a task</h2>
+<ul>
+<li><strong><a href="https://www.taskrabbit.co.uk/" rel="noopener">Taskrabbit</a></strong> shows each person's hourly rate with its service fee included. It says UK Taskers pass an identity check and a criminal record check. The final cost depends on how long the job takes.</li>
+<li><strong><a href="https://www.airtasker.com/uk/" rel="noopener">Airtasker</a></strong> lets you post a task with your budget and compare offers. Your payment is held until the task is done.</li>
+</ul>
+<h2>What about Rated People?</h2>
+<p>It's no longer a separate choice. Checkatrade Group <a href="https://www.lewissilkin.com/news/2026/09/24/we-have-advised-checkatrade-group-on-its-acquisition-of-selected-assets-from-rated-people" rel="noopener">bought parts of Rated People</a> in September 2026.</p>
+<h2>When Checkatrade is the better choice</h2>
+<p>Checkatrade has many more members and reviews than most of these services, covers the whole UK and includes trades that we don't, such as gas engineers. It says members pass up to 12 checks, and it guarantees work booked through it for up to £1,000, with conditions. It also has an instant-price service, Checkatrade Express. If you live outside our cities or need a boiler repaired, start there or with the <a href="https://www.gassaferegister.co.uk/" rel="noopener">Gas Safe Register</a>.</p>
+<h2>How to choose</h2>
+<ul>
+<li><strong>A small repair, such as a leak, a socket or a TV to mount:</strong> use a service that shows the price before you book.</li>
+<li><strong>A big project, such as a bathroom, roof or extension:</strong> get at least three written quotes from a directory or quote site.</li>
+<li><strong>Gas or boiler work:</strong> only use an engineer on the Gas Safe Register.</li>
+<li><strong>Work that must be certified, such as a new fuse box:</strong> check that the electrician is registered with a scheme such as NICEIC or NAPIT.</li>
+</ul>
+<p>Whichever you use, read what its checks and guarantee really cover, ask to see insurance, and don't pay for the whole job upfront. Our guide to <a href="/blog/how-to-choose-a-tradesperson/">choosing a trustworthy tradesperson</a> has the full list.</p>
+<p>Want to try Fixmet? See prices for <a href="/plumber/">plumbers</a>, <a href="/electrician/">electricians</a>, <a href="/handyman/">handymen</a> or <a href="/services/">all services</a>.</p>`,
+    faqs: [
+      ['What is the best alternative to Checkatrade?', 'It depends on the job. For a small repair in a city that Fixmet covers, Fixmet shows a price from your photos before you book. To choose from a directory, try TrustATrader or Which? Trusted Traders. To compare quotes for a bigger job, try MyBuilder or MyJobQuote.'],
+      ['Is there an app like Checkatrade that gives a fixed price?', 'Yes. Fixmet shows a fixed price from photos for most small jobs in its live cities, and charges your card when the work is finished. Roofing and building prices are guides. Checkatrade also has its own instant-price service, Checkatrade Express.'],
+      ['Which Checkatrade alternatives are free for homeowners?', 'Searching TrustATrader and Which? Trusted Traders is free, and so is posting a job on MyBuilder, MyJobQuote, Bark or Airtasker. Fixmet has no booking fee: you pay the price shown for the job. Taskrabbit includes its service fee in the hourly rate you see.'],
+      ['Is Rated People still separate from Checkatrade?', 'No. Checkatrade Group bought parts of Rated People in September 2026.'],
+    ],
+  },
+  {
     slug: 'how-to-choose-a-tradesperson',
     cardPhoto: 'carpenter-door',
     title: 'How to choose a trustworthy tradesperson',
@@ -1148,8 +1218,8 @@ ${h.compare([['cleaner', 'eot-2bed'], ['electrician', 'eicr'], ['plumber', 'toil
 </ul>
 <h2>What you can see in the Fixmet app</h2>
 ${h.appCard('plumber', 'london')}
-<p>In the Fixmet app, you can see the contractor's rating and any reviews before they arrive. Still ask about insurance, and any registration or certificates the job needs. You get a price from a few photos or a short description first. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Any change on the day needs your approval, your card is only held when you book, and it's charged when the work is finished. If the work isn't right, tell us within 7 days and we'll send someone back to fix it or refund you (see the Fixmet guarantee in our <a href="/terms/">terms</a>).</p>
-<p>Find <a href="/plumber/">plumbers</a>, <a href="/electrician/">electricians</a>, <a href="/handyman/">handymen</a> or <a href="/services/">all services</a>.</p>`,
+<p>We check each contractor's documents, and in the Fixmet app you can see their rating and any reviews before they arrive. You can still ask about insurance, and any registration or certificates the job needs. You get a price from a few photos or a short description first. Most jobs have a fixed price; roofing and building prices are guides, confirmed on site. Any change on the day needs your approval, your card is only held when you book, and it's charged when the work is finished. If the work isn't right, tell us within 7 days and we'll send someone back to fix it or refund you (see the Fixmet guarantee in our <a href="/terms/">terms</a>).</p>
+<p>Find <a href="/plumber/">plumbers</a>, <a href="/electrician/">electricians</a>, <a href="/handyman/">handymen</a> or <a href="/services/">all services</a>. Comparing websites and apps? See our guide to <a href="/blog/checkatrade-alternatives/">Checkatrade alternatives</a>.</p>`,
     faqs: [
       ['How do I find a good plumber near me?', 'Check ID, insurance and recent reviews, and get a fixed price in writing before they start. For boilers or gas, they must be on the Gas Safe Register.'],
       ['Should I pay a tradesperson upfront?', 'Not for the whole job. Pay small jobs when they are done, and big ones in stages as work is finished.'],
