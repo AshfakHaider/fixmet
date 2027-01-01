@@ -21,9 +21,10 @@ export const site = {
   // tel is for links and schema; phoneDisplay is how pages show it.
   phone: '+44 7901 107697',
   phoneDisplay: '07901 107697',
-  // The one way pages, schema and llms.txt name where Fixmet works. Keep it
+  // The one way general pages, schema and llms.txt say where Fixmet works. It
+  // doesn't list cities, because more keep opening (owner, 1 Jan 2027). Keep it
   // the same as the description on Google, Bing and directory listings.
-  areaLine: 'London, Croydon, Cardiff, Birmingham and Sheffield',
+  areaLine: 'a growing number of UK cities',
   // Same as the admin "Instant job price" setting. London and Cardiff
   // prices come from each trade's price guide (cityPercent and job ranges).
   instantPercent: 125,

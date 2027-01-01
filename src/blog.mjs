@@ -1212,7 +1212,7 @@ ${h.appCard('plumber', 'london')}
 <p>We check each contractor's documents, and you see their rating and any reviews before they arrive.</p>
 <p>These are typical handyman prices in London and Croydon:</p>
 ${h.prices('handyman', 'london', ['tv-mount', 'flat-pack', 'shelves-few'])}
-<p><strong>Where it falls short:</strong> Fixmet is new, so there are far fewer reviews than on the older sites. We take bookings in London, Croydon, Cardiff and Birmingham, and for plumbing only in Sheffield. We don't do gas or boiler work. If you want to meet several firms before you choose, such as for an extension, use one of the services below.</p>
+<p><strong>Where it falls short:</strong> Fixmet is new, so there are far fewer reviews than on the older sites. We take bookings in a growing number of UK cities, not the whole country, and some cities don't have every trade yet. <a href="/areas/">Check your area</a> first. We don't do gas or boiler work. If you want to meet several firms before you choose, such as for an extension, use one of the services below.</p>
 <h2 id="directories">TrustATrader and Which? Trusted Traders: pick from a directory</h2>
 <p>These are the closest to Checkatrade. You search by trade and place, read reviews and contact the firms you like. You agree the price with them.</p>
 <ul>
@@ -1245,7 +1245,7 @@ ${h.prices('handyman', 'london', ['tv-mount', 'flat-pack', 'shelves-few'])}
 <p>Whichever you use, read what its checks and guarantee really cover, ask to see insurance, and don't pay for the whole job upfront. Our guide to <a href="/blog/how-to-choose-a-tradesperson/">choosing a trustworthy tradesperson</a> has the full list.</p>
 <p>Want to try Fixmet? See prices for <a href="/plumber/">plumbers</a>, <a href="/electrician/">electricians</a>, <a href="/handyman/">handymen</a> or <a href="/services/">all services</a>.</p>`,
     faqs: [
-      ['What is the best alternative to Checkatrade?', 'It depends on the job. For a small repair in London, Croydon, Cardiff or Birmingham, Fixmet shows a price from your photos before you book. To choose from a directory, try TrustATrader or Which? Trusted Traders. To compare quotes for a bigger job, try MyBuilder or MyJobQuote.'],
+      ['What is the best alternative to Checkatrade?', 'It depends on the job. For a small repair in a city that Fixmet covers, Fixmet shows a price from your photos before you book. To choose from a directory, try TrustATrader or Which? Trusted Traders. To compare quotes for a bigger job, try MyBuilder or MyJobQuote.'],
       ['Is there an app like Checkatrade that gives a fixed price?', 'Yes. Fixmet shows a fixed price from photos for most small jobs in its live cities, and charges your card when the work is finished. Roofing and building prices are guides. Checkatrade also has its own instant-price service, Checkatrade Express.'],
       ['Which Checkatrade alternatives are free for homeowners?', 'Searching TrustATrader and Which? Trusted Traders is free, and so is posting a job on MyBuilder, MyJobQuote, Bark or Airtasker. Fixmet has no booking fee: you pay the price shown for the job. Taskrabbit includes its service fee in the hourly rate you see.'],
       ['Is Rated People still separate from Checkatrade?', 'No. Checkatrade Group bought parts of Rated People in September 2026.'],
