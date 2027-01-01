@@ -11,6 +11,13 @@
     { "source": "/sitemap-services.xml", "destination": "/sitemap.xml", "permanent": true },
     { "source": "/blog/uk-home-repair-price-index-2026", "destination": "/blog/uk-home-repair-price-index/", "permanent": true },
     { "source": "/blog/uk-home-repair-price-index-2026/", "destination": "/blog/uk-home-repair-price-index/", "permanent": true },
+    { "source": "/:trade(plumber|electrician|handyman|cleaner)/:area(westminster|camden|islington|hackney|tower-hamlets|southwark|lambeth|wandsworth|cardiff-bay|canton|cathays|roath|llandaff|whitchurch)/", "destination": "/areas/:area/", "permanent": true },
+    { "source": "/gutter-cleaning/:city(london|croydon|cardiff|birmingham)/gutter-repair/", "destination": "/gutter-cleaning/:city/", "permanent": true },
+    { "source": "/cleaner/croydon/end-of-tenancy-cleaning/", "destination": "/cleaner/croydon/", "permanent": true },
+    { "source": "/gardener/croydon/garden-clearance/", "destination": "/gardener/croydon/", "permanent": true },
+    { "source": "/removals/croydon/man-and-van/", "destination": "/removals/croydon/", "permanent": true },
+    { "source": "/blog/gutter-cleaning-cost-cardiff/", "destination": "/gutter-cleaning/cardiff/", "permanent": true },
+    { "source": "/blog/window-cleaner-cost-cardiff/", "destination": "/window-cleaner/cardiff/", "permanent": true },
     {
       "source": "/contractors/",
       "has": [

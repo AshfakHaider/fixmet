@@ -981,75 +981,6 @@ ${h.prices('cleaner', 'london', ['regular-clean', 'deep-clean-2bed', 'eot-1bed',
     ],
   },
   {
-    slug: 'window-cleaner-cost-cardiff',
-    cardPhoto: 'window-squeegee',
-    seoTitle: 'Window cleaning cost in Cardiff ({YEAR} prices)',
-    seoDescription: 'Window cleaning prices in Cardiff by house type: terraced, semi and detached, inside and out, conservatories, and regular rounds versus one-off cleans.',
-    title: 'How much does window cleaning cost in Cardiff? ({YEAR} prices)',
-    description: 'Window cleaning prices in Cardiff by house type: terraced, semi-detached and detached houses, inside and out, and conservatories, plus how a regular round compares with a one-off clean.',
-    date: '2026-12-06',
-    trade: 'window-cleaner',
-    image: { eyebrow: 'Prices · Cardiff', icons: ['window-cleaner', 'tag', 'pin'], alt: 'Fixmet guide: window cleaning prices in Cardiff' },
-    body: (h) => `
-<p>Cleaning the outside windows of a Cardiff house usually costs about <strong>{job:window-cleaner/outside-terrace/cardiff} to {job:window-cleaner/outside-detached/cardiff}</strong> a visit. A first or one-off clean costs more than a regular round. With Fixmet, you add photos and see one fixed price in the app before you book.</p>
-<h2>Window cleaning prices in Cardiff, by house</h2>
-${h.prices('window-cleaner', 'cardiff', ['outside-terrace', 'outside-semi', 'outside-detached', 'inside-outside-3bed', 'conservatory'])}
-<p>Window cleaning is planned work, so evenings and weekends are the normal price.</p>
-<h2>Regular round or one-off clean?</h2>
-<p>Window cleaners price per house, not per hour. Regular customers on a 4 to 8 week round pay less per visit. A one-off clean, or the first clean after a long gap, can cost up to twice as much.</p>
-<h2>What makes window cleaning cost more in Cardiff?</h2>
-<ul>
-<li><strong>Reaching the back.</strong> In terraces in Cathays, Roath and Canton, the back is often reached through a rear lane. Say if there is one and whether its gate is locked.</li>
-<li><strong>Height.</strong> Send a photo of the highest window you want cleaned.</li>
-<li><strong>Inside and out.</strong> Cleaning inside too roughly doubles the time.</li>
-<li><strong>Conservatories.</strong> Roof panels take longer than windows and are priced separately.</li>
-</ul>
-<h2>Cardiff Bay apartments</h2>
-<p>In Cardiff Bay blocks, the managing agent often arranges outside cleaning through the service charge. Check with them first; you can still book an inside clean.</p>
-<p>Book a <a href="/window-cleaner/cardiff/">window cleaner in Cardiff</a>, or <a href="/gutter-cleaning/cardiff/">gutter cleaning in Cardiff</a> at the same time.</p>`,
-    faqs: [
-      ['How much does window cleaning cost in Cardiff?', 'About {job:window-cleaner/outside-terrace/cardiff} to {job:window-cleaner/outside-detached/cardiff} a visit for the outside of a typical house. Inside and outside for a 3-bed house is about {job:window-cleaner/inside-outside-3bed/cardiff}.'],
-      ['How often should windows be cleaned?', 'Most homes are on a 4 to 8 week round. Regular cleans cost less per visit than one-off cleans.'],
-      ['Who cleans the outside windows of a Cardiff Bay apartment?', 'Often the managing agent, through the service charge. Check with them first. You can still book an inside clean.'],
-      ['How much is a conservatory clean in Cardiff?', 'Typically about {job:window-cleaner/conservatory/cardiff}, depending on size and how dirty the roof is.'],
-    ],
-  },
-  {
-    slug: 'gutter-cleaning-cost-cardiff',
-    cardPhoto: 'ai-gutter-terrace',
-    seoTitle: 'Gutter cleaning cost in Cardiff ({YEAR} prices)',
-    seoDescription: 'Gutter cleaning prices in Cardiff by house type: terraced, semi, detached and three-storey, plus when to clean and who pays for a shared gutter.',
-    title: 'How much does gutter cleaning cost in Cardiff? ({YEAR} prices)',
-    description: 'Gutter cleaning prices in Cardiff by house type: terraced, semi-detached, detached and three-storey homes, plus the best time to clean and who pays for a shared terrace gutter.',
-    date: '2026-12-06',
-    updated: '2026-12-13',
-    trade: 'gutter-cleaning',
-    image: { eyebrow: 'Prices · Cardiff', icons: ['gutter-cleaning', 'tag', 'pin'], alt: 'Fixmet guide: gutter cleaning prices in Cardiff' },
-    body: (h) => `
-<p>Gutter cleaning in Cardiff costs about <strong>{job:gutter-cleaning/clean-terrace/cardiff}</strong> for a small terraced house and <strong>{job:gutter-cleaning/clean-semi/cardiff}</strong> for a semi. With Fixmet, the minimum price for a booked gutter clean in Cardiff is ${h.from('gutter-cleaning', 'cardiff')}, and you see one fixed price in the app before you book.</p>
-<h2>Gutter cleaning prices in Cardiff, by house</h2>
-${h.prices('gutter-cleaning', 'cardiff', ['clean-terrace', 'clean-semi', 'clean-detached', 'clean-three-storey'])}
-<p>Gutter cleaning is priced per house and number of storeys. Where firms charge by the hour, it's about £20 to £35. Gutter cleaning is planned work, so evenings and weekends are the normal price.</p>
-<h2>What makes gutter cleaning cost more?</h2>
-<ul>
-<li><strong>Height.</strong> A three-storey house needs a gutter vacuum or tower, which costs more than a ladder job.</li>
-<li><strong>Cast iron.</strong> Older cast-iron gutters take more care than plastic ones.</li>
-<li><strong>Repairs.</strong> A leaking joint or broken bracket found during the clean is priced separately. With Fixmet, any extra needs your approval first.</li>
-<li><strong>Plants and moss.</strong> Gutters left for years can be packed solid.</li>
-</ul>
-<h2>Shared gutters on Cardiff terraces</h2>
-<p>In terraces in Roath, Cathays, Canton and Splott, one gutter often runs past several houses. A blockage next door can make water spill over on your side. Each owner usually looks after their own length, but check your deeds, and speak to your neighbour first: the contractor needs their permission to work on their side. Clearing a few houses at once can fix the cause instead of moving it along.</p>
-<h2>When is the best time to clean gutters in Cardiff?</h2>
-<p>Late autumn, once most leaves have fallen, and again in spring if you have trees nearby. Signs your gutters need clearing are covered in <a href="/blog/blocked-gutters-signs-and-risks/">blocked gutters: the signs and risks</a>.</p>
-<p>Book <a href="/gutter-cleaning/cardiff/">gutter cleaners in Cardiff</a> and see the price before you book, or add a <a href="/window-cleaner/cardiff/">window cleaner in Cardiff</a> at the same time.</p>`,
-    faqs: [
-      ['How much does gutter cleaning cost in Cardiff?', 'About {job:gutter-cleaning/clean-terrace/cardiff} for a small terraced house, {job:gutter-cleaning/clean-semi/cardiff} for a semi and {job:gutter-cleaning/clean-detached/cardiff} for a detached 4-bed. A three-storey house is about {job:gutter-cleaning/clean-three-storey/cardiff}.'],
-      ['Who pays to clean a shared gutter on a Cardiff terrace?', 'Each owner usually looks after their own length, but your deeds may say something different. Speak to your neighbour first if the blockage is on their side.'],
-      ['How often should gutters be cleaned?', 'Once a year for most homes, in late autumn. Twice a year if you have trees nearby.'],
-      ['Are gutter repairs included?', 'No. Repairs found during the clean, such as a leaking joint, are priced separately and need your approval first.'],
-    ],
-  },
-  {
     slug: 'removals-cost-london',
     cardPhoto: 'removals-boxes',
     seoTitle: 'Removals cost in London ({YEAR} prices, by home size)',
@@ -1280,7 +1211,7 @@ ${h.photo('gutter-icicle', 'An icicle hanging from the end of a downpipe in wint
 <li>a downpipe is cracked, loose or blocked lower down</li>
 <li>the fascia board behind feels soft or looks rotten</li>
 </ul>
-<p>A gutter cleaner can usually spot these while they are up there. With Fixmet, any extra work needs your approval before it goes ahead. See <a href="/gutter-cleaning/london/gutter-repair/">gutter repair in London</a>, <a href="/gutter-cleaning/croydon/gutter-repair/">in Croydon</a> or <a href="/gutter-cleaning/cardiff/gutter-repair/">in Cardiff</a>.</p>
+<p>A gutter cleaner can usually spot these while they are up there. With Fixmet, any extra work needs your approval before it goes ahead. See <a href="/gutter-cleaning/london/#gutter-repair">gutter repair in London</a>, <a href="/gutter-cleaning/croydon/#gutter-repair">in Croydon</a> or <a href="/gutter-cleaning/cardiff/#gutter-repair">in Cardiff</a>.</p>
 ${h.photo('ai-gutter-terrace', 'Clearing wet leaves from the gutter of a brick terraced house', 'Wet leaves and moss sit at the outlets, where they stop water reaching the downpipe.')}
 <h2>What a gutter cleaner does</h2>
 <ol>
@@ -1571,7 +1502,7 @@ ${h.photo('gutter-dripping', 'Rainwater dripping from the end of a house gutter'
 <h2>Typical prices</h2>
 <p>In London and Croydon, gutter repairs typically cost:</p>
 ${h.prices('gutter-cleaning', 'london', ['gutter-joint', 'repair-upvc-m', 'repair-cast-iron-m', 'downpipe-m'])}
-<p>For Cardiff prices and to book, see <a href="/gutter-cleaning/croydon/gutter-repair/">gutter repair in Croydon</a>, <a href="/gutter-cleaning/london/gutter-repair/">in London</a> or <a href="/gutter-cleaning/cardiff/gutter-repair/">in Cardiff</a>. If the leak is coming from the roof edge above the gutter, see <a href="/roofer/croydon/">roofers in Croydon</a>.</p>`,
+<p>For Cardiff prices and to book, see <a href="/gutter-cleaning/croydon/#gutter-repair">gutter repair in Croydon</a>, <a href="/gutter-cleaning/london/#gutter-repair">in London</a> or <a href="/gutter-cleaning/cardiff/#gutter-repair">in Cardiff</a>. If the leak is coming from the roof edge above the gutter, see <a href="/roofer/croydon/">roofers in Croydon</a>.</p>`,
     faqs: [
       ['Why is my gutter dripping at the joint?', 'On plastic gutters it is usually a perished rubber seal, dirt lifting the seal, or a section that has pulled out of the joint. On cast iron it is usually dried-out sealant or rust.'],
       ['Why do gutters leak more in winter?', 'Plastic shrinks in the cold, which can open a badly fitted joint, and heavy rain and wet leaves put more water and weight on every joint.'],
@@ -1637,7 +1568,7 @@ ${h.photo('flat-roof-torch-on', 'New torch-on felt being rolled out across a fla
 <h2>Typical prices</h2>
 <p>Roofing jobs are hard to price exactly from photos, so these are guide prices that the roofer confirms when they see the roof. In London and Croydon:</p>
 ${h.prices('roofer', 'london', ['roof-leak', 'flat-roof-m2', 'lead-flashing-m', 'roof-inspection'])}
-<p>To book, see <a href="/roofer/croydon/flat-roof-repair/">flat and garage roof repair in Croydon</a>, <a href="/roofer/london/flat-roof-repair/">in London</a> or <a href="/roofer/cardiff/flat-roof-repair/">in Cardiff</a> (or all <a href="/roofer/croydon/">roofers in Croydon</a>). If water is coming from the gutter, see <a href="/gutter-cleaning/croydon/gutter-repair/">gutter repair in Croydon</a>. Not sure who to use? Read <a href="/blog/how-to-choose-a-tradesperson/">how to choose a trustworthy tradesperson</a>.</p>`,
+<p>To book, see <a href="/roofer/croydon/flat-roof-repair/">flat and garage roof repair in Croydon</a>, <a href="/roofer/london/flat-roof-repair/">in London</a> or <a href="/roofer/cardiff/flat-roof-repair/">in Cardiff</a> (or all <a href="/roofer/croydon/">roofers in Croydon</a>). If water is coming from the gutter, see <a href="/gutter-cleaning/croydon/#gutter-repair">gutter repair in Croydon</a>. Not sure who to use? Read <a href="/blog/how-to-choose-a-tradesperson/">how to choose a trustworthy tradesperson</a>.</p>`,
     faqs: [
       ['Why is my garage roof leaking?', 'Usually split or blistered felt, a failed seam, lifted flashing where the roof meets a wall, or water ponding on a sagging deck. Check it is not condensation first.'],
       ['Is it a leak or condensation in my garage?', 'Condensation drips on cold, dry mornings, often all over the ceiling. A leak drips during or after rain, from the same places each time.'],
